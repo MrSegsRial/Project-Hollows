@@ -2,14 +2,6 @@
   "schema_version": 1,
   "species": [
     {
-      "id": "black_death_annaza",
-      "manifest": "black_death/annaza/manifest.json",
-      "classification": "boss",
-      "variant": "black_death",
-      "normal_roster": false,
-      "sounds": "black_death/annaza/sounds/events.json"
-    },
-    {
       "id": "cacophony_avian",
       "manifest": "cacophony/avian/manifest.json",
       "sounds": "cacophony/avian/sounds/events.json"
@@ -158,6 +150,14 @@
       "id": "petra_quadruped",
       "manifest": "petra/quadruped/manifest.json",
       "sounds": "petra/quadruped/sounds/events.json"
+    },
+    {
+      "id": "black_death_annaza",
+      "manifest": "black_death/annaza/manifest.json",
+      "classification": "boss",
+      "variant": "black_death",
+      "normal_roster": false,
+      "sounds": "black_death/annaza/sounds/events.json"
     }
   ]
 }

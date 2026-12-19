@@ -67,7 +67,18 @@ def clip(k,frames,loop=False,feet=None,edit=None,**meta):
     fn=PchipInterpolator(times,values,axis=0);keys=[]
     for t in range(times[-1]+1):
         v=fn(t)
-        p=solve(v,t,feet(t) if feet else None,keys[-1]['pose'] if keys else None)
+        planted=feet(t) if feet else None
+        # Unweight the rear heel, transfer to the lead foot, then drive off.
+        local=t-126 if k=='final_verdict' else t
+        if k in ('twin_crimson','final_verdict') and 16<=local<=38:
+            def lift(start,end):
+                return math.sin(math.pi*np.clip((local-start)/(end-start),0,1))**2
+            planted={1:(-v[16],0,.165*lift(16,24)+.22*lift(28,35)),
+                     -1:(v[16],0,.083*lift(21,27)+.141*lift(31,38))}
+        if k in ('sidestep_left','sidestep_right','backstep'):
+            lead_side=-1 if k.endswith('left') else 1
+            planted={s:(-v[16]*s,0,.152*math.sin(math.pi*np.clip((t-(2 if s==lead_side else 6))/8,0,1))**2) for s in (-1,1)}
+        p=solve(v,t,planted,keys[-1]['pose'] if keys else None)
         if edit:edit(p,t)
         keys.append(dict(time=t,pose=p))
     if loop:keys[-1]['pose']=keys[0]['pose']

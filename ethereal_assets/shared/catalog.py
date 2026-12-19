@@ -97,5 +97,7 @@ for path in sorted(Path('.').glob('*/*/manifest.json')):
     if entries[-1]['id']=='black_death_annaza':
         entries[-1].update(classification='boss',variant='black_death',normal_roster=False)
     if (path.parent/"sounds/events.json").exists():entries[-1]["sounds"]=(path.parent/"sounds/events.json").as_posix()
+# Append unique bosses after the established normal roster to keep ordinals stable.
+entries.sort(key=lambda e:e.get('classification')=='boss')
 assert len(set(e['id'] for e in entries))==len(entries)
 write(Path('asset_index.json'),dict(schema_version=1,species=entries))
