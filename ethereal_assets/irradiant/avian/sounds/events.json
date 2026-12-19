@@ -1,0 +1,446 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "shared/audio/irradiant.py",
+  "events": {
+    "idle": {
+      "description": "Resting breath \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "idle": [
+          0
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 0.6052,
+          "peak_dbfs": -7.57,
+          "peak_dbtp_4x": -7.56
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 0.6139,
+          "peak_dbfs": -8.41,
+          "peak_dbtp_4x": -8.35
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 0.5797,
+          "peak_dbfs": -8.29,
+          "peak_dbtp_4x": -8.27
+        }
+      ]
+    },
+    "detect": {
+      "description": "Alert rise \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "on_detection": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 0.315,
+          "peak_dbfs": -8.67,
+          "peak_dbtp_4x": -8.67
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 0.3126,
+          "peak_dbfs": -7.74,
+          "peak_dbtp_4x": -7.74
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Territorial roar \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.69,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 0.8969,
+          "peak_dbfs": -7.69,
+          "peak_dbtp_4x": -7.69
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 0.8783,
+          "peak_dbfs": -7.84,
+          "peak_dbtp_4x": -7.82
+        }
+      ]
+    },
+    "attack": {
+      "description": "Strike windup \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "attack": [
+          4
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.3178,
+          "peak_dbfs": -7.49,
+          "peak_dbtp_4x": -7.48
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.2785,
+          "peak_dbfs": -7.94,
+          "peak_dbtp_4x": -7.94
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.2817,
+          "peak_dbfs": -7.94,
+          "peak_dbtp_4x": -7.92
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Overhead rush \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "heavy_attack": [
+          13
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 0.4843,
+          "peak_dbfs": -7.43,
+          "peak_dbtp_4x": -7.42
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 0.5094,
+          "peak_dbfs": -8.87,
+          "peak_dbtp_4x": -8.83
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 0.5115,
+          "peak_dbfs": -8.22,
+          "peak_dbtp_4x": -8.21
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Fracture yelp \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.2826,
+          "peak_dbfs": -6.79,
+          "peak_dbtp_4x": -6.75
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.2679,
+          "peak_dbfs": -8.3,
+          "peak_dbtp_4x": -8.29
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.2996,
+          "peak_dbfs": -7.62,
+          "peak_dbtp_4x": -7.59
+        }
+      ]
+    },
+    "death": {
+      "description": "Descending voice and shattering overtones \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 1.0427,
+          "peak_dbfs": -8.22,
+          "peak_dbtp_4x": -8.22
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 1.0708,
+          "peak_dbfs": -8.09,
+          "peak_dbtp_4x": -8.09
+        }
+      ]
+    },
+    "walk": {
+      "description": "Claw contact walk \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "walk": [
+          0,
+          8.0
+        ]
+      },
+      "volume": 0.32,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.1934,
+          "peak_dbfs": -5.33,
+          "peak_dbtp_4x": -5.32
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.1978,
+          "peak_dbfs": -5.47,
+          "peak_dbtp_4x": -5.45
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.2095,
+          "peak_dbfs": -6.78,
+          "peak_dbtp_4x": -6.57
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.2,
+          "peak_dbfs": -5.19,
+          "peak_dbtp_4x": -5.14
+        }
+      ]
+    },
+    "run": {
+      "description": "Claw contact run \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "run": [
+          0,
+          5.0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.2132,
+          "peak_dbfs": -6.24,
+          "peak_dbtp_4x": -6.2
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.2132,
+          "peak_dbfs": -5.92,
+          "peak_dbtp_4x": -5.82
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.2155,
+          "peak_dbfs": -5.54,
+          "peak_dbtp_4x": -5.5
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.2007,
+          "peak_dbfs": -6.16,
+          "peak_dbtp_4x": -6.1
+        }
+      ]
+    },
+    "wing": {
+      "description": "Crystal feather downstroke \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "flight": [
+          0
+        ]
+      },
+      "volume": 0.33,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/wing_1.ogg",
+          "seconds": 0.5732,
+          "peak_dbfs": -6.65,
+          "peak_dbtp_4x": -6.64
+        },
+        {
+          "file": "sounds/wing_2.ogg",
+          "seconds": 0.5268,
+          "peak_dbfs": -6.52,
+          "peak_dbtp_4x": -6.51
+        },
+        {
+          "file": "sounds/wing_3.ogg",
+          "seconds": 0.4865,
+          "peak_dbfs": -6.22,
+          "peak_dbtp_4x": -6.22
+        },
+        {
+          "file": "sounds/wing_4.ogg",
+          "seconds": 0.4824,
+          "peak_dbfs": -6.3,
+          "peak_dbtp_4x": -6.29
+        }
+      ]
+    },
+    "takeoff": {
+      "description": "Three rising wing beats \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "takeoff": [
+          1
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/takeoff_1.ogg",
+          "seconds": 0.9434,
+          "peak_dbfs": -10.37,
+          "peak_dbtp_4x": -10.36
+        },
+        {
+          "file": "sounds/takeoff_2.ogg",
+          "seconds": 0.9313,
+          "peak_dbfs": -10.31,
+          "peak_dbtp_4x": -10.3
+        }
+      ]
+    },
+    "landing": {
+      "description": "Talon landing \u00b7 Breathy glissando and shimmering pinions",
+      "cues_ticks": {
+        "landing": [
+          16
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/landing_1.ogg",
+          "seconds": 0.3965,
+          "peak_dbfs": -6.26,
+          "peak_dbtp_4x": -6.2
+        },
+        {
+          "file": "sounds/landing_2.ogg",
+          "seconds": 0.4034,
+          "peak_dbfs": -5.24,
+          "peak_dbtp_4x": -5.2
+        }
+      ]
+    },
+    "radiance": {
+      "cues_ticks": {
+        "radiance": [
+          0
+        ]
+      },
+      "description": "Halo gathers and blooms on tick 21 \u00b7 Breathy glissando and shimmering pinions",
+      "volume": 0.44,
+      "takes": [
+        {
+          "file": "sounds/radiance_1.ogg",
+          "seconds": 1.8,
+          "peak_dbfs": -5.57,
+          "peak_dbtp_4x": -5.56
+        },
+        {
+          "file": "sounds/radiance_2.ogg",
+          "seconds": 1.8,
+          "peak_dbfs": -6.44,
+          "peak_dbtp_4x": -6.38
+        }
+      ],
+      "pitch": [
+        0.96,
+        1.04
+      ]
+    },
+    "spawn": {
+      "cues_ticks": {
+        "spawn": [
+          4
+        ]
+      },
+      "description": "Ascending emergence chord \u00b7 Breathy glissando and shimmering pinions",
+      "volume": 0.42,
+      "takes": [
+        {
+          "file": "sounds/spawn_1.ogg",
+          "seconds": 1.75,
+          "peak_dbfs": -5.48,
+          "peak_dbtp_4x": -5.46
+        },
+        {
+          "file": "sounds/spawn_2.ogg",
+          "seconds": 1.75,
+          "peak_dbfs": -6.83,
+          "peak_dbtp_4x": -6.79
+        }
+      ],
+      "pitch": [
+        0.96,
+        1.04
+      ]
+    }
+  }
+}

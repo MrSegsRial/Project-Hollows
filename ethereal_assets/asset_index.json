@@ -3,7 +3,8 @@
   "species": [
     {
       "id": "irradiant_avian",
-      "manifest": "irradiant/avian/manifest.json"
+      "manifest": "irradiant/avian/manifest.json",
+      "sounds": "irradiant/avian/sounds/events.json"
     },
     {
       "id": "irradiant_heavy",
