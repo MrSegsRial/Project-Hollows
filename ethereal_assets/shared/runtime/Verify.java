@@ -5,7 +5,7 @@ import java.util.*;
 public class Verify {
     public static void main(String[] args) throws Exception {
         for(String n:args) {
-            try(FileReader r=new FileReader(n+"/rig.json"); FileReader m=new FileReader(n+"/motion.json")) {
+            try(FileReader r=new FileReader(n+"/models/rig.json"); FileReader m=new FileReader(n+"/animations/motion.json")) {
                 EtherealMesh model=new EtherealMesh(r,m);
                 Set<String> ids=new HashSet<>();
                 ids.add("");

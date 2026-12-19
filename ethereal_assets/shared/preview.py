@@ -3,15 +3,15 @@ from PIL import Image,ImageDraw,ImageFilter,ImageFont
 from scipy.spatial.transform import Rotation
 from pathlib import Path
 def render(n,angle,clip='idle',tick=0,S=720):
-    p=Path(n)
-    tex=np.array(Image.open(p/'skin.png'))[:,:,:3]
-    glow=np.array(Image.open(p/'light.png'))[:,:,3]
-    keys=json.loads((p/'motion.json').read_text())[clip]['keys']
+    p=Path('petra',n)
+    tex=np.array(Image.open(p/'textures/skin.png'))[:,:,:3]
+    glow=np.array(Image.open(p/'textures/light.png'))[:,:,3]
+    keys=json.loads((p/'animations/motion.json').read_text())[clip]['keys']
     a,b=next((a,b) for a,b in zip(keys,keys[1:]) if a['time']<=tick<=b['time'])
     t=(tick-a['time'])/(b['time']-a['time']);t=t*t*(3-2*t)
     cam=Rotation.from_euler('yx',[angle,-13 if n=='avian' else -11],degrees=True).as_matrix()
     mats={'':np.eye(4)};tris=[]
-    for bone in json.loads((p/'rig.json').read_text()):
+    for bone in json.loads((p/'models/rig.json').read_text()):
         k=bone['name'];o=np.array(bone['pivot'])
         u=np.zeros(6)
         for frame,w in [(a,1-t),(b,t)]:
@@ -54,5 +54,5 @@ if __name__=='__main__':
     sheet=Image.new('RGB',(1800,360),(11,12,25))
     for i,n in enumerate('humanoid quadruped hunter heavy avian'.split()):
         pic=render(n,-53 if i==1 else -24 if i!=4 else -12)
-        pic.save(n+'/preview.png');sheet.paste(pic.resize((360,360)),(360*i,0))
-    sheet.save('lineup.png')
+        pic.save('petra/'+n+'/previews/preview.png');sheet.paste(pic.resize((360,360)),(360*i,0))
+    sheet.save('shared/previews/lineup.png')

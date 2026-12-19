@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 V=np.array
 name=sys.argv[1]
-out=Path(name);out.mkdir(exist_ok=True)
+out=Path("petra",name);out.mkdir(exist_ok=True)
 H,Q,R,B,A=[name==n for n in 'humanoid quadruped hunter heavy avian'.split()]
 scale=[2.55,1.85,2.9,4.15,1.25][[H,Q,R,B,A].index(True)]
 bones=[]
@@ -44,9 +44,26 @@ for s in [-1,1]:
     for i in range(4 if Q else 3):
         z=f+2+i*(4 if Q else 1.4)
         spike((s*w*.42,c,z),(s*(w+i*.4),c+(10 if B else 6)-i*.9,z+4),w*.27)
-bone('core','torso',[0,c,front])
-for r,t,z in [(1.65,2,0),(1.26,4,-.45),(.65,5,-1.28 if B else -1.04)]:
-    gem((0,c+1.6*r,front+z),(0,c-1.9*r,front+z),r*w*.28,t,.68,.48,5)
+# Shield radius, vertical offset, socket projection, guard count
+radius,dy,offset,count={
+    'humanoid':(2.05,-.6,1.35,4),'hunter':(1.65,-1.45,1.35,3),
+    'heavy':(3.25,-.35,2,6),'avian':(1.28,-1.3,1.3,3),
+    'quadruped':(1.86,-1.85,2,4)}[name]
+center=V([0,c+dy,front-offset])
+bone('core','torso',center)
+def radial(i,r,d):
+    angle=i*2*np.pi/count
+    return center+radius*V([r*np.cos(angle),r*np.sin(angle),d])
+# Recessed socket and overlapping obsidian segments
+gem(center+[0,0,radius],center-[0,0,.32*radius],1.16*radius,0,.92,1,10)
+for i in range(count*3):
+    gem(radial(i/3-.27,.88,-.16),radial(i/3+.27,.88,-.16),radius*.29,0,.95,1.15)
+for i in range(count):
+    spike(radial(i-.24,1.38,.26),radial(i+.06,.78,-.61),radius*.32,1)
+    spike(radial(i-.15,1.1,-.15),radial(i+.04,.79,-.62),radius*.12,3)
+bone('nucleus','core',center)
+gem(center+[0,0,radius*.49],center-[0,0,radius*.72],radius*.62,4,.84,1,9)
+gem(center-[0,0,radius*.34],center-[0,0,radius*.79],radius*.29,5,.64,1,6)
 h=c+(1 if Q or A else 3 if R else 5 if B else 4);z=f-(5 if Q or R else 2)
 bone('head','torso',[0,h,z])
 gem((0,h+2,z+1),(0,h-1,z-6),2.8,0,.68)
@@ -110,7 +127,7 @@ factor=scale/np.ptp(pts[:,1])
 for b in bones:
     for m in b['parts']:m['vertices']=(V(m['vertices'])*factor).round(5).tolist()
     b['pivot']=(V(b['pivot'])*factor).round(5).tolist()
-(out/'rig.json').write_text(json.dumps(bones,separators=(',',':')))
+(out/'models/rig.json').write_text(json.dumps(bones,separators=(',',':')))
 print(name,np.ptp(pts,axis=0)*factor)
 rng=np.random.default_rng(sum(map(ord,name)))
 atlas=Image.new('RGBA',(192,128)); glow=atlas.copy()
@@ -125,7 +142,10 @@ for t,col in enumerate([(29,25,49),(63,60,97),(131,132,166),(124,48,214),(213,84
             box=(x+i*2,y+j*2,x+i*2+1,y+j*2+1)
             ImageDraw.Draw(atlas).rectangle(box,rgb)
             if t>=4 or rgb==(161,103,255):ImageDraw.Draw(glow).rectangle(box,rgb)
-atlas.save(out/'skin.png');glow.save(out/'light.png')
+pulse=Image.new("RGBA",atlas.size)
+pulse.paste(glow.crop((64,64,192,128)),(64,64))
+pulse.save(out/'textures/core_emissive.png')
+atlas.save(out/'textures/skin.png');glow.save(out/'textures/light.png')
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,name+key))
 groups={};elements=[]
 for b in bones:
@@ -140,5 +160,5 @@ for b in bones:
             keys=list(map(str,tri))
             faces[str(j)]=dict(vertices=keys,texture=0,uv=dict(zip(keys,[[x+2,y+2],[x+62,y+2],[x+2,y+62]])))
         elements.append(dict(type='mesh',name=key,uuid=uid(key),origin=o.tolist(),vertices={str(j):(V(p)*16-o).tolist() for j,p in enumerate(m['vertices'])},faces=faces))
-bb=dict(meta=dict(format_version='4.10',model_format='free',box_uv=False),resolution=dict(width=192,height=128),elements=elements,outliner=[groups['root']],textures=[dict(name='skin.png',uuid=uid('skin'),id='0',mode='bitmap',source='data:image/png;base64,'+base64.b64encode((out/'skin.png').read_bytes()).decode())])
-(out/(name+'.bbmodel')).write_text(json.dumps(bb,separators=(',',':')))
+bb=dict(meta=dict(format_version='4.10',model_format='free',box_uv=False),resolution=dict(width=192,height=128),elements=elements,outliner=[groups['root']],textures=[dict(name='skin.png',uuid=uid('skin'),id='0',mode='bitmap',source='data:image/png;base64,'+base64.b64encode((out/'textures/skin.png').read_bytes()).decode())])
+(out/'models'/(name+'.bbmodel')).write_text(json.dumps(bb,separators=(',',':')))

@@ -53,4 +53,4 @@ if a:
     cycle('flight',14,[air,dict(air,**wings(-36),torso=[-7],root=[0,0,0,0,.55])])
     steps=[(0,{}),(.32,dict(wings(55),torso=[-18])),(.65,dict(air,**wings(-30))),(1,air)]
     clip('takeoff',18,steps);clip('landing',22,[(1-f,p) for f,p in reversed(steps)])
-Path(n,'motion.json').write_text(json.dumps(clips,indent=1))
+Path('petra',n,'animations','motion.json').write_text(json.dumps(clips,indent=1))
