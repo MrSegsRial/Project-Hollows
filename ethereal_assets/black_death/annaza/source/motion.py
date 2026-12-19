@@ -143,4 +143,44 @@ for side,s in [('left',-1),('right',1)]:
     attack(key,[(0,combat),(7,pose(cross,guard,-12,s*21,.18)),(13,pose(sweep if s<0 else lead,sweep if s>0 else lead,-18,-s*33,.19,s*.105)),(17,pose(wide,wide,-9,-s*41,.12)),(27,combat)],[hit(13,'L' if s<0 else 'R','outward')],[[0,0,0],[13,s*.94,-.26],[27,s*.94,-.26]])
 attack('low_reap',[(0,combat),(10,pose(ready,wide,-14,-38,.27)),(16,pose(trail,arm(34,2,36,-12,-24,76),-26,14,.315)),(20,pose(lead,follow,-22,41,.28)),(31,combat)],[hit(16,'R','low')])
 attack('alternating_pair',[(0,combat),(7,loadL),(11,slashL),(15,pose(follow,high,-7,-39,.118)),(21,slashR),(25,endR),(33,combat)],[hit(11,'L'),hit(21,'R','cut',12)])
+# Signature sequences. Hide ranges follow the inclusive Inverto convention.
+crossed=pose(cross,arm(22,-13,62,-44,36,-21),-8,2,.151,step=.185)
+retreat=pose(arm(32,-12,56,-43,39),arm(20,-11,61,-47,42),-15,5,.24,step=-.315,offset=.083)
+rush=pose(arm(43,-21,38,-61,21),arm(31,-22,57,-62,28),-24,0,.204,step=.08)
+xhit=pose(arm(63,8,19,-42,18,-51),arm(55,7,21,-43,24,-49),-21,0,.213,step=.31)
+release=pose(arm(14,64,9,103,-19,45),arm(12,67,14,109,-21,49),-16,0,.216,step=.28)
+attack('twin_crimson',[(0,combat),(11,crossed),(16,crossed),(23,retreat),(28,retreat),(32,rush),(34,xhit),(38,release),(46,release),(58,combat)],
+       [hit(34,'LR','cross',0,'red',9)],[[0,0,0],[16,0,0],[24,0,.87],[28,0,.87],[34,0,-2.32],[38,0,-2.61],[58,0,-2.61]],
+       markers=dict(cross=11,backward_step=16,plant=24,lunge=28,impact=34,recovery=43))
+vanish=pose(trail,trail,-28,-21,.28)
+behind=pose(lead,arm(94,48,29,105,17,73),-10,-43,.153)
+decap=pose(trail,arm(73,17,14,-21,3,87),-12,9,.172)
+def stalking(t):
+    if t>=32:return {s:(-.146*s,0,0) for s in [-1,1]}
+    return {s:(s*.254*math.cos(math.tau*t/32),0,.119*max(0,s*math.sin(math.tau*t/32))**2) for s in [-1,1]}
+attack('execution',[(0,combat),(5,still),(14,pose(low,ready,-2,10,.059)),(24,pose(ready,low,-4,-11,.093)),(31,vanish),(37,vanish),(42,behind),(48,behind),(52,decap),(56,endR),(69,combat)],
+       [hit(52,'R','execution',42,'red',6)],[[0,0,0],[31,0,-1.47],[41,0,-1.47],[42,0,0],[52,0,-.57],[69,0,-.57]],
+       feet=stalking,hide_ticks=[32,41],markers=dict(wind=27,disappear=32,reappear=42,reanchor=42))
+# Rejection is a held state chain. The host selects which side is struck.
+seq('rejection',(0,combat),(5,pose(lead,guard,-8,-27,.122)),(11,block),allowed_next=['rejection_hold'])
+seq('rejection_hold',(0,block),(14,pose(guard,cross,-10,7,.144,step=.255,nod=-4)),(28,block),loop=True,defensive_window=[0,27],allowed_next=['deflect_left','deflect_right','rejection_exit'])
+counter=pose(guard,arm(57,43,48,77,32,66),-9,-26,.193)
+seq('deflect_left',(0,block),(3,pose(wide,cross,-6,-25,.152,roll=-9)),(7,counter),markers=dict(clash=1),allowed_next=['rejection_counter'])
+seq('deflect_right',(0,block),(3,pose(guard,wide,-13,28,.145,roll=11)),(7,counter),markers=dict(clash=1),allowed_next=['rejection_counter'])
+attack('rejection_counter',[(0,counter),(4,decap),(8,endR),(18,combat)],[hit(4,'R','riposte',0,'gold')])
+seq('rejection_exit',(0,block),(6,pose(low,guard,-4,11,.123)),(14,combat))
+windup=pose(guard,trail,-17,-46,.194,spin=-33)
+def wheel(deg):return pose(wide,arm(23,57,24,104,5,85),-4,0,.138,0,0,deg)
+def revolved(a):
+    b=a.copy();b[17]+=360;return b
+attack('deaths_embrace',[(0,combat),(13,windup),(18,wheel(0)),(24,wheel(139)),(29,wheel(270)),(34,wheel(360)),(41,revolved(endR)),(51,revolved(combat))],
+       [hit(24,'LR','rotation',0,'gold',11)],markers=dict(extension=18,sweep=[18,34]),coverage_degrees=360)
+feint=pose(guard,arm(131,17,41,16,84),3,-33,.086)
+switch=pose(arm(-17,51,18,91,-23),guard,-16,29,.193)
+attack('false_judgement',[(0,combat),(11,feint),(14,feint),(17,switch),(21,switch),(27,slashL),(31,endL),(43,combat)],
+       [hit(27,'L','reversal',17)],markers=dict(false_anticipation=0,cancel=14,real_transition=17))
+chase=pose(trail,arm(-31,16,28,149,-13),-28,-16,.18,step=.34)
+attack('crimson_pursuit',[(0,combat),(5,pred),(9,chase),(14,pose(trail,trail,-24,16,.169,step=-.333)),(19,chase),(23,behind),(28,slashR),(32,endR),(41,combat)],
+       [hit(28,'R','closing',19)],[[0,0,0],[5,0,-.25],[12,0,-2.37],[23,0,-6.41],[28,0,-7.13],[41,0,-7.13]],markers=dict(accelerate=1,close=23))
+score['crimson_pursuit']['allowed_next']+=['left_return','deaths_embrace']
 export()
