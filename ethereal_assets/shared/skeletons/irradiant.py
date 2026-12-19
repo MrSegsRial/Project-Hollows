@@ -203,6 +203,29 @@ if R:
             blade(o+[s*(4-j)*u,0,j*u],o+[s*(1+j)*u,(10-j*2)*u,j*u],.74*u,3 if j==1 else 1)
     gem(o,o+[0,10*u,0],.69*u,5,.56)
 
+if B:
+    use('torso')
+    gem(pel,chest,6*u,0,1.5)
+    for s,L in [(-1,'L'),(1,'R')]:
+        use('torso')
+        a=V(rig['arm'+L]['pivot'])
+        gem(a,chest,4*u,0,1.12)
+        for j in range(3):
+            pair(a+[s*j*u,3*u,0],core+[s*(2+j)*u,-(j+1)*u,3*u],2.1*u)
+        use('arm'+L)
+        gem(a+[0,5*u,0],a+[s*4*u,-5*u,0],5.6*u,1,.79,.97,8)
+        for j in range(3):
+            start=a+[s*(j-1)*2.7*u,0,-u]
+            blade(start,start+[s*(j+2)*u,(11-2*j)*u,3*u],2.04*u,1,.68)
+            ray(start-[0,0,2*u],start+[s*(j+2)*u,(10-2*j)*u,2*u],.4*u)
+        d=use('hand'+L)
+        gem(d+[0,4*u,0],d-[0,5*u,u],5*u,2,.84,.92,8)
+        for j in [-1,0,1]:
+            pair(d+[j*2.6*u,4*u,-2*u],d+[j*3*u,-4*u,-5*u],2*u)
+        ray(d+[0,0,-4.4*u],d+[0,-2*u,-5*u],1.66*u)
+    crown(head+[0,0,5*u],10*u,16)
+    ring(V(cur['pivot']),8.5*u,16,.29*u,2)
+
 for b in bones:
     for m in b['parts']:m['vertices']=V(m['vertices']).round(6).tolist()
 (out/'models/rig.json').write_text(json.dumps(bones,separators=(',',':')))
