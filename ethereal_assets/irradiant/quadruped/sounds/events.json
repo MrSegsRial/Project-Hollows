@@ -1,0 +1,380 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "shared/audio/irradiant.py",
+  "events": {
+    "idle": {
+      "description": "Resting breath \u00b7 Double-throated roar and staggered glass claws",
+      "cues_ticks": {
+        "idle": [
+          0
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 1.231,
+          "peak_dbfs": -8.5,
+          "peak_dbtp_4x": -8.49
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 1.178,
+          "peak_dbfs": -8.39,
+          "peak_dbtp_4x": -8.38
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 1.1647,
+          "peak_dbfs": -8.18,
+          "peak_dbtp_4x": -8.17
+        }
+      ]
+    },
+    "detect": {
+      "description": "Alert rise \u00b7 Double-throated roar and staggered glass claws",
+      "cues_ticks": {
+        "on_detection": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 0.6489,
+          "peak_dbfs": -8.47,
+          "peak_dbtp_4x": -8.47
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 0.6611,
+          "peak_dbfs": -9.25,
+          "peak_dbtp_4x": -9.25
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Territorial roar \u00b7 Double-throated roar and staggered glass claws",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.69,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 1.8441,
+          "peak_dbfs": -8.19,
+          "peak_dbtp_4x": -8.19
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 1.8028,
+          "peak_dbfs": -8.41,
+          "peak_dbtp_4x": -8.4
+        }
+      ]
+    },
+    "attack": {
+      "description": "Strike windup \u00b7 Double-throated roar and staggered glass claws",
+      "cues_ticks": {
+        "attack": [
+          4
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.5843,
+          "peak_dbfs": -8.4,
+          "peak_dbtp_4x": -8.39
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.5751,
+          "peak_dbfs": -8.1,
+          "peak_dbtp_4x": -8.08
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.5802,
+          "peak_dbfs": -8.91,
+          "peak_dbtp_4x": -8.9
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Overhead rush \u00b7 Double-throated roar and staggered glass claws",
+      "cues_ticks": {
+        "heavy_attack": [
+          13
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 0.989,
+          "peak_dbfs": -8.19,
+          "peak_dbtp_4x": -8.18
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 1.0221,
+          "peak_dbfs": -8.4,
+          "peak_dbtp_4x": -8.39
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 1.0531,
+          "peak_dbfs": -8.26,
+          "peak_dbtp_4x": -8.25
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Fracture yelp \u00b7 Double-throated roar and staggered glass claws",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.5958,
+          "peak_dbfs": -8.81,
+          "peak_dbtp_4x": -8.8
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.5293,
+          "peak_dbfs": -8.57,
+          "peak_dbtp_4x": -8.56
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.5526,
+          "peak_dbfs": -8.86,
+          "peak_dbtp_4x": -8.85
+        }
+      ]
+    },
+    "death": {
+      "description": "Descending voice and shattering overtones \u00b7 Double-throated roar and staggered glass claws",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 1.9278,
+          "peak_dbfs": -8.7,
+          "peak_dbtp_4x": -8.69
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 2.0188,
+          "peak_dbfs": -8.82,
+          "peak_dbtp_4x": -8.81
+        }
+      ]
+    },
+    "walk": {
+      "description": "Claw contact walk \u00b7 Double-throated roar and staggered glass claws",
+      "cues_ticks": {
+        "walk": [
+          0,
+          11.0
+        ]
+      },
+      "volume": 0.32,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.4233,
+          "peak_dbfs": -5.53,
+          "peak_dbtp_4x": -5.47
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.391,
+          "peak_dbfs": -5.92,
+          "peak_dbtp_4x": -5.87
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.4368,
+          "peak_dbfs": -5.39,
+          "peak_dbtp_4x": -5.36
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.409,
+          "peak_dbfs": -5.58,
+          "peak_dbtp_4x": -5.57
+        }
+      ]
+    },
+    "run": {
+      "description": "Claw contact run \u00b7 Double-throated roar and staggered glass claws",
+      "cues_ticks": {
+        "run": [
+          0,
+          7.0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.4135,
+          "peak_dbfs": -5.48,
+          "peak_dbtp_4x": -5.47
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.4574,
+          "peak_dbfs": -5.61,
+          "peak_dbtp_4x": -5.59
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.3992,
+          "peak_dbfs": -5.71,
+          "peak_dbtp_4x": -5.64
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.4242,
+          "peak_dbfs": -5.88,
+          "peak_dbtp_4x": -5.86
+        }
+      ]
+    },
+    "charge": {
+      "description": "Sustained rushing bellow, once on entry \u00b7 Double-throated roar and staggered glass claws",
+      "cues_ticks": {
+        "charge": [
+          0
+        ]
+      },
+      "volume": 0.66,
+      "pitch": [
+        0.96,
+        1.04
+      ],
+      "takes": [
+        {
+          "file": "sounds/charge_1.ogg",
+          "seconds": 1.5828,
+          "peak_dbfs": -8.85,
+          "peak_dbtp_4x": -8.84
+        },
+        {
+          "file": "sounds/charge_2.ogg",
+          "seconds": 1.598,
+          "peak_dbfs": -8.46,
+          "peak_dbtp_4x": -8.45
+        }
+      ]
+    },
+    "radiance": {
+      "cues_ticks": {
+        "radiance": [
+          0
+        ]
+      },
+      "description": "Halo gathers and blooms on tick 21 \u00b7 Double-throated roar and staggered glass claws",
+      "volume": 0.44,
+      "takes": [
+        {
+          "file": "sounds/radiance_1.ogg",
+          "seconds": 1.8,
+          "peak_dbfs": -6.42,
+          "peak_dbtp_4x": -6.42
+        },
+        {
+          "file": "sounds/radiance_2.ogg",
+          "seconds": 1.8,
+          "peak_dbfs": -5.99,
+          "peak_dbtp_4x": -5.99
+        }
+      ],
+      "pitch": [
+        0.96,
+        1.04
+      ]
+    },
+    "spawn": {
+      "cues_ticks": {
+        "spawn": [
+          4
+        ]
+      },
+      "description": "Ascending emergence chord \u00b7 Double-throated roar and staggered glass claws",
+      "volume": 0.42,
+      "takes": [
+        {
+          "file": "sounds/spawn_1.ogg",
+          "seconds": 1.75,
+          "peak_dbfs": -6.45,
+          "peak_dbtp_4x": -6.45
+        },
+        {
+          "file": "sounds/spawn_2.ogg",
+          "seconds": 1.75,
+          "peak_dbfs": -6.73,
+          "peak_dbtp_4x": -6.73
+        }
+      ],
+      "pitch": [
+        0.96,
+        1.04
+      ]
+    }
+  }
+}

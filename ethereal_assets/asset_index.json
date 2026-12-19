@@ -21,7 +21,8 @@
     },
     {
       "id": "irradiant_quadruped",
-      "manifest": "irradiant/quadruped/manifest.json"
+      "manifest": "irradiant/quadruped/manifest.json",
+      "sounds": "irradiant/quadruped/sounds/events.json"
     },
     {
       "id": "petra_avian",
