@@ -2,8 +2,8 @@ import json, numpy as np
 from PIL import Image,ImageDraw,ImageFilter,ImageFont
 from scipy.spatial.transform import Rotation
 from pathlib import Path
-def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None):
-    p=Path('petra',n)
+def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petra'):
+    p=Path(variant,n)
     tex=np.array(Image.open(p/'textures/skin.png'))[:,:,:3]
     glow=np.array(Image.open(p/'textures/light.png'))[:,:,3]
     emission=np.array(Image.open(p/'textures/core_emissive.png'))
@@ -76,6 +76,7 @@ def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None):
         color=tex[uv].astype(float)
         rim=max(0,normal@[.78,.36,.47])
         rgb[ix]=color*(.61+max(0,normal@[-.45,.8,-.46]))+rim*np.array([76,102,172])
+        if variant=='irradiant':rgb[ix]=color*(.45+.65*max(0,normal@[-.45,.8,-.46]))+rim*np.array([92,86,63])
         light[ix]=0 if is_core else color*glow[uv][:,None]/255
         if is_core:rgb[ix]*=.66
         core[ix]=emission[uv][:,:3] if is_core else 0

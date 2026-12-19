@@ -13,8 +13,9 @@ def bounds(rig,names=None):
     return dict(center=((v.max(0)+v.min(0))/2).round(6).tolist(),
                 dimensions=np.ptp(v,axis=0).round(6).tolist())
 
-for name,(width,height) in sizes.items():
-    folder=Path('petra',name)
+for variant,name in [(v,n) for v in ('petra','irradiant') for n in sizes if Path(v,n,'models/rig.json').exists()]:
+    width,height=sizes[name]
+    folder=Path(variant,name)
     rig=json.loads((folder/'models/rig.json').read_text())
     motion=json.loads((folder/'animations/motion.json').read_text())
     pivot=next(b['pivot'] for b in rig if b['name']=='core')
@@ -25,8 +26,8 @@ for name,(width,height) in sizes.items():
     for key,clip in motion.items():
         if "contacts" in clip:
             clips[key].update(foot_contacts=clip["contacts"],speed_bps=clip["speed_bps"])
-    species='petra_'+name
-    meta=dict(id=species,variant='petra',editable=dict(format='Blockbench free 4.10',path=f'models/{name}.bbmodel'),
+    species=variant+'_'+name
+    meta=dict(id=species,variant=variant,editable=dict(format='Blockbench free 4.10',path=f'models/{name}.bbmodel'),
         runtime=dict(model='models/rig.json',base='textures/skin.png',emissive='textures/light.png',
                      core_emissive='textures/core_emissive.png',motion='animations/motion.json'),
         model_format='EtherealMesh indexed triangles JSON v1',bounds=bounds(rig),
@@ -60,7 +61,7 @@ All triples are XYZ in blocks at rest. The model spans {meta['bounds']['dimensio
 
 The torso carries core and its child nucleus. Both pivot at {pivot}. The target excludes the surrounding guards. Apply the animated bone chain before world placement. These measurements carry no combat behavior.
 """)
-    if name=='heavy':
+    if variant=='petra' and name=='heavy':
         with (folder/'README.md').open('a') as f:
             f.write("\n[Heavy sprint, charge, transitions and footfall timing](animations/LOCOMOTION.md)\n")
 entries=[]
