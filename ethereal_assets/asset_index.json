@@ -7,7 +7,8 @@
     },
     {
       "id": "inverto_heavy",
-      "manifest": "inverto/heavy/manifest.json"
+      "manifest": "inverto/heavy/manifest.json",
+      "sounds": "inverto/heavy/sounds/events.json"
     },
     {
       "id": "inverto_humanoid",
