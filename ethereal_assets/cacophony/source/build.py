@@ -245,13 +245,13 @@ for b in bones:
 (out/'models/rig.json').write_text(json.dumps(bones,separators=(',',':')))
 atlas=Image.new('RGBA',(192,128));glow=atlas.copy()
 rng=np.random.default_rng(101+names.index(name))
-for tile,color in enumerate([(27,22,37),(67,59,80),(140,87,174),(183,32,224),(255,53,156),(255,175,225)]):
+for tile,color in enumerate([(16,18,22),(73,78,86),(141,150,162),(9,61,254),(13,99,255),(116,179,255)]):
     for i in range(32):
         for j in range(32):
             stripe=np.cos(.87*j+.41*i+np.sin(.32*i))
             v=V(color)*(1.17-.39*j/32+rng.uniform(-.046,.046)+stripe*(.21 if tile>=3 else .062))
-            if i==1 and tile in [1,2]:v+=V([39,39,52])
-            if tile==3 and j%7==1:v+=V([64,3,-20])
+            if i==1 and tile in [1,2]:v+=V([39,41,43])
+            if tile==3 and j%7==1:v+=V([3,39,20])
             rgb=tuple(np.clip(v,0,255).astype(int))
             x=tile%3*64+2*i;y=tile//3*64+2*j
             box=(x,y,x+1,y+1)

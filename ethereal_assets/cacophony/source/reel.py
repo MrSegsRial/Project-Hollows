@@ -17,7 +17,7 @@ def sheet():
     for i,n in enumerate(names):
         im=Image.open(root/n/'previews/preview.png')
         canvas.paste(im.resize((460,460),Image.Resampling.LANCZOS),(460*i,0))
-        ImageDraw.Draw(canvas).text((460*i+230,474),n.upper(),anchor='mm',font=ImageFont.truetype('DejaVuSans.ttf',20),fill='#f3a7e1')
+        ImageDraw.Draw(canvas).text((460*i+230,474),n.upper(),anchor='mm',font=ImageFont.truetype('DejaVuSans.ttf',20),fill='#64baff')
     canvas.save(root/'previews/lineup.png')
 if __name__=='__main__':
     sheet()
@@ -40,10 +40,10 @@ if __name__=='__main__':
                     panel=Image.new('RGB',(640,400),(11,12,25))
                     panel.paste(img,(260,22))
                     pen=ImageDraw.Draw(panel)
-                    for y,text,sz,color in [(65,'CACOPHONY   /   0'+str(i+1),15,'#c494db'),(105,n.title(),34,'#fff6ff'),(191,k.replace('_',' ').title(),18,'#fda5dc'),(228,f'Tick  {t:02}  /  {ticks:02}',15,'#b6b9d3')]:
+                    for y,text,sz,color in [(65,'CACOPHONY   /   0'+str(i+1),15,'#74baff'),(105,n.title(),34,'#f4f9ff'),(191,k.replace('_',' ').title(),18,'#55baff'),(228,f'Tick  {t:02}  /  {ticks:02}',15,'#b6b9d3')]:
                         pen.text((25,y),text,font=ImageFont.truetype('DejaVuSans.ttf',sz),fill=color)
-                    pen.rectangle((25,264,233,267),fill='#454158')
-                    pen.rectangle((25,264,25+208*(t+d)/ticks,267),fill='#e363c1')
+                    pen.rectangle((25,264,233,267),fill='#394552')
+                    pen.rectangle((25,264,25+208*(t+d)/ticks,267),fill='#168aff')
                     for mark in c['impact_ticks']:
                         x=25+208*mark/ticks
                         pen.rectangle((x-1,260,x+1,271),fill='#fff0e9')
