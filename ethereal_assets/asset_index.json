@@ -7,7 +7,8 @@
     },
     {
       "id": "irradiant_heavy",
-      "manifest": "irradiant/heavy/manifest.json"
+      "manifest": "irradiant/heavy/manifest.json",
+      "sounds": "irradiant/heavy/sounds/events.json"
     },
     {
       "id": "irradiant_humanoid",

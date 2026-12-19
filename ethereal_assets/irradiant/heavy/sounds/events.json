@@ -1,0 +1,558 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "shared/audio/irradiant.py",
+  "events": {
+    "idle": {
+      "description": "Resting breath \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "idle": [
+          0
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 2.0131,
+          "peak_dbfs": -10.75,
+          "peak_dbtp_4x": -10.75
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 1.9929,
+          "peak_dbfs": -10.38,
+          "peak_dbtp_4x": -10.38
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 2.0337,
+          "peak_dbfs": -10.57,
+          "peak_dbtp_4x": -10.57
+        }
+      ]
+    },
+    "detect": {
+      "description": "Alert rise \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "on_detection": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 1.0715,
+          "peak_dbfs": -10.6,
+          "peak_dbtp_4x": -10.59
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 1.0695,
+          "peak_dbfs": -10.43,
+          "peak_dbtp_4x": -10.42
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Territorial roar \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.69,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 3.2104,
+          "peak_dbfs": -10.67,
+          "peak_dbtp_4x": -10.67
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 3.0516,
+          "peak_dbfs": -10.41,
+          "peak_dbtp_4x": -10.4
+        }
+      ]
+    },
+    "attack": {
+      "description": "Strike windup \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "attack": [
+          9
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.9301,
+          "peak_dbfs": -10.67,
+          "peak_dbtp_4x": -10.66
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.997,
+          "peak_dbfs": -10.14,
+          "peak_dbtp_4x": -10.13
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.9042,
+          "peak_dbfs": -10.45,
+          "peak_dbtp_4x": -10.44
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Overhead rush \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "heavy_attack": [
+          19
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 1.5844,
+          "peak_dbfs": -10.32,
+          "peak_dbtp_4x": -10.32
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 1.6185,
+          "peak_dbfs": -9.9,
+          "peak_dbtp_4x": -9.89
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 1.5878,
+          "peak_dbfs": -11.04,
+          "peak_dbtp_4x": -11.03
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Fracture yelp \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.9305,
+          "peak_dbfs": -10.8,
+          "peak_dbtp_4x": -10.79
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.9878,
+          "peak_dbfs": -11.04,
+          "peak_dbtp_4x": -11.03
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.892,
+          "peak_dbfs": -10.82,
+          "peak_dbtp_4x": -10.82
+        }
+      ]
+    },
+    "death": {
+      "description": "Descending voice and shattering overtones \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 3.3827,
+          "peak_dbfs": -10.7,
+          "peak_dbtp_4x": -10.69
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 3.2342,
+          "peak_dbfs": -10.3,
+          "peak_dbtp_4x": -10.3
+        }
+      ]
+    },
+    "walk": {
+      "description": "Claw contact walk \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "walk": [
+          0,
+          16.0
+        ]
+      },
+      "volume": 0.32,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.6647,
+          "peak_dbfs": -5.61,
+          "peak_dbtp_4x": -5.61
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.6557,
+          "peak_dbfs": -5.98,
+          "peak_dbtp_4x": -5.98
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.7183,
+          "peak_dbfs": -5.6,
+          "peak_dbtp_4x": -5.55
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.7003,
+          "peak_dbfs": -5.75,
+          "peak_dbtp_4x": -5.74
+        }
+      ]
+    },
+    "run": {
+      "description": "Claw contact run \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "run": [
+          0,
+          10.0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.6632,
+          "peak_dbfs": -6.23,
+          "peak_dbtp_4x": -6.19
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.6396,
+          "peak_dbfs": -6.09,
+          "peak_dbtp_4x": -6.08
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.6746,
+          "peak_dbfs": -5.51,
+          "peak_dbtp_4x": -5.5
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.6761,
+          "peak_dbfs": -5.66,
+          "peak_dbtp_4x": -5.65
+        }
+      ]
+    },
+    "charge": {
+      "description": "Sustained rushing bellow, once on entry \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "charge": [
+          0
+        ]
+      },
+      "volume": 0.66,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/charge_1.ogg",
+          "seconds": 2.6288,
+          "peak_dbfs": -10.48,
+          "peak_dbtp_4x": -10.48
+        },
+        {
+          "file": "sounds/charge_2.ogg",
+          "seconds": 2.4937,
+          "peak_dbfs": -10.59,
+          "peak_dbtp_4x": -10.59
+        }
+      ]
+    },
+    "sprint": {
+      "description": "Pounding sprint contact \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "sprint": [
+          0,
+          9
+        ],
+        "walk_to_sprint": [
+          0,
+          12
+        ],
+        "sprint_to_charge": [
+          0,
+          8.5
+        ],
+        "charge_to_sprint": [
+          0,
+          7.5
+        ],
+        "sprint_stop": [
+          0,
+          8,
+          20
+        ]
+      },
+      "volume": 0.57,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/sprint_1.ogg",
+          "seconds": 0.7095,
+          "peak_dbfs": -6.13,
+          "peak_dbtp_4x": -6.12
+        },
+        {
+          "file": "sounds/sprint_2.ogg",
+          "seconds": 0.6951,
+          "peak_dbfs": -6.18,
+          "peak_dbtp_4x": -6.17
+        },
+        {
+          "file": "sounds/sprint_3.ogg",
+          "seconds": 0.7155,
+          "peak_dbfs": -5.9,
+          "peak_dbtp_4x": -5.9
+        },
+        {
+          "file": "sounds/sprint_4.ogg",
+          "seconds": 0.7744,
+          "peak_dbfs": -5.07,
+          "peak_dbtp_4x": -5.07
+        }
+      ]
+    },
+    "charge_step": {
+      "description": "Ram stride \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "charge": [
+          0,
+          7
+        ]
+      },
+      "volume": 0.6,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/charge_step_1.ogg",
+          "seconds": 0.8466,
+          "peak_dbfs": -5.94,
+          "peak_dbtp_4x": -5.94
+        },
+        {
+          "file": "sounds/charge_step_2.ogg",
+          "seconds": 0.8897,
+          "peak_dbfs": -5.88,
+          "peak_dbtp_4x": -5.87
+        },
+        {
+          "file": "sounds/charge_step_3.ogg",
+          "seconds": 0.9044,
+          "peak_dbfs": -5.45,
+          "peak_dbtp_4x": -5.44
+        },
+        {
+          "file": "sounds/charge_step_4.ogg",
+          "seconds": 0.8456,
+          "peak_dbfs": -6.25,
+          "peak_dbtp_4x": -6.24
+        }
+      ]
+    },
+    "brake": {
+      "description": "Sliding armor scrape \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "sprint_stop": [
+          8
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/brake_1.ogg",
+          "seconds": 0.8407,
+          "peak_dbfs": -8.83,
+          "peak_dbtp_4x": -8.79
+        },
+        {
+          "file": "sounds/brake_2.ogg",
+          "seconds": 0.8284,
+          "peak_dbfs": -8.37,
+          "peak_dbtp_4x": -8.37
+        }
+      ]
+    },
+    "impact": {
+      "description": "Heavy fist impact \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "heavy_attack": [
+          24
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/impact_1.ogg",
+          "seconds": 1.0256,
+          "peak_dbfs": -6.88,
+          "peak_dbtp_4x": -6.88
+        },
+        {
+          "file": "sounds/impact_2.ogg",
+          "seconds": 1.0269,
+          "peak_dbfs": -6.43,
+          "peak_dbtp_4x": -6.41
+        }
+      ]
+    },
+    "slam": {
+      "description": "Ground shock and falling fragments \u00b7 Low bellow, choral fifths and bronze thunder",
+      "cues_ticks": {
+        "slam": [
+          30
+        ]
+      },
+      "volume": 0.7,
+      "pitch": [
+        0.98,
+        1.02
+      ],
+      "takes": [
+        {
+          "file": "sounds/slam_1.ogg",
+          "seconds": 2.4603,
+          "peak_dbfs": -6.88,
+          "peak_dbtp_4x": -6.87
+        },
+        {
+          "file": "sounds/slam_2.ogg",
+          "seconds": 2.3452,
+          "peak_dbfs": -6.97,
+          "peak_dbtp_4x": -6.97
+        }
+      ]
+    },
+    "radiance": {
+      "cues_ticks": {
+        "radiance": [
+          0
+        ]
+      },
+      "description": "Halo gathers and blooms on tick 21 \u00b7 Low bellow, choral fifths and bronze thunder",
+      "volume": 0.44,
+      "takes": [
+        {
+          "file": "sounds/radiance_1.ogg",
+          "seconds": 1.8,
+          "peak_dbfs": -6.37,
+          "peak_dbtp_4x": -6.36
+        },
+        {
+          "file": "sounds/radiance_2.ogg",
+          "seconds": 1.8,
+          "peak_dbfs": -6.59,
+          "peak_dbtp_4x": -6.58
+        }
+      ],
+      "pitch": [
+        0.98,
+        1.02
+      ]
+    },
+    "spawn": {
+      "cues_ticks": {
+        "spawn": [
+          4
+        ]
+      },
+      "description": "Ascending emergence chord \u00b7 Low bellow, choral fifths and bronze thunder",
+      "volume": 0.42,
+      "takes": [
+        {
+          "file": "sounds/spawn_1.ogg",
+          "seconds": 1.75,
+          "peak_dbfs": -6.57,
+          "peak_dbtp_4x": -6.57
+        },
+        {
+          "file": "sounds/spawn_2.ogg",
+          "seconds": 1.75,
+          "peak_dbfs": -6.25,
+          "peak_dbtp_4x": -6.25
+        }
+      ],
+      "pitch": [
+        0.98,
+        1.02
+      ]
+    }
+  }
+}
