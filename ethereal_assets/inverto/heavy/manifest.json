@@ -1,0 +1,528 @@
+{
+  "id": "inverto_heavy",
+  "variant": "inverto",
+  "editable": {
+    "format": "Blockbench free 4.10",
+    "path": "models/heavy.bbmodel"
+  },
+  "runtime": {
+    "model": "models/rig.json",
+    "base": "textures/skin.png",
+    "emissive": "textures/light.png",
+    "core_emissive": "textures/core_emissive.png",
+    "motion": "animations/motion.json"
+  },
+  "model_format": "EtherealMesh indexed triangles JSON v1",
+  "bounds": {
+    "center": [
+      -0.024961,
+      2.36741,
+      -0.419715
+    ],
+    "dimensions": [
+      6.377217,
+      4.810273,
+      2.242909
+    ]
+  },
+  "coordinates": {
+    "units": "blocks",
+    "runtime_scale": 1,
+    "editor_units_per_block": 16,
+    "order": "XYZ",
+    "up": "+Y",
+    "forward": "-Z",
+    "origin": "root at ground",
+    "space": "absolute bind pose",
+    "rotation": "XYZ degrees"
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.93518,
+        0.0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "pivot": [
+        0.0,
+        1.93518,
+        0.0
+      ]
+    },
+    "core": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.91985,
+        -1.25218
+      ]
+    },
+    "nucleus": {
+      "parent": "core",
+      "pivot": [
+        0.0,
+        2.91985,
+        -1.25218
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        3.52886,
+        -0.3415
+      ]
+    },
+    "legL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.56917,
+        1.93518,
+        0.0
+      ]
+    },
+    "legLKnee": {
+      "parent": "legL",
+      "pivot": [
+        -0.79684,
+        1.10305,
+        -0.3415
+      ]
+    },
+    "legLFoot": {
+      "parent": "legLKnee",
+      "pivot": [
+        -0.78546,
+        0.22767,
+        0.22767
+      ]
+    },
+    "armL": {
+      "parent": "torso",
+      "pivot": [
+        -1.13834,
+        3.07353,
+        -0.11383
+      ]
+    },
+    "armLJoint": {
+      "parent": "armL",
+      "pivot": [
+        -2.04902,
+        2.16285,
+        0.11383
+      ]
+    },
+    "handL": {
+      "parent": "armLJoint",
+      "pivot": [
+        -1.93518,
+        1.25218,
+        -0.68301
+      ]
+    },
+    "legR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.56917,
+        1.93518,
+        0.0
+      ]
+    },
+    "legRKnee": {
+      "parent": "legR",
+      "pivot": [
+        0.79684,
+        1.10305,
+        -0.3415
+      ]
+    },
+    "legRFoot": {
+      "parent": "legRKnee",
+      "pivot": [
+        0.78546,
+        0.22767,
+        0.22767
+      ]
+    },
+    "armR": {
+      "parent": "torso",
+      "pivot": [
+        1.13834,
+        3.07353,
+        -0.11383
+      ]
+    },
+    "armRJoint": {
+      "parent": "armR",
+      "pivot": [
+        2.04902,
+        2.16285,
+        0.11383
+      ]
+    },
+    "handR": {
+      "parent": "armRJoint",
+      "pivot": [
+        1.93518,
+        1.25218,
+        -0.68301
+      ]
+    },
+    "orbit": {
+      "parent": "core",
+      "pivot": [
+        0.0,
+        2.91985,
+        -1.25218
+      ]
+    },
+    "rift0": {
+      "parent": "torso",
+      "pivot": [
+        -1.1400000000000001,
+        3.4898499999999997,
+        -0.1601758
+      ]
+    },
+    "rift1": {
+      "parent": "torso",
+      "pivot": [
+        1.254,
+        3.60385,
+        -0.04617579999999999
+      ]
+    },
+    "rift2": {
+      "parent": "torso",
+      "pivot": [
+        -1.368,
+        3.71785,
+        0.0678242
+      ]
+    },
+    "keystoneL0": {
+      "parent": "torso",
+      "pivot": [
+        -0.912,
+        3.4898499999999997,
+        0.18182420000000005
+      ]
+    },
+    "keystoneL1": {
+      "parent": "torso",
+      "pivot": [
+        -1.368,
+        3.4898499999999997,
+        0.18182420000000005
+      ]
+    },
+    "keystoneR0": {
+      "parent": "torso",
+      "pivot": [
+        0.912,
+        3.4898499999999997,
+        0.18182420000000005
+      ]
+    },
+    "keystoneR1": {
+      "parent": "torso",
+      "pivot": [
+        1.368,
+        3.4898499999999997,
+        0.18182420000000005
+      ]
+    }
+  },
+  "core": {
+    "bone": "core",
+    "center_bone": "nucleus",
+    "pivot": [
+      0.0,
+      2.91985,
+      -1.25218
+    ],
+    "pulse_period_ticks": 32,
+    "center": [
+      0.013311,
+      2.91985,
+      -1.25796
+    ],
+    "dimensions": [
+      1.01162,
+      0.984998,
+      0.56642
+    ],
+    "orbit_bone": "orbit"
+  },
+  "suggested_body_hitbox": {
+    "center": [
+      0,
+      1.775,
+      0
+    ],
+    "dimensions": [
+      2.2,
+      3.55,
+      2.2
+    ]
+  },
+  "suggested_core_hitbox": {
+    "bone": "nucleus",
+    "center": [
+      0.0,
+      2.91985,
+      -1.25796
+    ],
+    "dimensions": [
+      0.60813,
+      0.60813,
+      0.56642
+    ]
+  },
+  "ticks_per_second": 20,
+  "animations": {
+    "idle": {
+      "duration_ticks": 64,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "walk": {
+      "duration_ticks": 32,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "run": {
+      "duration_ticks": 20,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "attack": {
+      "duration_ticks": 26,
+      "loop": false,
+      "impact_ticks": [
+        14
+      ]
+    },
+    "heavy_attack": {
+      "duration_ticks": 40,
+      "loop": false,
+      "impact_ticks": [
+        24
+      ]
+    },
+    "slam": {
+      "duration_ticks": 50,
+      "loop": false,
+      "impact_ticks": [
+        30
+      ]
+    },
+    "hurt": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "death": {
+      "duration_ticks": 45,
+      "loop": false,
+      "impact_ticks": [],
+      "hide_ticks": [
+        42,
+        45
+      ]
+    },
+    "spawn": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "sprint": {
+      "duration_ticks": 18,
+      "loop": true,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 9,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        6.2,
+        6.2
+      ]
+    },
+    "charge": {
+      "duration_ticks": 14,
+      "loop": true,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 7,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        8.4,
+        8.4
+      ]
+    },
+    "walk_to_sprint": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 12,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        2.1,
+        6.2
+      ]
+    },
+    "sprint_stop": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 8,
+          "foot": "R"
+        },
+        {
+          "tick": 20,
+          "foot": "L"
+        }
+      ],
+      "speed_bps": [
+        6.2,
+        0
+      ]
+    },
+    "sprint_to_charge": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 8.5,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        6.2,
+        8.4
+      ]
+    },
+    "charge_to_sprint": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 7.5,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        8.4,
+        6.2
+      ]
+    },
+    "fragment": {
+      "duration_ticks": 22,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "reassemble": {
+      "duration_ticks": 22,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "disappear": {
+      "duration_ticks": 22,
+      "loop": false,
+      "impact_ticks": [],
+      "hide_ticks": [
+        20,
+        22
+      ]
+    },
+    "reappear": {
+      "duration_ticks": 22,
+      "loop": false,
+      "impact_ticks": [],
+      "hide_ticks": [
+        0,
+        2
+      ]
+    },
+    "distortion_windup": {
+      "duration_ticks": 22,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "teleport_attack": {
+      "duration_ticks": 50,
+      "loop": false,
+      "impact_ticks": [
+        28
+      ],
+      "hide_ticks": [
+        20,
+        23
+      ]
+    }
+  },
+  "dependencies": [
+    "Minecraft Forge 1.12.2 client",
+    "Java 8",
+    "LWJGL 2 compatibility OpenGL",
+    "Gson",
+    "shared/runtime/EtherealMesh.java"
+  ],
+  "limitations": [
+    "Offline renders only. Forge and Blockbench unverified.",
+    "Rigid joints may clip. No IK or automatic clip transitions.",
+    "Immediate mode requires profiling. Bloom is preview only.",
+    "Host renderer must honor hide_ticks for complete disappearance. See inverto/README.md."
+  ]
+}

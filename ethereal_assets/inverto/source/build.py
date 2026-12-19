@@ -132,6 +132,28 @@ for s,L in [(-1,'L'),(1,'R')]:
         use(k)
         slab(a+gap+[0,2*u,0],a+gap+[s*u*(4+2*s),-u*(3+s),-u],w*1.24,0,.72)
 # Additional silhouettes
+if B:
+    use('torso')
+    slab(c+[0,3*u,3*u],c+[0,-5*u,2*u],7.8*u,0,.79,.82)
+    for s,L in [(-1,'L'),(1,'R')]:
+        a=use('arm'+L)
+        slab(a+[0,4*u,u],a+[s*5*u,-3*u,0],5.3*u,0,.82,.89)
+        for j in range(4):
+            v=a+V([s*(j-1)*2*u,3*u,j*u])
+            slab(v,v+[s*(3+j)*u,(9-j+s)*u,-2*u],1.74*u,1,.22,.92)
+            spike(v-[0,0,u],v+[s*3*u,6*u,-3*u],.52*u,3)
+        d=use('hand'+L)+[s*3*u,.28*u,-.7*u]
+        slab(d+[0,3*u,0],d-[0,4*u,0],5.46*u,0,.83,.94)
+        for j in [-1,0,1]:
+            a=d+V([j*3.15*u,1.8*u,-4*u])
+            slab(a,a-[0,6*u,u],1.54*u,1,.78,1)
+            slab(a+[0,u,0],a+[0,3*u,2*u],1.33*u,2,.86)
+            gem(a-[0,0,1.34*u],a-[0,2*u,2*u],.31*u,3)
+        slab(d+[s*5*u,0,0],d+[s*7*u,-4*u,-3*u],1.73*u,1,.71)
+        for j in range(2):
+            a=c+V([s*(8+j*4)*u,5*u,5*u])
+            bone('keystone'+L+str(j),'torso',a)
+            slab(a,a+[s*5*u,(10-3*j)*u,4*u],2*u,0,.24)
 if R:
     for s,L in [(-1,'L'),(1,'R')]:
         a=use('arm'+L)
