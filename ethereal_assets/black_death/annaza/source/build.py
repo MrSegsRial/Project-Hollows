@@ -81,8 +81,8 @@ for s in [-1,1]:
     for j in range(3):
         plate([s*(.211+j*.02),2.813-.081*j,-.053],.107,.117,1,s*.041,-.009,-s*.024,.178)
     # Broken crescent maedate with a scar along its inside bevel.
-    chain=[(0,2.838),(.149,2.858),(.284,2.904),(.349,2.916),(.385,2.94)]
-    if s==1:chain=chain[:3]+[(.314,2.907)]
+    chain=[(0,2.838),(.149,2.843),(.284,2.861),(.329,2.853),(.366,2.824)]
+    if s==1:chain=chain[:3]+[(.314,2.857)]
     for i,((x,y),(xx,yy)) in enumerate(zip(chain,chain[1:])):
         rod([s*x,y,-.371],[s*xx,yy,-.361],.057-i*.012,2,.12 if i==3 else .77,.52,5)
         rod([s*x,y-.026,-.399],[s*xx,yy-.018,-.384],.012,3,.41)
@@ -101,7 +101,7 @@ for j in range(N):
         pts=[hat(r,q,dy) for r in [.025,length] for q in (a,b)]
         mesh(t,pts,[[0,1,2],[2,1,3]] if t==0 else [[0,2,1],[2,3,1]])
     rod(hat(.035,a),hat(length,a),.0051,1,.86,k=4)
-    for r,t,radius in [(.159,1,.006),(.341,1,.005),(.542,1,.005),(.608,3,.006),(length,0,.016)]:
+    for r,t,radius in [(.159,1,.006),(.247,1,.004),(.341,1,.005),(.412,1,.004),(.477,1,.004),(.542,1,.005),(.598,3,.009),(.627,3,.004),(length,0,.016)]:
         rod(hat(r,a),hat(r,b),radius,t,1,k=4)
     rod(hat(length,a,-.016),hat(length,b,-.016),.006,3,1,k=4)
 band(3.178,.073,.98,1,.031,-.063)

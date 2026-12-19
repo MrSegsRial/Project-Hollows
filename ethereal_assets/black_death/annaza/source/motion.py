@@ -113,4 +113,34 @@ seq('recovery',(0,broken),(9,pose(low,ready,-14,5,.19,nod=-8)),(22,combat))
 kneel=pose(arm(12,26,44,63,-9),arm(18,11,51,22,-8),-24,0,.74,step=.08,nod=-29)
 seq('spawn',(0,kneel),(19,kneel),(28,pose(low,ready,-9,0,.46,nod=-12)),(45,still),(58,still))
 seq('death',(0,pred),(8,pose(wide,ready,11,-18,.28,nod=12)),(24,kneel),(37,kneel),(59,pose(arm(13,48,21,87,1),arm(14,48,18,77,2),-67,-7,.92,nod=-29)),(78,pose(arm(15,51,22,88,2),arm(16,49,18,78,3),-71,-7,.94,nod=-30)))
+# Each strike is independent, including those within a continuous chain.
+def hit(t,blade,kind='cut',start=0,color='blue',tail=4):
+    return dict(anticipation=start,warning=max(start,t-8),bright=t-3,indicator=color,impact=t,
+        recovery=t+tail,blades=blade,style=kind,parryable=color!='red',fatal=color=='red',dodgeable=True)
+def attack(k,frames,hits,curve=None,**meta):
+    clip(k,frames,**meta)
+    c=clips[k];c['impact']=[h['impact'] for h in hits]
+    c['markers']={tag:[h[tag] for h in hits] for tag in ['anticipation','warning','bright','impact','recovery']}
+    c['markers']['blue_cue']=[h['bright'] for h in hits if h['indicator']=='blue']
+    score[k].update(strikes=hits,root_curve=curve or [[0,0,0],[c['ticks'],0,0]],allowed_next=['combat_idle','backstep','rejection'])
+    if 'hide_ticks' in meta:c['hide_ticks']=meta['hide_ticks']
+# A diagonal draw, a rising answer, an overhead cut and a passing thrust.
+loadR=pose(lead,high,-4,-39,.143)
+loadL=pose(high,ready,-9,37,.124)
+cut=arm(61,6,25,-4,1,-32)
+follow=arm(47,-33,24,-77,-19,-67)
+slashR=pose(trail,cut,-18,14,.174,step=.29)
+slashL=pose(cut,trail,-14,-18,.169,step=-.27)
+endR=pose(low,follow,-17,36,.199)
+endL=pose(follow,low,-14,-39,.172)
+attack('right_draw',[(0,combat),(9,loadR),(13,slashR),(17,endR),(27,combat)],[hit(13,'R')])
+attack('left_return',[(0,endR),(5,pose(trail,low,-17,32,.163)),(11,pose(arm(57,6,36,-15,13),ready,-14,-5,.15)),(14,pose(arm(96,-17,32,-51,46),low,-6,-34)),(23,combat)],[hit(11,'L','rise')])
+attack('overhead',[(0,combat),(12,pose(ready,arm(139,12,31,8,99),6,-11,.055)),(18,pose(guard,arm(73,1,19,-11,2),-21,-5,.214)),(22,pose(low,arm(39,4,25,-17,-31),-23,10,.181)),(34,combat)],[hit(18,'R','cleave',0,'gold')])
+attack('needle',[(0,combat),(7,pose(lead,arm(-34,8,93,-12,4),-8,-38,.155)),(12,pose(trail,arm(99,-4,6,-3,2),-21,21,.24,step=.36)),(16,slashR),(25,combat)],[hit(12,'R','thrust')],[[0,0,0],[7,0,0],[12,0,-1.26],[25,0,-1.26]])
+for side,s in [('left',-1),('right',1)]:
+    key='flank_'+side
+    sweep=arm(42,46,34,62,3,84)
+    attack(key,[(0,combat),(7,pose(cross,guard,-12,s*21,.18)),(13,pose(sweep if s<0 else lead,sweep if s>0 else lead,-18,-s*33,.19,s*.105)),(17,pose(wide,wide,-9,-s*41,.12)),(27,combat)],[hit(13,'L' if s<0 else 'R','outward')],[[0,0,0],[13,s*.94,-.26],[27,s*.94,-.26]])
+attack('low_reap',[(0,combat),(10,pose(ready,wide,-14,-38,.27)),(16,pose(trail,arm(34,2,36,-12,-24,76),-26,14,.315)),(20,pose(lead,follow,-22,41,.28)),(31,combat)],[hit(16,'R','low')])
+attack('alternating_pair',[(0,combat),(7,loadL),(11,slashL),(15,pose(follow,high,-7,-39,.118)),(21,slashR),(25,endR),(33,combat)],[hit(11,'L'),hit(21,'R','cut',12)])
 export()
