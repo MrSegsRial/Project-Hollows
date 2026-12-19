@@ -13,3 +13,5 @@ All triples are XYZ in blocks at rest. The model spans [5.35321, 4.15, 2.43236].
 | Suggested nucleus target | [0.005265, 2.91818, -1.307675] | [0.44781, 0.45138, 0.47355] |
 
 The torso carries core and its child nucleus. Both pivot at [0.0, 2.91985, -1.25218]. The target excludes the surrounding guards. Apply the animated bone chain before world placement. These measurements carry no combat behavior.
+
+[Heavy sprint, charge, transitions and footfall timing](animations/LOCOMOTION.md)

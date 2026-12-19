@@ -58,6 +58,9 @@ All triples are XYZ in blocks at rest. The model spans {meta['bounds']['dimensio
 
 The torso carries core and its child nucleus. Both pivot at {pivot}. The target excludes the surrounding guards. Apply the animated bone chain before world placement. These measurements carry no combat behavior.
 """)
+    if name=='heavy':
+        with (folder/'README.md').open('a') as f:
+            f.write("\n[Heavy sprint, charge, transitions and footfall timing](animations/LOCOMOTION.md)\n")
 entries=[]
 for path in sorted(Path('.').glob('*/*/manifest.json')):
     entries.append(dict(id=json.loads(path.read_text())['id'],manifest=path.as_posix()))

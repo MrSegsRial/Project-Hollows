@@ -2,7 +2,7 @@ import json, numpy as np
 from PIL import Image,ImageDraw,ImageFilter,ImageFont
 from scipy.spatial.transform import Rotation
 from pathlib import Path
-def render(n,angle,clip='idle',tick=0,S=720,close=False):
+def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None):
     p=Path('petra',n)
     tex=np.array(Image.open(p/'textures/skin.png'))[:,:,:3]
     glow=np.array(Image.open(p/'textures/light.png'))[:,:,3]
@@ -30,14 +30,35 @@ def render(n,angle,clip='idle',tick=0,S=720,close=False):
     middle=(pts.max(0)+pts.min(0))/2
     size=S*.88/max(np.ptp(pts,axis=0)[:2])
     if close:middle=target;size=S*.48/diameter
+    if track:
+        distance,travel,age=track
+        middle=np.array([0,1.85,-.36])@cam.T
+        size=S*1.23/distance
     z=np.full((S,S),np.inf);y,x=np.mgrid[:S,:S]
     bg=np.exp(-5*((x/S-.5)**2+(y/S-.46)**2))
     rgb=np.array([11,12,25])+bg[:,:,None]*[65,59,92]
+    if track:
+        # Ground plane at world Y=0. Perspective camera looks down the local Z axis.
+        ray=np.stack([(x-S/2)/(S*1.23),(S/2-y)/(S*1.23),np.ones_like(x)],axis=-1)@cam
+        eye=(middle-[0,0,distance])@cam
+        depth=-eye[1]/np.minimum(ray[:,:,1],-.001)
+        X=eye[0]+depth*ray[:,:,0]
+        Z=eye[2]+depth*ray[:,:,2]
+        floor=np.exp(-.028*(X*X+Z*Z))
+        grid=((abs(X-np.rint(X))<.012)|(abs(Z-travel-np.rint(Z-travel))<.012))
+        shadow=np.exp(-.36*(X*X+Z*Z))
+        rgb+=((.19+.35*grid)*floor-.74*shadow)[:,:,None]*[61,56,90]
     light=rgb*0
     core=rgb*0
     for f,tile,is_core in tris:
         normal=np.cross(f[1]-f[0],f[2]-f[0]);normal/=np.linalg.norm(normal)
-        if normal[2]>0:continue
+        if track:
+            local=f-middle
+            local[:,2]+=distance
+            if normal@local[0]>0 or local[:,2].min()<=0:continue
+            local[:,:2]*=distance/local[:,2,None]
+            f=local+middle
+        elif normal[2]>0:continue
         f=(f-middle)*[size,-size,size]+[S/2,S/2,0]
         l,top=f.min(0)[:2].astype(int);r,bot=f.max(0)[:2].astype(int)
         l=max(l,0);top=max(top,0);r=min(r,S-1);bot=min(bot,S-1)
@@ -64,7 +85,7 @@ def render(n,angle,clip='idle',tick=0,S=720,close=False):
     if close:
         frames=[im(base+pulse*(.6+.4*np.cos(t*np.pi/16))) for t in range(0,32,2)]
         frames[0].save(p/'previews/core.gif',save_all=True,append_images=frames[1:],duration=100,loop=0)
-    return im(base+pulse)
+    return im(base+pulse*(.6+.4*np.cos(age*np.pi/16) if track else 1))
 if __name__=='__main__':
     sheet=Image.new('RGB',(1800,360),(11,12,25))
     for i,n in enumerate('humanoid quadruped hunter heavy avian'.split()):

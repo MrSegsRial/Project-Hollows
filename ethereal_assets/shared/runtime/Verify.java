@@ -14,6 +14,12 @@ public class Verify {
                 }
                 for(String key:model.clips.keySet()) {
                     EtherealMesh.Clip c=model.clips.get(key);
+                    if(c.contacts.length>0) {
+                        if(c.speed_bps.length!=2) throw new AssertionError(key);
+                        for(EtherealMesh.Contact event:c.contacts)
+                            if(event.tick<0 || event.tick>=c.ticks || !ids.contains("leg"+event.foot+"Foot"))
+                                throw new AssertionError(key);
+                    }
                     for(EtherealMesh.Key k:c.keys)
                         if(!ids.containsAll(k.pose.keySet())) throw new AssertionError(n+key);
                     for(float t=0;t<=c.ticks+1;t+=.25f)

@@ -10,7 +10,15 @@ public final class EtherealMesh {
     static class Part { int tile; float[][] vertices; int[][] faces; }
     static class Bone { String name, parent; float[] pivot; Part[] parts; }
     static class Key { float time; Map<String,float[]> pose; }
-    public static class Clip { public int ticks; public boolean loop; public int[] impact; Key[] keys; }
+    public static class Contact { public float tick; public String foot; }
+    public static class Clip {
+        public int ticks;
+        public boolean loop;
+        public int[] impact;
+        public Contact[] contacts = new Contact[0];
+        public float[] speed_bps = new float[0];
+        Key[] keys;
+    }
     static class Clips extends java.util.HashMap<String,Clip> {
         private static final long serialVersionUID = 1L;
     }

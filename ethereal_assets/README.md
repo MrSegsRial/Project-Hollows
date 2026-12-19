@@ -118,10 +118,17 @@ Times are ticks at 20 per second. Each cell gives duration followed by optional 
 |hurt|12|12|12|12|12|
 |death|24|24|24|38|24|
 |spawn|34|34|34|34|34|
-|charge|—|24 @ 14|—|—|—|
+|charge|—|24 @ 14|—|14|—|
+|sprint|—|—|—|18|—|
+|walk_to_sprint|—|—|—|24|—|
+|sprint_stop|—|—|—|24|—|
+|sprint_to_charge|—|—|—|16|—|
+|charge_to_sprint|—|—|—|16|—|
 |lunge|—|—|18 @ 10|—|—|
 |rapid|—|—|16 @ 5,11|—|—|
 |slam|—|—|—|50 @ 30|—|
 |flight|—|—|—|—|14|
 |takeoff|—|—|—|—|18|
 |landing|—|—|—|—|22|
+
+Heavy sprint and charge loop. See the [Heavy movement guide](petra/heavy/animations/LOCOMOTION.md) for transition rules, speeds and foot contacts.
