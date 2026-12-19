@@ -4,6 +4,11 @@ import net.minecraftforge.common.config.Config;
 
 @Config(modid = "projecthollow")
 public class HollowConfig {
+    @Config.RangeDouble(min=1,max=100000) public static double judgeHealth=1200;
+    @Config.RangeDouble(min=.1,max=40) public static double judgeWalk=3,judgePursuit=6,judgeSprint=12,judgeRageSpeed=1.5,judgeRageAttack=2;
+    @Config.RangeDouble(min=0,max=1) public static double judgeDefense=.25,judgeRageDefense=.6,judgeResistance=.8;
+    @Config.RangeInt(min=4,max=96) public static int judgeDetect=28,judgeLeash=40;
+    public static int[] judgeDamage={18,16,36,18,20,20,24,16,34,34,24,22,20,32};
     @Config.RangeInt(min=0,max=100) public static int guardChance=16;
     @Config.RangeInt(min=40,max=1200) public static int guardCooldown=120;
     @Config.RangeInt(min=1,max=128) public static int huntRange=32,huntInterval=10;

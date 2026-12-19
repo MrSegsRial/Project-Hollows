@@ -48,6 +48,7 @@ public class Dash implements IMessage,IMessageHandler<Dash,IMessage> {
         if(Math.abs(f)>1||Math.abs(s)>1||!valid(p))return;
         Dash d=states.computeIfAbsent(p,k->new Dash());
         if(d.cooldown>0||d.active||Parry.guarding(p))return;
+        if(p.isActiveItemStackBlocking())p.stopActiveHand();
         double a=angle(p.rotationYaw,f,s),dist=HollowConfig.dashDistance;
         d.x=-Math.sin(a)*dist; d.z=Math.cos(a)*dist;
         d.duration=Math.max(1,(int)Math.round(20*dist/HollowConfig.dashSpeed));
@@ -77,7 +78,8 @@ public class Dash implements IMessage,IMessageHandler<Dash,IMessage> {
         if(!w.isAreaLoaded(new BlockPos(swept.minX,0,swept.minZ),new BlockPos(swept.maxX,0,swept.maxZ))
             || !w.getWorldBorder().contains(new BlockPos(x+dx,p.posY,z+dz))){d.active=false;return;}
         float step=p.stepHeight;
-        try{p.stepHeight=0;p.move(MoverType.SELF,dx,0,dz);}
+        try{p.stepHeight=0;int steps=(int)Math.ceil(Math.hypot(dx,dz)/.25);
+            for(int i=0;i<steps;i++)p.move(MoverType.SELF,dx/steps,0,dz/steps);}
         finally{p.stepHeight=step;}
         if(Math.hypot(p.posX-x,p.posZ-z)<.001){d.active=false;return;}
         d.moved=true;

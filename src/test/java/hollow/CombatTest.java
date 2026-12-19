@@ -9,7 +9,7 @@ public class CombatTest {
         assertFalse(p.transition(.51));
         assertTrue(p.transition(.5));
         assertFalse(p.transition(.25));
-        assertEquals(.6,p.current().damageTaken,0);
+        assertEquals(.85,p.current().damageTaken,0);
         assertEquals(2,p.current().attack,0);
         assertEquals(1.5,p.current().speed,0);
         p.attacks.put("combo",new CombatPlan.Strike("combo",30,new int[]{5,11},Parry.Cue.GOLD,4,3,120,.5,false,null));

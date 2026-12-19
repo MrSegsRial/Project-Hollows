@@ -11,9 +11,9 @@ import hollow.CombatPlan.*;
 
 /** Unregistered base for independent encounters. Subclasses own their rigs, stats and tactics. */
 public abstract class HighEthereal extends EntityMob implements Parry.Reaction {
-    private static final DataParameter<String> STATE=EntityDataManager.createKey(HighEthereal.class,DataSerializers.STRING);
+    protected static final DataParameter<String> STATE=EntityDataManager.createKey(HighEthereal.class,DataSerializers.STRING);
     protected final CombatPlan plan=new CombatPlan();
-    private final BossInfoServer bar;
+    protected final BossInfoServer bar;
     protected HighEthereal(World w,boolean boss){
         super(w);
         bar=boss?new BossInfoServer(getDisplayName(),BossInfo.Color.RED,BossInfo.Overlay.PROGRESS):null;

@@ -47,6 +47,7 @@ public final class Parry implements IMessage,IMessageHandler<Parry,IMessage>{
         Parry s=states.computeIfAbsent(p,k->new Parry());
         long now=p.getServer().getTickCounter();
         if(now<s.ready)return;
+        if(p.isActiveItemStackBlocking())p.stopActiveHand();
         s.until=now+HollowConfig.parryWindow;
         s.ready=s.until+HollowConfig.failedCooldown;
         p.swingArm(EnumHand.MAIN_HAND);
@@ -62,7 +63,7 @@ public final class Parry implements IMessage,IMessageHandler<Parry,IMessage>{
         DamageSource src=event.getSource();
         Entity a=src.getTrueSource();
         if(!(a instanceof EntityLivingBase)||a!=src.getImmediateSource()||!src.getDamageType().equals("mob"))return;
-        if(a instanceof Reaction&&((Reaction)a).cue()!=Cue.GOLD)return;
+        if(a instanceof Annaza?!((Annaza)a).parryable():a instanceof Reaction&&((Reaction)a).cue()!=Cue.GOLD)return;
         Vec3d dir=new Vec3d(a.posX-p.posX,0,a.posZ-p.posZ).normalize();
         if(!facing(dir.dotProduct(Vec3d.fromPitchYaw(0,p.rotationYaw)),HollowConfig.parryArc))return;
         event.setCanceled(true);

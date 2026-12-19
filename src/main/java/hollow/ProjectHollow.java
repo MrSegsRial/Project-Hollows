@@ -50,6 +50,7 @@ public final class ProjectHollow {
             cfg.save();
         }
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","ethereal"),Ethereal.class,"projecthollow.ethereal",1,this,96,2,true);
+        net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","annaza"),Annaza.class,"projecthollow.annaza",2,this,128,1,true);
         proxy.models();
         channel.registerMessage(Parry.class,Parry.class,7,Side.SERVER);
         channel.registerMessage(Dilation.class,Dilation.class,6,Side.CLIENT);

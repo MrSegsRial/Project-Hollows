@@ -14,6 +14,7 @@ public final class Blink {
             for(int dy:new int[]{0,1,-1,2,-2}){
                 BlockPos p=new BlockPos(x,t.posY+dy,z);
                 if(!w.isAreaLoaded(p,6)||!w.getWorldBorder().contains(p)||p.getY()<1||p.getY()+e.height>256)continue;
+                if(e instanceof Annaza&&(w.rayTraceBlocks(t.getPositionEyes(1),new Vec3d(x,p.getY()+1,z),false,true,false)!=null||w.rayTraceBlocks(e.getPositionEyes(1),t.getPositionEyes(1),false,true,false)!=null))continue;
                 AxisAlignedBB box=e.getEntityBoundingBox().offset(x-e.posX,p.getY()-e.posY,z-e.posZ);
                 if(!w.getBlockState(p.down()).isTopSolid()||w.getBlockState(p.down()).getBlock()==Blocks.MAGMA
                     ||w.getBlockState(p).getBlock()==Blocks.FIRE||w.containsAnyLiquid(box)
