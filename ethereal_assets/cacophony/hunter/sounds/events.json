@@ -732,6 +732,114 @@
         }
       ]
     },
+    "attack_wind": {
+      "description": "Short vocal intake before attack \u00b7 beating fork pair and fast friction trill",
+      "cues_ticks": {
+        "attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_wind_1.ogg",
+          "seconds": 0.2971,
+          "peak_dbfs": -8.22,
+          "peak_dbtp_4x": -8.18
+        },
+        {
+          "file": "sounds/attack_wind_2.ogg",
+          "seconds": 0.2971,
+          "peak_dbfs": -8.95,
+          "peak_dbtp_4x": -8.94
+        }
+      ]
+    },
+    "heavy_attack_wind": {
+      "description": "Short vocal intake before heavy_attack \u00b7 beating fork pair and fast friction trill",
+      "cues_ticks": {
+        "heavy_attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_wind_1.ogg",
+          "seconds": 0.75175,
+          "peak_dbfs": -9.23,
+          "peak_dbtp_4x": -9.17
+        },
+        {
+          "file": "sounds/heavy_attack_wind_2.ogg",
+          "seconds": 0.7619,
+          "peak_dbfs": -8.02,
+          "peak_dbtp_4x": -8.01
+        }
+      ]
+    },
+    "lunge_wind": {
+      "description": "Short vocal intake before lunge \u00b7 beating fork pair and fast friction trill",
+      "cues_ticks": {
+        "lunge": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/lunge_wind_1.ogg",
+          "seconds": 0.46295,
+          "peak_dbfs": -9.09,
+          "peak_dbtp_4x": -9.05
+        },
+        {
+          "file": "sounds/lunge_wind_2.ogg",
+          "seconds": 0.4471,
+          "peak_dbfs": -9.18,
+          "peak_dbtp_4x": -9.17
+        }
+      ]
+    },
+    "rapid_wind": {
+      "description": "Short vocal intake before rapid \u00b7 beating fork pair and fast friction trill",
+      "cues_ticks": {
+        "rapid": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/rapid_wind_1.ogg",
+          "seconds": 0.20027,
+          "peak_dbfs": -9.3,
+          "peak_dbtp_4x": -9.3
+        },
+        {
+          "file": "sounds/rapid_wind_2.ogg",
+          "seconds": 0.20027,
+          "peak_dbfs": -9.15,
+          "peak_dbtp_4x": -9.13
+        }
+      ]
+    },
     "recovery": {
       "description": "Vented breath \u00b7 beating fork pair and fast friction trill",
       "cues_ticks": {
@@ -752,6 +860,18 @@
         ],
         "blade_trill": [
           21
+        ],
+        "attack": [
+          10
+        ],
+        "heavy_attack": [
+          19
+        ],
+        "lunge": [
+          13
+        ],
+        "rapid": [
+          14
         ]
       },
       "volume": 0.28,
