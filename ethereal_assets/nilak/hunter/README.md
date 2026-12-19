@@ -4,7 +4,7 @@
 
 Follow the [Forge import guide](../../README.md) using `nilak_hunter`. See [manifest.json](manifest.json) for relative runtime paths, exact hierarchy and timing. Edit the free-format project in models. The runtime uses rig.json and animations/motion.json.
 
-All triples are XYZ in blocks at rest. The model spans [2.456397, 2.729267, 1.92051]. Suggested body width and height are 0.84 and 2.45.
+All triples are XYZ in blocks at rest. The model spans [2.456397, 2.805099, 1.92051]. Suggested body width and height are 0.84 and 2.45.
 
 | Part | Center | Dimensions |
 | --- | --- | --- |

@@ -139,7 +139,7 @@ bake('death',dur['death'],collapse)
 import numpy as np
 from scipy.spatial.transform import Rotation
 rig=json.loads((p/'models/rig.json').read_text())
-def floor_y(pose):
+def floor_y(pose,only=None):
     matrices={'':np.eye(4)}
     low=math.inf
     for bone in rig:
@@ -151,6 +151,7 @@ def floor_y(pose):
         m[:3,3]=pivot+a[3:]-m[:3,:3]@pivot
         matrices[name]=matrices[bone['parent']]@m
         row=matrices[name][1]
+        if only and not name.startswith(only):continue
         for part in bone['parts']:
             low=min(low,(np.asarray(part['vertices'])@row[:3]).min()+row[3])
     return low
@@ -160,6 +161,19 @@ for frame in clips['death']['keys']:
     assert abs(floor_y(pose))<1e-5
 
 if B:
+    # Lower the shoulder girdle during the blows. Preserve independent foot channels.
+    for k in ['slam','shelf_crush','fault_slam']:
+        c=clips[k]
+        for frame in c['keys']:
+            distance=min(abs(frame['time']-h) for h in c['impact'])
+            weight=smooth(1-distance/5)
+            if weight:
+                pose=frame['pose']
+                channel=(pose.get('torso',[])+[0]*6)[:6]
+                clearance=floor_y(pose,'hand')
+                channel[4]-=round(weight*min(.74,clearance),5)
+                pose['torso']=channel
+                if distance==0:assert abs(floor_y(pose,'hand'))<.006
     clips['pursuit']=copy.deepcopy(clips['run'])
     clips['pursuit'].update(contacts=[dict(tick=0,foot='L'),dict(tick=10,foot='R')],speed_bps=[4.1,4.1])
     for k in ['walk','pursuit']:
@@ -194,6 +208,16 @@ if B:
                 if k=='walk':
                     frame['pose']['pelvis'][4]-=.06*math.cos(phase*2)
         if c['loop']:c['keys'][-1]['pose']=copy.deepcopy(c['keys'][0]['pose'])
+if A:
+    for k,c in clips.items():
+        if k in ['death','spawn']:continue
+        for frame in c['keys']:
+            pose=frame['pose']
+            clearance=floor_y(pose,'plume')
+            if clearance<0:
+                root=(pose.get('root',[])+[0]*6)[:6]
+                root[4]+=round(float(.008-clearance),5)
+                pose['root']=root
 for k,c in clips.items():
     if c['impact']:c['markers']=markers(n,k,c['impact'],c['ticks'])
 (p/'animations/motion.json').write_text(json.dumps(clips,separators=(',',':')))

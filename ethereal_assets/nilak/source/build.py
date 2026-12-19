@@ -58,7 +58,10 @@ def slab(a,b,r,t=1,d=.53,tip=.76):
 def ice(o,delta,r,t=2,d=.57,tip=.25):
     slab(o,o+V(delta)*u,r*u,t,d,tip)
 def joint(a,b,r):
-    gem(a,b,r*u,0,.91,.91,7)
+    gem(a-(b-a)*.16,b+(b-a)*.14,r*u,0,.91,.91,7)
+    # Slate cuff around each distal hinge.
+    gem(b+[0,1.14*u,0],b-[0,.94*u,0],.77*r*u,0,.92,.9)
+    gem(b+[0,.58*u,0],b-[0,.19*u,0],.8*r*u,1,.94,.88)
     gem(a+[0,u,0],a-[0,u,0],r*u*.85,0,.94)
     slab(a*.81+b*.19-[0,0,.6*r*u],b*.89+a*.11-[0,0,.58*r*u],r*u*.94,1,.6,.52)
     slab(a*.83+b*.17-[0,0,1.06*r*u],b*.6+a*.4-[0,0,1.08*r*u],r*u*.67,2,.29,.47)
@@ -93,10 +96,15 @@ use('nucleus')
 gem(c+scale*V([0,-1.67,-.69]),c+scale*V([0,1.67,-.69]),1.04*scale,4,.79,.87,5)
 gem(c+scale*V([0,-1,-1.42]),c+scale*V([0,1.13,-1.42]),.39*scale,5,.59)
 use('head')
-length=[3.8,7.8,3.65,5.6,5.7][index]
+length=[3.8,7.8,5.46,5.6,5.7][index]
 ice(head,[0,1.41,-length],2.1 if not B else 3.67,0,.87,.64)
 ice(head+[0,1.49*u,0],[0,.77,-length-1],2.24 if not B else 3.9,1,.66,.3)
 ice(head+[0,1.74*u,0],[0,1.36,-length-.4],1.08 if not B else 1.9,2,.76,.26)
+if R:
+    ice(head+V([0,u,-4*u]),[0,5.6,9],1.58,2,.39)
+    ice(head+V([0,1.2*u,-5*u]),[0,3.6,8],1.94,1,.54)
+if H:
+    ice(head+V([0,2.69*u,-2.3*u]),[0,-4.38,-2.94],1.41,2,.48,.21)
 if Q:
     bone('jaw','head',head-[0,u,u])
     ice(head-[0,u,0],[0,-.16,-7.97],2.21,1,.41,.56)
@@ -106,7 +114,7 @@ for s,L in [(-1,'L'),(1,'R')]:
     h=1.44 if B else 1
     ice(head+v(.22,.98,-length),[s*2.46*h,.66,2.59],.39*h,3,.78,.64)
     ice(head+v(1.33*h,.14,-2.96),[s*2*h,2.79*h,4.9],1.45*h,1,.62,.48)
-    ice(head+v(1.34*h,1.68,-2.44),[s*(2.4 if not R else 1.69),[4.63,1.76,3.7,2.65,2.48][index],[2,5,9,4,5][index]],1.12*h)
+    ice(head+v(1.34*h,1.68,-2.44),[s*(2.4 if not R else 1.69),[4.63,1.76,.14,2.65,2.48][index],[2,5,9,4,5][index]],1.12*h)
     if Q:
         for j in range(2):ice(head+v(1.42,.86,-6.77+1.53*j),[s*.3,-4.6+1.44*j,-.8],.73)
         for j in range(3):ice(head+v(1.78,.1+j*.95,-4+j),[s*(3+j*.4),1.2,4.2],1.32,1+j%2)
@@ -129,6 +137,14 @@ for s,L in [(-1,'L'),(1,'R')]:
             o=f+v(.62*r*j,-.41,-.45)
             slab(o,V([o[0]+s*.28*u*j,0,f[2]-u*(4.24-abs(j)*.72)]),u*r*.44,2,.54,.19)
     if not (Q or A):
+        use('torso')
+        # Descending lap joints shield the abdomen below the split socket.
+        for j in range(3):
+            o=base+v(.13,1.12+j*1.09*h,-w*(.78+.122*j))
+            ice(o,[s*(w*.87+j*.42),1.63*h,.94],1.01*h,1,.66,.57)
+            ice(o+v(.13,.68,-.47),[s*(w*.78+j*.32),1.42*h,.85],.26*h,2,.58,.52)
+        use('leg'+L)
+        ice(at('leg'+L)+v(.32,1,-.22),[s*1.36,-4.11,-1.29],r*1.12,1,.73,.51)
         a=use('arm'+L);b=at('arm'+L+'Joint');f=at('hand'+L)
         r=3.86 if B else 1.28 if R else 1.68
         joint(a,b,r)
@@ -163,8 +179,8 @@ for s,L in [(-1,'L'),(1,'R')]:
         for j in range(7):
             o=b+v(1.39*j,.29*j,.28)
             bone('plume'+L+str(j),'wing'+L+'Joint',o)
-            delta=V([s*(5.4+j*1.29),-5.34+j*1.34,10.85-j*1.31])
-            ice(o,delta,1.55,2,.32,.16)
+            delta=V([s*(3.4+j*1.45),-8.16+j*2.17,12.85-j*1.68])
+            ice(o,delta,1.86,2,.32,.16)
             ice(o+v(0,.68,-.32),delta*.71,1.08,1,.38,.36)
             ice(o+v(.14,.92,-.65),delta*.65,.27,3,.35)
     anchor=at('wing'+L if A else 'front'+L if Q else 'arm'+L)
