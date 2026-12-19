@@ -48,6 +48,9 @@ public class HollowConfig {
     public static int[] health={40,50,35,160,25,35,45,30,130,25};
     public static int[] basicDamage={6,7,8,14,5,6,7,9,12,5};
     public static int[] specialDamage={10,12,14,24,8,12,14,16,26,10};
+    public static double[] walkSpeed={1.8,2.4,2.4,1.5,1.6,1.8,2.4,2.4,1.5,1.6};
+    public static double[] heavyPursuit={2.8,3};
+    public static double[] heavySprint={7,6.5};
     public static double[] speed={4.5,7,8,9,9,5,7.5,9,8,10};
     public static double armorScale=.5,bodyScale=1,coreScale=2,cameraShake=.32;
     public static int radianceDamage=9,radianceRange=16,radianceCooldown=160;

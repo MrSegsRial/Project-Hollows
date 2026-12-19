@@ -17,6 +17,7 @@ public class Ethereal extends EntityMob {
     static final DataParameter<Integer> TYPE=EntityDataManager.createKey(Ethereal.class,DataSerializers.VARINT);
     static final DataParameter<String> ACTION=EntityDataManager.createKey(Ethereal.class,DataSerializers.STRING);
     public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian"};
+    final HeavyMotion heavy=new HeavyMotion();
     int nextIdle,fading;
     private boolean deathRecorded;
     private float heading;
@@ -56,6 +57,7 @@ public class Ethereal extends EntityMob {
         super.notifyDataManagerChange(key);
         if(key.equals(TYPE))setSize(species().body[0],species().body[1]);
         if(key.equals(ACTION)){
+            if(!world.isRemote)heavy.resetApproach();
             previous=action;
             oldTime=ticksExisted-start;
             start=ticksExisted;
@@ -79,8 +81,11 @@ public class Ethereal extends EntityMob {
     private static final Map<Integer,Skeleton> rigs=new HashMap<>();
     int role(){return type()%5;}
     int value(int[] values){return Matter.Kind.setting(values,type());}
-    double speed(){return type()<HollowConfig.speed.length?MathHelper.clamp(HollowConfig.speed[type()],.1,24):5;}
+    double speed(){return HeavyMotion.configured(HollowConfig.speed,type(),role()==3?(type()==3?9:8):5);}
+    double walkSpeed(){return HeavyMotion.configured(HollowConfig.walkSpeed,type(),1.5);}
     void stats(){
+        // MoveHelper uses this only for navigating. travel() owns the actual horizontal displacement.
+        getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(.23);
         getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(Math.max(1,value(HollowConfig.health)));
         getEntityAttribute(SharedMonsterAttributes.FOLLOW_RANGE).setBaseValue(36);
     }
@@ -123,7 +128,7 @@ public class Ethereal extends EntityMob {
         }
         boolean hit=super.attackEntityFrom(source,damage);
         if(hit&&!world.isRemote&&isEntityAlive()){
-            if(species().clips.get(action).loop&&!action.equals("charge")&&!action.equals("flight"))play("hurt");
+            if(species().clips.get(action).loop&&!HeavyMotion.burst(action)&&!action.equals("flight"))play("hurt");
             else species().sound(this,"hurt");
         }
         return hit;
@@ -175,13 +180,13 @@ public class Ethereal extends EntityMob {
             }
             if(ticksExisted==roar)species().sound(this,"aggression");
             float targetYaw=(float)Math.toDegrees(Math.atan2(t.posZ-posZ,t.posX-posX))-90;
-            float turn=action.equals("charge")?2:22;
+            float turn=r==3?HeavyMotion.turn(action):action.equals("charge")?2:22;
             rotationYaw+=MathHelper.clamp(MathHelper.wrapDegrees(targetYaw-rotationYaw),-turn,turn);
             // A vanilla wander path must never steer a committed charge.
             heading=rotationYaw;
             rotationYawHead=rotationYaw;
             if(canEntityBeSeen(t))getNavigator().clearPath();
-        }else engaged=false;
+        }else {engaged=false;heavy.resetApproach();}
         Species.Clip clip=species().clips.get(action);
         if(action.equals("radiance") && t!=null && age<=21){
             Vec3d a=getPositionEyes(1),diff=t.getPositionEyes(1).subtract(a);
@@ -199,31 +204,11 @@ public class Ethereal extends EntityMob {
                 for(EntityPlayer p:world.getEntitiesWithinAABB(EntityPlayer.class,getEntityBoundingBox().grow(5)))impact(p,5,true);
             }else impact(t,reach+.7,!action.equals("attack")&&!action.equals("rapid"));
         }
-        if(r==3){
-            if(action.equals("walk_to_sprint"))desired=.23+.46*age/24;
-            if(action.equals("sprint"))desired=.69;
-            if(action.equals("sprint_to_charge"))desired=.69+.31*age/16;
-            if(action.equals("charge_to_sprint"))desired=1-.31*age/16;
-            if(action.equals("sprint_stop"))desired=.69*(1-age/24.);
-            if(action.equals("charge")){
-                desired=1;
-                if(age>=28 || collidedHorizontally || d<3 || t==null){
-                    impact(t,3.4,true);effects();play("charge_to_sprint");
-                }
-                return;
-            }
-            if(action.equals("sprint")){
-                if(age>=18 || d<7 || t==null)play(d<5 || t==null?"sprint_stop":"sprint_to_charge");
-                return;
-            }
-        }
+        if(r==3 && heavy.tick(this,age,d,t!=null&&canEntityBeSeen(t)))return;
         if(action.equals("lunge")&&age<=10 || action.equals("charge")&&age<=14)desired=1;
         if(!clip.loop){
             if(age<clip.duration_ticks)return;
             switch(action){
-                case "walk_to_sprint":play("sprint");return;
-                case "sprint_to_charge":play("charge");return;
-                case "charge_to_sprint":play("sprint_stop");return;
                 case "takeoff":play("flight");return;
                 case "landing":setNoGravity(false);play("idle");return;
             }
@@ -241,26 +226,36 @@ public class Ethereal extends EntityMob {
             int roll=rand.nextInt(5);
             play(r==3&&roll<2?"slam":r==2&&roll<3?"rapid":roll==4?"heavy_attack":"attack");return;
         }
-        if(r==3 && d>10 && ticksExisted>roar+15){play("walk_to_sprint");return;}
+        if(r==3){
+            change("walk");
+            heavy.pursue(this,d,canEntityBeSeen(t));
+            if(!canEntityBeSeen(t)&&ticksExisted%12==0)getNavigator().tryMoveToEntityLiving(t,1);
+            return;
+        }
         if(r==1 && d<7 && d>4){play("charge");return;}
         if(r==2 && d<6){play("lunge");return;}
         if(hasNoGravity()){change("flight");desired=.8;return;}
         if(!canEntityBeSeen(t)&&ticksExisted%12==0)getNavigator().tryMoveToEntityLiving(t,1);
-        change(r==3?"walk":"run");
-        desired=r==3?.23:r==0?.85:.95;
+        change("run");
+        desired=r==0?.85:.95;
     }
     @Override public void travel(float side,float vertical,float forward){
-        if(!world.isRemote && (getAttackTarget()!=null || desired>0 || hasNoGravity())){
+        if(!world.isRemote && !isAIDisabled() && isEntityAlive()){
             EntityLivingBase t=getAttackTarget();
-            double step=MathHelper.clamp(desired,0,1)*speed()/20;
+            // A path supplies direction and jump requests only. Never add vanilla forward acceleration.
+            double bps=role()==3?heavy.speed(this,ticksExisted-start):
+                action.equals("walk")?walkSpeed():MathHelper.clamp(desired,0,1)*speed();
+            if(debugUntil>ticksExisted || (action.equals("walk")&&t==null&&getNavigator().noPath()))bps=0;
+            double step=bps/20;
             if(t!=null && (canEntityBeSeen(t)||action.equals("charge")))rotationYaw=heading;
+            else if(t==null && role()==3 && HeavyMotion.burst(action))rotationYaw=heading;
             double angle=Math.toRadians(rotationYaw);
             motionX=-Math.sin(angle)*step;motionZ=Math.cos(angle)*step;
             if(hasNoGravity()){
                 double dy=t==null?-.16:t.posY+t.height*.7-posY+(action.equals("takeoff")?2:0);
                 motionY=MathHelper.clamp(dy*.22,-.22,.22);
                 if(collidedHorizontally && t!=null)motionY=.16;
-            }else if(collidedHorizontally && onGround && desired>0)jump();
+            }else if(collidedHorizontally && onGround && step>0 && !action.equals("charge"))jump();
             if(!world.isAreaLoaded(getPosition(),3))motionX=motionZ=0;
             if(hasNoGravity()){
                 double magnitude=Math.sqrt(motionX*motionX+motionY*motionY+motionZ*motionZ);
