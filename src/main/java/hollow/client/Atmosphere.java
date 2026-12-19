@@ -12,13 +12,15 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 
 public final class Atmosphere {
     private float level,target;
-    private int color;
+    private int color,variant;
+    float rage;
+    void sky(float time){HollowSky.draw(variant,Math.min(1,level),rage,time);}
     private final Random random=new Random();
 
     void reset() { target=level=0; }
     void set(int state) {
         target=state/16;
-        if(target>0) color=EtherVariant.values()[state%16].fogColor();
+        if(target>0){variant=state%16;color=EtherVariant.values()[variant].fogColor();}
     }
 
     @SubscribeEvent public void tick(TickEvent.ClientTickEvent event) {
@@ -32,7 +34,7 @@ public final class Atmosphere {
         double amount=HollowConfig.particles*level*.45;
         for(int i=0;i<(int)(amount+random.nextDouble());i++) {
             mc.world.spawnParticle(EnumParticleTypes.SPELL_MOB,e.posX+random.nextGaussian()*5,
-                e.posY+1+random.nextGaussian()*2,e.posZ+random.nextGaussian()*5,.54,.32,.97);
+                e.posY+1+random.nextGaussian()*2,e.posZ+random.nextGaussian()*5,((color>>16)&255)/255.,((color>>8)&255)/255.,(color&255)/255.);
         }
     }
 

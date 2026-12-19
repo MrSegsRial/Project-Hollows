@@ -18,6 +18,11 @@ public final class CommandHollow extends CommandBase {
         float yaw=s.getCommandSenderEntity()==null?0:s.getCommandSenderEntity().rotationYaw;
         HollowManager m=HollowManager.get(server.getWorld(0));
         if(args.length>1&&args[0].equals("encounter")){s.sendMessage(new TextComponentString(encounter(m,s,args)));return;}
+        if(args.length==2&&args[0].equals("sky")){
+            int state=0;
+            if(!args[1].equals("reset"))try{state=16+EtherVariant.valueOf(args[1].toUpperCase(Locale.ROOT)).ordinal();}catch(Exception ex){throw new CommandException(Arrays.toString(EtherVariant.values()));}
+            ProjectHollow.channel.sendTo(new PacketAir(state),getCommandSenderAsPlayer(s));return;
+        }
         if(args.length==1&&args[0].equals("profile")){s.sendMessage(new TextComponentString(m.corruption.profile()));return;}
         if(args.length>0 && args[0].equals("ethereal")){s.sendMessage(new TextComponentString(debug(server,m,s,args)));return;}
         if(args.length>0 && args[0].equals("corruption")) {

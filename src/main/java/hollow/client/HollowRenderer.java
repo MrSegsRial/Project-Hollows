@@ -48,6 +48,7 @@ public final class HollowRenderer extends ProjectHollow.Proxy {
     @SubscribeEvent public void draw(RenderWorldLastEvent event) {
         Minecraft mc=Minecraft.getMinecraft();
         Entity e=mc.getRenderViewEntity();
+        if(e!=null&&e.dimension==0)atmosphere.sky(mc.world.getTotalWorldTime()+event.getPartialTicks());
         if (e==null || e.dimension!=0 || (view.length==0 && cracks.length==0 && bundles.cells.isEmpty() && stains.batches.isEmpty())) return;
         float t=event.getPartialTicks();
         Vec3d camera=ActiveRenderInfo.projectViewFromEntity(e,t);
