@@ -13,17 +13,18 @@ def bounds(rig,names=None):
     return dict(center=((v.max(0)+v.min(0))/2).round(6).tolist(),
                 dimensions=np.ptp(v,axis=0).round(6).tolist())
 
-for variant,name in [(v,n) for v in ('petra','irradiant') for n in sizes if Path(v,n,'models/rig.json').exists()]:
+for variant,name in [(v,n) for v in ('petra','irradiant','inverto') for n in sizes if Path(v,n,'models/rig.json').exists()]:
     width,height=sizes[name]
     folder=Path(variant,name)
     rig=json.loads((folder/'models/rig.json').read_text())
     motion=json.loads((folder/'animations/motion.json').read_text())
     pivot=next(b['pivot'] for b in rig if b['name']=='core')
-    socket=bounds(rig,['core','nucleus'])
+    socket=bounds(rig,['core','nucleus','orbit'])
     target=bounds(rig,['nucleus'])
     clips={k:dict(duration_ticks=v['ticks'],loop=v['loop'],impact_ticks=v['impact'])
            for k,v in motion.items()}
     for key,clip in motion.items():
+        if 'hide_ticks' in clip:clips[key]['hide_ticks']=clip['hide_ticks']
         if "contacts" in clip:
             clips[key].update(foot_contacts=clip["contacts"],speed_bps=clip["speed_bps"])
     species=variant+'_'+name
@@ -42,6 +43,9 @@ for variant,name in [(v,n) for v in ('petra','irradiant') for n in sizes if Path
         limitations=['Offline renders only. Forge and Blockbench unverified.',
                      'Rigid joints may clip. No IK or automatic clip transitions.',
                      'Immediate mode requires profiling. Bloom is preview only.'])
+    if variant=='inverto':
+        meta['core']['orbit_bone']='orbit'
+        meta['limitations'].append('Host renderer must honor hide_ticks for complete disappearance. See inverto/README.md.')
     if (folder/"sounds/events.json").exists():
         meta["audio"]=dict(catalog="sounds/events.json",event_prefix="projecthollow:"+species+".",**json.loads((folder/"sounds/events.json").read_text()))
     write(folder/'manifest.json',meta)
