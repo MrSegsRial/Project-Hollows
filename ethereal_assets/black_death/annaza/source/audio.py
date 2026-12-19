@@ -82,7 +82,7 @@ for row in [
 ('breath',28,.11,'Quiet hollow breath'),('phase_breath',22,.22,'Double pitched exhale'),('hurt',11,.39,'Muffled guttural interruption'),('fall',38,.51,'Sinking armor and a fading blade',1),('awaken',36,.31,'Hollow breath under drawn steel',1),
 ('vanish',5,.49,'Wind vacuum ending at disappearance',1),('appear',5,.32,'Short return gust',1),('rush',15,.41,'Accelerating pressure',1),('swing',4,.38,'Cutting air',4),('snap',3,.34,'Short counter sweep'),('orbit',16,.5,'Two passes of displaced air',1),('feint',7,.37,'Aborted rising whistle',1),
 ('phase',39,.51,'Four detuned bells and a low pulse',1),('charge',11,.38,'Crimson pressure crest',1),('verdict',20,.42,'Three rising resonances',1),
-('cross',22,.58,'Staggered twin metallic impacts',1),('clash',9,.52,'Deflection and brittle spark',3),('sever',14,.55,'Dry high slash after silence',1),('cut_l',8,.46,'Short blade ring',3),('cut_r',8,.47,'Long blade ring',3),('guard',9,.37,'Guards meet twice',1),('fracture',15,.5,'Armor splits in three'),('pierce',9,.46,'Narrow tip impact')]:event(*row)
+('cross',22,.58,'Staggered twin metallic impacts',1),('clash',9,.52,'Deflection and brittle spark',3),('sever',14,.55,'Dry high slash after silence',1),('cut_l',8,.46,'Short blade ring',3),('cut_r',8,.47,'Long blade ring',3),('guard',9,.37,'Guards meet twice',1),('fracture',13,.5,'Armor splits in three'),('pierce',9,.46,'Narrow tip impact')]:event(*row)
 def cue(k,t,s):
     bank[s]['cues_ticks'].setdefault(k,[]).append(t)
 for k,c in motion.items():

@@ -905,15 +905,15 @@
       "takes": [
         {
           "file": "sounds/fracture_1.ogg",
-          "seconds": 0.75,
-          "peak_dbfs": -7.36,
-          "peak_dbtp_4x": -7.36
+          "seconds": 0.65,
+          "peak_dbfs": -6.59,
+          "peak_dbtp_4x": -6.51
         },
         {
           "file": "sounds/fracture_2.ogg",
-          "seconds": 0.75,
-          "peak_dbfs": -6.01,
-          "peak_dbtp_4x": -5.98
+          "seconds": 0.65,
+          "peak_dbfs": -7.18,
+          "peak_dbtp_4x": -7.09
         }
       ]
     },
