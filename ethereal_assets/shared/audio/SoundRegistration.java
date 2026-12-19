@@ -44,5 +44,12 @@ public final class SoundRegistration {
         add(event, "cacophony_hunter", acoustic + " fork_lunge fork_lunge_wind blade_trill blade_trill_wind lunge lunge_wind rapid rapid_wind");
         add(event, "cacophony_heavy", acoustic + " slam slam_wind shockwave shockwave_wind seismic_chord seismic_chord_wind charge sprint charge_step brake");
         add(event, "cacophony_avian", acoustic + " wing takeoff landing sonic_scream sonic_scream_wind aerial_dive aerial_dive_wind");
+
+        String organic = common + " spawn buildup growth contraction convulsion discharge_wind discharge attack_wind heavy_attack_wind recovery";
+        add(event, "miasma_humanoid", organic + " tendon_snap_wind tendon_snap raking_frenzy_wind raking_frenzy");
+        add(event, "miasma_quadruped", organic + " charge charge_hit pounce_wind pounce jaw_lunge_wind jaw_lunge");
+        add(event, "miasma_hunter", organic + " rapid lunge lunge_wind rapid_wind saw_cross_wind saw_cross hook_thrust_wind hook_thrust");
+        add(event, "miasma_heavy", organic + " slam charge sprint charge_step brake slam_wind carapace_crush_wind carapace_crush brood_heave_wind brood_heave");
+        add(event, "miasma_avian", organic + " wing takeoff landing talon_dive_wind talon_dive wing_shear_wind wing_shear");
     }
 }

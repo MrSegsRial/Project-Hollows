@@ -123,12 +123,37 @@ def collapse(t):
     u=t/dur['death'];fall=smooth((u-.32)/.62)
     pain=sin(t*1.29)*sin(math.pi*u)*(1-fall)
     pose=tissue(t,.53*pain-.68*fall,27*abs(pain)+8*fall)
-    pose.update(root=[0,0,-76*fall,0,.36*size*fall,0],head=[14*pain-29*fall],
+    pose.update(root=[(82 if A else -84 if B else 0)*fall,0,(-8 if A or B else -76)*fall,0,.36*size*fall,0],head=[14*pain-29*fall],
                 torso=[-28*fall+11*pain,-9*pain,6*pain])
     for s,L in [(-1,'L'),(1,'R')]:
-        pose[('front' if Q else 'wing' if A else 'arm')+L]=[38*fall+18*pain,0,-s*24*fall]
+        pose[('front' if Q else 'wing' if A else 'arm')+L]=[(0 if A else 38)*fall+18*pain,0,-s*24*fall]
     return pose
 bake('death',dur['death'],collapse)
+
+# Keep the lowest point on the floor as the weight rolls onto the flank.
+import numpy as np
+from scipy.spatial.transform import Rotation
+rig=json.loads((p/'models/rig.json').read_text())
+def floor_y(pose):
+    matrices={'':np.eye(4)}
+    low=math.inf
+    for bone in rig:
+        name=bone['name']
+        pivot=np.array(bone['pivot'])
+        a=np.array((pose.get(name,[])+[0]*6)[:6])
+        m=np.eye(4)
+        m[:3,:3]=Rotation.from_euler('xyz',a[:3],degrees=True).as_matrix()
+        m[:3,3]=pivot+a[3:]-m[:3,:3]@pivot
+        matrices[name]=matrices[bone['parent']]@m
+        row=matrices[name][1]
+        for part in bone['parts']:
+            low=min(low,(np.asarray(part['vertices'])@row[:3]).min()+row[3])
+    return low
+for frame in clips['death']['keys']:
+    pose=frame['pose']
+    pose['root'][4]=round(float(pose['root'][4]-floor_y(pose)),5)
+    assert abs(floor_y(pose))<1e-5
+
 if B:
     clips['pursuit']=copy.deepcopy(clips['run'])
     clips['pursuit'].update(contacts=[dict(tick=0,foot='L'),dict(tick=10,foot='R')],speed_bps=[4.1,4.1])
