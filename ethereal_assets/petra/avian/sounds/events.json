@@ -1,0 +1,358 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "shared/audio/forge_voice.py",
+  "events": {
+    "idle": {
+      "description": "Resting breath \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "idle": [
+          0
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 0.5847,
+          "peak_dbfs": -6.76
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 0.5707,
+          "peak_dbfs": -7.18
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 0.5602,
+          "peak_dbfs": -6.58
+        }
+      ]
+    },
+    "detect": {
+      "description": "Alert rise \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "on_detection": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 0.3057,
+          "peak_dbfs": -7.11
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 0.3034,
+          "peak_dbfs": -8.09
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Territorial roar \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.69,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 0.8652,
+          "peak_dbfs": -5.78
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 0.8473,
+          "peak_dbfs": -6.23
+        }
+      ]
+    },
+    "attack": {
+      "description": "Strike windup \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "attack": [
+          4
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.2855,
+          "peak_dbfs": -7.36
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.2706,
+          "peak_dbfs": -6.69
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.2737,
+          "peak_dbfs": -7.45
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Overhead rush \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "heavy_attack": [
+          13
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 0.4685,
+          "peak_dbfs": -7.94
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 0.4691,
+          "peak_dbfs": -7.39
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 0.4946,
+          "peak_dbfs": -7.43
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Fracture yelp \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.2745,
+          "peak_dbfs": -6.93
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.2604,
+          "peak_dbfs": -8.01
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.2909,
+          "peak_dbfs": -7.07
+        }
+      ]
+    },
+    "death": {
+      "description": "Descending voice and shattering overtones \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 1.0026,
+          "peak_dbfs": -7.31
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 1.0296,
+          "peak_dbfs": -7.08
+        }
+      ]
+    },
+    "walk": {
+      "description": "Claw contact walk \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "walk": [
+          0,
+          8.0
+        ]
+      },
+      "volume": 0.32,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.1888,
+          "peak_dbfs": -4.98
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.193,
+          "peak_dbfs": -5.22
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.2042,
+          "peak_dbfs": -5.2
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.1951,
+          "peak_dbfs": -4.74
+        }
+      ]
+    },
+    "run": {
+      "description": "Claw contact run \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "run": [
+          0,
+          5.0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.2078,
+          "peak_dbfs": -4.71
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.2078,
+          "peak_dbfs": -5.22
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.21,
+          "peak_dbfs": -5.21
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.1958,
+          "peak_dbfs": -5.92
+        }
+      ]
+    },
+    "wing": {
+      "description": "Crystal feather downstroke \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "flight": [
+          0
+        ]
+      },
+      "volume": 0.33,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/wing_1.ogg",
+          "seconds": 0.5297,
+          "peak_dbfs": -5.7
+        },
+        {
+          "file": "sounds/wing_2.ogg",
+          "seconds": 0.4854,
+          "peak_dbfs": -5.9
+        },
+        {
+          "file": "sounds/wing_3.ogg",
+          "seconds": 0.4706,
+          "peak_dbfs": -5.75
+        },
+        {
+          "file": "sounds/wing_4.ogg",
+          "seconds": 0.4666,
+          "peak_dbfs": -5.46
+        }
+      ]
+    },
+    "takeoff": {
+      "description": "Three rising wing beats \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "takeoff": [
+          1
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/takeoff_1.ogg",
+          "seconds": 0.9099,
+          "peak_dbfs": -8.83
+        },
+        {
+          "file": "sounds/takeoff_2.ogg",
+          "seconds": 0.8983,
+          "peak_dbfs": -8.52
+        }
+      ]
+    },
+    "landing": {
+      "description": "Talon landing \u00b7 trilling whistle and chiming pinions",
+      "cues_ticks": {
+        "landing": [
+          16
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/landing_1.ogg",
+          "seconds": 0.384,
+          "peak_dbfs": -4.78
+        },
+        {
+          "file": "sounds/landing_2.ogg",
+          "seconds": 0.3907,
+          "peak_dbfs": -4.73
+        }
+      ]
+    }
+  }
+}
