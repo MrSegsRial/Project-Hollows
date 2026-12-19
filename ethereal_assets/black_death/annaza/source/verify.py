@@ -17,6 +17,17 @@ for b in rig:
         a,b1,c=v[f].transpose(1,0,2)
         assert np.min(np.linalg.norm(np.cross(b1-a,c-a),axis=1))>1.e-10
         faces+=len(f)
+second=read(meta['runtime']['phase_model'])
+assert combat['phase_two']['model']==meta['runtime']['phase_model']
+assert combat['phase_two']['swap_tick']==data['judgement_of_the_death_judge']['markers']['permanent_glow']
+assert [(b['name'],b['parent'],b['pivot']) for b in second]==[(b['name'],b['parent'],b['pivot']) for b in rig]
+assert len(read(meta['editable']['phase_two'])['elements'])==sum(len(b['parts']) for b in second)
+for first,other in zip(rig,second):
+    if first['name'] in ('core','nucleus','swordL','swordR','handL','handR','kasa'):assert first==other
+    for part in other['parts']:
+        tri=np.array(part['vertices'])[part['faces']]
+        assert np.isfinite(tri).all() and np.linalg.norm(np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]),axis=1).min()>1e-10
+print(sum(len(p['faces']) for b in second for p in b['parts']),'phase II triangles')
 for s,w in weapons.items():
     b=next(b for b in rig if b['name']==w['bone'])
     assert b==read(w['source']) and b['parent']=='hand'+s and b['pivot']==bones['hand'+s]['pivot']

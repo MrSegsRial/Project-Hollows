@@ -2,6 +2,9 @@
   "schema": "annaza/1",
   "ticks_per_second": 20,
   "phase_two": {
+    "model": "models/phase_two.json",
+    "swap_tick": 42,
+    "shared_pose": true,
     "trigger_health_fraction": 0.5,
     "defense_multiplier": 0.6,
     "attack_multiplier": 2,

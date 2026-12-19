@@ -6,9 +6,11 @@
   "roster": "unique",
   "editable": {
     "format": "Blockbench free 4.10",
-    "path": "models/annaza.bbmodel"
+    "path": "models/annaza.bbmodel",
+    "phase_two": "models/annaza_phase_two.bbmodel"
   },
   "runtime": {
+    "phase_model": "models/phase_two.json",
     "model": "models/rig.json",
     "motion": "animations/motion.json",
     "base": "textures/skin.png",
@@ -32,24 +34,24 @@
     "center": [
       0.0,
       1.60519,
-      -0.636518
+      -0.590002
     ],
     "dimensions": [
-      1.525,
+      1.558924,
       3.217621,
-      2.546969
+      2.640003
     ]
   },
   "body_bounds": {
     "center": [
       0.0,
       1.60519,
-      -0.063
+      -0.016483
     ],
     "dimensions": [
-      1.525,
+      1.558924,
       3.217621,
-      1.399932
+      1.492966
     ]
   },
   "coordinates": {
@@ -302,6 +304,30 @@
         0.397,
         1.307,
         0.0
+      ]
+    },
+    "mantleL": {
+      "parent": "chest",
+      "pivot": [
+        -0.268,
+        2.385,
+        0.179
+      ]
+    },
+    "mantleR": {
+      "parent": "chest",
+      "pivot": [
+        0.268,
+        2.385,
+        0.179
+      ]
+    },
+    "eclipse": {
+      "parent": "pelvis",
+      "pivot": [
+        0.0,
+        2.764,
+        0.642
       ]
     }
   },
@@ -1205,6 +1231,9 @@
   },
   "combat": "animations/combat.json",
   "phase_two": {
+    "model": "models/phase_two.json",
+    "swap_tick": 42,
+    "shared_pose": true,
     "trigger_health_fraction": 0.5,
     "defense_multiplier": 0.6,
     "attack_multiplier": 2,

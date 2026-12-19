@@ -82,6 +82,12 @@ def clip(k,frames,loop=False,feet=None,edit=None,**meta):
             planted={s:(-v[16]*s,0,.152*math.sin(math.pi*np.clip((t-(2 if s==lead_side else 6))/8,0,1))**2) for s in (-1,1)}
         p=solve(v,t,planted,keys[-1]['pose'] if keys else None)
         if edit:edit(p,t)
+        cycle=math.tau*t/times[-1]
+        flare=math.sin(math.pi*min(1,max(0,(t-41)/10))) if k=='judgement_of_the_death_judge' else 0
+        wind=1.8 if 'sprint' in k or 'pursuit' in k else 1
+        for s,L in [(-1,'L'),(1,'R')]:
+            p['mantle'+L]=np.round([-6*wind+6*math.sin(cycle+s),-s*7*wind+4*math.sin(2*cycle),s*(7*math.sin(cycle+1.3*s)+21*flare)],5).tolist()
+        p['eclipse']=np.round([0,0,5*math.sin(cycle)+23*flare,0,.048*math.sin(2*cycle),0],5).tolist()
         keys.append(dict(time=t,pose=p))
     if loop:keys[-1]['pose']=keys[0]['pose']
     clips[k]=dict(ticks=times[-1],loop=loop,impact=[],keys=keys)

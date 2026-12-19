@@ -79,16 +79,16 @@ if __name__=='__main__':
         animations[k]=dict(duration_ticks=T,loop=c['loop'],impact_ticks=c['impact'],**{a:c[a] for a in ['markers','hide_ticks','contacts','speed_bps'] if a in c})
     write('animations/blades.json',dict(step_ticks=.5,space='entity local, no suggested travel',order='clip, sample, L/R, base/mid/tip, XYZ',samples=tracks),False)
     fx={f.stem:'effects/'+f.name for f in sorted((D/'effects').glob('*.png'))}
-    phase=dict(trigger_health_fraction=.5,defense_multiplier=.6,attack_multiplier=2,speed_multiplier=1.5,
+    phase=dict(model='models/phase_two.json',swap_tick=42,shared_pose=True,trigger_health_fraction=.5,defense_multiplier=.6,attack_multiplier=2,speed_multiplier=1.5,
         glow_tick=42,pulse=False,body_map='textures/phase_two_light.png',core_map='textures/phase_two_core.png',
         transition='judgement_of_the_death_judge',reaction='use shorter phase-two clips, preserve authored dodge intervals')
     write('animations/combat.json',dict(schema='annaza/1',ticks_per_second=20,phase_two=phase,weapons=weapons,
         effects=fx,blade_samples='animations/blades.json',clips=info))
-    runtime=dict(model='models/rig.json',motion='animations/motion.json',base='textures/skin.png',emissive='textures/light.png',
+    runtime=dict(phase_model=phase['model'],model='models/rig.json',motion='animations/motion.json',base='textures/skin.png',emissive='textures/light.png',
         core_emissive='textures/core_emissive.png',phase_body=phase['body_map'],phase_core=phase['core_map'],combat='animations/combat.json',
         blades='animations/blades.json',**{'fx_'+k:v for k,v in fx.items()})
     write('manifest.json',dict(id='black_death_annaza',display_name='Annaza, The Death Judge',variant='black_death',classification='boss',
-        roster='unique',editable=dict(format='Blockbench free 4.10',path='models/annaza.bbmodel'),runtime=runtime,
+        roster='unique',editable=dict(format='Blockbench free 4.10',path='models/annaza.bbmodel',phase_two='models/annaza_phase_two.bbmodel'),runtime=runtime,
         model_format='EtherealMesh indexed triangles JSON v1',bounds=bounds(),body_bounds=bounds([n for n in bones if not n.startswith('sword')]),
         coordinates=dict(units='blocks',runtime_scale=1,editor_units_per_block=16,order='XYZ',up='+Y',forward='-Z',origin='ground',space='absolute bind pose',rotation='XYZ degrees'),
         bones=bones,weapons=weapons,core=dict(bone='core',center_bone='nucleus',pivot=bones['core']['pivot'],pulse_period_ticks=32,**bounds(['core','nucleus'])),

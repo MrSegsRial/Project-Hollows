@@ -198,7 +198,70 @@ for s,L in [(-1,'L'),(1,'R')]:
         if (i+(s>0))%5!=0:
             for f in [-1,1]:rod(blade(a,-.012,f*.014),blade(b,.002 if i%2 else -.016,f*.014),.006,3,.78,k=4)
     (out/'models'/('sword'+L+'.json')).write_text(json.dumps(cur,separators=(',',':')))
-(out/'models/rig.json').write_text(json.dumps(bones,separators=(',',':')))
+# Both exports share these pivots and all combat channels.
+def select(n):
+    global cur
+    cur=next(b for b in bones if b['name']==n)
+def streamer(points,widths,shade,edge=False):
+    # Fold a fabric strip along a raised central seam. Each face has a back.
+    v=[];fs=[];seam=[]
+    for i,(q,w) in enumerate(zip(points,widths)):
+        a=V(points[max(i-1,0)]);b=V(points[min(i+1,len(points)-1)])
+        x=(b-a);y=V([x[1],-x[0],0]);y*=w/np.linalg.norm(y)
+        v.extend([q-y,q+V([0,0,-.36*w]),q+y]);seam.append(q+y)
+        if i:
+            for j in [3*i-3,3*i-2]:fs.extend([[j,j+1,j+3],[j+1,j+4,j+3]])
+    mesh(shade,v,fs+[t[::-1] for t in fs])
+    if edge:line(seam,.011,3)
+for s,L in [(-1,'L'),(1,'R')]:
+    select('sash'+L)
+    for j in range(6):
+        length=.68+.17*math.sin(3.5*j)+.084*(j%3)
+        streamer([V([s*(.12+.053*j),1.47,.221]),V([s*(.21+j*.067),1.1,.48]),
+            V([s*(.27+j*.087),.83,.57]),V([s*(.34+.084*j),1.28-length,.73])],
+            [.068,.096,.081,.008],0)
+    bone('mantle'+L,'chest',[s*.268,2.385,.179])
+    if phase2:
+        for j in range(8):
+            # Long split black silk with a red selvedge, thrown out behind the shoulders.
+            w=j/7;end=1.98-w*.99+(.11 if s<0 else 0)
+            pts=[(.19+w*.12,2.404-.124*w,.137),(.541,2.63-.442*w,.392),
+                 (.824,2.738-.823*w,.551),(1.124-w*.267,2.574-1.144*w,.693),
+                 (end*.85,2.634-w*1.573+.064*math.cos(j*2),.873+.047*j),
+                 (end+.155*math.sin(j*4.33),2.996-w*2.371+.15*math.cos(j*2.68),1.018+.091*j)]
+            streamer([V([s*x,y,z]) for x,y,z in pts],[.081,.111,.137,.149,.155,.006],1 if j in (1,4) else 0,j in (0,2,5,7))
+        for j in range(3):
+            pts=[(.165,2.41,.114),(.58,2.57,.227),(.94,2.49-.134*j,.292),(1.37,2.08-.083*j,.485),(1.69+.2*j,2.16+.044*j,.653)]
+            streamer([V([s*x,y,z]) for x,y,z in pts],[.058,.084,.088,.047,.002],3 if j==1 else 0)
+        select('shoulder'+L)
+        for j in range(4):
+            o=V([s*(.454+j*.021),2.466-j*.104,-.065])
+            plate(o,.409,.085,0,s*.074,0,s*.044,.251)
+            line([o+[s*.016,-.009,-.262],o+[s*.123,-.016,-.146],o+[s*.198,-.015,-.084]],.012,3)
+        select('head')
+        rod([s*.014,2.661,-.282],[s*.133,2.708,-.267],.014,3,.29,k=5)
+        select('chest')
+        for j in range(3):
+            line([[s*.111,2.2+j*.031,-.33],[s*.218,2.192+.065*j,-.287],
+                  [s*.264,2.144+.091*j,-.296],[s*(.33+.018*j),2.159+.106*j,-.261]],.012,3)
+        select('lower'+L)
+        line([[s*.41,1.775,-.14],[s*.34,1.629,-.13],[s*.411,1.599,-.129],[s*.369,1.427,-.101]],.011,3)
+bone('eclipse','pelvis',[0,2.764,.642])
+if phase2:
+    # Discontinuous black lacquer arc carries two fine concentric lines of Ether.
+    def arc(a,r,z=0):return V([r*math.sin(a),2.764+r*math.cos(a),.642+z])
+    for j in range(48):
+        if j in (2,3,10,16,17,21,24,27,31,32,38,45):continue
+        a=j*math.tau/48;b=a+math.tau/48
+        r=.925+.026*math.sin(j*1.17)
+        rod(arc(a,r),arc(b,r),.062,0,.94,k=5)
+        rod(arc(a,r,-.062),arc(b,r,-.062),.019,3,.73,k=5)
+        rod(arc(a,.823),arc(b,.823),.006,3,.92,k=4)
+        if j%4==0:
+            rod(arc(a,1.019),arc(a+.052,1.157),.029,1,.03,k=4)
+            rod(arc(a,1.011,-.027),arc(a+.039,1.09,-.023),.009,3,.15,k=4)
+
+(out/'models'/('phase_two.json' if phase2 else 'rig.json')).write_text(json.dumps(bones,separators=(',',':')))
 atlas=Image.new('RGBA',(192,128));glow=atlas.copy();pulse=atlas.copy()
 rng=np.random.default_rng(3301)
 for i,color in enumerate([(18,17,21),(43,42,48),(162,145,121),(206,10,27),(249,9,21),(255,133,102)]):
@@ -231,4 +294,6 @@ for b in bones:
             faces[str(j)]=dict(vertices=keys,texture=0,uv=dict(zip(keys,[[x+2,y+2],[x+62,y+2],[x+2,y+62]])))
         elements.append(dict(type='mesh',name=key,uuid=uid(key),origin=o.tolist(),vertices={str(j):(V(p)*16-o).tolist() for j,p in enumerate(m['vertices'])},faces=faces))
 bb=dict(meta=dict(format_version='4.10',model_format='free',box_uv=False),resolution=dict(width=192,height=128),elements=elements,outliner=[groups['root']],textures=[dict(name='skin.png',uuid=uid('skin'),id='0',mode='bitmap',source='data:image/png;base64,'+base64.b64encode((out/'textures/skin.png').read_bytes()).decode())])
-(out/'models'/(name+'.bbmodel')).write_text(json.dumps(bb,separators=(',',':')))
+(out/'models'/(name+('_phase_two' if phase2 else '')+'.bbmodel')).write_text(json.dumps(bb,separators=(',',':')))
+
+if not phase2:subprocess.run([sys.executable,__file__,'--phase-two'],check=True)
