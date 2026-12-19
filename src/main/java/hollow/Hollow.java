@@ -23,7 +23,7 @@ public final class Hollow {
         refresh();
     }
 
-    private Hollow(UUID id,EtherVariant variant,double x,double y,double z,long epc,long limit) {
+    Hollow(UUID id,EtherVariant variant,double x,double y,double z,long epc,long limit) {
         this.id=id;
         this.variant=variant;
         this.x=x;

@@ -143,6 +143,7 @@ final class Crystals {
         BlockPos base=f.anchor.offset(f.face.getOpposite());
         if(base.getY()<0 || base.getY()>255 || !w.isBlockLoaded(base) || !w.getBlockState(base).isFullCube()) return false;
         Hollow owner=Corruption.owner(manager.sorted,f.anchor);
+        if(manager.protectedSite(f.anchor))return false;
         if(owner==null) return false;
         if(old!=null) for(BlockPos p:old.cells.keySet())
             if(!w.isBlockLoaded(p) || w.getBlockState(p).getBlock()!=old.kind().block) return false;

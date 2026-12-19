@@ -70,6 +70,7 @@ final class Population {
     }
     Ethereal spawn(Hollow h,int type,BlockPos p,EntityLivingBase replaced){
         WorldServer w=m.world;
+        if(m.protectedSite(p))return null;
         if(h!=null&&(h.remaining>0||offset(h)<0||type/5!=offset(h)/5||group(h).live.size()>=group(h).capacity(h)
             ||!Distortion.contains(h,p)))return null;
         if(w.getDifficulty()==EnumDifficulty.PEACEFUL||p.getY()<1||p.getY()>251||!w.isAreaLoaded(p,3)

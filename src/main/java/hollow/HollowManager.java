@@ -1,12 +1,15 @@
 package hollow;
 
 import java.util.*;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.nbt.*;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.storage.*;
 
 public final class HollowManager extends WorldSavedData {
     static final String KEY="projecthollow";
+    final Map<UUID,Sanctuary> palaces=new LinkedHashMap<>();
+    boolean protectedSite(BlockPos p){for(Sanctuary s:palaces.values())if(s.protects(p))return true;return false;}
     final Map<UUID,Hollow> all=new LinkedHashMap<>();
     final List<Hollow> sorted=new ArrayList<>();
     final Map<UUID,Set<UUID>> anomalies=new HashMap<>();
@@ -75,6 +78,7 @@ public final class HollowManager extends WorldSavedData {
                 }
                 continue;
             }
+            if(palaces.containsKey(h.id))continue;
             boolean alreadyAbove=h.epc>h.limit;
             long production=h.fraction+(long)ticks*HollowConfig.passivePerSecond;
             h.fraction=(int)(production%20);
@@ -96,6 +100,8 @@ public final class HollowManager extends WorldSavedData {
 
     @Override public void readFromNBT(NBTTagCompound tag) {
         all.clear();
+        palaces.clear();NBTTagList sites=tag.getTagList("sites",10);
+        for(int i=0;i<sites.tagCount();i++){Sanctuary s=Sanctuary.load(sites.getCompoundTagAt(i));palaces.put(s.hollow,s);}
         crystals.read(tag);
         population.read(tag);
         NBTTagList list=tag.getTagList("hollows",10);
@@ -118,6 +124,7 @@ public final class HollowManager extends WorldSavedData {
     }
 
     @Override public NBTTagCompound writeToNBT(NBTTagCompound tag) {
+        NBTTagList sites=new NBTTagList();for(Sanctuary s:palaces.values())sites.appendTag(s.save());tag.setTag("sites",sites);
         NBTTagList list=new NBTTagList();
         for (Hollow h:all.values()) list.appendTag(h.save());
         tag.setTag("hollows",list);

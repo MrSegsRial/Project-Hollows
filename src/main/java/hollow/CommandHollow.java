@@ -17,6 +17,7 @@ public final class CommandHollow extends CommandBase {
         if (s.getEntityWorld().provider.getDimension()!=0) throw new CommandException("Overworld only");
         float yaw=s.getCommandSenderEntity()==null?0:s.getCommandSenderEntity().rotationYaw;
         HollowManager m=HollowManager.get(server.getWorld(0));
+        if(args.length>1&&args[0].equals("encounter")){s.sendMessage(new TextComponentString(encounter(m,s,args)));return;}
         if(args.length==1&&args[0].equals("profile")){s.sendMessage(new TextComponentString(m.corruption.profile()));return;}
         if(args.length>0 && args[0].equals("ethereal")){s.sendMessage(new TextComponentString(debug(server,m,s,args)));return;}
         if(args.length>0 && args[0].equals("corruption")) {
@@ -264,5 +265,27 @@ public final class CommandHollow extends CommandBase {
             throw new CommandException("Clips "+mob.species().clips.keySet()+" | sounds "+mob.species().levels.keySet());
         }
         throw new WrongUsageException("/hollow ethereal spawn <species> x y z | population <uuid> | bio|info <entity> | set|animation|sound <entity> <value> | mark x y z");
+    }
+    String encounter(HollowManager m,ICommandSender sender,String[] a)throws CommandException{
+        BlockPos p=sender.getPosition();
+        if(a[1].equals("spawn")&&a.length==3&&a[2].equals("annaza"))
+            return Sanctuary.start(m,p.up()).toString();
+        if(a[1].equals("status"))return m.palaces.values().toString();
+        if(a[1].equals("test")&&a.length==5){
+            BlockPos q=parseBlockPos(sender,a,2,false);
+            Annaza e=new Annaza(m.world);e.anchor=q;e.setPosition(q.getX()+.5,q.getY(),q.getZ()+.5);
+            if(m.protectedSite(q)||!Sanctuary.clear(m.world,e)||!m.world.spawnEntity(e))throw new CommandException("Use clear loaded ground outside a palace");
+            return e.getUniqueID().toString();
+        }
+        Annaza nearest=null;
+        for(net.minecraft.entity.Entity e:m.world.loadedEntityList)if(e instanceof Annaza&&e.isEntityAlive()
+            &&(nearest==null||e.getDistanceSq(p)<nearest.getDistanceSq(p)))nearest=(Annaza)e;
+        if(nearest==null)throw new CommandException("No loaded Annaza");
+        if(a[1].equals("phase"))nearest.escalate();
+        else if(a[1].equals("play")&&a.length==3&&JudgeRig.clips.containsKey(a[2])&&!a[2].equals("death")
+            &&!a[2].equals(Annaza.CHANGE)&&(!a[2].equals(Annaza.FINAL)||nearest.second()))nearest.play(a[2]);
+        else if(!a[1].equals("inspect"))throw new CommandException("Use status, inspect, phase, play <clip>, test x y z or spawn annaza");
+        return nearest.getUniqueID()+" HP "+nearest.getHealth()+" phase II "+nearest.second()+" "+nearest.currentAction()+
+            " tick "+nearest.localTick()+" pose "+nearest.pose()+" hits "+Arrays.toString(nearest.plan.attacks.get(nearest.currentAction()).hits);
     }
 }

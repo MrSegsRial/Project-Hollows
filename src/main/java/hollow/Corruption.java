@@ -144,6 +144,7 @@ final class Corruption {
     }
 
     boolean transform(WorldServer w,Hollow h,BlockPos p,Random rng) {
+        if(manager.protectedSite(p))return false;
         if(p.getY()<0 || p.getY()>255 || !w.isBlockLoaded(p) || !w.getWorldBorder().contains(p)
             || owner(manager.sorted,p)!=h) return false;
         IBlockState old=w.getBlockState(p);

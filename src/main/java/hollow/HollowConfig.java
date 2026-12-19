@@ -4,6 +4,8 @@ import net.minecraftforge.common.config.Config;
 
 @Config(modid = "projecthollow")
 public class HollowConfig {
+    @Config.RangeInt(min=1,max=512) public static int palaceColumns=96;
+    @Config.RangeInt(min=1,max=10000000) public static int palaceRarity=100000;
     @Config.RangeDouble(min=1,max=100000) public static double judgeHealth=1200;
     @Config.RangeDouble(min=.1,max=40) public static double judgeWalk=3,judgePursuit=6,judgeSprint=12,judgeRageSpeed=1.5,judgeRageAttack=2;
     @Config.RangeDouble(min=0,max=1) public static double judgeDefense=.25,judgeRageDefense=.6,judgeResistance=.8;

@@ -56,6 +56,10 @@ public final class Annaza extends HighEthereal {
     public Parry.Cue cue(){return parryable()?Parry.Cue.GOLD:Parry.Cue.RED;}
     public boolean hidden(){return clip()!=null&&clip().hidden(plan.age);}
     private void sync(){
+        if(owner!=null){
+            HollowManager m=HollowManager.get((WorldServer)world);Sanctuary s=m.palaces.get(owner);
+            if(s!=null&&s.rage!=second()){s.rage=second();m.markDirty();}
+        }
         bar.setName(getDisplayName());bar.setPercent(getHealth()/getMaxHealth());
         dataManager.set(STATE,plan.phase+":"+plan.age+":"+plan.action);
         rotationYaw=rotationYawHead=renderYawOffset=facing;
@@ -262,7 +266,7 @@ public final class Annaza extends HighEthereal {
         verdictLock=n.getInteger("Verdict");guardLock=n.getInteger("GuardLock");wait=n.getInteger("Wait");
         if(clip()==null)plan.begin("idle");
     }
-    public void onDeath(DamageSource src){super.onDeath(src);if(!world.isRemote)play("death");}
+    public void onDeath(DamageSource src){super.onDeath(src);if(!world.isRemote){play("death");if(owner!=null){HollowManager m=HollowManager.get((WorldServer)world);Sanctuary s=m.palaces.get(owner);if(s!=null){s.defeated=true;m.markDirty();}}}}
     protected void onDeathUpdate(){
         if(!world.isRemote){plan.age++;sounds(plan.age);sync();}
         if(plan.age>=clips.get("death").duration){deathTime=19;super.onDeathUpdate();}

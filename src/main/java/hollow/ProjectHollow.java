@@ -80,6 +80,7 @@ public final class ProjectHollow {
             if (!m.all.isEmpty()) m.advance(dt);
         }
         long now=w.getTotalWorldTime();
+        for(Sanctuary site:m.palaces.values())site.tick(m);
         long before=System.nanoTime();
         if(now%20==0) m.crystals.reconcile();
         if(now%20==0)m.population.tick();
