@@ -106,3 +106,33 @@ for b in bones:
     b['pivot']=(V(b['pivot'])*factor).round(5).tolist()
 (out/'rig.json').write_text(json.dumps(bones,separators=(',',':')))
 print(name,np.ptp(pts,axis=0)*factor)
+rng=np.random.default_rng(sum(map(ord,name)))
+atlas=Image.new('RGBA',(192,128)); glow=atlas.copy()
+for t,col in enumerate([(29,25,49),(63,60,97),(131,132,166),(124,48,214),(213,84,255),(102,252,255)]):
+    x=t%3*64;y=t//3*64
+    for i in range(32):
+        for j in range(32):
+            k=1.27-j*.019+rng.uniform(-.07,.07)+(.24 if i<4 or j<4 else 0)
+            rgb=tuple(np.clip(V(col)*k,0,255).astype(int))
+            if t in [1,3] and (i+j//2+int(2*np.sin(j*.4)))%23==5 and j<19:
+                rgb=(161,103,255)
+            box=(x+i*2,y+j*2,x+i*2+1,y+j*2+1)
+            ImageDraw.Draw(atlas).rectangle(box,rgb)
+            if t>=4 or rgb==(161,103,255):ImageDraw.Draw(glow).rectangle(box,rgb)
+atlas.save(out/'skin.png');glow.save(out/'light.png')
+def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,name+key))
+groups={};elements=[]
+for b in bones:
+    n=b['name'];o=V(b['pivot'])*16
+    g=groups[n]=dict(name=n,origin=o.tolist(),uuid=uid(n),children=[])
+    if b['parent']:groups[b['parent']]['children'].append(g)
+    for i,m in enumerate(b['parts']):
+        t=m['tile'];x=t%3*64;y=t//3*64
+        key=n+'_'+str(i);g['children'].append(uid(key))
+        faces={}
+        for j,tri in enumerate(m['faces']):
+            keys=list(map(str,tri))
+            faces[str(j)]=dict(vertices=keys,texture=0,uv=dict(zip(keys,[[x+2,y+2],[x+62,y+2],[x+2,y+62]])))
+        elements.append(dict(type='mesh',name=key,uuid=uid(key),origin=o.tolist(),vertices={str(j):(V(p)*16-o).tolist() for j,p in enumerate(m['vertices'])},faces=faces))
+bb=dict(meta=dict(format_version='4.10',model_format='free',box_uv=False),resolution=dict(width=192,height=128),elements=elements,outliner=[groups['root']],textures=[dict(name='skin.png',uuid=uid('skin'),id='0',mode='bitmap',source='data:image/png;base64,'+base64.b64encode((out/'skin.png').read_bytes()).decode())])
+(out/(name+'.bbmodel')).write_text(json.dumps(bb,separators=(',',':')))
