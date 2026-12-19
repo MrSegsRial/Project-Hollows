@@ -18,6 +18,6 @@ public class AscensionTest {
                 for(int hit:c.impact_ticks)assertEquals(id+" "+clip,1,c.warning(hit-1));
             }
         }
-        assertEquals(480,count);
+        assertEquals(540,count);
     }
 }

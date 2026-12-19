@@ -72,6 +72,13 @@ public final class Parry implements IMessage,IMessageHandler<Parry,IMessage>{
         s.attacker=a.getUniqueID();s.counter=now+10;
         if(a instanceof Reaction)((Reaction)a).deflected(p);
         else ((EntityLivingBase)a).knockBack(p,.6f,-dir.x,-dir.z);
+        clash(p,a);
+    }
+    static boolean front(EntityLivingBase a,Entity b){
+        return facing(Vec3d.fromPitchYaw(0,a.rotationYaw).dotProduct(new Vec3d(b.posX-a.posX,0,b.posZ-a.posZ).normalize()),120);
+    }
+    static void clash(EntityPlayerMP p,Entity a){
+        Vec3d dir=new Vec3d(a.posX-p.posX,0,a.posZ-p.posZ).normalize();
         p.getServerWorld().spawnParticle(EnumParticleTypes.CRIT,p.posX+dir.x,p.posY+1.25,p.posZ+dir.z,24,.16,.15,.16,.23);
         p.world.playSound(null,p.posX,p.posY,p.posZ,SoundEvents.ITEM_SHIELD_BLOCK,SoundCategory.PLAYERS,.72f,1.55f);
         p.world.playSound(null,p.posX,p.posY,p.posZ,SoundEvents.BLOCK_ANVIL_LAND,SoundCategory.PLAYERS,.18f,1.9f);

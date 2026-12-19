@@ -155,6 +155,14 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
         return box;
     }
     public boolean attackEntityFrom(DamageSource source,float damage){
+        if(action.equals("parry")&&!caught&&source.getImmediateSource() instanceof EntityPlayerMP&&"player".equals(source.getDamageType())){
+            EntityPlayerMP p=(EntityPlayerMP)source.getImmediateSource();
+            Species.Clip.Guard g=species().clips.get(action).parry;
+            int age=ticksExisted-start;
+            if(age>=g.contact&&age<=g.redirect&&Parry.armed(p)&&Parry.front(this,p)){
+                caught=true;Parry.clash(p,this);return false;
+            }
+        }
         if(hidden()&&!source.isUnblockable())return false;
         Entity attacker=source.getImmediateSource();
         if(!world.isRemote && attacker!=null && !source.isExplosion() && !source.isUnblockable()){
@@ -205,12 +213,13 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
         if(Signature.ranged(action)||action.equals("radiance"))return Parry.Cue.BLUE;
         return Parry.Cue.GOLD;
     }
-    int stagger;
+    int stagger,guardReady;
+    boolean caught;
     public void deflected(EntityPlayerMP by){
         int[] markers=species().clips.get(action).impact_ticks;
         if(markers.length>1&&ticksExisted-start<markers[markers.length-1])return;
         stagger=ticksExisted+7;
-        play("hurt");
+        play("parried");
     }
     void effects(){
         ((WorldServer)world).spawnParticle(EnumParticleTypes.CLOUD,posX,posY+.05,posZ,18,1,.12,1,.04);
@@ -295,7 +304,12 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
         if(type()/5==1 && d>4 && d<HollowConfig.radianceRange && ticksExisted>=nextRay && canEntityBeSeen(t)){
             play("radiance");nextRay=ticksExisted+Math.max(40,HollowConfig.radianceCooldown);return;
         }
+        if(action.equals("parried")&&hasNoGravity()){change("flight");return;}
         if(d<=reach && canEntityBeSeen(t)){
+            if(t instanceof EntityPlayer&&ticksExisted>=guardReady&&Parry.armed((EntityPlayer)t)&&rand.nextInt(100)<HollowConfig.guardChance){
+                caught=false;guardReady=ticksExisted+HollowConfig.guardCooldown;play("parry");return;
+            }
+            if(action.equals("parry")&&caught){play("attack");return;}
             int roll=rand.nextInt(5);
             play(r==3&&roll<2?"slam":r==2&&roll<3?"rapid":roll==4?"heavy_attack":"attack");return;
         }

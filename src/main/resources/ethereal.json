@@ -141,6 +141,30 @@
       0
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 13,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 4,
+     "redirect": 6,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -448,6 +472,30 @@
       0
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 22,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 8,
+     "redirect": 11,
+     "recovery": 15
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -582,6 +630,30 @@
       0
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 15,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 10
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -736,6 +808,30 @@
       0
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 11,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 3,
+     "redirect": 5,
+     "recovery": 7
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -878,6 +974,30 @@
       0
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 14,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -1023,6 +1143,30 @@
       16
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 13,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 4,
+     "redirect": 6,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -1314,6 +1458,30 @@
       8
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 22,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 8,
+     "redirect": 11,
+     "recovery": 15
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -1431,6 +1599,30 @@
     "duration_ticks": 34,
     "loop": false,
     "impact_ticks": [],
+    "audio": {}
+   },
+   "parry": {
+    "duration_ticks": 15,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 10
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
     "audio": {}
    }
   },
@@ -1570,6 +1762,30 @@
     "loop": false,
     "impact_ticks": [],
     "audio": {}
+   },
+   "parry": {
+    "duration_ticks": 11,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 3,
+     "redirect": 5,
+     "recovery": 7
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -1695,6 +1911,30 @@
     "duration_ticks": 34,
     "loop": false,
     "impact_ticks": [],
+    "audio": {}
+   },
+   "parry": {
+    "duration_ticks": 14,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
     "audio": {}
    }
   },
@@ -1891,6 +2131,30 @@
       0
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 15,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 10
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -2104,6 +2368,30 @@
       0
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 14,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -2332,6 +2620,30 @@
       0
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 11,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 3,
+     "redirect": 5,
+     "recovery": 7
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -2711,6 +3023,30 @@
       0
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 22,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 8,
+     "redirect": 11,
+     "recovery": 15
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -2948,6 +3284,30 @@
       0
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 13,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 4,
+     "redirect": 6,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -3270,6 +3630,30 @@
       29
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 15,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 10
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -3652,6 +4036,30 @@
       17
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 14,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -4074,6 +4482,30 @@
       21
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 11,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 3,
+     "redirect": 5,
+     "recovery": 7
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -4648,6 +5080,30 @@
       10
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 22,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 8,
+     "redirect": 11,
+     "recovery": 15
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -5040,6 +5496,30 @@
       22
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 13,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 4,
+     "redirect": 6,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -5345,6 +5825,30 @@
       24
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 15,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 10
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -5669,6 +6173,30 @@
       15
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 14,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -6031,6 +6559,30 @@
       11
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 11,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 3,
+     "redirect": 5,
+     "recovery": 7
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -6549,6 +7101,30 @@
       10
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 22,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 8,
+     "redirect": 11,
+     "recovery": 15
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -6885,6 +7461,30 @@
       21
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 13,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 4,
+     "redirect": 6,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -7204,6 +7804,30 @@
       27
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 15,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 10
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -7546,6 +8170,30 @@
       15
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 14,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 5,
+     "redirect": 7,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -7936,6 +8584,30 @@
       13
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 11,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 3,
+     "redirect": 5,
+     "recovery": 7
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -8473,6 +9145,30 @@
       10
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 22,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 8,
+     "redirect": 11,
+     "recovery": 15
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {
@@ -8825,6 +9521,30 @@
       23
      ]
     }
+   },
+   "parry": {
+    "duration_ticks": 13,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "defender",
+     "contact": 4,
+     "redirect": 6,
+     "recovery": 9
+    },
+    "audio": {}
+   },
+   "parried": {
+    "duration_ticks": 7,
+    "loop": false,
+    "impact_ticks": [],
+    "parry": {
+     "role": "attacker",
+     "contact": 0,
+     "recoil": 3,
+     "recovery": 5
+    },
+    "audio": {}
    }
   },
   "levels": {

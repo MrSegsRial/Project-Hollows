@@ -19,6 +19,8 @@ final class Species {
         int[] hide_ticks;
         static class Markers {int[] warning,blue_cue;}
         Markers markers;
+        static class Guard {int contact,redirect,recovery;}
+        Guard parry;
         int warning(int age){
             int left=Ethereal.countdown(age,impact_ticks);
             if(left==0||markers==null)return left;
