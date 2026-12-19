@@ -279,6 +279,124 @@
       "duration_ticks": 34,
       "loop": false,
       "impact_ticks": []
+    },
+    "sprint": {
+      "duration_ticks": 18,
+      "loop": true,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 9,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        6.2,
+        6.2
+      ]
+    },
+    "charge": {
+      "duration_ticks": 14,
+      "loop": true,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 7,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        8.4,
+        8.4
+      ]
+    },
+    "walk_to_sprint": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 12,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        2.1,
+        6.2
+      ]
+    },
+    "sprint_stop": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 8,
+          "foot": "R"
+        },
+        {
+          "tick": 20,
+          "foot": "L"
+        }
+      ],
+      "speed_bps": [
+        6.2,
+        0
+      ]
+    },
+    "sprint_to_charge": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 8.5,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        6.2,
+        8.4
+      ]
+    },
+    "charge_to_sprint": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 7.5,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        8.4,
+        6.2
+      ]
     }
   },
   "dependencies": [

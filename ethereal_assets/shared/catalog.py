@@ -22,6 +22,9 @@ for name,(width,height) in sizes.items():
     target=bounds(rig,['nucleus'])
     clips={k:dict(duration_ticks=v['ticks'],loop=v['loop'],impact_ticks=v['impact'])
            for k,v in motion.items()}
+    for key,clip in motion.items():
+        if "contacts" in clip:
+            clips[key].update(foot_contacts=clip["contacts"],speed_bps=clip["speed_bps"])
     species='petra_'+name
     meta=dict(id=species,variant='petra',editable=dict(format='Blockbench free 4.10',path=f'models/{name}.bbmodel'),
         runtime=dict(model='models/rig.json',base='textures/skin.png',emissive='textures/light.png',
