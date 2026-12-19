@@ -16,6 +16,7 @@ final class Species {
         int duration_ticks;
         boolean loop;
         int[] impact_ticks;
+        int[] hide_ticks;
         Map<String,int[]> audio;
     }
     void sound(Ethereal mob,String cue){

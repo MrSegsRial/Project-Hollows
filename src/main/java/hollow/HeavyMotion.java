@@ -33,7 +33,7 @@ final class HeavyMotion {
 
     // The original speed[] slots remain the charging maxima for old configurations.
     double speed(Ethereal e,int age){
-        int index=e.type()/5;
+        int index=e.type()==8?1:0;
         double charge=e.speed();
         double sprint=Math.min(charge,configured(HollowConfig.heavySprint,index,index==0?7:6.5));
         double pursuit=Math.min(sprint,configured(HollowConfig.heavyPursuit,index,index==0?2.8:3));

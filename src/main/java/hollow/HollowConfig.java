@@ -51,6 +51,12 @@ public class HollowConfig {
     public static int[] stageReward={8,15,40,95,210};
     public static int[] stageRate={12,40,60,80,100};
 
+    public static int[] ascHealth={40,50,35,155,25,40,55,35,150,30,50,60,40,165,30,45,55,40,170,30};
+    public static int[] ascBasic={6,7,8,14,5,6,7,8,14,5,6,7,8,14,5,6,7,8,14,5};
+    public static int[] ascSpecial={10,12,14,24,8,10,12,14,24,8,10,12,14,24,8,10,12,14,24,8};
+    public static double[] ascSpeed={5,7,8,9,9,5,7,8,9,9,5,7,8,9,9,5,7,8,9,9};
+    @Config.RangeInt(min=20,max=1200) public static int signatureCooldown=110;
+    @Config.RangeInt(min=4,max=32) public static int signatureRange=14;
     public static int[] health={40,50,35,160,25,35,45,30,130,25};
     public static int[] basicDamage={6,7,8,14,5,6,7,9,12,5};
     public static int[] specialDamage={10,12,14,24,8,12,14,16,26,10};

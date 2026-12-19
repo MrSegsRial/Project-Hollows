@@ -18,7 +18,7 @@ public class Ethereal extends EntityMob {
     static final DataParameter<Float> GAIT=EntityDataManager.createKey(Ethereal.class,DataSerializers.FLOAT);
     static final DataParameter<String> ACTION=EntityDataManager.createKey(Ethereal.class,DataSerializers.STRING);
     static final DataParameter<Integer> CUE=EntityDataManager.createKey(Ethereal.class,DataSerializers.VARINT);
-    public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian"};
+    public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian","inverto_humanoid","inverto_quadruped","inverto_hunter","inverto_heavy","inverto_avian"};
     final HeavyMotion heavy=new HeavyMotion();
     int nextIdle,fading;
     private boolean deathRecorded;
@@ -99,14 +99,22 @@ public class Ethereal extends EntityMob {
         if(n.hasUniqueId("OwnerHollow"))owner=n.getUniqueId("OwnerHollow");
     }
 
+    public boolean hidden(){
+        Species.Clip c=species().clips.get(action);
+        int t=Math.min(c.duration_ticks,ticksExisted-start);
+        return c.hide_ticks!=null&&t>=c.hide_ticks[0]&&(t<=c.hide_ticks[1]||action.equals("death")||action.equals("disappear"));
+    }
+    int signature;
     int nextRay,roar,debugUntil;
     boolean engaged;
     double desired;
     private static final Map<Integer,Skeleton> rigs=new HashMap<>();
     int role(){return type()%5;}
-    int value(int[] values){return Matter.Kind.setting(values,type());}
-    double speed(){return HeavyMotion.configured(HollowConfig.speed,type(),role()==3?(type()==3?9:8):5);}
-    double walkSpeed(){return HeavyMotion.configured(HollowConfig.walkSpeed,type(),1.5);}
+    int value(int[] values){if(type()<10)return Matter.Kind.setting(values,type());
+        return Matter.Kind.setting(values==HollowConfig.health?HollowConfig.ascHealth:
+            values==HollowConfig.basicDamage?HollowConfig.ascBasic:HollowConfig.ascSpecial,type()-10);}
+    double speed(){if(type()>=10)return HeavyMotion.configured(HollowConfig.ascSpeed,type()-10,5);return HeavyMotion.configured(HollowConfig.speed,type(),role()==3?(type()==3?9:8):5);}
+    double walkSpeed(){return HeavyMotion.configured(HollowConfig.walkSpeed,type()<10?type():role(),1.5);}
     void stats(){
         // MoveHelper uses this only for navigating. travel() owns the actual horizontal displacement.
         getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(.23);
@@ -139,6 +147,7 @@ public class Ethereal extends EntityMob {
         return box;
     }
     public boolean attackEntityFrom(DamageSource source,float damage){
+        if(hidden()&&!source.isUnblockable())return false;
         Entity attacker=source.getImmediateSource();
         if(!world.isRemote && attacker!=null && !source.isExplosion() && !source.isUnblockable()){
             Vec3d a=attacker.getPositionEyes(1),dir=attacker.getLookVec();
@@ -152,7 +161,7 @@ public class Ethereal extends EntityMob {
         }
         boolean hit=super.attackEntityFrom(source,damage);
         if(hit&&!world.isRemote&&isEntityAlive()){
-            if(species().clips.get(action).loop&&!HeavyMotion.burst(action)&&!action.equals("flight"))play("hurt");
+            if(species().clips.get(action).loop&&!HeavyMotion.burst(action)&&!action.equals("flight"))play(type()/5==2&&rand.nextInt(4)==0?"fragment":"hurt");
             else species().sound(this,"hurt");
         }
         return hit;
@@ -222,6 +231,10 @@ public class Ethereal extends EntityMob {
                 impact(t,HollowConfig.radianceRange,true);
             }
         }
+        if(action.equals("teleport_attack")){
+            if(age==clip.hide_ticks[0]&&d<=HollowConfig.signatureRange)Blink.behind(this,t);
+            if(age>clip.hide_ticks[1]&&age<clip.impact_ticks[0]&&d>2)desired=.7;
+        }
         for(int at:clip.impact_ticks)if(age==at){
             if(action.equals("slam")){
                 effects();
@@ -233,6 +246,7 @@ public class Ethereal extends EntityMob {
         if(!clip.loop){
             if(age<clip.duration_ticks)return;
             switch(action){
+                case "fragment":play("reassemble");return;
                 case "takeoff":play("flight");return;
                 case "landing":setNoGravity(false);play("idle");return;
             }
@@ -243,7 +257,11 @@ public class Ethereal extends EntityMob {
             return;
         }
         if(r==4&&!hasNoGravity()&&d>3){setNoGravity(true);play("takeoff");return;}
-        if(type()>=5 && d>4 && d<HollowConfig.radianceRange && ticksExisted>=nextRay && canEntityBeSeen(t)){
+        if(type()>=10&&ticksExisted>=signature&&d<=HollowConfig.signatureRange&&canEntityBeSeen(t)){
+            signature=ticksExisted+HollowConfig.signatureCooldown;
+            play("teleport_attack");return;
+        }
+        if(type()/5==1 && d>4 && d<HollowConfig.radianceRange && ticksExisted>=nextRay && canEntityBeSeen(t)){
             play("radiance");nextRay=ticksExisted+Math.max(40,HollowConfig.radianceCooldown);return;
         }
         if(d<=reach && canEntityBeSeen(t)){

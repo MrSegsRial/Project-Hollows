@@ -17,18 +17,20 @@ public final class SoundRegistration {
 
     @SubscribeEvent
     public static void register(RegistryEvent.Register<SoundEvent> event) {
-        String common = "idle detect aggression attack heavy_attack hurt death walk run";
-        add(event, "petra_humanoid", common);
-        add(event, "petra_quadruped", common + " charge");
-        add(event, "petra_hunter", common + " lunge rapid");
-        add(event, "petra_heavy", common + " charge sprint charge_step brake impact slam");
-        add(event, "petra_avian", common + " wing takeoff landing");
-
-        String radiant = common + " spawn radiance";
-        add(event, "irradiant_humanoid", radiant);
-        add(event, "irradiant_quadruped", radiant + " charge");
-        add(event, "irradiant_hunter", radiant + " lunge rapid");
-        add(event, "irradiant_heavy", radiant + " charge sprint charge_step brake impact slam");
-        add(event, "irradiant_avian", radiant + " wing takeoff landing");
+        add(event,"irradiant_avian","idle detect aggression attack heavy_attack hurt death walk run wing takeoff landing radiance spawn");
+        add(event,"irradiant_heavy","idle detect aggression attack heavy_attack hurt death walk run charge sprint charge_step brake impact slam radiance spawn");
+        add(event,"irradiant_humanoid","idle detect aggression attack heavy_attack hurt death walk run radiance spawn");
+        add(event,"irradiant_hunter","idle detect aggression attack heavy_attack hurt death walk run lunge rapid radiance spawn");
+        add(event,"irradiant_quadruped","idle detect aggression attack heavy_attack hurt death walk run charge radiance spawn");
+        add(event,"petra_avian","idle detect aggression attack heavy_attack hurt death walk run wing takeoff landing");
+        add(event,"petra_heavy","idle detect aggression attack heavy_attack hurt death walk run charge sprint charge_step brake impact slam");
+        add(event,"petra_humanoid","idle detect aggression attack heavy_attack hurt death walk run");
+        add(event,"petra_hunter","idle detect aggression attack heavy_attack hurt death walk run lunge rapid");
+        add(event,"petra_quadruped","idle detect aggression attack heavy_attack hurt death walk run charge");
+        add(event,"inverto_humanoid","idle detect aggression attack heavy_attack hurt death walk run spawn fragment reassemble disappear reappear teleport_attack distortion_windup");
+        add(event,"inverto_quadruped","idle detect aggression attack heavy_attack hurt death walk run charge spawn fragment reassemble disappear reappear teleport_attack distortion_windup");
+        add(event,"inverto_hunter","idle detect aggression attack heavy_attack hurt death walk run lunge rapid spawn fragment reassemble disappear reappear teleport_attack distortion_windup");
+        add(event,"inverto_heavy","idle detect aggression attack heavy_attack hurt death walk run charge sprint charge_step brake impact slam spawn fragment reassemble disappear reappear teleport_attack distortion_windup");
+        add(event,"inverto_avian","idle detect aggression attack heavy_attack hurt death walk run wing takeoff landing spawn fragment reassemble disappear reappear teleport_attack distortion_windup");
     }
 }

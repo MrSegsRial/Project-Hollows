@@ -36,10 +36,12 @@ final class EtherealRender extends Render<Ethereal> {
     }
     protected ResourceLocation getEntityTexture(Ethereal e){return cache.computeIfAbsent(e.id(),Rig::new).file("textures/skin.png");}
     public void doRender(Ethereal e,double x,double y,double z,float yaw,float partial){
+        shadowSize=e.hidden()?0:.5f;
+        if(e.hidden())return;
         Rig rig=cache.computeIfAbsent(e.id(),Rig::new);
         float time=e.ticksExisted-e.start+partial;
         float[][] pose=rig.mesh.sample(e.action,e.clipTime(partial),e.rotationPitch,e.rotationYawHead-e.renderYawOffset);
-        if(time<4 && e.previous!=null){
+        if(time<4 && !e.previous.equals("disappear") && e.previous!=null){
             float[][] before=rig.mesh.sample(e.previous,e.oldTime+time,0,0);
             for(int i=0;i<pose.length;i++)for(int j=0;j<6;j++)pose[i][j]=before[i][j]+(pose[i][j]-before[i][j])*time/4;
         }
