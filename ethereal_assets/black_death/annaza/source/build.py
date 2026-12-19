@@ -172,7 +172,7 @@ for s,L in [(-1,'L'),(1,'R')]:
     for i in range(12):
         a=i/12;b=(i+1)/12
         for lo,hi,t in [(-.049,-.024,2),(-.024,.023,1),(.023,.034,0)]:
-            loft([[blade(h,y*(.08 if h==1 else 1),x) for y,x in [(lo,-.012),(lo,.012),(hi,.012),(hi,-.012)]] for h in [a,b]],t)
+            loft([[blade(h,y*(.08 if h==1 else 1),x) for y,x in [(lo,-.012),(hi,-.012),(hi,.012),(lo,.012)]] for h in [a,b]],t)
         if (i+(s>0))%5!=0:
             for f in [-1,1]:rod(blade(a,-.012,f*.014),blade(b,.002 if i%2 else -.016,f*.014),.006,3,.78,k=4)
     (out/'models'/('sword'+L+'.json')).write_text(json.dumps(cur,separators=(',',':')))

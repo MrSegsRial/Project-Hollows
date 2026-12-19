@@ -2,11 +2,12 @@ import json, numpy as np
 from PIL import Image,ImageDraw,ImageFilter,ImageFont
 from scipy.spatial.transform import Rotation
 from pathlib import Path
-def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petra',framing=None,elevation=None):
+def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petra',framing=None,elevation=None,backdrop=None,maps=None):
     p=Path(variant,n)
+    light_map,core_map=maps or ('light.png','core_emissive.png')
     tex=np.array(Image.open(p/'textures/skin.png'))[:,:,:3]
-    glow=np.array(Image.open(p/'textures/light.png'))[:,:,3]
-    emission=np.array(Image.open(p/'textures/core_emissive.png'))
+    glow=np.array(Image.open(p/'textures'/light_map))[:,:,3]
+    emission=np.array(Image.open(p/'textures'/core_map))
     keys=json.loads((p/'animations/motion.json').read_text())[clip]['keys']
     a,b=next((a,b) for a,b in zip(keys,keys[1:]) if a['time']<=tick<=b['time'])
     t=(tick-a['time'])/(b['time']-a['time']);t=t*t*(3-2*t)
@@ -49,6 +50,7 @@ def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petr
         grid=((abs(X-np.rint(X))<.012)|(abs(Z-travel-np.rint(Z-travel))<.012))
         shadow=np.exp(-.36*(X*X+Z*Z))
         rgb+=((.19+.35*grid)*floor-.74*shadow)[:,:,None]*[61,56,90]
+    if backdrop is not None:rgb=backdrop(x/S,y/S,middle,size/S)
     light=rgb*0
     core=rgb*0
     for f,tile,is_core in tris:
@@ -77,6 +79,8 @@ def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petr
         color=tex[uv].astype(float)
         rim=max(0,normal@[.78,.36,.47])
         rgb[ix]=color*(.61+max(0,normal@[-.45,.8,-.46]))+rim*np.array([76,102,172])
+        if variant=='black_death':
+            rgb[ix]=color*(.64+.92*max(0,normal@[-.42,.79,-.47]))+rim*np.array([131,36,41])
         if variant=='irradiant':rgb[ix]=color*(.45+.65*max(0,normal@[-.45,.8,-.46]))+rim*np.array([92,86,63])
         light[ix]=0 if is_core else color*glow[uv][:,None]/255
         if is_core:rgb[ix]*=.66
