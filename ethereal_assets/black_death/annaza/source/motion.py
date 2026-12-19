@@ -25,7 +25,7 @@ still=pose(restL,restR,-3,-14,.065,-.024,.187,nod=-6)
 combat=pose()
 block=pose(guard,cross,-9,6,.139,step=.255)
 pred=pose(trail,arm(14,18,53,27,-12),-19,-22,.175,.04,.29,nod=6)
-def solve(a,t,feet=None,prev=None):
+def solve(a,t,feet=None,prev=None,local_twist=0):
     l,r=a[:6],a[6:12]
     lean,yaw,sink,shift,step,spin,nod,roll,offset=a[12:]
     p=dict(root=[0,spin,0],pelvis=[0,0,0,shift,-sink,offset],
@@ -39,7 +39,7 @@ def solve(a,t,feet=None,prev=None):
         p['upper'+L]=[x,0,s*z*.61]
         p['lower'+L]=[e,0,0]
         fore=body@mat(*p['shoulder'+L])@mat(*p['upper'+L])@mat(e,0,0)
-        grip=mat(0,-s*az,0)@mat(el,0,s*twist)
+        grip=mat(0,-s*az,0)@mat(el,0,s*twist*(1-local_twist))@mat(0,0,s*twist*local_twist)
         wrist=Rot.from_matrix(fore.T@grip).as_euler('xyz',degrees=True)
         if prev:
             old=prev['hand'+L]
@@ -80,7 +80,7 @@ def clip(k,frames,loop=False,feet=None,edit=None,**meta):
         if k in ('sidestep_left','sidestep_right','backstep'):
             lead_side=-1 if k.endswith('left') else 1
             planted={s:(-v[16]*s,0,.152*math.sin(math.pi*np.clip((t-(2 if s==lead_side else 6))/8,0,1))**2) for s in (-1,1)}
-        p=solve(v,t,planted,keys[-1]['pose'] if keys else None)
+        p=solve(v,t,planted,keys[-1]['pose'] if keys else None,local_twist=min(1,t/3,(times[-1]-t)/3) if k in ('parry','phase_two_parry') else 0)
         if edit:edit(p,t)
         cycle=math.tau*t/times[-1]
         flare=math.sin(math.pi*min(1,max(0,(t-41)/10))) if k=='judgement_of_the_death_judge' else 0
@@ -247,13 +247,13 @@ def defend(k,phase,frames,side,t,turn):
 
 # Phase I: receive on the short blade, brace with the long blade, peel out to the left.
 receive=pose(arm(48,-7,55,-27,49,61),arm(18,6,46,18,-11,9),-11,19,.135,-.055,.226)
-lock=pose(arm(45,-6,66,-42,38,65),arm(26,-8,63,-46,26,-49),-8,2,.18,0,.256,nod=-6)
+lock=pose(arm(41,-5,58,-31,37,36),arm(38,-5,59,-31,38,-33),-8,2,.18,0,.256,nod=-6)
 peel=pose(arm(71,21,40,47,29,92),arm(47,3,52,-52,17,-72),-13,-34,.151,.079,.292,roll=-6)
 defend('parry',1,[(0,combat),(3,receive),(5,lock),(6,lock),(9,peel),(12,pose(ready,guard,-7,-19,.128)),(17,combat)],'L',5,9)
 
 # Phase II: slip underneath, beat the attack out with the long sword,
 # then rotate the second guard up under its line as the mantle catches up.
-beat=pose(arm(-21,28,41,126,-16),arm(59,-16,38,-51,6,92),-24,26,.25,-.132,.29,roll=14)
+beat=pose(arm(-21,28,41,126,-16),arm(59,15,38,18,21,71),-24,26,.25,-.132,.29,roll=14)
 lift=pose(arm(45,5,36,-21,42,33),arm(84,29,34,71,42,107),-11,-21,.175,.089,.245,roll=-12)
 defend('phase_two_parry',2,[(0,pred),(2,pose(ready,guard,-25,15,.228,-.116,.27)),(3,beat),(5,lift),
     (8,pose(lead,trail,-17,-31,.192,.053,.28)),(12,pred)],'R',3,5)

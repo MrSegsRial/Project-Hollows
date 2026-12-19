@@ -5,6 +5,10 @@
 
 Left to right, the second row shows attack, charge, lunge, slam and flight. Each panel is framed independently. These offline renders use directional lighting and bloom.
 
+## Parry animations
+
+[Integration and timings](PARRY.md) · [Normal roster](shared/previews/parry.gif) · [Annaza](black_death/annaza/previews/parry.gif)
+
 ## Black Death · Annaza, The Death Judge
 
 ![Annaza](black_death/annaza/previews/phases.png)

@@ -6,6 +6,8 @@
 
 Black Death has one individually authored boss and no normal species. The only traces of the ancient samurai are his two swords and the precision with which he uses them. His face stays dark beneath the red-lined woven kasa. The broken crest sits underneath it. The long silence in idle gives way to short bursts of violent motion.
 
+[Watch the two sword guards and reactions](previews/parry.gif) · [Parry integration and Final Verdict overrides](../../PARRY.md)
+
 ## Two appearances on one skeleton
 
 Phase I has five rows of shoulder armor, a bound waist, fluted hakama and a staggered low guard. The walking pose settles onto each planted leg two ticks after contact. Footsteps pair a heel strike with the delayed rattle of armor. Phase II opens the split mantle and reveals a broken red ring, luminous mask slits and wider fractures across the chest. The red moon, mist and ridge line are offline scenery. The broken ring and cloth are actual geometry.
@@ -37,7 +39,7 @@ For each parent-first bone, multiply the parent matrix by T(pivot + animated tra
 
 ## Combat extension annaza/1
 
-The [timing sheet](TIMING.md) lists all 50 clips and 25 strike markers. The keys under combat.clips are stable IDs. Read strikes individually for the source of truth on color, defense options, timing and blade selection. Warning is the first indicator tick. Bright starts three ticks before impact. Recovery is the release of that blow. Blue supports ordinary dodge and parry, gold emphasizes a clash or heavy sweep with both options, and red reserves a dodge for fatal, unparryable strikes. Twin Crimson and Execution are classified as fatal even against enchanted diamond armor. The host owns balance and damage. Keep a valid escape route and clear prior hit locks before each warning.
+The [timing sheet](TIMING.md) lists all 60 clips and 25 strike markers. The keys under combat.clips are stable IDs. Read strikes individually for the source of truth on color, defense options, timing and blade selection. Warning is the first indicator tick. Bright starts three ticks before impact. Recovery is the release of that blow. Blue supports ordinary dodge and parry, gold emphasizes a clash or heavy sweep with both options, and red reserves a dodge for fatal, unparryable strikes. Twin Crimson and Execution are classified as fatal even against enchanted diamond armor. The host owns balance and damage. Keep a valid escape route and clear prior hit locks before each warning.
 
 The root_curve triples are local tick, cumulative X and cumulative Z displacement in blocks. Interpolate between knots in the entry facing and clamp travel against world obstacles. On reanchor start a fresh segment at the selected rear position. Never interpolate across the relocation. The root yaw for turns and spins is present in the mesh. Transfer the final turn to host facing once on exit. Gaits give speed_bps and direction. The host supplies actual travel. The blade samples exclude suggested travel and world yaw.
 
