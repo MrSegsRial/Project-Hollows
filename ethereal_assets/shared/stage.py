@@ -3,8 +3,10 @@ import json,sys,shutil
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 catalog={entry['id']:root/entry['manifest'] for entry in json.loads((root/'asset_index.json').read_text())['species']}
+audio_only='--audio-only' in sys.argv
+if audio_only:sys.argv.remove('--audio-only')
 if len(sys.argv)<2:
-    raise SystemExit('Usage: python shared/stage.py NEW_DIRECTORY [species_id ...]')
+    raise SystemExit('Usage: python shared/stage.py [--audio-only] NEW_DIRECTORY [species_id ...]')
 dest=Path(sys.argv[1])
 ids=sys.argv[2:] or list(catalog)
 if not set(ids)<=catalog.keys():
@@ -13,7 +15,8 @@ dest.mkdir(parents=True,exist_ok=False)
 def copy(src,dst):
     dst.parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(src,dst)
-copy(root/'shared/runtime/EtherealMesh.java',dest/'src/main/java/projecthollow/client/ethereal/EtherealMesh.java')
+if not audio_only:
+    copy(root/'shared/runtime/EtherealMesh.java',dest/'src/main/java/projecthollow/client/ethereal/EtherealMesh.java')
 sounds={}
 for key in ids:
     path=catalog[key]
@@ -21,7 +24,7 @@ for key in ids:
     assert key==meta['id'] and key==meta['variant']+'_'+path.parent.name
     allowed={'models/rig.json','textures/skin.png','textures/light.png','textures/core_emissive.png','animations/motion.json'}
     assert set(meta['runtime'].values())==allowed
-    for rel in sorted(allowed):
+    for rel in sorted(allowed) if not audio_only else ():
         copy(path.parent/rel,dest/'src/main/resources/assets/projecthollow/ethereal_assets'/path.parent.relative_to(root)/rel)
     print(key)
     for event,spec in meta.get('audio',{}).get('events',{}).items():

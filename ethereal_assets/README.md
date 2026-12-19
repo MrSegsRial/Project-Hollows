@@ -15,7 +15,7 @@ Left to right, the second row shows attack, charge, lunge, slam and flight. Each
 ![Irradiant lineup](shared/previews/irradiant.png)
 ![Radiance sequence](shared/previews/radiance.gif)
 
-Each species retains the homologous Petra pivots and attack timing. The floating aureole follows the torso. The Hunter uses a suspended spear cluster instead of a circular crown. The Heavy retains its sprint and shoulder charge. Each rig adds a non-looping 36-tick radiance gesture with a dip at tick 12 and crest at tick 21. It has no gameplay effect. The constant ivory base, luminous seams and pulsing white-gold nucleus use the existing three draw passes. Irradiant has no sound catalog in this release.
+Each species retains the homologous Petra pivots and attack timing. The floating aureole follows the torso. The Hunter uses a suspended spear cluster instead of a circular crown. The Heavy retains its sprint and shoulder charge. Each rig adds a non-looping 36-tick radiance gesture with a dip at tick 12 and crest at tick 21. It has no gameplay effect. The constant ivory base, luminous seams and pulsing white-gold nucleus use the existing three draw passes. [Listen to the Irradiant mix](shared/previews/irradiant.mp3). It follows the Petra species order and ends with Radiance at 20 seconds. See the [v0.4 audio handoff](shared/audio/README.md) for the audio-only import and Forge example.
 
 Rebuild from the library root with Python 3, NumPy, Pillow, SciPy and DejaVu Sans. Replace humanoid with the desired species. Rebuild the Petra inputs first if you change their skeletons or motion. Manual .bbmodel edits must be backed up before regeneration.
 
