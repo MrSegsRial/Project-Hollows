@@ -1,6 +1,6 @@
 # Ethereal Awakening settings
 
-Edit `config/projecthollow.cfg` while stopped. The server owns gameplay. Each client sets camera shake locally. Use the rows in order for the ten combat lists. Keep all ten numbers in each list. Speed is a cap in blocks per second, converted to travel per tick at 20 TPS. Armor and status effects can modify final damage.
+Edit `config/projecthollow.cfg` while stopped. The server owns gameplay. Each client sets camera shake locally. Use the row indices below for ten-entry lists. The two Heavy-only lists use Petra first, then Irradiant. Speed is a cap in blocks per second, converted to travel per tick at 20 TPS. Armor and status effects can modify final damage.
 
 | Index and species | health | basicDamage | specialDamage | speed |
 |---|---:|---:|---:|---:|
@@ -14,6 +14,18 @@ Edit `config/projecthollow.cfg` while stopped. The server owns gameplay. Each cl
 | 7 irradiant_hunter |30|9|16|9|
 | 8 irradiant_heavy |130|12|26|8|
 | 9 irradiant_avian |25|5|10|10|
+
+### Ground speeds in blocks per second
+
+| Config key | Entries in order | Use |
+|---|---|---|
+| `walkSpeed` | 1.8, 2.4, 2.4, 1.5, 1.6, 1.8, 2.4, 2.4, 1.5, 1.6 | Wandering |
+| `heavyPursuit` | 2.8, 3 | Approach on foot |
+| `heavySprint` | 7, 6.5 | Sprint target |
+| `speed` | Keep the ten entries above | Charge speed at indices 3 and 8, existing caps for the other roles |
+
+Existing `speed` overrides still apply. Enter values on separate lines in Forge's generated lists. Speeds are bounded to 0.1–24. Sprint cannot exceed charge and pursuit cannot exceed sprint. Wandering is independent. Extreme settings can exceed the animation rate limit of 1.5 clip ticks per server tick.
+
 
 | Setting | Default | Meaning |
 |---|---|---|

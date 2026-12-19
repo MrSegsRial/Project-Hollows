@@ -1,8 +1,16 @@
-# Project Hollow 0.0.4 — Ethereal Awakening
+# Project Hollow 0.0.4.1 — Heavy Movement Hotfix
 
 Minecraft 1.12.2 · Forge 14.23.5.2860 · Java 8 · Overworld
 
-[Mod JAR](downloads/projecthollow-0.0.4.jar) · [Source ZIP](downloads/projecthollow-0.0.4-source.zip) · [Configuration](CONFIG.md) · [Test results and limitations](TESTS.md) · [Combat recording](docs/ethereals/combat.mp4)
+[Mod JAR](downloads/projecthollow-0.0.4.1.jar) · [Source ZIP](downloads/projecthollow-0.0.4.1-source.zip) · [Configuration](CONFIG.md) · [Test results and limitations](TESTS.md) · [Heavy movement recording](docs/ethereals/heavy41.mp4) · [Original 0.0.4 combat recording](docs/ethereals/combat.mp4)
+
+## Heavy movement
+
+Both Heavies now wander at 1.5 blocks per second. A Petra Heavy pursues at 2.8, sprints at 7 and charges at 9. An Irradiant Heavy pursues at 3, sprints at 6.5 and charges at 8. See [the measured distances](TESTS.md) and [speed settings](CONFIG.md).
+
+A Heavy needs a sustained clear approach starting at least 17 blocks away. Listen for its aggression call as it builds up to a sprint. It accelerates over 24 ticks and leans into a charge with limited steering. A sidestep late in the approach can leave it facing the wrong way. After braking, it pauses for 24 ticks and must spend another 120 ticks out of sprint before building up again.
+
+All ten Ethereals now have separate wandering speeds. Walking, Heavy sprint and Heavy charge playback and footstep timing follow horizontal travel. Existing world and entity IDs are unchanged. Update both sides together for the new animation data.
 
 ## Meet the Ethereals
 
@@ -20,7 +28,7 @@ These are in-game captures. The runtime models, three texture passes, motion tra
 
 ## Upgrade and play
 
-1. Stop the game and server. Back up the whole world, including region files and `data/projecthollow.dat`, and the existing config. Use the same 0.0.4 JAR on server and clients. Remove previous Project Hollow JARs. No additional renderer or sound mod is required.
+1. Stop the game and server. Back up the whole world, including region files and `data/projecthollow.dat`, and the existing config. Use the same 0.0.4.1 JAR on server and clients. Remove previous Project Hollow JARs. No additional renderer or sound mod is required.
 2. Review the new exposure settings and block exclusions before loading a valued world. Existing Petra and Irradiant Hollows receive one pending group on first processing. Unloaded members still count. Restoring individual region files independently can invalidate ownership.
 3. Use a difficulty above Peaceful. Try `/hollow spawn petra 32`, then move 44 blocks forward. Stand on open ground, wait about 20 seconds and inspect `/hollow ethereal population <uuid>`. A safe loaded column is required. Use survival mode for combat.
 4. Watch the chest nucleus during attacks. A direct hit aimed through the animated nucleus deals double damage by default. The rest of the Heavy takes half damage. Killing an owned Ethereal reduces its Hollow's EPC once. Collapse or manual Hollow removal clears loaded creatures in staggered intervals. Unloaded creatures clear when they next tick.
@@ -105,7 +113,7 @@ Clients receive changed nearby snapshots at most twice per second. Each formatio
 
 ## First Hollow
 
-Install Forge and put `projecthollow-0.0.4.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
+Install Forge and put `projecthollow-0.0.4.1.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
 
 ## Build
 
