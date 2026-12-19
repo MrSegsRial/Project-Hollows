@@ -226,6 +226,29 @@ if B:
     crown(head+[0,0,5*u],10*u,16)
     ring(V(cur['pivot']),8.5*u,16,.29*u,2)
 
+if A:
+    use('head')
+    blade(face,face+[0,-2.65*u,-4.6*u],1.1*u,3,.72)
+    for s,L in [(-1,'L'),(1,'R')]:
+        use('wing'+L)
+        root=V(rig['wing'+L+'Joint']['pivot'])
+        for j in range(4):
+            a=root-[s*j*2*u,j*u,0]
+            blade(a,a+[s*5*u,6*u,4*u],1.35*u,1)
+        use('wing'+L+'Joint')
+        tip=root+[s*13*u,4*u,0]
+        gem(root,tip,1.36*u,0,.44)
+        ray(root+[0,u,0],tip,.56*u)
+        for j in range(9):
+            a=root+(tip-root)*j/9
+            b=a+[s*(6+j*.71)*u,(-11+j*2.26)*u,(9-j*.61)*u]
+            pair(a,b,1.5*u)
+            blade(a-[0,u,0],a+.68*(b-a)-[0,2*u,u],1.12*u,2 if j%3 else 3)
+        use('tail2')
+        a=V(cur['pivot'])
+        pair(a,a+[s*8*u,4*u,16*u],1.62*u)
+    crown(head+[0,2*u,2*u],4.7*u,8)
+
 for b in bones:
     for m in b['parts']:m['vertices']=V(m['vertices']).round(6).tolist()
 (out/'models/rig.json').write_text(json.dumps(bones,separators=(',',':')))
