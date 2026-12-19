@@ -32,7 +32,7 @@ def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petr
     if close:middle=target;size=S*.48/diameter
     if track:
         distance,travel,age=track
-        middle=np.array([0,1.85,-.36])@cam.T
+        middle=(np.array([0,1.85,-.36]) if variant=="petra" else np.array([0,dict(humanoid=1.48,quadruped=1.1,hunter=1.56,heavy=2.6,avian=.93)[n],0]))@cam.T
         size=S*1.23/distance
     z=np.full((S,S),np.inf);y,x=np.mgrid[:S,:S]
     bg=np.exp(-5*((x/S-.5)**2+(y/S-.46)**2))

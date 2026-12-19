@@ -5,21 +5,50 @@
 
 Left to right, the second row shows attack, charge, lunge, slam and flight. Each panel is framed independently. These offline renders use directional lighting and bloom.
 
+## Petra audio
+
+[Listen to the 20-second mix](shared/previews/petra.mp3) or [read the registration guide](shared/audio/README.md). Humanoid starts at 0 s, Quadruped at 3 s, Hunter at 6 s, Avian at 9 s and Heavy at 12 s. The final section layers a bellow, approaching charge contacts and a ground slam. The preview mix is excluded from runtime staging.
+
+## Irradiant Phenomenon
+
+![Petra and Irradiant Humanoid](shared/previews/phenomena.png)
+![Irradiant lineup](shared/previews/irradiant.png)
+![Radiance sequence](shared/previews/radiance.gif)
+
+Each species retains the homologous Petra pivots and attack timing. The floating aureole follows the torso. The Hunter uses a suspended spear cluster instead of a circular crown. The Heavy retains its sprint and shoulder charge. Each rig adds a non-looping 36-tick radiance gesture with a dip at tick 12 and crest at tick 21. It has no gameplay effect. The constant ivory base, luminous seams and pulsing white-gold nucleus use the existing three draw passes. Irradiant has no sound catalog in this release.
+
+Rebuild from the library root with Python 3, NumPy, Pillow, SciPy and DejaVu Sans. Replace humanoid with the desired species. Rebuild the Petra inputs first if you change their skeletons or motion. Manual .bbmodel edits must be backed up before regeneration.
+
+```sh
+python3 shared/skeletons/irradiant.py humanoid
+python3 shared/solar_preview.py humanoid
+python3 shared/catalog.py
+python3 shared/solar_reel.py
+python3 shared/check_library.py
+```
+
+The catalog check stages all ten species into a temporary directory. The Java verifier accepts both petra/* and irradiant/* as arguments. Test armor overlap and the clearance of the new crowns and wings in game. Suggested body hitboxes exclude decorative extensions. The timing table below applies to both rosters except for the additional Irradiant radiance clip.
+
 ## Dimensions
 
 Bind bounds include spikes, tails and outstretched wings. Suggested collision sizes cover the central mass and need playtesting. Units are blocks.
 
-| Rig | Width × height × depth | Suggested width × height |
+| Variant and rig | Width × height × depth | Suggested width × height |
 |---|---|---|
-| Humanoid | 2.33 × 2.55 × 1.30 | 0.95 × 2.35 |
-| Quadruped | 1.30 × 1.85 × 3.70 | 1.25 × 1.40 |
-| Hunter | 2.21 × 2.90 × 1.71 | 0.84 × 2.45 |
-| Heavy | 5.35 × 4.15 × 2.16 | 2.20 × 3.55 |
-| Avian | 4.34 × 1.25 × 2.41 | 0.65 × 0.95 |
+| [petra_humanoid](petra/humanoid/manifest.json) | 2.33 × 2.55 × 1.30 | 0.95 × 2.35 |
+| [petra_quadruped](petra/quadruped/manifest.json) | 1.30 × 1.85 × 3.70 | 1.25 × 1.4 |
+| [petra_hunter](petra/hunter/manifest.json) | 2.21 × 2.90 × 1.71 | 0.84 × 2.45 |
+| [petra_heavy](petra/heavy/manifest.json) | 5.35 × 4.15 × 2.43 | 2.2 × 3.55 |
+| [petra_avian](petra/avian/manifest.json) | 4.34 × 1.25 × 2.41 | 0.65 × 0.95 |
+| [irradiant_humanoid](irradiant/humanoid/manifest.json) | 2.05 × 2.92 × 1.11 | 0.95 × 2.35 |
+| [irradiant_quadruped](irradiant/quadruped/manifest.json) | 1.49 × 2.08 × 3.73 | 1.25 × 1.4 |
+| [irradiant_hunter](irradiant/hunter/manifest.json) | 2.10 × 3.18 × 2.85 | 0.84 × 2.45 |
+| [irradiant_heavy](irradiant/heavy/manifest.json) | 5.10 × 5.24 × 2.16 | 2.2 × 3.55 |
+| [irradiant_avian](irradiant/avian/manifest.json) | 4.48 × 1.77 × 2.73 | 0.65 × 0.95 |
 
 ## Library and import
 
-[asset_index.json](asset_index.json) lists stable IDs and paths relative to this directory. Manifest file references are relative to the species folder. Petra contains the first five species. Irradiant, Inverto, Cacophony, Miasma, Nilak and Black Death are reserved. Use lowercase snake case and variant_species IDs. For additions follow the Petra manifest structure and retain the runtime filenames. Include models, animations, textures, previews and a README in each species directory. Refresh the index with shared/catalog.py after adding a manifest. This regenerates Petra metadata from the source rigs.
+[asset_index.json](asset_index.json) lists stable IDs and paths relative to this directory. Manifest file references are relative to the species folder. Petra and Irradiant each contain five species. Inverto, Cacophony, Miasma, Nilak and Black Death are reserved. Use lowercase snake case and variant_species IDs. For additions follow the Petra manifest structure and retain the runtime filenames. Include models, animations, textures, previews and a README in each species directory. Refresh the index with shared/catalog.py after adding a manifest. This regenerates Petra and Irradiant metadata from the source rigs.
 
 From the primary repository root fetch the library without switching development branches. Review any local changes first. Use a fresh destination for staging.
 
@@ -41,7 +70,7 @@ Omit the species ID for all species, or supply multiple space-separated IDs. Rev
 
 ## Forge 1.12.2 client
 
-Use Java 8, Forge's Gson and LWJGL 2. Load projecthollow.client.ethereal.EtherealMesh only on the client. No registration or gameplay code is included. Resolve the lowercase path using the manifest folder, e.g. the following in a client method declaring IOException, with Minecraft 1.12.2 MCP names.
+Use Java 8, Forge's Gson and LWJGL 2. Load projecthollow.client.ethereal.EtherealMesh only on the client. Sound registration is a separate example. No gameplay systems are installed. Resolve the lowercase path using the manifest folder, e.g. the following in a client method declaring IOException, with Minecraft 1.12.2 MCP names.
 
 ```java
 String root = "ethereal_assets/petra/humanoid/";
