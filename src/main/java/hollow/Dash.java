@@ -55,9 +55,14 @@ public class Dash implements IMessage,IMessageHandler<Dash,IMessage> {
         d.cooldown=HollowConfig.dashCooldown;
         p.world.playSound(null,p.posX,p.posY,p.posZ,net.minecraft.init.SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP,SoundCategory.PLAYERS,.4f,1.5f);
     }
-    @SubscribeEvent public static void tick(TickEvent.PlayerTickEvent event){
-        if(event.phase!=TickEvent.Phase.START||!(event.player instanceof EntityPlayerMP))return;
-        EntityPlayerMP p=(EntityPlayerMP)event.player;
+    // PlayerTick runs inside NetHandlerPlayServer's position save/restore.
+    // Move once per world step, outside that temporary position scope.
+    @SubscribeEvent public static void tick(TickEvent.WorldTickEvent event){
+        if(event.phase!=TickEvent.Phase.START||event.world.isRemote)return;
+        for(EntityPlayer p:event.world.playerEntities)
+            if(p instanceof EntityPlayerMP)step((EntityPlayerMP)p);
+    }
+    static void step(EntityPlayerMP p){
         Dash d=states.get(p);
         if(d==null)return;
         if(d.cooldown>0)d.cooldown--;
