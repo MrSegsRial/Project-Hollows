@@ -1,0 +1,855 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "miasma/source/sound.py",
+  "events": {
+    "idle": {
+      "description": "Resting call \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "idle": [
+          0
+        ]
+      },
+      "volume": 0.25,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 0.85909,
+          "peak_dbfs": -6.43,
+          "peak_dbtp_4x": -6.42,
+          "decoded_seconds": 0.85619
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 0.85909,
+          "peak_dbfs": -6.35,
+          "peak_dbtp_4x": -6.35,
+          "decoded_seconds": 0.85619
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 0.85909,
+          "peak_dbfs": -6.93,
+          "peak_dbtp_4x": -6.92,
+          "decoded_seconds": 0.85619
+        }
+      ]
+    },
+    "detect": {
+      "description": "Detect \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "on_detect": [
+          0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 0.3976,
+          "peak_dbfs": -8.4,
+          "peak_dbtp_4x": -8.39,
+          "decoded_seconds": 0.39469
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 0.3976,
+          "peak_dbfs": -7.72,
+          "peak_dbtp_4x": -7.72,
+          "decoded_seconds": 0.39469
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Aggression \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 1.05789,
+          "peak_dbfs": -7.36,
+          "peak_dbtp_4x": -7.35,
+          "decoded_seconds": 1.05789
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 1.05789,
+          "peak_dbfs": -6.67,
+          "peak_dbtp_4x": -6.66,
+          "decoded_seconds": 1.05789
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Hurt \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.41,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.34079,
+          "peak_dbfs": -8.13,
+          "peak_dbtp_4x": -8.12,
+          "decoded_seconds": 0.33789
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.34079,
+          "peak_dbfs": -8.3,
+          "peak_dbtp_4x": -8.29,
+          "decoded_seconds": 0.33789
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.34079,
+          "peak_dbfs": -7.99,
+          "peak_dbtp_4x": -7.94,
+          "decoded_seconds": 0.33789
+        }
+      ]
+    },
+    "spawn": {
+      "description": "Spawn \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "spawn": [
+          0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/spawn_1.ogg",
+          "seconds": 0.6461,
+          "peak_dbfs": -8.24,
+          "peak_dbtp_4x": -8.24,
+          "decoded_seconds": 0.66902
+        },
+        {
+          "file": "sounds/spawn_2.ogg",
+          "seconds": 0.6461,
+          "peak_dbfs": -8.17,
+          "peak_dbtp_4x": -8.16,
+          "decoded_seconds": 0.66902
+        }
+      ]
+    },
+    "death": {
+      "description": "Unstable collapse \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.49,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 1.85,
+          "peak_dbfs": -7.94,
+          "peak_dbtp_4x": -7.93,
+          "decoded_seconds": 1.85
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 1.85,
+          "peak_dbfs": -7.45,
+          "peak_dbtp_4x": -7.44,
+          "decoded_seconds": 1.85
+        }
+      ]
+    },
+    "walk": {
+      "description": "Walk contact \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "walk": [
+          0,
+          8.0
+        ]
+      },
+      "volume": 0.31,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.23431,
+          "peak_dbfs": -6.4,
+          "peak_dbtp_4x": -6.39,
+          "decoded_seconds": 0.23141
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.23431,
+          "peak_dbfs": -6.44,
+          "peak_dbtp_4x": -6.44,
+          "decoded_seconds": 0.23141
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.23431,
+          "peak_dbfs": -6.54,
+          "peak_dbtp_4x": -6.5,
+          "decoded_seconds": 0.23141
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.23431,
+          "peak_dbfs": -6.47,
+          "peak_dbtp_4x": -6.46,
+          "decoded_seconds": 0.23141
+        }
+      ]
+    },
+    "run": {
+      "description": "Run contact \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "run": [
+          0,
+          5.0
+        ]
+      },
+      "volume": 0.39,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.23431,
+          "peak_dbfs": -6.55,
+          "peak_dbtp_4x": -6.54,
+          "decoded_seconds": 0.23141
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.23431,
+          "peak_dbfs": -6.38,
+          "peak_dbtp_4x": -6.38,
+          "decoded_seconds": 0.23141
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.23431,
+          "peak_dbfs": -7.43,
+          "peak_dbtp_4x": -7.43,
+          "decoded_seconds": 0.23141
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.23431,
+          "peak_dbfs": -6.23,
+          "peak_dbtp_4x": -6.21,
+          "decoded_seconds": 0.23141
+        }
+      ]
+    },
+    "attack": {
+      "description": "Contact accent \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "attack": [
+          7
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.3337,
+          "peak_dbfs": -6.38,
+          "peak_dbtp_4x": -6.37,
+          "decoded_seconds": 0.33079
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.3337,
+          "peak_dbfs": -6.28,
+          "peak_dbtp_4x": -6.27,
+          "decoded_seconds": 0.33079
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.3337,
+          "peak_dbfs": -6.47,
+          "peak_dbtp_4x": -6.46,
+          "decoded_seconds": 0.33079
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Contact accent \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "heavy_attack": [
+          16
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 0.5041,
+          "peak_dbfs": -6.11,
+          "peak_dbtp_4x": -6.11,
+          "decoded_seconds": 0.5012
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 0.5041,
+          "peak_dbfs": -6.17,
+          "peak_dbtp_4x": -6.16,
+          "decoded_seconds": 0.5012
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 0.5041,
+          "peak_dbfs": -6.69,
+          "peak_dbtp_4x": -6.68,
+          "decoded_seconds": 0.5012
+        }
+      ]
+    },
+    "wing": {
+      "description": "Flight beat \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "flight": [
+          0
+        ]
+      },
+      "volume": 0.34,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/wing_1.ogg",
+          "seconds": 0.44,
+          "peak_dbfs": -8.17,
+          "peak_dbtp_4x": -8.17,
+          "decoded_seconds": 0.4371
+        },
+        {
+          "file": "sounds/wing_2.ogg",
+          "seconds": 0.44,
+          "peak_dbfs": -7.73,
+          "peak_dbtp_4x": -7.69,
+          "decoded_seconds": 0.4371
+        },
+        {
+          "file": "sounds/wing_3.ogg",
+          "seconds": 0.44,
+          "peak_dbfs": -8.81,
+          "peak_dbtp_4x": -8.8,
+          "decoded_seconds": 0.4371
+        },
+        {
+          "file": "sounds/wing_4.ogg",
+          "seconds": 0.44,
+          "peak_dbfs": -8.3,
+          "peak_dbtp_4x": -8.28,
+          "decoded_seconds": 0.4371
+        }
+      ]
+    },
+    "takeoff": {
+      "description": "Wing flare \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "takeoff": [
+          1
+        ]
+      },
+      "volume": 0.47,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/takeoff_1.ogg",
+          "seconds": 0.84,
+          "peak_dbfs": -8.16,
+          "peak_dbtp_4x": -8.15,
+          "decoded_seconds": 0.8371
+        },
+        {
+          "file": "sounds/takeoff_2.ogg",
+          "seconds": 0.84,
+          "peak_dbfs": -7.48,
+          "peak_dbtp_4x": -7.47,
+          "decoded_seconds": 0.8371
+        }
+      ]
+    },
+    "landing": {
+      "description": "Talon contact \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "landing": [
+          16
+        ]
+      },
+      "volume": 0.47,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/landing_1.ogg",
+          "seconds": 0.38,
+          "peak_dbfs": -6.55,
+          "peak_dbtp_4x": -6.54,
+          "decoded_seconds": 0.402
+        },
+        {
+          "file": "sounds/landing_2.ogg",
+          "seconds": 0.38,
+          "peak_dbfs": -5.96,
+          "peak_dbtp_4x": -5.94,
+          "decoded_seconds": 0.402
+        }
+      ]
+    },
+    "buildup": {
+      "description": "Pressure rise \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "ether_buildup": [
+          0
+        ]
+      },
+      "volume": 0.39,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/buildup_1.ogg",
+          "seconds": 1.1,
+          "peak_dbfs": -8.34,
+          "peak_dbtp_4x": -8.33,
+          "decoded_seconds": 1.1
+        },
+        {
+          "file": "sounds/buildup_2.ogg",
+          "seconds": 1.1,
+          "peak_dbfs": -8.98,
+          "peak_dbtp_4x": -8.94,
+          "decoded_seconds": 1.1
+        }
+      ]
+    },
+    "growth": {
+      "description": "growth shell movement \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "growth": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/growth_1.ogg",
+          "seconds": 0.95,
+          "peak_dbfs": -6.76,
+          "peak_dbtp_4x": -6.62,
+          "decoded_seconds": 0.9471
+        },
+        {
+          "file": "sounds/growth_2.ogg",
+          "seconds": 0.95,
+          "peak_dbfs": -6.5,
+          "peak_dbtp_4x": -6.48,
+          "decoded_seconds": 0.9471
+        }
+      ]
+    },
+    "contraction": {
+      "description": "contraction shell movement \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "contraction": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/contraction_1.ogg",
+          "seconds": 0.65,
+          "peak_dbfs": -6.18,
+          "peak_dbtp_4x": -6.17,
+          "decoded_seconds": 0.6471
+        },
+        {
+          "file": "sounds/contraction_2.ogg",
+          "seconds": 0.65,
+          "peak_dbfs": -6.71,
+          "peak_dbtp_4x": -6.67,
+          "decoded_seconds": 0.6471
+        }
+      ]
+    },
+    "convulsion": {
+      "description": "convulsion shell movement \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "convulsion": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/convulsion_1.ogg",
+          "seconds": 1.15,
+          "peak_dbfs": -6.21,
+          "peak_dbtp_4x": -6.2,
+          "decoded_seconds": 1.15
+        },
+        {
+          "file": "sounds/convulsion_2.ogg",
+          "seconds": 1.15,
+          "peak_dbfs": -6.16,
+          "peak_dbtp_4x": -6.16,
+          "decoded_seconds": 1.15
+        }
+      ]
+    },
+    "discharge_wind": {
+      "description": "Inhale before discharge \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "discharge": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/discharge_wind_1.ogg",
+          "seconds": 0.7,
+          "peak_dbfs": -9.01,
+          "peak_dbtp_4x": -9.0,
+          "decoded_seconds": 0.6971
+        },
+        {
+          "file": "sounds/discharge_wind_2.ogg",
+          "seconds": 0.7,
+          "peak_dbfs": -9.02,
+          "peak_dbtp_4x": -9.01,
+          "decoded_seconds": 0.6971
+        }
+      ]
+    },
+    "discharge": {
+      "description": "Organic impact \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "discharge": [
+          15
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/discharge_1.ogg",
+          "seconds": 0.5893,
+          "peak_dbfs": -6.79,
+          "peak_dbtp_4x": -6.78,
+          "decoded_seconds": 0.58639
+        },
+        {
+          "file": "sounds/discharge_2.ogg",
+          "seconds": 0.5893,
+          "peak_dbfs": -6.66,
+          "peak_dbtp_4x": -6.65,
+          "decoded_seconds": 0.58639
+        }
+      ]
+    },
+    "talon_dive_wind": {
+      "description": "Inhale before talon_dive \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "talon_dive": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/talon_dive_wind_1.ogg",
+          "seconds": 0.95,
+          "peak_dbfs": -9.02,
+          "peak_dbtp_4x": -9.02,
+          "decoded_seconds": 0.97088
+        },
+        {
+          "file": "sounds/talon_dive_wind_2.ogg",
+          "seconds": 0.95,
+          "peak_dbfs": -9.04,
+          "peak_dbtp_4x": -9.03,
+          "decoded_seconds": 0.9471
+        }
+      ]
+    },
+    "talon_dive": {
+      "description": "Organic impact \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "talon_dive": [
+          20
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/talon_dive_1.ogg",
+          "seconds": 0.5893,
+          "peak_dbfs": -6.29,
+          "peak_dbtp_4x": -6.28,
+          "decoded_seconds": 0.58639
+        },
+        {
+          "file": "sounds/talon_dive_2.ogg",
+          "seconds": 0.5893,
+          "peak_dbfs": -5.81,
+          "peak_dbtp_4x": -5.8,
+          "decoded_seconds": 0.58639
+        }
+      ]
+    },
+    "wing_shear_wind": {
+      "description": "Inhale before wing_shear \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "wing_shear": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/wing_shear_wind_1.ogg",
+          "seconds": 0.55,
+          "peak_dbfs": -9.03,
+          "peak_dbtp_4x": -9.03,
+          "decoded_seconds": 0.5471
+        },
+        {
+          "file": "sounds/wing_shear_wind_2.ogg",
+          "seconds": 0.55,
+          "peak_dbfs": -9.07,
+          "peak_dbtp_4x": -9.07,
+          "decoded_seconds": 0.5471
+        }
+      ]
+    },
+    "wing_shear": {
+      "description": "Organic impact \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "wing_shear": [
+          12,
+          18
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/wing_shear_1.ogg",
+          "seconds": 0.27501,
+          "peak_dbfs": -6.18,
+          "peak_dbtp_4x": -6.16,
+          "decoded_seconds": 0.27211
+        },
+        {
+          "file": "sounds/wing_shear_2.ogg",
+          "seconds": 0.27501,
+          "peak_dbfs": -6.49,
+          "peak_dbtp_4x": -6.48,
+          "decoded_seconds": 0.27211
+        },
+        {
+          "file": "sounds/wing_shear_3.ogg",
+          "seconds": 0.27501,
+          "peak_dbfs": -6.52,
+          "peak_dbtp_4x": -6.52,
+          "decoded_seconds": 0.27211
+        }
+      ]
+    },
+    "attack_wind": {
+      "description": "Short vocal intake before attack \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_wind_1.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -8.9,
+          "peak_dbtp_4x": -8.89,
+          "decoded_seconds": 0.2971
+        },
+        {
+          "file": "sounds/attack_wind_2.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -9.57,
+          "peak_dbtp_4x": -9.57,
+          "decoded_seconds": 0.2971
+        }
+      ]
+    },
+    "heavy_attack_wind": {
+      "description": "Short vocal intake before heavy_attack \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "heavy_attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_wind_1.ogg",
+          "seconds": 0.75,
+          "peak_dbfs": -8.44,
+          "peak_dbtp_4x": -8.43,
+          "decoded_seconds": 0.7471
+        },
+        {
+          "file": "sounds/heavy_attack_wind_2.ogg",
+          "seconds": 0.75,
+          "peak_dbfs": -9.22,
+          "peak_dbtp_4x": -9.19,
+          "decoded_seconds": 0.7471
+        }
+      ]
+    },
+    "recovery": {
+      "description": "Rasping exhale \u00b7 falling two-tone shriek and torn wing flutter",
+      "cues_ticks": {
+        "recovery": [
+          0
+        ],
+        "discharge": [
+          18
+        ],
+        "talon_dive": [
+          23
+        ],
+        "wing_shear": [
+          21
+        ],
+        "attack": [
+          10
+        ],
+        "heavy_attack": [
+          19
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/recovery_1.ogg",
+          "seconds": 0.36211,
+          "peak_dbfs": -6.17,
+          "peak_dbtp_4x": -6.16,
+          "decoded_seconds": 0.38458
+        },
+        {
+          "file": "sounds/recovery_2.ogg",
+          "seconds": 0.36211,
+          "peak_dbfs": -7.25,
+          "peak_dbtp_4x": -7.24,
+          "decoded_seconds": 0.35921
+        }
+      ]
+    }
+  }
+}
