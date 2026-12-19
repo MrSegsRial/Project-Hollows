@@ -58,5 +58,7 @@ public final class SoundRegistration {
         add(event, "nilak_hunter", glacial + " edge_flurry edge_flurry_wind lance_dash lance_dash_wind lunge lunge_wind rapid rapid_wind");
         add(event, "nilak_heavy", glacial + " brake charge charge_step fault_slam fault_slam_wind shelf_crush shelf_crush_wind slam slam_wind sprint");
         add(event, "nilak_avian", glacial + " frost_dive frost_dive_wind landing takeoff wing wing_cut wing_cut_wind");
+
+        add(event, "black_death_annaza", "step dash brake armor retreat breath phase_breath hurt fall awaken vanish appear rush swing snap orbit feint phase charge verdict cross clash sever cut_l cut_r guard fracture pierce");
     }
 }
