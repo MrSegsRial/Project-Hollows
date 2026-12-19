@@ -2,7 +2,7 @@ import json, numpy as np
 from PIL import Image,ImageDraw,ImageFilter,ImageFont
 from scipy.spatial.transform import Rotation
 from pathlib import Path
-def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petra'):
+def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petra',framing=None):
     p=Path(variant,n)
     tex=np.array(Image.open(p/'textures/skin.png'))[:,:,:3]
     glow=np.array(Image.open(p/'textures/light.png'))[:,:,3]
@@ -30,6 +30,7 @@ def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petr
     middle=(pts.max(0)+pts.min(0))/2
     size=S*.88/max(np.ptp(pts,axis=0)[:2])
     if close:middle=target;size=S*.48/diameter
+    if framing:middle,size=np.asarray(framing[0])@cam.T,S/framing[1]
     if track:
         distance,travel,age=track
         middle=(np.array([0,1.85,-.36]) if variant=="petra" else np.array([0,dict(humanoid=1.48,quadruped=1.1,hunter=1.56,heavy=2.6,avian=.93)[n],0]))@cam.T
