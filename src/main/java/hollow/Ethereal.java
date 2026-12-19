@@ -17,11 +17,19 @@ public class Ethereal extends EntityMob {
     static final DataParameter<Integer> TYPE=EntityDataManager.createKey(Ethereal.class,DataSerializers.VARINT);
     static final DataParameter<String> ACTION=EntityDataManager.createKey(Ethereal.class,DataSerializers.STRING);
     public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian"};
-    int nextIdle;
+    int nextIdle,fading;
     Species species(){return Species.roster.get(id());}
     public void select(int i){dataManager.set(TYPE,i); stats();setHealth(getMaxHealth());}
     public void onUpdate(){
         super.onUpdate();
+        if(!world.isRemote && owner!=null && dimension==0){
+            HollowManager m=HollowManager.get((WorldServer)world);
+            Hollow h=m.all.get(owner);
+            if(isDead)m.population.release(this,false);
+            else if(h==null||h.remaining>0){
+                if(++fading>=15+Math.floorMod(getEntityId(),65)){m.population.release(this,false);setDead();}
+            }
+        }
         if(!world.isRemote && !action.equals("death"))species().sounds(this,ticksExisted-start);
     }
     public UUID owner;
@@ -122,6 +130,7 @@ public class Ethereal extends EntityMob {
         super.onDeath(source);
         if(!world.isRemote && getHealth()<=0 && !action.equals("death")){
             play("death");
+            if(owner!=null&&dimension==0)HollowManager.get((WorldServer)world).population.release(this,!"outOfWorld".equals(source.damageType));
             species().sound(this,"death");
         }
     }

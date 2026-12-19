@@ -57,6 +57,7 @@ public final class ProjectHollow {
         }
         long now=w.getTotalWorldTime();
         if(now%20==0) m.crystals.reconcile();
+        if(now%20==0)m.population.tick();
         if(now%HollowConfig.localInterval==0) m.corruption.local(w);
         if(now%20==0) m.crystals.step();
         if(now%20==0 || now%HollowConfig.corruptionInterval==0)

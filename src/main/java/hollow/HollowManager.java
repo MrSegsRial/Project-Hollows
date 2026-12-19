@@ -11,6 +11,7 @@ public final class HollowManager extends WorldSavedData {
     final List<Hollow> sorted=new ArrayList<>();
     final Map<UUID,Set<UUID>> anomalies=new HashMap<>();
     final Random random=new Random();
+    final Population population=new Population(this);
     final Crystals crystals=new Crystals(this);
     final Distortion space=new Distortion(this);
     int elapsed;
@@ -96,6 +97,7 @@ public final class HollowManager extends WorldSavedData {
     @Override public void readFromNBT(NBTTagCompound tag) {
         all.clear();
         crystals.read(tag);
+        population.read(tag);
         NBTTagList list=tag.getTagList("hollows",10);
         for (int i=0;i<list.tagCount();i++) {
             Hollow h=Hollow.load(list.getCompoundTagAt(i));
@@ -120,6 +122,7 @@ public final class HollowManager extends WorldSavedData {
         for (Hollow h:all.values()) list.appendTag(h.save());
         tag.setTag("hollows",list);
         crystals.write(tag);
+        population.write(tag);
         NBTTagList fissures=new NBTTagList();
         for(Fissure f:space.rifts.values()) fissures.appendTag(f.save());
         tag.setTag("fissures",fissures);
