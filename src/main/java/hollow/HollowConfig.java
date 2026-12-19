@@ -60,4 +60,6 @@ public class HollowConfig {
         "minecraft:polar_bear=3","minecraft:villager_golem=3","minecraft:chicken=4","minecraft:parrot=4"};
     public static int populationLimit=96,spawnBudget=12,firstDelay=20,spawnSeconds=75;
     public static int[] deathLoss={250,300,400,1200,180};
+    public static String[] blockedMods={"projecthollow"};
+    public static int universalChance=15,universalReward=4,universalRate=3;
 }

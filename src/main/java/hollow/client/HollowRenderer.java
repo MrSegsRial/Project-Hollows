@@ -17,6 +17,8 @@ public final class HollowRenderer extends ProjectHollow.Proxy {
     float shake;
     public void shake(Ethereal mob){ if(Minecraft.getMinecraft().player!=null) shake=(float)(HollowConfig.cameraShake*Math.max(0,1-mob.getDistance(Minecraft.getMinecraft().player)/18)); }
     @SubscribeEvent public void camera(net.minecraftforge.client.event.EntityViewRenderEvent.CameraSetup e){ e.setRoll(e.getRoll()+shake*(float)Math.sin(System.nanoTime()*5e-8));shake*=.92f; }
+    final StainRenderer stains=new StainRenderer();
+    public void stains(long[] data){Minecraft.getMinecraft().addScheduledTask(()->stains.sync(data));}
     final CrystalRenderer bundles=new CrystalRenderer();
     @Override public Crystal at(net.minecraft.util.math.BlockPos p) { return bundles.cells.get(p); }
     @Override public void crystals(long[] data) {
@@ -39,13 +41,13 @@ public final class HollowRenderer extends ProjectHollow.Proxy {
     }
 
     @SubscribeEvent public void unload(WorldEvent.Unload event) {
-        if (event.getWorld().isRemote) { view=new double[0]; cracks=new long[0]; atmosphere.reset(); bundles.sync(new long[0]); }
+        if (event.getWorld().isRemote) { view=new double[0]; cracks=new long[0]; atmosphere.reset(); stains.sync(new long[0]); bundles.sync(new long[0]); }
     }
 
     @SubscribeEvent public void draw(RenderWorldLastEvent event) {
         Minecraft mc=Minecraft.getMinecraft();
         Entity e=mc.getRenderViewEntity();
-        if (e==null || e.dimension!=0 || (view.length==0 && cracks.length==0 && bundles.cells.isEmpty())) return;
+        if (e==null || e.dimension!=0 || (view.length==0 && cracks.length==0 && bundles.cells.isEmpty() && stains.batches.isEmpty())) return;
         float t=event.getPartialTicks();
         Vec3d camera=ActiveRenderInfo.projectViewFromEntity(e,t);
         double x=e.lastTickPosX+(e.posX-e.lastTickPosX)*t;
@@ -78,6 +80,7 @@ public final class HollowRenderer extends ProjectHollow.Proxy {
                     sphere(r,d,n,phase);
                 } finally { glPopMatrix(); }
             }
+            stains.draw(x,y,z);
             bundles.draw(x,y,z);
             FractureRenderer.draw(cracks,x,y,z,camera,phase);
         } finally { glPopAttrib(); }

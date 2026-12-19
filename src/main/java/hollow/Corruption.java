@@ -69,6 +69,7 @@ final class Corruption {
             active.add(h);
             pool.put(h,new ArrayList<>());
         }
+        if(distribute)Stains.account(manager);
         if(active.isEmpty()) return;
         // Cache intersections for this whole processing pass.
         for(Chunk c:w.getChunkProvider().getLoadedChunks()) {
@@ -130,6 +131,7 @@ final class Corruption {
             || owner(manager.sorted,p)!=h) return false;
         IBlockState old=w.getBlockState(p);
         Kind k=Matter.source(old);
+        if(k==null)return Stains.mark(w,p,h,rng);
         if(k==null || old.getBlock().hasTileEntity(old) || w.getTileEntity(p)!=null ||
             Arrays.asList(HollowConfig.exclusions).contains(String.valueOf(old.getBlock().getRegistryName()))) return false;
         if(rng.nextInt(100)>=h.variant.chance(k)) return false;
