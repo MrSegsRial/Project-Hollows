@@ -13,6 +13,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import static org.lwjgl.opengl.GL11.*;
 
 public final class HollowRenderer extends ProjectHollow.Proxy {
+    public void models() { EtherealRender.install(); }
     final CrystalRenderer bundles=new CrystalRenderer();
     @Override public Crystal at(net.minecraft.util.math.BlockPos p) { return bundles.cells.get(p); }
     @Override public void crystals(long[] data) {

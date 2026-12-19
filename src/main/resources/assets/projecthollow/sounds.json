@@ -1,0 +1,73 @@
+{
+  "petra_humanoid.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_humanoid/idle_1",
+      "projecthollow:ethereals/petra_humanoid/idle_2",
+      "projecthollow:ethereals/petra_humanoid/idle_3"
+    ]
+  },
+  "petra_humanoid.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_humanoid/detect_1",
+      "projecthollow:ethereals/petra_humanoid/detect_2"
+    ]
+  },
+  "petra_humanoid.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_humanoid/aggression_1",
+      "projecthollow:ethereals/petra_humanoid/aggression_2"
+    ]
+  },
+  "petra_humanoid.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_humanoid/attack_1",
+      "projecthollow:ethereals/petra_humanoid/attack_2",
+      "projecthollow:ethereals/petra_humanoid/attack_3"
+    ]
+  },
+  "petra_humanoid.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_humanoid/heavy_attack_1",
+      "projecthollow:ethereals/petra_humanoid/heavy_attack_2",
+      "projecthollow:ethereals/petra_humanoid/heavy_attack_3"
+    ]
+  },
+  "petra_humanoid.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_humanoid/hurt_1",
+      "projecthollow:ethereals/petra_humanoid/hurt_2",
+      "projecthollow:ethereals/petra_humanoid/hurt_3"
+    ]
+  },
+  "petra_humanoid.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_humanoid/death_1",
+      "projecthollow:ethereals/petra_humanoid/death_2"
+    ]
+  },
+  "petra_humanoid.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_humanoid/walk_1",
+      "projecthollow:ethereals/petra_humanoid/walk_2",
+      "projecthollow:ethereals/petra_humanoid/walk_3",
+      "projecthollow:ethereals/petra_humanoid/walk_4"
+    ]
+  },
+  "petra_humanoid.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_humanoid/run_1",
+      "projecthollow:ethereals/petra_humanoid/run_2",
+      "projecthollow:ethereals/petra_humanoid/run_3",
+      "projecthollow:ethereals/petra_humanoid/run_4"
+    ]
+  }
+}

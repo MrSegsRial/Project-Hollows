@@ -11,10 +11,11 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid="projecthollow",name="Project Hollow",version="0.0.3.1",acceptableRemoteVersions="[0.0.3.1]",acceptedMinecraftVersions="[1.12.2]")
+@Mod(modid="projecthollow",name="Project Hollow",version="0.0.4",acceptableRemoteVersions="[0.0.4]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
     public static class Proxy {
+        public void models() {}
         public Crystal at(net.minecraft.util.math.BlockPos p) { return null; }
         public void crystals(long[] data) {}
         public void fractures(long[] positions) {}
@@ -29,6 +30,8 @@ public final class ProjectHollow {
     private static final Map<EntityPlayerMP,double[]> last=new WeakHashMap<>();
 
     @Mod.EventHandler public void init(FMLPreInitializationEvent event) {
+        net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","ethereal"),Ethereal.class,"projecthollow.ethereal",1,this,96,2,true);
+        proxy.models();
         channel.registerMessage(PacketCrystals.class,PacketCrystals.class,3,Side.CLIENT);
         channel.registerMessage(PacketAir.class,PacketAir.class,2,Side.CLIENT);
         channel.registerMessage(PacketFissures.class,PacketFissures.class,1,Side.CLIENT);
