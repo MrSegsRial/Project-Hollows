@@ -16,6 +16,7 @@ final class HollowSky {
     static void draw(int variant,float a,float rage,float time){
         if(a<=0)return;
         int tint=EtherVariant.values()[variant].fogColor();
+        boolean death=variant==EtherVariant.BLACK_DEATH.ordinal();
         glPushAttrib(GL_ALL_ATTRIB_BITS);glPushMatrix();
         try{
             glDisable(GL_FOG);glDisable(GL_TEXTURE_2D);glDisable(GL_LIGHTING);glDisable(GL_ALPHA_TEST);glDisable(GL_CULL_FACE);
@@ -25,10 +26,18 @@ final class HollowSky {
                 glBegin(GL_TRIANGLE_STRIP);
                 for(int i=0;i<=48;i++)for(int k=j;k<=j+1;k++){
                     double h=k*Math.PI/12,t=i*Math.PI/24;
-                    pigment(tint,(float)(.095+.9*Math.exp(-6*Math.abs(h))),a*.98f);
+                    pigment(death?(rage>.5?0xa61227:0x651523):tint,(float)(.095+.9*Math.exp(-6*Math.abs(h))),a*.98f);
                     glVertex3d(12*Math.cos(h)*Math.cos(t),12*Math.sin(h),12*Math.cos(h)*Math.sin(t));
                 }
                 glEnd();
+            }
+            if(death){
+                glRotatef(-29,0,1,0);glRotatef(21,1,0,0);
+                glBlendFunc(GL_SRC_ALPHA,GL_ONE);
+                for(int i=42;i>0;i--)disk(2.52+i*(.05+.015*rage),0xff1024,a*(.053f+.042f*rage)*(43-i)/43);
+                glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
+                disk(2.57,0xff3445,a);disk(2.48,0xff8064,a);disk(2.42,0x040208,a);
+                return;
             }
             glRotatef(19+variant*19,0,1,0);glRotatef(24,1,0,0);
             glBlendFunc(GL_SRC_ALPHA,GL_ONE);

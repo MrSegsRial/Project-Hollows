@@ -20,7 +20,7 @@ public final class CommandHollow extends CommandBase {
         if(args.length>1&&args[0].equals("encounter")){s.sendMessage(new TextComponentString(encounter(m,s,args)));return;}
         if(args.length==2&&args[0].equals("sky")){
             int state=0;
-            if(!args[1].equals("reset"))try{state=16+EtherVariant.valueOf(args[1].toUpperCase(Locale.ROOT)).ordinal();}catch(Exception ex){throw new CommandException(Arrays.toString(EtherVariant.values()));}
+            if(args[1].equals("reset")){net.minecraft.entity.player.EntityPlayerMP player=getCommandSenderAsPlayer(s);state=PacketAir.state(m,m.space.membership(player.posX,player.posY,player.posZ));}else try{state=16+EtherVariant.valueOf(args[1].toUpperCase(Locale.ROOT)).ordinal();}catch(Exception ex){throw new CommandException(Arrays.toString(EtherVariant.values()));}
             ProjectHollow.channel.sendTo(new PacketAir(state),getCommandSenderAsPlayer(s));return;
         }
         if(args.length==1&&args[0].equals("profile")){s.sendMessage(new TextComponentString(m.corruption.profile()));return;}
