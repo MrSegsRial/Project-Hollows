@@ -132,6 +132,26 @@ for s,L in [(-1,'L'),(1,'R')]:
         use(k)
         slab(a+gap+[0,2*u,0],a+gap+[s*u*(4+2*s),-u*(3+s),-u],w*1.24,0,.72)
 # Additional silhouettes
+if A:
+    use('head')
+    spike(head-[0,u,2*u],head-[0,4*u,7*u],1.45*u,1)
+    for s,L in [(-1,'L'),(1,'R')]:
+        a=use('wing'+L);b=at('wing'+L+'Joint')
+        split(a,b,1.74*u)
+        use('wing'+L+'Joint')
+        for j in range(3):
+            a=b+V([s*(j*5+1)*u,(2-j)*u,0])
+            slab(a,a+[s*4*u,-u,0],1.54*u,1,.49)
+        for j in range(7):
+            a=b+V([s*j*2.11*u,(1-j*.53)*u,u])
+            bone('quill'+L+str(j),'wing'+L+'Joint',a)
+            end=a+V([s*(4+j*1.18)*u,(-10+j*2.76+s)*u,(6-j*.51)*u])
+            slab(a+.13*(end-a),end,1.23*u,1 if j%2 else 0,.09)
+            spike(a+[0,-u,0],end-[0,.45*u,0],.32*u,3)
+            if j%2==0:
+                slab(a+[0,3*u,0],a+[s*4*u,(4+j)*u,0],u*.8,2,.12)
+        use('tail2')
+        spike(at('tail2'),at('tail2')+[s*6*u,-3*u,10*u],1.24*u,1)
 if B:
     use('torso')
     slab(c+[0,3*u,3*u],c+[0,-5*u,2*u],7.8*u,0,.79,.82)
