@@ -117,7 +117,7 @@ if B:
         for frame in clips[gait]["keys"]:
             phase=tau*frame["time"]/clips[gait]["ticks"]
             frame["pose"].update(air(frame["time"],.21,.09))
-            frame["pose"]["torso"][2]=round(4.6*sin(phase+.8),4)
+            frame["pose"]["torso"]=frame["pose"]["torso"][:2]+[round(4.6*sin(phase+.8),4)]
             frame["pose"]["pelvis"][3]=round(-.11*sin(phase+.5),4)
             if gait=="pursuit":frame["pose"]["pelvis"][4]-=.055
         clips[gait]["keys"][-1]["pose"]=copy.deepcopy(clips[gait]["keys"][0]["pose"])
