@@ -123,7 +123,9 @@ def collapse(t):
     u=t/dur['death'];fall=smooth((u-.32)/.62)
     pain=sin(t*1.29)*sin(math.pi*u)*(1-fall)
     pose=tissue(t,.53*pain-.68*fall,27*abs(pain)+8*fall)
-    pose.update(root=[(82 if A else -84 if B else 0)*fall,0,(-8 if A or B else -76)*fall,0,.36*size*fall,0],head=[14*pain-29*fall],
+    # Rest the body on a supporting face of the folded mesh's convex hull.
+    pitch,roll=[(0,-76),(0,-76),(-112.22,25.29),(-111.42,0),(-97.73,11.2)][idx]
+    pose.update(root=[pitch*fall,0,roll*fall,0,.36*size*fall,0],head=[14*pain-29*fall],
                 torso=[-28*fall+11*pain,-9*pain,6*pain])
     for s,L in [(-1,'L'),(1,'R')]:
         pose[('front' if Q else 'wing' if A else 'arm')+L]=[(0 if A else 38)*fall+18*pain,0,-s*24*fall]
