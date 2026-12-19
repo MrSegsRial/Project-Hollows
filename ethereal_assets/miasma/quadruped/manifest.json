@@ -1,0 +1,1315 @@
+{
+  "id": "miasma_quadruped",
+  "variant": "miasma",
+  "editable": {
+    "format": "Blockbench free 4.10",
+    "path": "models/quadruped.bbmodel"
+  },
+  "runtime": {
+    "model": "models/rig.json",
+    "base": "textures/skin.png",
+    "emissive": "textures/light.png",
+    "core_emissive": "textures/core_emissive.png",
+    "motion": "animations/motion.json"
+  },
+  "model_format": "EtherealMesh indexed triangles JSON v1",
+  "bounds": {
+    "center": [
+      0.0,
+      0.931324,
+      0.04727
+    ],
+    "dimensions": [
+      1.546588,
+      1.875967,
+      3.682319
+    ]
+  },
+  "coordinates": {
+    "units": "blocks",
+    "runtime_scale": 1,
+    "editor_units_per_block": 16,
+    "order": "XYZ",
+    "up": "+Y",
+    "forward": "-Z",
+    "origin": "root at ground",
+    "space": "absolute bind pose",
+    "rotation": "XYZ degrees"
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.23333,
+        0.0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "pivot": [
+        0.0,
+        1.23333,
+        0.0
+      ]
+    },
+    "core": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.1056,
+        -1.25976
+      ]
+    },
+    "nucleus": {
+      "parent": "core",
+      "pivot": [
+        0.0,
+        1.1056,
+        -1.25976
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.40952,
+        -1.14524
+      ]
+    },
+    "tail0": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.23333,
+        0.61667
+      ]
+    },
+    "tail1": {
+      "parent": "tail0",
+      "pivot": [
+        0.0,
+        1.32143,
+        0.96905
+      ]
+    },
+    "tail2": {
+      "parent": "tail1",
+      "pivot": [
+        0.0,
+        1.40952,
+        1.32143
+      ]
+    },
+    "legL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.35238,
+        1.23333,
+        0.61667
+      ]
+    },
+    "legLKnee": {
+      "parent": "legL",
+      "pivot": [
+        -0.49333,
+        0.703,
+        0.35238
+      ]
+    },
+    "legLFoot": {
+      "parent": "legLKnee",
+      "pivot": [
+        -0.48629,
+        0.17619,
+        0.79286
+      ]
+    },
+    "frontL": {
+      "parent": "torso",
+      "pivot": [
+        -0.35238,
+        1.23333,
+        -0.61667
+      ]
+    },
+    "frontLKnee": {
+      "parent": "frontL",
+      "pivot": [
+        -0.49333,
+        0.703,
+        -0.44048
+      ]
+    },
+    "frontLFoot": {
+      "parent": "frontLKnee",
+      "pivot": [
+        -0.48629,
+        0.17619,
+        -0.70476
+      ]
+    },
+    "legR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.35238,
+        1.23333,
+        0.61667
+      ]
+    },
+    "legRKnee": {
+      "parent": "legR",
+      "pivot": [
+        0.49333,
+        0.703,
+        0.35238
+      ]
+    },
+    "legRFoot": {
+      "parent": "legRKnee",
+      "pivot": [
+        0.48629,
+        0.17619,
+        0.79286
+      ]
+    },
+    "frontR": {
+      "parent": "torso",
+      "pivot": [
+        0.35238,
+        1.23333,
+        -0.61667
+      ]
+    },
+    "frontRKnee": {
+      "parent": "frontR",
+      "pivot": [
+        0.49333,
+        0.703,
+        -0.44048
+      ]
+    },
+    "frontRFoot": {
+      "parent": "frontRKnee",
+      "pivot": [
+        0.48629,
+        0.17619,
+        -0.70476
+      ]
+    },
+    "costalL": {
+      "parent": "torso",
+      "pivot": [
+        -0.33966540000000006,
+        1.2675999999999998,
+        -0.37251359999999994
+      ]
+    },
+    "costalR": {
+      "parent": "torso",
+      "pivot": [
+        0.33966540000000006,
+        1.2675999999999998,
+        -0.37251359999999994
+      ]
+    },
+    "mandible": {
+      "parent": "head",
+      "pivot": [
+        0.0,
+        1.3285200000000001,
+        -1.14524
+      ]
+    },
+    "growthL": {
+      "parent": "torso",
+      "pivot": [
+        -0.30062340000000004,
+        1.2756999999999998,
+        -0.5345135999999999
+      ]
+    },
+    "growthR": {
+      "parent": "torso",
+      "pivot": [
+        0.30062340000000004,
+        1.2756999999999998,
+        -0.5345135999999999
+      ]
+    },
+    "cyst0": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.2675999999999998,
+        -0.45351359999999996
+      ]
+    },
+    "cyst1": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.293146,
+        -0.23947687999999995
+      ]
+    },
+    "cyst2": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.318692,
+        -0.025440159999999934
+      ]
+    },
+    "cyst3": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.3442379999999998,
+        0.18859656000000002
+      ]
+    },
+    "cyst4": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.369784,
+        0.4026332800000001
+      ]
+    }
+  },
+  "core": {
+    "bone": "core",
+    "center_bone": "nucleus",
+    "pivot": [
+      0.0,
+      1.1056,
+      -1.25976
+    ],
+    "pulse_period_ticks": 32,
+    "center": [
+      0.0,
+      1.098145,
+      -1.266156
+    ],
+    "dimensions": [
+      0.403846,
+      0.444642,
+      0.306011
+    ]
+  },
+  "suggested_body_hitbox": {
+    "center": [
+      0,
+      0.7,
+      0
+    ],
+    "dimensions": [
+      1.25,
+      1.4,
+      1.25
+    ]
+  },
+  "suggested_core_hitbox": {
+    "bone": "nucleus",
+    "center": [
+      -0.002728,
+      1.116596,
+      -1.302219
+    ],
+    "dimensions": [
+      0.231845,
+      0.338669,
+      0.233884
+    ]
+  },
+  "ticks_per_second": 20,
+  "animations": {
+    "idle": {
+      "duration_ticks": 48,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "walk": {
+      "duration_ticks": 22,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "run": {
+      "duration_ticks": 14,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "attack": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": [
+        7
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          1
+        ],
+        "impact": [
+          7
+        ],
+        "recovery": 10
+      }
+    },
+    "heavy_attack": {
+      "duration_ticks": 26,
+      "loop": false,
+      "impact_ticks": [
+        16
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          10
+        ],
+        "impact": [
+          16
+        ],
+        "recovery": 19
+      }
+    },
+    "charge": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": [
+        14
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          8
+        ],
+        "impact": [
+          14
+        ],
+        "recovery": 17
+      }
+    },
+    "hurt": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "death": {
+      "duration_ticks": 38,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "spawn": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "growth": {
+      "duration_ticks": 20,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "contraction": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "ether_buildup": {
+      "duration_ticks": 21,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "recovery": {
+      "duration_ticks": 18,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "convulsion": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "discharge": {
+      "duration_ticks": 33,
+      "loop": false,
+      "impact_ticks": [
+        16
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          10
+        ],
+        "impact": [
+          16
+        ],
+        "recovery": 19
+      }
+    },
+    "pounce": {
+      "duration_ticks": 30,
+      "loop": false,
+      "impact_ticks": [
+        17
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          11
+        ],
+        "impact": [
+          17
+        ],
+        "recovery": 20
+      }
+    },
+    "jaw_lunge": {
+      "duration_ticks": 23,
+      "loop": false,
+      "impact_ticks": [
+        12
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          6
+        ],
+        "impact": [
+          12
+        ],
+        "recovery": 15
+      }
+    }
+  },
+  "dependencies": [
+    "Minecraft Forge 1.12.2 client",
+    "Java 8",
+    "LWJGL 2 compatibility OpenGL",
+    "Gson",
+    "shared/runtime/EtherealMesh.java"
+  ],
+  "limitations": [
+    "Offline renders only. Forge and Blockbench unverified.",
+    "Rigid joints may clip. No IK or automatic clip transitions.",
+    "Immediate mode requires profiling. Bloom is preview only."
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:miasma_quadruped.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "miasma/source/sound.py",
+    "events": {
+      "idle": {
+        "description": "Resting call \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.25,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 1.40361,
+            "peak_dbfs": -6.35,
+            "peak_dbtp_4x": -6.34,
+            "decoded_seconds": 1.40361
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 1.40361,
+            "peak_dbfs": -6.13,
+            "peak_dbtp_4x": -6.13,
+            "decoded_seconds": 1.40361
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 1.40361,
+            "peak_dbfs": -6.29,
+            "peak_dbtp_4x": -6.28,
+            "decoded_seconds": 1.40361
+          }
+        ]
+      },
+      "detect": {
+        "description": "Detect \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "on_detect": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.64959,
+            "peak_dbfs": -6.09,
+            "peak_dbtp_4x": -6.09,
+            "decoded_seconds": 0.67193
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.64959,
+            "peak_dbfs": -6.59,
+            "peak_dbtp_4x": -6.59,
+            "decoded_seconds": 0.64669
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Aggression \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 1.72839,
+            "peak_dbfs": -6.37,
+            "peak_dbtp_4x": -6.37,
+            "decoded_seconds": 1.72839
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 1.72839,
+            "peak_dbfs": -6.49,
+            "peak_dbtp_4x": -6.49,
+            "decoded_seconds": 1.72839
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Hurt \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.41,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.5568,
+            "peak_dbfs": -6.32,
+            "peak_dbtp_4x": -6.28,
+            "decoded_seconds": 0.5539
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.5568,
+            "peak_dbfs": -6.58,
+            "peak_dbtp_4x": -6.54,
+            "decoded_seconds": 0.5539
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.5568,
+            "peak_dbfs": -6.04,
+            "peak_dbtp_4x": -6.03,
+            "decoded_seconds": 0.57905
+          }
+        ]
+      },
+      "spawn": {
+        "description": "Spawn \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "spawn": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/spawn_1.ogg",
+            "seconds": 1.0556,
+            "peak_dbfs": -6.1,
+            "peak_dbtp_4x": -6.09,
+            "decoded_seconds": 1.0556
+          },
+          {
+            "file": "sounds/spawn_2.ogg",
+            "seconds": 1.0556,
+            "peak_dbfs": -6.47,
+            "peak_dbtp_4x": -6.47,
+            "decoded_seconds": 1.0556
+          }
+        ]
+      },
+      "death": {
+        "description": "Unstable collapse \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.49,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 1.9,
+            "peak_dbfs": -6.53,
+            "peak_dbtp_4x": -6.52,
+            "decoded_seconds": 1.9
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 1.9,
+            "peak_dbfs": -6.24,
+            "peak_dbtp_4x": -6.23,
+            "decoded_seconds": 1.9
+          }
+        ]
+      },
+      "walk": {
+        "description": "Walk contact \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "walk": [
+            0,
+            11.0
+          ]
+        },
+        "volume": 0.31,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.38279,
+            "peak_dbfs": -6.55,
+            "peak_dbtp_4x": -6.54,
+            "decoded_seconds": 0.37989
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.38279,
+            "peak_dbfs": -6.18,
+            "peak_dbtp_4x": -6.17,
+            "decoded_seconds": 0.37989
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.38279,
+            "peak_dbfs": -6.3,
+            "peak_dbtp_4x": -6.3,
+            "decoded_seconds": 0.37989
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.38279,
+            "peak_dbfs": -5.98,
+            "peak_dbtp_4x": -5.97,
+            "decoded_seconds": 0.37989
+          }
+        ]
+      },
+      "run": {
+        "description": "Run contact \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "run": [
+            0,
+            7.0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.38279,
+            "peak_dbfs": -6.54,
+            "peak_dbtp_4x": -6.53,
+            "decoded_seconds": 0.37989
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.38279,
+            "peak_dbfs": -6.51,
+            "peak_dbtp_4x": -6.5,
+            "decoded_seconds": 0.37989
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.38279,
+            "peak_dbfs": -6.29,
+            "peak_dbtp_4x": -6.26,
+            "decoded_seconds": 0.37989
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.38279,
+            "peak_dbfs": -6.45,
+            "peak_dbtp_4x": -6.44,
+            "decoded_seconds": 0.37989
+          }
+        ]
+      },
+      "attack": {
+        "description": "Contact accent \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "attack": [
+            7
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.54519,
+            "peak_dbfs": -5.23,
+            "peak_dbtp_4x": -5.22,
+            "decoded_seconds": 0.56744
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.54519,
+            "peak_dbfs": -5.72,
+            "peak_dbtp_4x": -5.71,
+            "decoded_seconds": 0.56744
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.54519,
+            "peak_dbfs": -6.2,
+            "peak_dbtp_4x": -6.19,
+            "decoded_seconds": 0.56744
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Contact accent \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "heavy_attack": [
+            16
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.82361,
+            "peak_dbfs": -5.85,
+            "peak_dbtp_4x": -5.84,
+            "decoded_seconds": 0.84608
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.82361,
+            "peak_dbfs": -6.42,
+            "peak_dbtp_4x": -6.41,
+            "decoded_seconds": 0.84608
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 0.82361,
+            "peak_dbfs": -6.16,
+            "peak_dbtp_4x": -6.15,
+            "decoded_seconds": 0.84608
+          }
+        ]
+      },
+      "charge": {
+        "description": "Charge entry \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "charge": [
+            0
+          ]
+        },
+        "volume": 0.53,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/charge_1.ogg",
+            "seconds": 1.508,
+            "peak_dbfs": -6.33,
+            "peak_dbtp_4x": -6.32,
+            "decoded_seconds": 1.508
+          },
+          {
+            "file": "sounds/charge_2.ogg",
+            "seconds": 1.508,
+            "peak_dbfs": -6.22,
+            "peak_dbtp_4x": -6.21,
+            "decoded_seconds": 1.508
+          }
+        ]
+      },
+      "buildup": {
+        "description": "Pressure rise \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "ether_buildup": [
+            0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/buildup_1.ogg",
+            "seconds": 1.05,
+            "peak_dbfs": -8.26,
+            "peak_dbtp_4x": -8.26,
+            "decoded_seconds": 1.05
+          },
+          {
+            "file": "sounds/buildup_2.ogg",
+            "seconds": 1.05,
+            "peak_dbfs": -7.85,
+            "peak_dbtp_4x": -7.84,
+            "decoded_seconds": 1.05
+          }
+        ]
+      },
+      "growth": {
+        "description": "growth shell movement \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "growth": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/growth_1.ogg",
+            "seconds": 1.0,
+            "peak_dbfs": -5.98,
+            "peak_dbtp_4x": -5.95,
+            "decoded_seconds": 1.0
+          },
+          {
+            "file": "sounds/growth_2.ogg",
+            "seconds": 1.0,
+            "peak_dbfs": -6.26,
+            "peak_dbtp_4x": -6.23,
+            "decoded_seconds": 0.9971
+          }
+        ]
+      },
+      "contraction": {
+        "description": "contraction shell movement \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "contraction": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/contraction_1.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -6.53,
+            "peak_dbtp_4x": -6.52,
+            "decoded_seconds": 0.7971
+          },
+          {
+            "file": "sounds/contraction_2.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -6.38,
+            "peak_dbtp_4x": -6.38,
+            "decoded_seconds": 0.7971
+          }
+        ]
+      },
+      "convulsion": {
+        "description": "convulsion shell movement \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "convulsion": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/convulsion_1.ogg",
+            "seconds": 1.2,
+            "peak_dbfs": -6.57,
+            "peak_dbtp_4x": -6.55,
+            "decoded_seconds": 1.2
+          },
+          {
+            "file": "sounds/convulsion_2.ogg",
+            "seconds": 1.2,
+            "peak_dbfs": -6.38,
+            "peak_dbtp_4x": -6.34,
+            "decoded_seconds": 1.2
+          }
+        ]
+      },
+      "discharge_wind": {
+        "description": "Inhale before discharge \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "discharge": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/discharge_wind_1.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -8.96,
+            "peak_dbtp_4x": -8.93,
+            "decoded_seconds": 0.7471
+          },
+          {
+            "file": "sounds/discharge_wind_2.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -7.85,
+            "peak_dbtp_4x": -7.84,
+            "decoded_seconds": 0.7471
+          }
+        ]
+      },
+      "discharge": {
+        "description": "Organic impact \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "discharge": [
+            16
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/discharge_1.ogg",
+            "seconds": 0.85,
+            "peak_dbfs": -6.36,
+            "peak_dbtp_4x": -6.36,
+            "decoded_seconds": 0.8471
+          },
+          {
+            "file": "sounds/discharge_2.ogg",
+            "seconds": 0.85,
+            "peak_dbfs": -6.55,
+            "peak_dbtp_4x": -6.55,
+            "decoded_seconds": 0.8471
+          }
+        ]
+      },
+      "pounce_wind": {
+        "description": "Inhale before pounce \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "pounce": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/pounce_wind_1.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -7.29,
+            "peak_dbtp_4x": -7.27,
+            "decoded_seconds": 0.7971
+          },
+          {
+            "file": "sounds/pounce_wind_2.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -8.39,
+            "peak_dbtp_4x": -8.36,
+            "decoded_seconds": 0.7971
+          }
+        ]
+      },
+      "pounce": {
+        "description": "Organic impact \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "pounce": [
+            17
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/pounce_1.ogg",
+            "seconds": 0.65,
+            "peak_dbfs": -6.3,
+            "peak_dbtp_4x": -6.28,
+            "decoded_seconds": 0.6471
+          },
+          {
+            "file": "sounds/pounce_2.ogg",
+            "seconds": 0.65,
+            "peak_dbfs": -6.42,
+            "peak_dbtp_4x": -6.39,
+            "decoded_seconds": 0.6471
+          }
+        ]
+      },
+      "jaw_lunge_wind": {
+        "description": "Inhale before jaw_lunge \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "jaw_lunge": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/jaw_lunge_wind_1.ogg",
+            "seconds": 0.55,
+            "peak_dbfs": -8.51,
+            "peak_dbtp_4x": -8.5,
+            "decoded_seconds": 0.5471
+          },
+          {
+            "file": "sounds/jaw_lunge_wind_2.ogg",
+            "seconds": 0.55,
+            "peak_dbfs": -8.5,
+            "peak_dbtp_4x": -8.49,
+            "decoded_seconds": 0.5471
+          }
+        ]
+      },
+      "jaw_lunge": {
+        "description": "Organic impact \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "jaw_lunge": [
+            12
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/jaw_lunge_1.ogg",
+            "seconds": 0.55,
+            "peak_dbfs": -5.99,
+            "peak_dbtp_4x": -5.97,
+            "decoded_seconds": 0.5471
+          },
+          {
+            "file": "sounds/jaw_lunge_2.ogg",
+            "seconds": 0.55,
+            "peak_dbfs": -6.12,
+            "peak_dbtp_4x": -6.12,
+            "decoded_seconds": 0.5471
+          }
+        ]
+      },
+      "attack_wind": {
+        "description": "Short vocal intake before attack \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_wind_1.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -8.59,
+            "peak_dbtp_4x": -8.57,
+            "decoded_seconds": 0.32073
+          },
+          {
+            "file": "sounds/attack_wind_2.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -8.38,
+            "peak_dbtp_4x": -8.37,
+            "decoded_seconds": 0.2971
+          }
+        ]
+      },
+      "heavy_attack_wind": {
+        "description": "Short vocal intake before heavy_attack \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "heavy_attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_wind_1.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -7.57,
+            "peak_dbtp_4x": -7.55,
+            "decoded_seconds": 0.7471
+          },
+          {
+            "file": "sounds/heavy_attack_wind_2.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -9.0,
+            "peak_dbtp_4x": -8.98,
+            "decoded_seconds": 0.7471
+          }
+        ]
+      },
+      "charge_hit": {
+        "description": "Jaw and chest contact \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "charge": [
+            14
+          ]
+        },
+        "volume": 0.46,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/charge_hit_1.ogg",
+            "seconds": 0.42,
+            "peak_dbfs": -6.34,
+            "peak_dbtp_4x": -6.33,
+            "decoded_seconds": 0.4171
+          },
+          {
+            "file": "sounds/charge_hit_2.ogg",
+            "seconds": 0.42,
+            "peak_dbfs": -6.09,
+            "peak_dbtp_4x": -6.08,
+            "decoded_seconds": 0.4171
+          }
+        ]
+      },
+      "recovery": {
+        "description": "Rasping exhale \u00b7 broken bark and wet jaw clack",
+        "cues_ticks": {
+          "recovery": [
+            0
+          ],
+          "discharge": [
+            19
+          ],
+          "pounce": [
+            20
+          ],
+          "jaw_lunge": [
+            15
+          ],
+          "attack": [
+            10
+          ],
+          "heavy_attack": [
+            19
+          ],
+          "charge": [
+            17
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/recovery_1.ogg",
+            "seconds": 0.59161,
+            "peak_dbfs": -5.86,
+            "peak_dbtp_4x": -5.86,
+            "decoded_seconds": 0.58871
+          },
+          {
+            "file": "sounds/recovery_2.ogg",
+            "seconds": 0.59161,
+            "peak_dbfs": -6.15,
+            "peak_dbtp_4x": -6.13,
+            "decoded_seconds": 0.58871
+          }
+        ]
+      }
+    }
+  }
+}

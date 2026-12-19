@@ -163,6 +163,27 @@ for s,L in [(-1,'L'),(1,'R')]:
                 thorn(start,[(2+j*2)*u,(8-j*1.6)*u,3*u],u*1.46)
         else:tube(at(k),at(k)+[-5*u,5*u,u],at(k)+[-6*u,-6*u,3*u],u,1,.17)
 # Specialized anatomy
+if Q:
+    use('torso')
+    rear=at('tail0')
+    for j in range(5):
+        a=c+(rear-c)*j/5+[0,2*u,0]
+        gem(a-[0,0,3*u],a+[0,0,4*u],(5.1-.39*j)*u,1,.56,.71,8)
+        offset=(-1)**j
+        thorn(a+[offset*2*u,0,0],[offset*3*u,4.25*u,5*u],1.13*u)
+        bone('cyst'+str(j),'torso',a)
+        sac(a+[offset*u,2.41*u,u],(2.14-.16*j)*u)
+    use('head')
+    gem(head+[0,u,0],head-[0,1.1*u,8*u],2.71*u,1,.67,.88,8)
+    for s in [-1,1]:
+        tube(head+[s*u,0,0],head+[s*3.7*u,2*u,-4*u],head+[s*1.34*u,-u,-7.8*u],u,2,.3)
+        for j in range(4):
+            a=head+[s*(2.26-j*.23)*u,-u,-(3.6+j*1.12)*u]
+            thorn(a,[0,-(1.6+.67*j)*u,-u],.51*u)
+        thorn(head+[s*1.7*u,u,0],[s*6*u,u,5*u],1.4*u)
+    use('mandible')
+    gem(head-[0,1.52*u,0],head-[0,2.44*u,8*u],1.84*u,0,.69,.72)
+    gem(head-[0,u,u],head-[0,1.8*u,7*u],1.39*u,3,.71,.42)
 for b in bones:
     for part in b['parts']:part['vertices']=V(part['vertices']).round(6).tolist()
 (out/'models/rig.json').write_text(json.dumps(bones,separators=(',',':')))
