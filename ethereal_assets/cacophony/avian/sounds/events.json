@@ -1,0 +1,803 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "cacophony/source/sound.py",
+  "events": {
+    "idle": {
+      "description": "Resting call \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "idle": [
+          0
+        ],
+        "resonance_idle": [
+          0
+        ]
+      },
+      "volume": 0.25,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 0.832,
+          "peak_dbfs": -9.56,
+          "peak_dbtp_4x": -9.55
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 0.832,
+          "peak_dbfs": -9.36,
+          "peak_dbtp_4x": -9.36
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 0.832,
+          "peak_dbfs": -9.49,
+          "peak_dbtp_4x": -9.49
+        }
+      ]
+    },
+    "detect": {
+      "description": "Detect \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "on_detect": [
+          0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 0.38349,
+          "peak_dbfs": -9.49,
+          "peak_dbtp_4x": -9.48
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 0.38349,
+          "peak_dbfs": -8.94,
+          "peak_dbtp_4x": -8.93
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Aggression \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 1.0281,
+          "peak_dbfs": -9.27,
+          "peak_dbtp_4x": -9.25
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 1.0281,
+          "peak_dbfs": -9.46,
+          "peak_dbtp_4x": -9.45
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Hurt \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.41,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.3283,
+          "peak_dbfs": -10.69,
+          "peak_dbtp_4x": -10.67
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.3283,
+          "peak_dbfs": -9.98,
+          "peak_dbtp_4x": -9.97
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.3283,
+          "peak_dbfs": -9.47,
+          "peak_dbtp_4x": -9.46
+        }
+      ]
+    },
+    "spawn": {
+      "description": "Spawn \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "spawn": [
+          0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/spawn_1.ogg",
+          "seconds": 0.62499,
+          "peak_dbfs": -9.85,
+          "peak_dbtp_4x": -9.85
+        },
+        {
+          "file": "sounds/spawn_2.ogg",
+          "seconds": 0.62499,
+          "peak_dbfs": -9.35,
+          "peak_dbtp_4x": -9.33
+        }
+      ]
+    },
+    "death": {
+      "description": "Unstable collapse \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.49,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 1.6,
+          "peak_dbfs": -7.28,
+          "peak_dbtp_4x": -7.26
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 1.6,
+          "peak_dbfs": -8.17,
+          "peak_dbtp_4x": -8.17
+        }
+      ]
+    },
+    "walk": {
+      "description": "Walk contact \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "walk": [
+          0,
+          8.0
+        ]
+      },
+      "volume": 0.31,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.22481,
+          "peak_dbfs": -6.58,
+          "peak_dbtp_4x": -6.57
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.22481,
+          "peak_dbfs": -6.72,
+          "peak_dbtp_4x": -6.7
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.22481,
+          "peak_dbfs": -6.82,
+          "peak_dbtp_4x": -6.81
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.22481,
+          "peak_dbfs": -7.09,
+          "peak_dbtp_4x": -7.08
+        }
+      ]
+    },
+    "run": {
+      "description": "Run contact \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "run": [
+          0,
+          5.0
+        ]
+      },
+      "volume": 0.39,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.22481,
+          "peak_dbfs": -6.52,
+          "peak_dbtp_4x": -6.47
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.22481,
+          "peak_dbfs": -6.4,
+          "peak_dbtp_4x": -6.37
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.22481,
+          "peak_dbfs": -6.23,
+          "peak_dbtp_4x": -6.21
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.22481,
+          "peak_dbfs": -7.17,
+          "peak_dbtp_4x": -7.16
+        }
+      ]
+    },
+    "attack": {
+      "description": "Contact accent \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "attack": [
+          7
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.32141,
+          "peak_dbfs": -8.13,
+          "peak_dbtp_4x": -8.11
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.32141,
+          "peak_dbfs": -8.97,
+          "peak_dbtp_4x": -8.96
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.32141,
+          "peak_dbfs": -8.86,
+          "peak_dbtp_4x": -8.85
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Contact accent \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "heavy_attack": [
+          16
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 0.48701,
+          "peak_dbfs": -6.88,
+          "peak_dbtp_4x": -6.88
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 0.48701,
+          "peak_dbfs": -8.33,
+          "peak_dbtp_4x": -8.32
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 0.48701,
+          "peak_dbfs": -7.99,
+          "peak_dbtp_4x": -7.99
+        }
+      ]
+    },
+    "wing": {
+      "description": "Flight beat \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "flight": [
+          0
+        ]
+      },
+      "volume": 0.34,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/wing_1.ogg",
+          "seconds": 0.4371,
+          "peak_dbfs": -7.04,
+          "peak_dbtp_4x": -7.03
+        },
+        {
+          "file": "sounds/wing_2.ogg",
+          "seconds": 0.4371,
+          "peak_dbfs": -7.3,
+          "peak_dbtp_4x": -7.29
+        },
+        {
+          "file": "sounds/wing_3.ogg",
+          "seconds": 0.46295,
+          "peak_dbfs": -6.9,
+          "peak_dbtp_4x": -6.89
+        },
+        {
+          "file": "sounds/wing_4.ogg",
+          "seconds": 0.4371,
+          "peak_dbfs": -7.73,
+          "peak_dbtp_4x": -7.7
+        }
+      ]
+    },
+    "takeoff": {
+      "description": "Wing flare \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "takeoff": [
+          1
+        ]
+      },
+      "volume": 0.47,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/takeoff_1.ogg",
+          "seconds": 0.8371,
+          "peak_dbfs": -7.49,
+          "peak_dbtp_4x": -7.48
+        },
+        {
+          "file": "sounds/takeoff_2.ogg",
+          "seconds": 0.8371,
+          "peak_dbfs": -7.15,
+          "peak_dbtp_4x": -7.14
+        }
+      ]
+    },
+    "landing": {
+      "description": "Talon contact \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "landing": [
+          16
+        ]
+      },
+      "volume": 0.47,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/landing_1.ogg",
+          "seconds": 0.3771,
+          "peak_dbfs": -6.39,
+          "peak_dbtp_4x": -6.37
+        },
+        {
+          "file": "sounds/landing_2.ogg",
+          "seconds": 0.3771,
+          "peak_dbfs": -6.71,
+          "peak_dbtp_4x": -6.66
+        }
+      ]
+    },
+    "buildup": {
+      "description": "Pressure rise \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "acoustic_buildup": [
+          0
+        ]
+      },
+      "volume": 0.39,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/buildup_1.ogg",
+          "seconds": 0.92154,
+          "peak_dbfs": -9.65,
+          "peak_dbtp_4x": -9.65
+        },
+        {
+          "file": "sounds/buildup_2.ogg",
+          "seconds": 0.92154,
+          "peak_dbfs": -9.71,
+          "peak_dbtp_4x": -9.7
+        }
+      ]
+    },
+    "expand": {
+      "description": "Chamber opening \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "chamber_expansion": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/expand_1.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -7.03,
+          "peak_dbtp_4x": -7.02
+        },
+        {
+          "file": "sounds/expand_2.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -7.29,
+          "peak_dbtp_4x": -7.24
+        }
+      ]
+    },
+    "sonic_pulse_wind": {
+      "description": "Inhale before sonic_pulse \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "sonic_pulse": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/sonic_pulse_wind_1.ogg",
+          "seconds": 0.5971,
+          "peak_dbfs": -9.66,
+          "peak_dbtp_4x": -9.65
+        },
+        {
+          "file": "sounds/sonic_pulse_wind_2.ogg",
+          "seconds": 0.5971,
+          "peak_dbfs": -9.87,
+          "peak_dbtp_4x": -9.84
+        }
+      ]
+    },
+    "sonic_pulse": {
+      "description": "Resonant discharge \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "sonic_pulse": [
+          13
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/sonic_pulse_1.ogg",
+          "seconds": 0.5698,
+          "peak_dbfs": -7.58,
+          "peak_dbtp_4x": -7.58
+        },
+        {
+          "file": "sounds/sonic_pulse_2.ogg",
+          "seconds": 0.5698,
+          "peak_dbfs": -7.6,
+          "peak_dbtp_4x": -7.59
+        }
+      ]
+    },
+    "sustained_wind": {
+      "description": "Inhale before sustained \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "sustained": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/sustained_wind_1.ogg",
+          "seconds": 0.5971,
+          "peak_dbfs": -9.83,
+          "peak_dbtp_4x": -9.82
+        },
+        {
+          "file": "sounds/sustained_wind_2.ogg",
+          "seconds": 0.5971,
+          "peak_dbfs": -9.48,
+          "peak_dbtp_4x": -9.47
+        }
+      ]
+    },
+    "sustained": {
+      "description": "Resonant discharge \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "sustained": [
+          13,
+          21,
+          29
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/sustained_1.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -8.69,
+          "peak_dbtp_4x": -8.66
+        },
+        {
+          "file": "sounds/sustained_2.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -8.57,
+          "peak_dbtp_4x": -8.56
+        },
+        {
+          "file": "sounds/sustained_3.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -8.62,
+          "peak_dbtp_4x": -8.62
+        }
+      ]
+    },
+    "resonance_overload_wind": {
+      "description": "Inhale before resonance_overload \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "resonance_overload": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/resonance_overload_wind_1.ogg",
+          "seconds": 1.05,
+          "peak_dbfs": -9.76,
+          "peak_dbtp_4x": -9.75
+        },
+        {
+          "file": "sounds/resonance_overload_wind_2.ogg",
+          "seconds": 1.05,
+          "peak_dbfs": -9.87,
+          "peak_dbtp_4x": -9.87
+        }
+      ]
+    },
+    "resonance_overload": {
+      "description": "Resonant discharge \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "resonance_overload": [
+          22
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/resonance_overload_1.ogg",
+          "seconds": 0.5698,
+          "peak_dbfs": -8.34,
+          "peak_dbtp_4x": -8.33
+        },
+        {
+          "file": "sounds/resonance_overload_2.ogg",
+          "seconds": 0.5698,
+          "peak_dbfs": -7.84,
+          "peak_dbtp_4x": -7.83
+        }
+      ]
+    },
+    "sonic_scream_wind": {
+      "description": "Inhale before sonic_scream \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "sonic_scream": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/sonic_scream_wind_1.ogg",
+          "seconds": 0.7471,
+          "peak_dbfs": -9.72,
+          "peak_dbtp_4x": -9.72
+        },
+        {
+          "file": "sounds/sonic_scream_wind_2.ogg",
+          "seconds": 0.7471,
+          "peak_dbfs": -10.2,
+          "peak_dbtp_4x": -10.19
+        }
+      ]
+    },
+    "sonic_scream": {
+      "description": "Resonant discharge \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "sonic_scream": [
+          16,
+          24
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/sonic_scream_1.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -8.37,
+          "peak_dbtp_4x": -8.36
+        },
+        {
+          "file": "sounds/sonic_scream_2.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -8.26,
+          "peak_dbtp_4x": -8.26
+        },
+        {
+          "file": "sounds/sonic_scream_3.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -8.47,
+          "peak_dbtp_4x": -8.45
+        }
+      ]
+    },
+    "aerial_dive_wind": {
+      "description": "Inhale before aerial_dive \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "aerial_dive": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/aerial_dive_wind_1.ogg",
+          "seconds": 0.92154,
+          "peak_dbfs": -9.87,
+          "peak_dbtp_4x": -9.86
+        },
+        {
+          "file": "sounds/aerial_dive_wind_2.ogg",
+          "seconds": 0.8971,
+          "peak_dbfs": -9.97,
+          "peak_dbtp_4x": -9.94
+        }
+      ]
+    },
+    "aerial_dive": {
+      "description": "Resonant discharge \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "aerial_dive": [
+          19
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/aerial_dive_1.ogg",
+          "seconds": 0.5698,
+          "peak_dbfs": -7.55,
+          "peak_dbtp_4x": -7.54
+        },
+        {
+          "file": "sounds/aerial_dive_2.ogg",
+          "seconds": 0.5698,
+          "peak_dbfs": -7.5,
+          "peak_dbtp_4x": -7.49
+        }
+      ]
+    },
+    "recovery": {
+      "description": "Vented breath \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "acoustic_recovery": [
+          0
+        ],
+        "sonic_pulse": [
+          16
+        ],
+        "sustained": [
+          32
+        ],
+        "resonance_overload": [
+          25
+        ],
+        "sonic_scream": [
+          27
+        ],
+        "aerial_dive": [
+          22
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/recovery_1.ogg",
+          "seconds": 0.349,
+          "peak_dbfs": -8.05,
+          "peak_dbtp_4x": -8.05
+        },
+        {
+          "file": "sounds/recovery_2.ogg",
+          "seconds": 0.349,
+          "peak_dbfs": -8.19,
+          "peak_dbtp_4x": -8.18
+        }
+      ]
+    }
+  }
+}
