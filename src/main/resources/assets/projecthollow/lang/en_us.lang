@@ -62,3 +62,4 @@ tile.projecthollow.ether_emerald_ore.name=Ether Emerald Ore
 tile.projecthollow.ether_water.name=Ether Water
 item.projecthollow.ether_crystal.name=Ether Crystal
 fluid.projecthollow_ether_water=Ether Water
+entity.projecthollow.ethereal.name=Ethereal

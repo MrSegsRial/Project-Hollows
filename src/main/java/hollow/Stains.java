@@ -37,7 +37,7 @@ public final class Stains {
         if(!rows.isEmpty())e.getData().setTag(KEY,rows);else e.getData().removeTag(KEY);
     }
     static boolean mark(WorldServer w,BlockPos p,Hollow h,Random rng){
-        if(h==null||!w.isBlockLoaded(p)||!w.getWorldBorder().contains(p))return false;
+        if(h==null||!w.isAreaLoaded(p,1)||!w.getWorldBorder().contains(p))return false;
         IBlockState state=w.getBlockState(p);
         Block b=state.getBlock();
         String id=String.valueOf(b.getRegistryName());

@@ -97,7 +97,7 @@ final class Population {
         List<Chunk> loaded=new ArrayList<>(m.world.getChunkProvider().getLoadedChunks());
         Map<Hollow,List<Chunk>> pools=new HashMap<>();
         for(int i=0;i<Math.min(128,HollowConfig.spawnBudget);i++){
-            Hollow h=due.get(turn++%due.size());
+            Hollow h=due.get(Math.floorMod(turn++,due.size()));
             Group g=group(h);
             if(g.age<g.next||g.live.size()>=g.capacity(h))continue;
             List<Chunk> pool=pools.computeIfAbsent(h,key->{

@@ -18,8 +18,15 @@ public class Ethereal extends EntityMob {
     static final DataParameter<String> ACTION=EntityDataManager.createKey(Ethereal.class,DataSerializers.STRING);
     public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian"};
     int nextIdle,fading;
+    private boolean deathRecorded;
+    private float heading;
     Species species(){return Species.roster.get(id());}
     public void select(int i){dataManager.set(TYPE,i); stats();setHealth(getMaxHealth());}
+    @Override public void setDead(){
+        if(owner!=null && world instanceof WorldServer && dimension==0)
+            HollowManager.get((WorldServer)world).population.release(this,false);
+        super.setDead();
+    }
     public void onUpdate(){
         super.onUpdate();
         if(!world.isRemote && owner!=null && dimension==0){
@@ -66,7 +73,7 @@ public class Ethereal extends EntityMob {
         if(owner!=null)n.setUniqueId("OwnerHollow",owner);
     }
     public void readEntityFromNBT(NBTTagCompound n){
-        dataManager.set(TYPE,n.getInteger("Species"));
+        dataManager.set(TYPE,MathHelper.clamp(n.getInteger("Species"),0,IDS.length-1));
         stats();super.readEntityFromNBT(n);
         if(n.hasUniqueId("OwnerHollow"))owner=n.getUniqueId("OwnerHollow");
     }
@@ -128,7 +135,8 @@ public class Ethereal extends EntityMob {
     }
     public void onDeath(DamageSource source){
         super.onDeath(source);
-        if(!world.isRemote && getHealth()<=0 && !action.equals("death")){
+        if(!world.isRemote && getHealth()<=0 && !deathRecorded){
+            deathRecorded=true;
             play("death");
             if(owner!=null&&dimension==0)HollowManager.get((WorldServer)world).population.release(this,!"outOfWorld".equals(source.damageType));
             species().sound(this,"death");
@@ -142,7 +150,7 @@ public class Ethereal extends EntityMob {
     void change(String next){if(!action.equals(next))play(next);}
     void impact(EntityLivingBase target,double reach,boolean special){
         if(target==null || !target.isEntityAlive() || !canEntityBeSeen(target) || getDistance(target)>reach+target.width*.5)return;
-        if(action.equals("rapid"))target.hurtResistantTime=0;
+        if(action.equals("rapid") && ticksExisted-start==11)target.hurtResistantTime=0;
         target.attackEntityFrom(DamageSource.causeMobDamage(this),action.equals("radiance")?HollowConfig.radianceDamage:
             value(special?HollowConfig.specialDamage:HollowConfig.basicDamage));
         if(special)target.knockBack(this,.8f,posX-target.posX,posZ-target.posZ);
@@ -174,7 +182,10 @@ public class Ethereal extends EntityMob {
             float targetYaw=(float)Math.toDegrees(Math.atan2(t.posZ-posZ,t.posX-posX))-90;
             float turn=action.equals("charge")?2:22;
             rotationYaw+=MathHelper.clamp(MathHelper.wrapDegrees(targetYaw-rotationYaw),-turn,turn);
+            // A vanilla wander path must never steer a committed charge.
+            heading=rotationYaw;
             rotationYawHead=rotationYaw;
+            if(canEntityBeSeen(t))getNavigator().clearPath();
         }else engaged=false;
         Species.Clip clip=species().clips.get(action);
         if(action.equals("radiance") && t!=null && age<=21){
@@ -239,7 +250,7 @@ public class Ethereal extends EntityMob {
         if(r==1 && d<7 && d>4){play("charge");return;}
         if(r==2 && d<6){play("lunge");return;}
         if(hasNoGravity()){change("flight");desired=.8;return;}
-        if(ticksExisted%12==0)getNavigator().tryMoveToEntityLiving(t,1);
+        if(!canEntityBeSeen(t)&&ticksExisted%12==0)getNavigator().tryMoveToEntityLiving(t,1);
         change(r==3?"walk":"run");
         desired=r==3?.23:r==0?.85:.95;
     }
@@ -247,6 +258,7 @@ public class Ethereal extends EntityMob {
         if(!world.isRemote && (getAttackTarget()!=null || desired>0 || hasNoGravity())){
             EntityLivingBase t=getAttackTarget();
             double step=MathHelper.clamp(desired,0,1)*speed()/20;
+            if(t!=null && (canEntityBeSeen(t)||action.equals("charge")))rotationYaw=heading;
             double angle=Math.toRadians(rotationYaw);
             motionX=-Math.sin(angle)*step;motionZ=Math.cos(angle)*step;
             if(hasNoGravity()){
@@ -254,7 +266,12 @@ public class Ethereal extends EntityMob {
                 motionY=MathHelper.clamp(dy*.22,-.22,.22);
                 if(collidedHorizontally && t!=null)motionY=.16;
             }else if(collidedHorizontally && onGround && desired>0)jump();
-            if(!world.isAreaLoaded(getPosition(),2))motionX=motionZ=0;
+            if(!world.isAreaLoaded(getPosition(),3))motionX=motionZ=0;
+            if(hasNoGravity()){
+                double magnitude=Math.sqrt(motionX*motionX+motionY*motionY+motionZ*motionZ);
+                double scale=magnitude==0?1:Math.min(1,speed()/20/magnitude);
+                motionX*=scale;motionY*=scale;motionZ*=scale;
+            }
             super.travel(0,0,0);
         }else super.travel(side,vertical,forward);
     }
