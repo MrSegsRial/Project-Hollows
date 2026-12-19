@@ -100,7 +100,16 @@ public final class Sanctuary {
             BlockPos p=center.add(x,-1,z);
             if(!w.isAreaLoaded(p.add(-1,0,-1),p.add(1,0,1))){blocked="waiting for "+p;return;}
             if(cursor<COUNT){
-                int ground=w.getHeight(p).getY();
+                BlockPos surface=w.getHeight(p).down();
+                int ground=surface.getY()+1;
+                net.minecraft.block.Block top=w.getBlockState(surface).getBlock();
+                if(top!=GRASS&&top!=DIRT&&top!=STONE&&top!=SAND&&top!=GRAVEL&&top!=HARDENED_CLAY){
+                    blocked="needs natural ground at "+surface;return;
+                }
+                for(int y=0;y<=26;y++){
+                    BlockPos test=p.up(y);
+                    if(!w.isAirBlock(test)||w.getTileEntity(test)!=null){blocked="occupied "+test;return;}
+                }
                 if(ground>p.getY()||ground<p.getY()-4||!w.getBlockState(w.getHeight(p).down()).isFullCube()){
                     blocked="needs clear dry level site at "+p;return;
                 }
@@ -119,6 +128,7 @@ public final class Sanctuary {
             cursor++;blocked="";m.markDirty();
         }
         if(cursor==COUNT*2&&w.isAreaLoaded(center,5)){
+            if(w.getDifficulty()==net.minecraft.world.EnumDifficulty.PEACEFUL){blocked="switch off Peaceful";return;}
             Entity old=w.getEntityFromUuid(boss);
             if(old==null){
                 Annaza a=new Annaza(w);a.setUniqueId(boss);a.owner=hollow;a.anchor=center;

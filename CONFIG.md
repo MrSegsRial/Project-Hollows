@@ -1,3 +1,33 @@
+# The Death Judge
+
+Back up config/projecthollow.cfg and edit while stopped. The server controls combat and generation. On the first upgrade, migration.judge changes each matching legacy value individually (10 → 40, 96 → 32, 16 → 4 respectively for corruptionInterval, globalAttempts and hollowAttempts). Other values survive. If you intentionally used an old default, reset that value after migration. Local spread has a separate clock.
+
+| Setting | Default | Effect |
+|---|---|---|
+| crystalMinSeconds | 0, 300, 1200, 3600, 10800 | Minimum Hollow age for natural seeds, then minimum formation ages in world seconds. Variable growth and final size still apply. Old formations keep their stage and start their age clock on eligible processing. |
+| guardChance / guardCooldown | 16 / 120 | Ordinary AI defensive chance in percent and cooldown in ticks |
+| defenseHud | true | Local dash and parry feedback |
+| palaceColumns / palaceRarity | 96 / 100000 | Columns per pass per tick and one success per N eligible hook calls on average |
+| judgeHealth | 1200 | Annaza-specific maximum HP |
+| judgeWalk / judgePursuit / judgeSprint | 3 / 6 / 12 | Blocks per second on open level ground |
+| judgeDetect / judgeLeash | 28 / 40 | Acquisition and disengagement distances in blocks |
+| judgeDefense / judgeRageDefense | 0.25 / 0.6 | Base protection and fraction of protection retained in Phase II |
+| judgeRageSpeed / judgeRageAttack | 1.5 / 2 | Phase II multipliers |
+| judgeResistance | 0.8 | Chance to resist extra stagger recovery |
+| judgeDamage | See below | Ordered nonfatal raw damage values. Preserve all fourteen entries |
+
+| Attack | HP | Attack | HP |
+|---|---:|---|---:|
+| right_draw | 18 | alternating_pair | 16 |
+| left_return | 16 | rejection_counter | 34 |
+| overhead | 36 | deaths_embrace | 34 |
+| needle | 18 | false_judgement | 24 |
+| flank_left | 20 | crimson_pursuit | 22 |
+| flank_right | 20 | phase_two_rend | 20 |
+| low_reap | 24 | final_verdict | 32 |
+
+Read down the left column, then down the right. Fatal contacts use a separate lethal hit. Keep successRecovery below the eleven-tick spacing of Verdict contacts.
+
 # Dash and time dilation
 
 Edit the generated lists and scalar values in config/projecthollow.cfg while stopped. Gameplay settings are server-side. The key is a local Minecraft control. All tick counts assume 20 TPS.
@@ -101,9 +131,9 @@ Stop Minecraft or the dedicated server before editing `config/projecthollow.cfg`
 
 | Setting | Default | Meaning |
 |---|---:|---|
-| corruptionInterval | 10 | Game ticks per automatic processing batch (1–1200) |
-| globalAttempts | 96 | Total candidate samples per batch (0–4096). Zero disables distributed conversions and distributed command steps |
-| hollowAttempts | 16 | Per-Hollow batch limit (1–512). A step also respects the global limit |
+| corruptionInterval | 40 | Game ticks per automatic processing batch (1–1200) |
+| globalAttempts | 32 | Total candidate samples per batch (0–4096). Zero disables distributed conversions and distributed command steps |
+| hollowAttempts | 4 | Per-Hollow batch limit (1–512). A step also respects the global limit |
 | orePermille | 35 | Chance in 1,000 for a successful stone conversion to produce ore |
 | formationPermille | 18 | Seed roll in 1,000 at eligible solid conversions and local samples. Tries exposed faces in cyclic order from a random start |
 | depthMin, depthMax | 15, 20 | Percent of initial radius subtracted from the height map. Both accept 0–100 |
@@ -111,7 +141,7 @@ Stop Minecraft or the dedicated server before editing `config/projecthollow.cfg`
 | atmosphere | 55 | Local fog strength (0–100) |
 | particles | 3 | Local floating mote density (0–100). Zero disables particles |
 
-At 20 ticks per second the defaults allow up to 32 distributed samples per Hollow per second and 192 globally. A sample can fail or grow an extra crystal. Each manual step is an additional batch. Set both globalAttempts and localBudget to zero to stop conversion. Set growthBudget to zero to pause existing crystals as well. Ordinary fluid movement continues. The replacement roster excludes air, tile entities and modded blocks. Other eligible blocks can receive independent markers. Growth replaces only air and its own former cells.
+At 20 ticks per second the defaults allow up to 2 distributed samples per Hollow per second and 16 globally. A sample can fail or grow an extra crystal. Each manual step is an additional batch. Set both globalAttempts and localBudget to zero to stop conversion. Set growthBudget to zero to pause existing crystals as well. Ordinary fluid movement continues. The replacement roster excludes air, tile entities and modded blocks. Other eligible blocks can receive independent markers. Growth replaces only air and its own former cells.
 
 ## Local spread and crystals
 

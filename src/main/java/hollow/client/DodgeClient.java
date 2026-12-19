@@ -13,6 +13,18 @@ public class DodgeClient {
     static final Dilation.Gate gate=new Dilation.Gate();
     static int[] pending;
     static float gray;
+    static final int[] remaining=new int[2],length=new int[2],active=new int[2];
+    static void signal(int k,int t,int w){remaining[k]=length[k]=t;active[k]=w;}
+    @SubscribeEvent public static void readiness(net.minecraftforge.client.event.RenderGameOverlayEvent.Post e){
+        if(!HollowConfig.defenseHud||e.getType()!=net.minecraftforge.client.event.RenderGameOverlayEvent.ElementType.CROSSHAIRS)return;
+        int x=e.getResolution().getScaledWidth()/2,y=e.getResolution().getScaledHeight()/2+12;
+        for(int k=0;k<2;k++)if(remaining[k]>0){
+            int left=x+(k==0?-15:2),age=length[k]-remaining[k];
+            int color=k==0?0xff59ceff:0xffffbc4a;
+            net.minecraft.client.gui.Gui.drawRect(left-1,y-1,left+14,y+3,0x99071118);
+            net.minecraft.client.gui.Gui.drawRect(left,y,left+Math.max(1,13*remaining[k]/length[k]),y+2,age<active[k]?0xfffdfdff:color);
+        }
+    }
     static void receive(int[] ids,int ticks){
         Minecraft.getMinecraft().addScheduledTask(()->{pending=ids;if(ticks>0)gray=Math.min(1,ticks/6f);});
     }
@@ -35,7 +47,9 @@ public class DodgeClient {
         Minecraft mc=Minecraft.getMinecraft();
         GameSettings g=mc.gameSettings;
         gate.release();
-        if(mc.world==null){pending=null;gray=0;}
+        if(mc.world==null){pending=null;gray=0;remaining[0]=remaining[1]=0;}
+        if(e.phase==TickEvent.Phase.START&&!mc.isGamePaused())
+            for(int k=0;k<2;k++)if(remaining[k]>0)remaining[k]--;
         if(e.phase==TickEvent.Phase.START){
             if(pending!=null){for(int id:pending)gate.hold(mc.world.getEntityByID(id));pending=null;}
             else gray=Math.max(0,gray-.17f);

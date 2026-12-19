@@ -2,6 +2,7 @@ package hollow;
 
 import java.util.*;
 import net.minecraft.entity.*;
+import net.minecraft.entity.ai.attributes.*;
 import net.minecraft.entity.player.*;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.datasync.*;
@@ -26,6 +27,19 @@ public final class Annaza extends HighEthereal {
     private String last="";
     private Hit contact;
     private Vec3d before;
+    // Keep the vanilla 1024 HP cap intact for every other entity.
+    private static final IAttribute VITALITY=new RangedAttribute(null,"projecthollow.judgeHealth",1200,1,100000).setShouldWatch(true);
+    @Override protected void applyEntityAttributes(){
+        super.applyEntityAttributes();
+        getAttributeMap().registerAttribute(VITALITY);
+    }
+    @Override public IAttributeInstance getEntityAttribute(IAttribute key){
+        if(key==SharedMonsterAttributes.MAX_HEALTH){
+            IAttributeInstance hp=super.getEntityAttribute(VITALITY);
+            if(hp!=null)return hp;
+        }
+        return super.getEntityAttribute(key);
+    }
     public Annaza(World w){
         super(w,true);
         setSize(.91f,3.08f);enablePersistence();stepHeight=1;
@@ -70,9 +84,14 @@ public final class Annaza extends HighEthereal {
         if(clip().strikes.length>0)last=name;
         sounds(0);
     }
+    private boolean preview;
+    void demonstrate(String id){
+        play(id);
+        preview=getAttackTarget()==null;
+    }
     public void escalate(){
         if(plan.phase!=0)return;
-        plan.phase=1;play(CHANGE);sync();
+        preview=false;plan.phase=1;play(CHANGE);sync();
     }
     private void sounds(int age){
         if(clip()==null||clip().sound_cues==null||isSilent())return;
@@ -117,6 +136,10 @@ public final class Annaza extends HighEthereal {
         if(getHealth()<=getMaxHealth()*.5&&plan.phase==0)escalate();
         wait--;guardLock--;verdictLock--;velocity=0;
         EntityLivingBase t=getAttackTarget();
+        if(preview){
+            if(plan.age<clip().duration){sounds(++plan.age);sync();return;}
+            preview=false;play("idle");
+        }
         if(t!=null&&!eligible(t)){setAttackTarget(null);t=null;}
         if(t==null){
             for(EntityPlayer p:world.playerEntities)if(eligible(p)&&getDistance(p)<=judgeDetect&&canEntityBeSeen(p)

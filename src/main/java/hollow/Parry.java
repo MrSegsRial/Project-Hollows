@@ -50,6 +50,7 @@ public final class Parry implements IMessage,IMessageHandler<Parry,IMessage>{
         if(p.isActiveItemStackBlocking())p.stopActiveHand();
         s.until=now+HollowConfig.parryWindow;
         s.ready=s.until+HollowConfig.failedCooldown;
+        PacketDefense.send(p,1,HollowConfig.parryWindow+HollowConfig.failedCooldown,HollowConfig.parryWindow);
         p.swingArm(EnumHand.MAIN_HAND);
     }
     static boolean facing(double dot,double arc){
@@ -70,6 +71,7 @@ public final class Parry implements IMessage,IMessageHandler<Parry,IMessage>{
         Parry s=states.get(p);
         long now=p.getServer().getTickCounter();
         s.until=now;s.ready=now+HollowConfig.successRecovery;
+        PacketDefense.send(p,1,HollowConfig.successRecovery,0);
         s.attacker=a.getUniqueID();s.counter=now+10;
         if(a instanceof Reaction)((Reaction)a).deflected(p);
         else ((EntityLivingBase)a).knockBack(p,.6f,-dir.x,-dir.z);

@@ -14,6 +14,7 @@ import static org.lwjgl.opengl.GL11.*;
 
 public final class HollowRenderer extends ProjectHollow.Proxy {
     public void models() { EtherealRender.install(); JudgeRender.install(); DodgeClient.init(); }
+    public void defense(int k,int t,int w){Minecraft.getMinecraft().addScheduledTask(()->DodgeClient.signal(k,t,w));}
     public void slowed(int[] ids,int tint){DodgeClient.receive(ids,tint);}
     float shake;
     public void shake(Ethereal mob){ if(Minecraft.getMinecraft().player!=null) shake=(float)(HollowConfig.cameraShake*Math.max(0,1-mob.getDistance(Minecraft.getMinecraft().player)/18)); }

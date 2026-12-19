@@ -12,6 +12,14 @@ public class CrystalTest {
         return new Crystal(UUID.randomUUID(),new BlockPos(15,80,15),face,34827,stage,5,107,false,6,15);
     }
 
+    @Test public void formationClock(){
+        Crystal f=fixture(3,EnumFacing.DOWN);f.born=450;
+        NBTTagCompound n=f.save();
+        assertEquals(450,Crystal.load(n).next().born);
+        n.removeTag("born");
+        assertEquals(-1,Crystal.load(n).born);
+        assertEquals(3,Crystal.load(n).stage);
+    }
     @Test public void rotationAndPersistence() {
         for(int stage=1;stage<=5;stage++) {
             int count=fixture(stage,EnumFacing.UP).cells.size();

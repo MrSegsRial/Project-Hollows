@@ -23,6 +23,7 @@ public final class ProjectHollow {
         public void crystals(long[] data) {}
         public void fractures(long[] positions) {}
         public void air(int state) {}
+        public void defense(int k,int t,int w){}
         public void receive(double[] geometry) {}
     }
     @SidedProxy(clientSide="hollow.client.HollowRenderer",serverSide="hollow.ProjectHollow$Proxy")
@@ -53,6 +54,7 @@ public final class ProjectHollow {
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","annaza"),Annaza.class,"projecthollow.annaza",2,this,128,1,true);
         proxy.models();
         channel.registerMessage(Parry.class,Parry.class,7,Side.SERVER);
+        channel.registerMessage(PacketDefense.class,PacketDefense.class,8,Side.CLIENT);
         channel.registerMessage(Dilation.class,Dilation.class,6,Side.CLIENT);
         channel.registerMessage(Dash.class,Dash.class,5,Side.SERVER);
         channel.registerMessage(PacketStains.class,PacketStains.class,4,Side.CLIENT);

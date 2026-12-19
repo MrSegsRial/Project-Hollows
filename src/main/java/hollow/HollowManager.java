@@ -69,6 +69,7 @@ public final class HollowManager extends WorldSavedData {
         Iterator<Hollow> iterator=all.values().iterator();
         while (iterator.hasNext()) {
             Hollow h=iterator.next();
+            h.ageTicks+=ticks;
             if (h.remaining==0 && h.epc<=HollowConfig.depletion) h.collapse();
             if (h.remaining>0) {
                 if (ticks>=h.remaining) iterator.remove();

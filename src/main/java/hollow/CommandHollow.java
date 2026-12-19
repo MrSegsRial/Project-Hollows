@@ -271,11 +271,19 @@ public final class CommandHollow extends CommandBase {
         }
         throw new WrongUsageException("/hollow ethereal spawn <species> x y z | population <uuid> | bio|info <entity> | set|animation|sound <entity> <value> | mark x y z");
     }
+    private UUID surveyId(String id)throws CommandException{
+        try{return UUID.fromString(id);}catch(IllegalArgumentException ex){throw new CommandException("Expected survey Hollow UUID");}
+    }
     String encounter(HollowManager m,ICommandSender sender,String[] a)throws CommandException{
         BlockPos p=sender.getPosition();
         if(a[1].equals("spawn")&&a.length==3&&a[2].equals("annaza"))
             return Sanctuary.start(m,p.up()).toString();
         if(a[1].equals("status"))return m.palaces.values().toString();
+        if(a[1].equals("cancel")&&a.length==3){
+            Sanctuary site=m.palaces.get(surveyId(a[2]));
+            if(site==null||site.cursor>Sanctuary.COUNT)throw new CommandException("Only an unbuilt survey can be cancelled");
+            m.palaces.remove(site.hollow);m.markDirty();return "Survey cancelled";
+        }
         if(a[1].equals("test")&&a.length==5){
             BlockPos q=parseBlockPos(sender,a,2,false);
             Annaza e=new Annaza(m.world);e.anchor=q;e.setPosition(q.getX()+.5,q.getY(),q.getZ()+.5);
@@ -288,7 +296,7 @@ public final class CommandHollow extends CommandBase {
         if(nearest==null)throw new CommandException("No loaded Annaza");
         if(a[1].equals("phase"))nearest.escalate();
         else if(a[1].equals("play")&&a.length==3&&JudgeRig.clips.containsKey(a[2])&&!a[2].equals("death")
-            &&!a[2].equals(Annaza.CHANGE)&&(!a[2].equals(Annaza.FINAL)||nearest.second()))nearest.play(a[2]);
+            &&!a[2].equals(Annaza.CHANGE)&&(!a[2].equals(Annaza.FINAL)||nearest.second()))nearest.demonstrate(a[2]);
         else if(!a[1].equals("inspect"))throw new CommandException("Use status, inspect, phase, play <clip>, test x y z or spawn annaza");
         return nearest.getUniqueID()+" HP "+nearest.getHealth()+" phase II "+nearest.second()+" "+nearest.currentAction()+
             " tick "+nearest.localTick()+" pose "+nearest.pose()+" hits "+Arrays.toString(nearest.plan.attacks.get(nearest.currentAction()).hits);

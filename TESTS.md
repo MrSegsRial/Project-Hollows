@@ -1,34 +1,38 @@
-# Ascension 0.0.5 verification
+# 0.0.6 verification and limits
 
-Forge 14.23.5.2860 · Minecraft 1.12.2 · Java 8 · Gradle 4.9
+[Evidence](verification/judge.txt) · [Ascension baseline](https://github.com/MrSegsRial/Project-Hollows/blob/ef97efd/TESTS.md)
 
 ## Automated checks
 
-The clean build passed 30 tests. The suite checks saved index order, 30 rig and motion pairs, 90 texture paths, 480 clips, 614 sound events referencing 1,534 distinct OGG files, pose sampling, core transforms, role attacks, marker boundaries, four-step dash travel, the protection window and frontal parry math. CombatPlan tests cover a feint, two contacts, chain and phase NBT, the one-way 50% transition, numeric multipliers and execution visibility. The test-only Duelist and scene controllers are absent from the JAR.
+Java 8, Forge 14.23.5.2860, Minecraft 1.12.2. Gradle 4.9 clean build and reobfuscation succeeded. All 32 JUnit tests passed. The distribution contains 1,586 OGG files including 52 for Annaza. Test controllers are outside the mod.
 
-## Instrumented Forge dedicated server
+* The roster suite checked 30 stable species IDs, texture sets and 540 clips. The Judge suite checked 30 guard definitions and 30 seven-tick reactions, sampled all 60 Annaza clips including ten parry poses on both skeletons, checked finite transforms and matched 25 impact markers to trajectories. This covers asset data. It cannot assess animation quality in motion.
+* NBT tests include formation birth, missing legacy birth, stage retention, six faces, Hollow state and residue. The server config contained 40/4/32 and the migration flag. No exhaustive customized config matrix or three-hour growth run.
+* A dedicated release server opened a copy of the prior save. It reported 8/10 owned, the same Petra Heavy UUID and owner, an intact chest and its existing chunk marker. On another save the encounter record was visible before the palace chunk loaded. After moving world spawn to the palace and restarting, inspection found the same UUID, 1,200 HP, Phase II and the center floor block. This probe had forced Phase II at full health.
 
-[Probe](verification/AscProbe.java) · [Results](verification/ascension.txt)
+## Injected checks on a dedicated server
 
-Use only a disposable normal-difficulty superflat world. Copy the probe into a separate development copy under src/main/java/hollow. Invoke AscProbe.run with the Overworld during FMLServerStartedEvent. The probe writes test terrain, spawns mobs and changes game rules.
+JudgeProbe was added only to a test build at server start. It restored the survey/build cursor at 18,240 of 29,282 and finished one sanctuary. The Hollow had no ordinary population index. Twenty travel calls at each injected gait covered 3, 6 and 12 blocks on level ground. AI gait selection on uneven ground was outside this measurement.
 
-* Six Hollows converted fully exposed cows through the living event and added natural population members via the regular scheduler with the initial delay removed. The unit suite excludes Black Death. Transformation coverage used one mapped animal per roster.
-* Thirty entities built animated core bounds. With overlapping 0.15 and 0.5 rates, all thirty and an arrow advanced three updates in twenty controlled passes, then resumed on the next pass. Both original and all four new Heavies matched their individual charge maxima on the sampled free step. Avians started in flight. Twenty mixed passes took 40.16 ms total on this instance, including the arrow and field processing. This is a short harness measurement without connected clients.
-* Marker injection against high-health targets verified 69 contacts across 44 species/clip pairs. Includes sustained pulses, mutated limb attacks, fault slam and edge flurry. The probe advanced to attack frames directly. It did not measure the natural frequency of each move. Behind-target displacement succeeded on open grass and failed against sealed geometry.
-* Forge fake-player attack events checked a sword deflection, one-use guard, recovery rejection, a second deflection after clearing the test timer, a rear miss and a red hit. A million-damage event from an isolated high-level attacker was canceled on dash tick four while field activation was locked and was allowed through on tick five. These are event checks. Full enchanted armor, totem use, latency, human reaction timing and the full boss lifecycle were not exercised.
+A simulated sword user in Protection IV diamond supplied an attack event and inherited damage handling. Four separately injected Verdict frames at 35, 46, 57 and 68 produced binds 1–4 and left 20 HP. Parry state was cleared between frames. Twin Crimson at dash age 1 left 20 HP and triggered perfect dodge. Age 6 left 0 HP. These tests exercised contact geometry and event handling. They do not establish that a human can complete the uninterrupted sequence over a network.
 
-## Actual Minecraft client
+## Client playback
 
-A development Forge client with an integrated survival server displayed six staged groups. The [renderer log](verification/rendered.txt) recorded all thirty unique IDs after the mesh passes. The scene controller selected clips and disabled autonomous combat. The client ran before the final cue metadata, entry sound and movement refinements. The launcher reported a Gradle daemon disconnect after Minecraft logged shutdown and world saving. Audio was routed to a null device. This confirms render execution, without judging every pose, flash, sound mix, or remote synchronization.
+[Phase I](docs/judge/phase1.png) and [Phase II](docs/judge/phase2.png) are direct Minecraft framebuffer captures. Gallery drove the integrated client on a software display, moved a creative camera, accelerated construction, hid the HUD and set health to 45% for the transformation. The server reported the phase change. The first run revealed a vanilla 1,024 HP cap. Both sides subsequently reported 1,200 using a dedicated attribute. The development client logged legacy ASM module scanning and missing sound warnings. Audio used a null device. Some capture launches ended with a Gradle daemon disconnect after screenshots. The separate production build passed.
 
-## Packaged release
+## Corruption profile
 
-The production JAR started on a dedicated server using a copy of the 0.0.4.3 test world. The owned population stayed at 8/10, the existing Petra Heavy retained its UUID and Hollow owner, and a marked chest retained its block and 3 mEPC/s chunk marker. Save and shutdown completed. A custom 5.25-block distance survived while cooldowns migrated from 14 and 160 to 10 and 80. The old default distance migrated to 4 on the earlier probe installation.
+LoadProbe ran three batches of 400 simulated scheduling iterations on Forge per version with eight Petra records including a radius-1000 Hollow. Only one Hollow effectively contributed distributed attempts. The terrain and loaded chunk counts differed. Timings cover accumulated work per batch, in milliseconds.
 
-JAR SHA-256 `6bd40e74eee628c59e2ba678a83ef17d0481083de51ae5584771b713e59dec1a`
+| Version | Distributed | Local spread | Crystals | Distributed attempts per batch | Loaded chunks before and after |
+|---|---|---|---|---:|---|
+| Before | 31.7, 35.8, 15.3 | 19.0, 6.8, 5.9 | 13.4, 11.0, 6.5 | 640 | 1378 → 1378 |
+| 0.0.6 | 18.4, 8.9, 7.6 | 12.7, 17.3, 3.8 | 10.7, 10.2, 6.7 | 40 | 1350 → 1350 |
 
-## Remaining limits
+Distributed work dropped by 16× in sample count. Local spread remains variable. Loaded candidate queues, staggered passes and fewer neighbor notifications reduce bursts. Vanilla lighting and client mesh rebuilds still occur. The world profile includes other maintenance. No isolated rendering, index, lighting or particle timings, sustained exploration benchmark, or Celeron FPS claim.
 
-* No live multiplayer session, extended stress run, third-party weapon compatibility test or full hand-played parry run. The R binding is unassigned if another control has already reserved it. Dilation uses whole update steps, so slowed movement can appear stepped.
-* The high-level host is unregistered. Encounter-specific target policy, renderer, weapon socket data, timings, final balance and spawn rules belong to the future encounter. No Annaza mob or placeholder ships.
-* The [earlier same-callback chunk reload issue](https://github.com/MrSegsRial/Project-Hollows/blob/58d6ce680ebefa347eb3177bf9ca6e09d01758de/TESTS.md) remains open. Back up both world and config before upgrading.
+A fresh Forge control without Project Hollow lost 0/32 chests on immediate reload and 0/32 after waiting. A prior control lost one on immediate reload. The intermittent same-callback issue remains unresolved. No global save or chunk-loading patch was applied.
+
+## Still to verify
+
+No human-played combat. Test all eight moves end to end, live sword alignment and sweep boundaries, shield and HUD timing, latency, death prevention, sealed blink cases, time dilation through a full combo, defeat/reload and multiplayer retreat. Check ordinary guards and Avian blends visually, other variants, overlapping skies, entry/exit fades and compatibility with other renderers. Palace tests used flat terrain. Back up saves and avoid Peaceful. See the [encounter guide](ENCOUNTER.md) for site restrictions.

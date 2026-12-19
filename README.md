@@ -1,10 +1,22 @@
-# Project Hollow 0.0.5 — Ascension
+# Project Hollow 0.0.6 — The Death Judge
 
 Minecraft 1.12.2 · Forge 14.23.5.2860 · Java 8 · Overworld
 
-[Mod JAR](downloads/projecthollow-0.0.5.jar) · [Source ZIP](downloads/projecthollow-0.0.5-source.zip) · [Configuration](CONFIG.md) · [Test results and limitations](TESTS.md) · [Heavy movement recording](docs/ethereals/heavy41.mp4) · [Original 0.0.4 combat recording](docs/ethereals/combat.mp4)
+[Mod JAR](downloads/projecthollow-0.0.6.jar) · [Source ZIP](downloads/projecthollow-0.0.6-source.zip) · [Configuration](CONFIG.md) · [Test results and limitations](TESTS.md) · [Heavy movement recording](docs/ethereals/heavy41.mp4) · [Original 0.0.4 combat recording](docs/ethereals/combat.mp4)
+
+## The Death Judge
+
+[Encounter, palace and sky guide](ENCOUNTER.md) · [Phase I](docs/judge/phase1.png) · [Phase II](docs/judge/phase2.png)
+
+![Annaza at the shrine](docs/judge/phase1.png)
+
+Try a fresh flat Overworld on Normal. Stand on open grass and run `/hollow encounter spawn annaza`. Fly up several blocks, keep the site loaded and follow `/hollow encounter status`. Switch to survival to engage. Back up existing worlds first.
+
+The thirty ordinary Ethereals have new defensive and stagger poses. Terrain sampling is slower and massive crystals need at least three hours of world time. The [asset revision](https://github.com/MrSegsRial/Project-Hollows/tree/8e0e4bc9824c311890d728b2e1598b9dbf04f312/ethereal_assets) supplies the new motions and Annaza.
 
 ## Evasive maneuvers
+
+Two short bars under the crosshair track dash on the left and sword parry on the right. White marks the active window. Blue and gold drain during recovery. They disappear when ready. Starting either move releases a raised shield. Dash checks collision in smaller steps. Set defenseHud to false to hide these cues.
 
 The thin ring contracts before each impact. Act when it meets the bright inner ring. Individual hits in combinations get their own countdowns. Heavy charge timing is an estimate. Network latency can shift the cue.
 
@@ -56,7 +68,7 @@ These are in-game captures. The runtime models, three texture passes, motion tra
 
 ## Upgrade and play
 
-1. Stop the game and server. Back up the whole world, including region files and `data/projecthollow.dat`, and the existing config. Use the same 0.0.5 JAR on server and clients. Remove previous Project Hollow JARs. No additional renderer or sound mod is required.
+1. Stop the game and server. Back up the whole world, including region files and `data/projecthollow.dat`, and the existing config. Use the same 0.0.6 JAR on server and clients. Remove previous Project Hollow JARs. No additional renderer or sound mod is required.
 2. Review the new exposure settings and block exclusions before loading a valued world. Eligible Hollows without population data receive one pending group on first processing. Unloaded members still count. Restoring individual region files independently can invalidate ownership.
 3. Use a difficulty above Peaceful. Try `/hollow spawn petra 32`, then move 44 blocks forward. Stand on open ground, wait about 20 seconds and inspect `/hollow ethereal population <uuid>`. A safe loaded column is required. Use survival mode for combat.
 4. Watch the chest nucleus during attacks. A direct hit aimed through the animated nucleus deals double damage by default. The rest of the Heavy takes half damage. Killing an owned Ethereal reduces its Hollow's EPC once. Collapse or manual Hollow removal clears loaded creatures in staggered intervals. Unloaded creatures clear when they next tick.
@@ -141,7 +153,7 @@ Clients receive changed nearby snapshots at most twice per second. Each formatio
 
 ## First Hollow
 
-Install Forge and put `projecthollow-0.0.5.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
+Install Forge and put `projecthollow-0.0.6.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
 
 ## Build
 

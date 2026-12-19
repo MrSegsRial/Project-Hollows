@@ -54,6 +54,7 @@ public class Dash implements IMessage,IMessageHandler<Dash,IMessage> {
         d.duration=Math.max(1,(int)Math.round(20*dist/HollowConfig.dashSpeed));
         d.age=0; d.dimension=p.dimension; d.active=true; d.moved=d.perfect=false;
         d.cooldown=HollowConfig.dashCooldown;
+        PacketDefense.send(p,0,Math.max(d.duration,d.cooldown),Math.min(d.duration,HollowConfig.dashProtection));
         p.world.playSound(null,p.posX,p.posY,p.posZ,net.minecraft.init.SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP,SoundCategory.PLAYERS,.4f,1.5f);
     }
     // PlayerTick runs inside NetHandlerPlayServer's position save/restore.

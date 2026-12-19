@@ -180,6 +180,7 @@ final class Crystals {
     }
 
     void seed(BlockPos base,Hollow h) {
+        if(h.ageTicks<20L*Matter.Kind.setting(HollowConfig.crystalMinSeconds,0))return;
         WorldServer w=manager.world;
         if(!w.getBlockState(base).isFullCube() || Corruption.owner(manager.sorted,base)!=h) return;
         int first=manager.random.nextInt(6);

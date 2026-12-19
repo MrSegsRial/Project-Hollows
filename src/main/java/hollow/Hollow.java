@@ -9,7 +9,7 @@ public final class Hollow {
     final double x,z;
     double y;
     final long limit;
-    long attempts, transformed, initialGain, emitted, passive, remainder, rate;
+    long ageTicks, attempts, transformed, initialGain, emitted, passive, remainder, rate;
     long epc;
     double coefficient, radius;
     int above, required, fraction, remaining;
@@ -74,6 +74,7 @@ public final class Hollow {
         n.setInteger("required",required);
         n.setInteger("fraction",fraction);
         n.setInteger("remaining",remaining);
+        n.setLong("ageTicks",ageTicks);
         n.setLong("attempts",attempts);
         n.setLong("transformed",transformed);
         n.setLong("initialGain",initialGain);
@@ -92,6 +93,7 @@ public final class Hollow {
         h.required=n.getInteger("required");
         h.fraction=n.getInteger("fraction");
         h.remaining=n.getInteger("remaining");
+        h.ageTicks=n.getLong("ageTicks");
         h.attempts=n.getLong("attempts");
         h.transformed=n.getLong("transformed");
         h.initialGain=n.getLong("initialGain");
