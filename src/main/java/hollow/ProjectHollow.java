@@ -11,10 +11,12 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid="projecthollow",name="Project Hollow",version="0.0.3",acceptableRemoteVersions="[0.0.3]",acceptedMinecraftVersions="[1.12.2]")
+@Mod(modid="projecthollow",name="Project Hollow",version="0.0.3.1",acceptableRemoteVersions="[0.0.3.1]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
     public static class Proxy {
+        public Crystal at(net.minecraft.util.math.BlockPos p) { return null; }
+        public void crystals(long[] data) {}
         public void fractures(long[] positions) {}
         public void air(int state) {}
         public void receive(double[] geometry) {}
@@ -22,10 +24,12 @@ public final class ProjectHollow {
     @SidedProxy(clientSide="hollow.client.HollowRenderer",serverSide="hollow.ProjectHollow$Proxy")
     public static Proxy proxy;
     private static final SimpleNetworkWrapper channel=NetworkRegistry.INSTANCE.newSimpleChannel("projecthollow");
+    private static final Map<EntityPlayerMP,long[]> meshes=new WeakHashMap<>();
     private static final Map<EntityPlayerMP,long[]> sent=new WeakHashMap<>();
     private static final Map<EntityPlayerMP,double[]> last=new WeakHashMap<>();
 
     @Mod.EventHandler public void init(FMLPreInitializationEvent event) {
+        channel.registerMessage(PacketCrystals.class,PacketCrystals.class,3,Side.CLIENT);
         channel.registerMessage(PacketAir.class,PacketAir.class,2,Side.CLIENT);
         channel.registerMessage(PacketFissures.class,PacketFissures.class,1,Side.CLIENT);
         channel.registerMessage(PacketHollowSync.class,PacketHollowSync.class,0,Side.CLIENT);
@@ -34,6 +38,7 @@ public final class ProjectHollow {
     @Mod.EventHandler public void start(FMLServerStartingEvent event) {
         last.clear();
         sent.clear();
+        meshes.clear();
         event.registerServerCommand(new CommandHollow());
     }
 
@@ -47,12 +52,16 @@ public final class ProjectHollow {
             if (!m.all.isEmpty()) m.advance(dt);
         }
         long now=w.getTotalWorldTime();
+        if(now%20==0) m.crystals.reconcile();
+        if(now%HollowConfig.localInterval==0) m.corruption.local(w);
+        if(now%20==0) m.crystals.step();
         if(now%20==0 || now%HollowConfig.corruptionInterval==0)
             m.corruption.process(w,now%20==0,now%HollowConfig.corruptionInterval==0);
         m.space.update(w);
         if (w.getTotalWorldTime()%10!=0) return;
         last.keySet().removeIf(p->p.world!=w || !w.playerEntities.contains(p));
         sent.keySet().retainAll(last.keySet());
+        meshes.keySet().retainAll(last.keySet());
         for (net.minecraft.entity.player.EntityPlayer player:w.playerEntities) {
             EntityPlayerMP p=(EntityPlayerMP)player;
             Distortion.Travel travel=m.space.players.get(p.getUniqueID());
@@ -60,6 +69,11 @@ public final class ProjectHollow {
             if(air!=travel.air || !last.containsKey(p)) {
                 channel.sendTo(new PacketAir(air),p);
                 travel.air=air;
+            }
+            long[] data=m.crystals.nearby(p.posX,p.posY,p.posZ,212);
+            if(!Arrays.equals(meshes.get(p),data)) {
+                channel.sendTo(new PacketCrystals(data),p);
+                meshes.put(p,data);
             }
             long[] nearby=m.space.rifts.values().stream().filter(f->f.pos.distanceSqToCenter(p.posX,p.posY,p.posZ)<144*144)
                 .mapToLong(f->f.pos.toLong()).toArray();

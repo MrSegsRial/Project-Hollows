@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "style=0": {
+      "model": "projecthollow:ether_spruce_log"
+    },
+    "style=1": {
+      "model": "projecthollow:ether_spruce_log"
+    },
+    "style=2": {
+      "model": "projecthollow:ether_spruce_log"
+    },
+    "style=3": {
+      "model": "projecthollow:ether_spruce_log"
+    },
+    "style=4": {
+      "model": "projecthollow:ether_spruce_log",
+      "x": 90,
+      "y": 90
+    },
+    "style=5": {
+      "model": "projecthollow:ether_spruce_log",
+      "x": 90,
+      "y": 90
+    },
+    "style=6": {
+      "model": "projecthollow:ether_spruce_log",
+      "x": 90,
+      "y": 90
+    },
+    "style=7": {
+      "model": "projecthollow:ether_spruce_log",
+      "x": 90,
+      "y": 90
+    },
+    "style=8": {
+      "model": "projecthollow:ether_spruce_log",
+      "x": 90
+    },
+    "style=9": {
+      "model": "projecthollow:ether_spruce_log",
+      "x": 90
+    },
+    "style=10": {
+      "model": "projecthollow:ether_spruce_log",
+      "x": 90
+    },
+    "style=11": {
+      "model": "projecthollow:ether_spruce_log",
+      "x": 90
+    },
+    "style=12": {
+      "model": "projecthollow:ether_spruce_log"
+    },
+    "style=13": {
+      "model": "projecthollow:ether_spruce_log"
+    },
+    "style=14": {
+      "model": "projecthollow:ether_spruce_log"
+    },
+    "style=15": {
+      "model": "projecthollow:ether_spruce_log"
+    }
+  }
+}

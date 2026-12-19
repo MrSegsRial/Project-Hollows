@@ -17,6 +17,7 @@ public final class Residue {
     final NavigableMap<Integer,Kind> cells=new TreeMap<>();
     final int[] counts=new int[Kind.values().length];
     private int cursor;
+    boolean checked;
 
     static Residue at(Chunk c) { return records.computeIfAbsent(c,k->new Residue()); }
 
@@ -67,7 +68,7 @@ public final class Residue {
             cursor=key+1;
             Block block=c.getBlockState(position(c,key)).getBlock();
             if(block!=cells.get(key).block) {
-                update(key,block instanceof Matter.EtherBlock?((Matter.EtherBlock)block).kind:null);
+                update(key,Matter.kind(block));
                 c.markDirty();
             }
         }

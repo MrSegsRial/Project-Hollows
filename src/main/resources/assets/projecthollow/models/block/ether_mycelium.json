@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "projecthollow:blocks/ether_mycelium",
+    "bottom": "projecthollow:blocks/ether_dirt",
+    "side": "projecthollow:blocks/ether_mycelium_side"
+  }
+}

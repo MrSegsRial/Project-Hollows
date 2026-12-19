@@ -1,10 +1,78 @@
-# Project Hollow 0.0.3 — Ether Corruption
+# Project Hollow 0.0.3.1 — Crystalline Expansion
 
 Independent Overworld anomaly mod for Minecraft 1.12.2, Forge 14.23.5.2860 and Java 8. Mod ID `projecthollow`.
 
+![Large underground formations](docs/cavern.png)
+
+A Hollow can now grow a permanent crystal field. Corruption spreads through soil, masonry, forests, ore veins and water. Seeds attach to any exposed face of solid corrupted material. Some never get larger. Others develop into clusters of up to 26 faceted shards that reach almost 15 blocks from the supporting surface. Collapse clears the atmosphere and stops growth. The terrain, the crystals and their stored progress remain.
+
+**[Download the mod](downloads/projecthollow-0.0.3.1.jar)** · [Source project](downloads/projecthollow-0.0.3.1-source.zip) · [Settings](CONFIG.md) · [Verification and limits](TESTS.md)
+
+## Upgrading from 0.0.3
+
+1. Back up the entire save and configuration. Existing Hollows can now convert more buildings, vegetation, minerals and water. Add protected vanilla block IDs to `exclusions` before playing on an established server.
+2. Stop the server and clients. Replace the previous mod with a single copy of the new JAR on every installation. Keep your world and configuration. Forge adds new settings with their defaults.
+3. Check `/hollow list` and `/hollow corruption chunk` in a familiar area. Old formations retain their single-block identity, drops and emission rate with a new faceted model. They stay static. New seeds use the persistent multiblock system.
+4. Keep the world data and chunk files together. For rollback, restore the complete backup. Downgrading a modified save risks losing new blocks.
+
+## Crystalline Expansion
+
+![Five stages from seed to massive growth](docs/growth.png)
+
+| Stage | Typical reach | Survival crystals per harvest |
+|---|---|---|
+| 1 · Seed | 0.32–0.46 blocks | 1 |
+| 2 · Cluster | 0.78–0.99 | 3 |
+| 3 · Medium | 2.25–3.90 | 7 |
+| 4 · Large | 4.55–7.75 | 13 |
+| 5 · Massive | 8.50–14.85 | 21 |
+
+Distributed sampling starts independent patches. Local sampling revisits indexed contaminated positions, mostly trying one adjacent block. Only active Hollow coverage permits a change. The same mechanism reaches caves and exposed walls. Dense regions give growing crystals up to twice their ordinary progress per opportunity. Each formation has its own speed and maximum stage. A blocked advance waits until there is room. Existing crystals survive loss of their backing and need solid backing to expand again. A later Hollow can wake dormant growth.
+
+![Floor, ceiling and wall crystals](docs/faces.png)
+
+**Mining.** The physical cells follow the rotated, tapering spires. Selection and movement use small box slices. Breaking any cell removes the entire bundle. A successful survival harvest with a suitable pickaxe pays once at that cell. Creative destruction, explosions and command cleanup give no bundle loot. Unloaded cells have their cleanup queued in the save. Reconstruction, mining and manual placement never issue transformation EPC. Placed materials can still emit, and can support genuine new growth.
+
+**Crystal commands** require operator permission level 2 in the Overworld.
+
+| Command | Purpose |
+|---|---|
+| `/hollow corruption crystal stats` | Counts by stage, occupied cells and outstanding cleanup |
+| `/hollow corruption crystal list` | Formations anchored within 128 blocks |
+| `/hollow corruption crystal info <uuid>` | Stage and potential, origin, direction, dimension caps, growth, speed, total emission potential |
+| `/hollow corruption crystal spawn <1-5> <face> [x y z]` | Place a test formation against a solid block in an active Hollow |
+| `/hollow corruption crystal step` | Spend one bounded growth batch |
+| `/hollow corruption crystal remove <uuid>` | Remove one test formation without loot |
+| `/hollow corruption local` | Lifetime local samples and changes across the save |
+
+Try `/hollow corruption crystal spawn 5 up` while looking at the floor several blocks away inside a large Hollow. Use up, down, north, south, east or west. The optional coordinates specify the first air cell, with the supporting block one step opposite the growth direction. Supply coordinates from the console. The entire shape must fit loaded, in-bounds air under active coverage and clear of entities. Test formations skip stage rewards and have normal residual emissions.
+
+## Materials and resource packs
+
+![Vanilla samples above their Ether counterparts in each pair of rows](docs/compare.png)
+
+The client reads the current Minecraft textures when assembling its atlas. Corruption follows bark and board grain, preserves ore flecks and adds violet seams and cyan inclusions. This keeps ordinary blocks unchanged. The mod ships its own crystal art and animated contaminated water. For a pack override, place a PNG at the corresponding model texture path such as `assets/projecthollow/textures/blocks/ether_diamond_ore.png`. A direct override bypasses generation. See [CONFIG.md](CONFIG.md) for names and color indices.
+
+![The full material roster and crystal item](docs/palette.png)
+
+The display runs left to right from the bottom row up in the [configuration table](CONFIG.md) order. It includes one example per material, with the crystal item in a frame next to water. Species and log axes, polished stone, stone brick variants, flower types and all 16 concrete and stained clay colors are retained. The seven corrupted mineral ores use their vanilla mineral rewards, experience and pickaxe tiers with an optional Ether drop. Normal stone can still become the separate Ether crystal ore. Contaminated water flows into air, including beyond a boundary, without converting its neighbors. Fluid movement grants no transformation credit.
+
+## After collapse
+
+![Accelerated mature landscape](docs/landscape.png)
+![The same landscape after collapse](docs/after.png)
+
+These are in-game captures from a scripted test world. The landscape used accelerated processing with a high chance of massive growth. The two views share the same camera position. See [TESTS.md](TESTS.md) for the setup.
+
+## Performance
+
+Server work uses loaded chunks, rotating per-Hollow sampling and bounded growth opportunities. The global registry stores each bundle's seed, orientation, stage, potential, progress, speed, dimension caps and occupied offsets. Chunk indices find anchors and intersecting cells. There are no ticking shard tile entities. Per-stage EPC is issued once at the anchor. Emissions are counted per physical cell, with a single UUID-selected owner per cell. The total in the inspection command is informational.
+
+Clients receive changed nearby snapshots at most twice per second. Each formation uses three longs for its anchor, seed and packed shape parameters. The renderer caches facets, culls out-of-view shapes and reduces distant detail. Dense overlapping regions increase accounting cost, and long-lived saves with many formations use more memory for collision geometry. Reduce budgets or client distance using [CONFIG.md](CONFIG.md) if needed.
+
 ## First Hollow
 
-Install Forge and put `projecthollow-0.0.3.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
+Install Forge and put `projecthollow-0.0.3.1.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
 
 ## Build
 
@@ -32,7 +100,7 @@ Edit `config/projecthollow.cfg` while stopped. Defaults are provisional.
 
 * The Overworld manager saves NBT in `data/projecthollow.dat`. It updates every 20 ticks (intervalTicks), generating 10 EPC per game second (passivePerSecond) with fractional carry and saturation at the signed long maximum. Offline time does not count.
 * Radius equals the individual coefficient times the cube root of EPC divided by the limit, capped at 10,000. Each new Hollow stores its zenlessLimit (default 1,000,000). Command spawns start at 10% of the limit or one above depletion, whichever is higher. Explicit radii determine their coefficients. Companions draw independent coefficients between minLimitRadius and maxLimitRadius (200 to 1,000).
-* A continuous 6,000 to 12,000 ticks strictly above the limit triggers reproduction at the next lifecycle check. Returning to or below the limit clears progress. The child inherits the variant and receives floor(EPC / 5). The parent keeps the remainder, including rounding residue. This follows the brief's 20% rule. The conflicting numerical example would transfer 30%. The new center lies on the resized parent's horizontal perimeter.
+* A continuous 6,000 to 12,000 ticks strictly above the limit triggers reproduction at the next lifecycle check. Returning to or below the limit clears progress. The child inherits the variant and receives floor(EPC / 5). The parent keeps the remainder, including rounding residue. The new center lies on the resized parent's horizontal perimeter.
 * At or below depletion (0), radius shrinks linearly over collapseSeconds (30). No player moves. A sweep along X filters candidates before exact sphere tests. Positive-volume overlaps form pairwise Anomaly records rebuilt on load. Tangency alone does not count.
 * Every ten ticks the server compares nearby geometry with each player's last snapshot. Only changed snapshots are sent. The visibility setting measures distance to the surface in blocks (192). The smaller client or server range applies. Client segments (48) controls detail, halved at long distances. The sphere itself uses client geometry without placed blocks or external shaders.
 
@@ -60,9 +128,7 @@ Fissures persist in the same NBT file as Hollows. The server sends changed nearb
 
 ## Ether Corruption
 
-![In-game view inside overlapping Hollows](docs/anomaly.png)
-
-The row shows the nine materials placed for comparison. The patches on the surrounding ground formed during play.
+[Earlier 0.0.3 view of overlapping Hollows](docs/anomaly.png)
 
 **Back up your world before upgrading.** Corruption changes real blocks, including player-built structures. There is no automatic rollback. Do not downgrade a contaminated save. Check [CONFIG.md](CONFIG.md) before using this in an established world.
 

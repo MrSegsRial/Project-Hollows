@@ -1,6 +1,7 @@
 {
-  "parent": "block/cube_all",
+  "parent": "block/cube_column",
   "textures": {
-    "all": "projecthollow:blocks/ether_log"
+    "side": "projecthollow:blocks/ether_log",
+    "end": "projecthollow:blocks/ether_log_top"
   }
 }

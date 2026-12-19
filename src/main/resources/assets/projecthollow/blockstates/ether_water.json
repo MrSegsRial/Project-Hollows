@@ -1,0 +1,14 @@
+{
+  "forge_marker": 1,
+  "defaults": {
+    "model": "forge:fluid",
+    "custom": {
+      "fluid": "projecthollow_ether_water"
+    }
+  },
+  "variants": {
+    "normal": [
+      {}
+    ]
+  }
+}

@@ -27,4 +27,21 @@ public class HollowConfig {
     @Config.RangeInt(min=32,max=512) public static int visibility = 192;
     @Config.RangeInt(min=1,max=10000) public static int minLimitRadius = 200;
     @Config.RangeInt(min=1,max=10000) public static int maxLimitRadius = 1000;
+    public static int[] expandedChance={25,25,25,25,25,25,25,25,25,60,60,60,60,60,60,80,80,80,80,80,80,40,40,40,40,40,75,75,75,75,75,40,40,40,40,40,40,25,25,25,25,25,25,25,25,15,15,15,15,15,15,15,14};
+    public static int[] expandedReward={5,5,5,5,5,5,5,5,5,2,2,2,2,2,2,1,1,1,1,1,1,4,4,4,4,4,1,1,1,1,1,4,4,4,4,4,4,5,5,5,5,5,5,5,5,9,9,9,9,9,9,9,1};
+    public static int[] expandedRate={4,4,4,4,4,4,4,4,4,2,2,2,2,2,2,1,1,1,1,1,1,4,4,4,4,4,1,1,1,1,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,8,8,8,8,8,8,8,1};
+    @Config.RangeInt(min=1,max=1200) public static int localInterval=10;
+    @Config.RangeInt(min=0,max=2048) public static int localBudget=64;
+    @Config.RangeInt(min=1,max=8) public static int localRadius=2;
+    @Config.RangeInt(min=0,max=1000) public static int mineralBonusPermille=40;
+    @Config.RangeInt(min=0,max=1024) public static int growthBudget=48;
+    @Config.RangeInt(min=0,max=64) public static int anchorsPerChunk=5;
+    @Config.RangeInt(min=1,max=15) public static int maxHeight=15;
+    @Config.RangeInt(min=1,max=6) public static int maxWidth=6;
+    @Config.RangeInt(min=16,max=192) public static int crystalDistance=112;
+    @Config.RangeInt(min=1,max=3) public static int crystalDetail=3;
+    public static int[] growthSeconds={45,115,260,550};
+    public static int[] potentialWeights={15,40,28,13,4};
+    public static int[] stageReward={8,15,40,95,210};
+    public static int[] stageRate={12,40,60,80,100};
 }

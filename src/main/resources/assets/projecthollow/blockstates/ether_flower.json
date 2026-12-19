@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "style=0": {
+      "model": "projecthollow:ether_flower_0"
+    },
+    "style=1": {
+      "model": "projecthollow:ether_flower_1"
+    },
+    "style=2": {
+      "model": "projecthollow:ether_flower_2"
+    },
+    "style=3": {
+      "model": "projecthollow:ether_flower_3"
+    },
+    "style=4": {
+      "model": "projecthollow:ether_flower_4"
+    },
+    "style=5": {
+      "model": "projecthollow:ether_flower_5"
+    },
+    "style=6": {
+      "model": "projecthollow:ether_flower_6"
+    },
+    "style=7": {
+      "model": "projecthollow:ether_flower_7"
+    },
+    "style=8": {
+      "model": "projecthollow:ether_flower_8"
+    },
+    "style=9": {
+      "model": "projecthollow:ether_flower_9"
+    }
+  }
+}

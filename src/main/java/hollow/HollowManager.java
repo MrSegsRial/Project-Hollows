@@ -11,6 +11,7 @@ public final class HollowManager extends WorldSavedData {
     final List<Hollow> sorted=new ArrayList<>();
     final Map<UUID,Set<UUID>> anomalies=new HashMap<>();
     final Random random=new Random();
+    final Crystals crystals=new Crystals(this);
     final Distortion space=new Distortion(this);
     int elapsed;
     final Corruption corruption=new Corruption(this);
@@ -76,7 +77,7 @@ public final class HollowManager extends WorldSavedData {
             boolean alreadyAbove=h.epc>h.limit;
             long production=h.fraction+(long)ticks*HollowConfig.passivePerSecond;
             h.fraction=(int)(production%20);
-            h.passive+=Math.min(Long.MAX_VALUE-h.epc,production/20);
+            h.passive=Corruption.sum(h.passive,Math.min(Long.MAX_VALUE-h.epc,production/20));
             h.setEpc(h.epc+Math.min(Long.MAX_VALUE-h.epc,production/20));
             if (alreadyAbove && (h.above+=ticks)>=h.required) {
                 long share=h.epc/5;
@@ -94,6 +95,7 @@ public final class HollowManager extends WorldSavedData {
 
     @Override public void readFromNBT(NBTTagCompound tag) {
         all.clear();
+        crystals.read(tag);
         NBTTagList list=tag.getTagList("hollows",10);
         for (int i=0;i<list.tagCount();i++) {
             Hollow h=Hollow.load(list.getCompoundTagAt(i));
@@ -105,6 +107,9 @@ public final class HollowManager extends WorldSavedData {
             Fissure f=Fissure.load(fissures.getCompoundTagAt(i));
             space.rifts.put(f.id,f);
         }
+        corruption.localTurn=tag.getInteger("localTurn");
+        corruption.localAttempts=tag.getLong("localAttempts");
+        corruption.localChanges=tag.getLong("localChanges");
         corruption.turn=tag.getInteger("corruptionTurn");
         elapsed=tag.getInteger("elapsed");
         index();
@@ -114,9 +119,13 @@ public final class HollowManager extends WorldSavedData {
         NBTTagList list=new NBTTagList();
         for (Hollow h:all.values()) list.appendTag(h.save());
         tag.setTag("hollows",list);
+        crystals.write(tag);
         NBTTagList fissures=new NBTTagList();
         for(Fissure f:space.rifts.values()) fissures.appendTag(f.save());
         tag.setTag("fissures",fissures);
+        tag.setInteger("localTurn",corruption.localTurn);
+        tag.setLong("localAttempts",corruption.localAttempts);
+        tag.setLong("localChanges",corruption.localChanges);
         tag.setInteger("corruptionTurn",corruption.turn);
         tag.setInteger("elapsed",elapsed);
         return tag;

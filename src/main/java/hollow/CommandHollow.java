@@ -118,12 +118,14 @@ public final class CommandHollow extends CommandBase {
     }
 
     private String report(HollowManager m,ICommandSender s,String[] args) throws CommandException {
+        if(args.length>=2 && args[1].equals("crystal")) return crystal(m,s,args);
+        if(args.length==2 && args[1].equals("local")) return "Local samples "+m.corruption.localAttempts+" | changes "+m.corruption.localChanges;
         if(args.length==2 && "chunk".equals(args[1])) {
             net.minecraft.world.chunk.Chunk c=m.world.getChunk(s.getPosition());
             Residue r=Residue.at(c);
             r.audit(c);
             return "Chunk "+c.x+","+c.z+" | "+r.cells.size()+" contaminated | "+r.rate()+
-                " mEPC/s | dirt grass stone cobble sand log leaves ore formation "+Arrays.toString(r.counts);
+                " mEPC/s | "+materials(r);
         }
         if(args.length==3 && Arrays.asList("info","step","epc").contains(args[1])) {
             UUID id;
@@ -148,5 +150,67 @@ public final class CommandHollow extends CommandBase {
             return h.id+" | "+h.attempts+" attempts | "+h.transformed+" lifetime conversions | "+h.rate+" mEPC/s";
         }
         throw new WrongUsageException("/hollow corruption chunk | info|epc|step <hollow_id>");
+    }
+    private String materials(Residue r) {
+        StringBuilder result=new StringBuilder();
+        for(Matter.Kind k:Matter.TYPES) if(r.counts[k.ordinal()]>0)
+            result.append(k.name()).append('=').append(r.counts[k.ordinal()]).append(' ');
+        return result.toString();
+    }
+
+    private String crystal(HollowManager m,ICommandSender s,String[] a) throws CommandException {
+        Crystals store=m.crystals;
+        if(a.length==3 && a[2].equals("stats")) {
+            int[] counts=new int[5];
+            for(Crystal f:store.all.values()) counts[f.stage-1]++;
+            return "Stages 1–5 "+Arrays.toString(counts)+" | "+store.byCell.size()+" cells | "+store.pending.size()+" pending cleanup";
+        }
+        if(a.length==3 && a[2].equals("step")) return "One growth batch advanced "+store.step()+" formations";
+        if(a.length==3 && a[2].equals("list")) {
+            int count=0;
+            for(Crystal f:store.all.values()) if(f.anchor.distanceSq(s.getPosition())<=128*128) {
+                s.sendMessage(new TextComponentString(describe(f)));
+                count++;
+            }
+            return count+" formations within 128 blocks";
+        }
+        if(a.length==4 && (a[2].equals("info") || a[2].equals("remove"))) {
+            UUID id;
+            try { id=UUID.fromString(a[3]); }
+            catch(IllegalArgumentException e) { throw new CommandException("Expected a formation UUID"); }
+            Crystal f=store.all.get(id);
+            if(f==null) throw new CommandException("Unknown crystal");
+            if(a[2].equals("info")) return describe(f);
+            if(!f.test) throw new CommandException("Only test formations can be removed by command");
+            store.remove(f);
+            return "Removed "+id;
+        }
+        if((a.length==5 || a.length==8) && a[2].equals("spawn")) {
+            int stage=parseInt(a[3],1,5);
+            net.minecraft.util.EnumFacing face=net.minecraft.util.EnumFacing.byName(a[4]);
+            if(face==null) throw new CommandException("Expected up, down, north, south, east or west");
+            BlockPos p;
+            if(a.length==8) p=parseBlockPos(s,a,5,false);
+            else {
+                net.minecraft.entity.Entity e=s.getCommandSenderEntity();
+                if(e==null) throw new CommandException("Supply anchor x y z");
+                Vec3d eyes=e.getPositionEyes(1);
+                RayTraceResult hit=m.world.rayTraceBlocks(eyes,eyes.add(e.getLookVec().scale(32)),false,true,false);
+                if(hit==null || hit.typeOfHit!=RayTraceResult.Type.BLOCK)
+                    throw new CommandException("Look at a supporting block or supply coordinates");
+                p=hit.getBlockPos().offset(face);
+            }
+            Crystal f=store.spawn(p,face,stage,true);
+            if(f==null) throw new CommandException("Need solid backing, loaded clear space and active Hollow coverage for the entire crystal");
+            return describe(f);
+        }
+        throw new WrongUsageException("/hollow corruption crystal stats|list|step|info <id>|remove <id>|spawn <stage> <face> [x y z]");
+    }
+
+    private String describe(Crystal f) {
+        BlockPos p=f.anchor;
+        return f.id+" "+(f.test?"test ":"")+f.face+" at "+p.getX()+" "+p.getY()+" "+p.getZ()+
+            " stage "+f.stage+"/"+f.limit+" | "+f.cells.size()+" cells | "+f.rate()+" mEPC/s | growth "+
+            f.progress+" | "+f.speed+"% | cap "+f.width+" wide × "+f.height+" long";
     }
 }

@@ -1,28 +1,57 @@
-# Verification report for 0.0.3
+# Verification for Project Hollow 0.0.3.1
 
-Environment: Minecraft 1.12.2, Forge 14.23.5.2860, Java 8u442, Gradle 4.9, Linux.
+Tested on Linux with Minecraft 1.12.2, Forge 14.23.5.2860, Java 8u442 and Gradle 4.9.
 
-## Automated tests
+## Automated build and tests
 
-Run `./gradlew clean build` with Java 8. All 13 JUnit tests passed. The five foundation and four spatial distortion cases exercise earlier mechanics. Four corruption cases check placement ranges and legacy data, deterministic ownership and atmospheric state, chunk index serialization and removal, fractional emission carry and overflow protection.
+A clean Gradle build completed and produced the reobfuscated JAR. Run `./gradlew clean build` with JDK 8. All 17 JUnit tests passed, with no skipped cases.
 
-## Dedicated server
+| Suite | Cases | Coverage |
+|---|---:|---|
+| Foundation | 5 | Lifecycle, limits, persistence, overlap and visibility |
+| Distortion | 4 | Membership and fissure state, travel and serialization |
+| Corruption | 4 | Depth, ownership, atmosphere, chunk accounting, fractional credit and saturation |
+| Crystal | 4 | Every stage in every orientation, spatial cells and collision slices, network shape reconstruction, saved offsets, chunk indexing, legacy rates and weighted potential |
 
-A local server loaded a copy of a 0.0.2 flat world. Both centers stayed at (653, 4, -59) and (661, 4, -59). Three recorded fissures remained in the checked Hollow. A radius-1,000 spawn on terrain with height 4 had center Y −195.29. It recorded 59 conversions in 96 attempts. After a restart with no intersecting chunks loaded, the manual step returned without loading terrain. A separate step on the smaller Hollow succeeded with four changes in 16 attempts.
+## Dedicated Forge server with release JAR
 
-A temporary server test harness controlled transformation rolls against real blocks in another flat world. It exercised 18 assertions across two starts, with no player required. It checked exclusion of air, bedrock, a chest and a block outside the sphere. It produced a corrupted grass block, a formation and buried ore. Those three yielded 23 initial EPC, with no second award on retry. At 68 mEPC/s, 15 one-second samples credited one whole EPC. Two overlapping Hollows still received 68 mEPC/s combined. Collapsing stopped new changes. The test also checked companion depth.
+* Created a flat world with 0.0.3, placed a legacy formation, log and ore, saved it and restarted on 0.0.3.1. All three passed vanilla block checks in their original locations. Chunk 0,0 reported three blocks and 69 mEPC/s before and after the upgrade.
+* Spawned a test stage 5 with 128 cells and 12,800 mEPC/s. After another restart the same UUID reported the same stage, position, speed, count and rate. Command removal succeeded once. Repeating it returned an unknown ID.
+* Placed stage 3 on all six faces using explicit coordinates. Stats reported six medium formations and three naturally generated seeds. Reusing an occupied position and attempting an unsupported high placement both failed. Exercised list, stats, step, info, local and removal.
+* Also loaded a separate copy of an earlier 0.0.3 world with existing Hollows and checked a 137-cell test formation before and after saving.
 
-On restart the same three blocks retained their rate. A new Hollow received their emissions. Destroying the formation with drops lowered the rate to 28 mEPC/s. Replacing the grass left 25 mEPC/s from the ore. Manual removal left the ore intact. These checks used server block operations, not manual pickaxe mining. The harness is excluded from the distribution.
+## Instrumented server assertions
 
-## Actual client
+A temporary test hook in a separate build exercised real server blocks on two consecutive starts. It controlled rolls, growth potential and timing. The hook is excluded from the shipping mod and the JUnit count.
 
-A temporary script drove a Forge development client with integrated server on a virtual display using Mesa software rendering. The test placed one of each material in a row, then moved the player between a Hollow, an overlap and the exterior. Screenshots showed the material models, crystal cluster, progressively changing ground, particles, tinted haze, fissures and the original exterior. See [the overlap screenshot](docs/anomaly.png).
+* Transformed representatives of 59 single-cell result types plus a double plant. Checked nonempty mineral drops with the bonus disabled, 16 concrete and stained clay colors, log-axis bits and upper-half plant metadata. Ether water flowed into air outside a Hollow and left adjacent vanilla source water intact in the sampled tick.
+* Advanced a seed through all five stages. A chest prevented expansion. Collapse stopped growth and conversion. After collapse the formation survived and resumed under a new Hollow. The first two stages earned 23 EPC together. The remaining three earned 345 EPC. Overlap issued no second reward and emission totals matched the loaded residue index.
+* Checked collision slices and a selection ray on a massive formation spanning four chunks. Removed active Hollows and confirmed the physical structure survived. Saved and reloaded the mature formation and another seed with 41 progress units.
+* Unloaded an adjacent chunk. A simulated survival harvest of a non-anchor cell dropped a single stack of 21 crystals. Retrying cleanup produced no second stack. The unloaded chunk stayed unloaded with 31 pending cells. Reloading it and reconciling cleared the remaining blocks and index entries.
+* In the final radius-1,000 run, six distributed batches made 480 attempts and six local batches produced 207 changes. The loaded count stayed at 1,336. This checks bounded work on the fixture. It does not measure sustained frame rate or server latency.
 
-The development setup needed two fixes included in build.gradle. Forge now sees resources alongside development classes, and runClient and runServer use the official Forge 2860 Side enum before MergeTool's incompatible development copy. Neither changes the installed Forge JAR. Several vanilla sound files were unavailable, so this visual test skipped the remaining asset download step. After the scripted shutdown saved the world, Gradle reported a disconnected daemon. The separate clean build and dedicated server are independent of that run.
+An early run exposed vanilla observer reads across chunk edges. The final write flags synchronize cells without these neighbor reads. The chunk-count and mining checks above were repeated after the change.
 
-## Limits
+## Actual Minecraft client
 
-* No remote multiplayer client session, manual survival mining, shader pack, or low-end hardware benchmark was performed. The virtual display screenshots do not measure transition timing or frame rate.
-* The radius-1,000 check covers placement and bounded processing. It does not simulate an entirely loaded 2,000-block-wide world. Populated boundary chunks require more work than fully enclosed ones. Many overlapping Hollows or long-running worlds with heavy contamination can cost more memory and CPU.
-* Normal block changes use callbacks. Editors that directly replace chunk sections can bypass them. A rotating audit fixes stale indexed removals, but it does not discover missing records from externally inserted blocks.
-* Contaminated sand, foliage, grass and logs are static shared materials. They do not retain vanilla metadata, gravity, decay or growth. Natural Hollow formation, biological corruption, Ethereals, industrial machinery and combat systems remain out of scope.
+The Forge development client ran under Xvfb with software OpenGL and an integrated server. A temporary scene controller prepared flat-world fixtures and positioned the camera. The seven PNGs are captures of the Minecraft window. The release JAR contains no camera controller or world setup code.
+
+| Capture | What was exercised |
+|---|---|
+| [Material roster](docs/palette.png) | All 62 material entries, including old formation, plus the crystal item |
+| [Texture comparison](docs/compare.png) | Vanilla surfaces above their in-game corrupted counterparts |
+| [Stages](docs/growth.png) | All five sizes, including a 157-cell massive test formation |
+| [Orientations](docs/faces.png) | Floor, opposing walls, rear wall and ceiling |
+| [Cavern](docs/cavern.png) | Constructed underground chamber with dense fixtures and overlapping silhouettes |
+| [Mature site](docs/landscape.png) | Accelerated distributed and local spread and growth, with increased density and massive-stage weights |
+| [After collapse](docs/after.png) | Same site and camera after accelerated collapse, with crystals and terrain retained |
+
+The default texture atlas loaded without a Project Hollow missing-texture error. Visual review covered the displayed examples. The development launch skipped asset download and logged missing vanilla audio and legacy class-scanner warnings. After the last screenshot, Minecraft logged shutdown and world saving, then Gradle reported a lost daemon connection. The client launch did not return a clean Gradle exit. The separate clean build and dedicated server runs completed.
+
+## Limits and remaining checks
+
+* Dedicated testing used console commands and a simulated player. Live remote multiplayer, high latency, simultaneous mining by two clients, ordinary tool durability and every Fortune or Silk Touch combination remain unverified.
+* The gallery used a development client with default artwork. Third-party resource packs, high-resolution or animated replacements, other mods, external shaders, all inventory icons and all metadata permutations were not individually checked. Generated sprites use a fixed foliage tint and a single source frame. Corrupted vines use crossed planes. Carved and smooth sandstone variants share the corresponding sandstone appearance.
+* Collision is an approximation using clipped box slices. Placement rejects an entity in the enclosing bounds even if it would fit between shards. The whole formation is harvested together. A delayed client snapshot can briefly lag a block update. Unloaded cleanup waits for the next loaded reconciliation pass.
+* Each seed needs active coverage and valid space to advance. A long natural maturation cycle at default settings, huge mature saves, arbitrary corrupted saves, crash recovery under forced termination, claim-protection mods and complex fluid interactions have not been stress-tested. Back up before upgrading.
+* Commands and rendering were tested in the Overworld. No new biological, equipment, combat, entity or variant-specific systems are included.

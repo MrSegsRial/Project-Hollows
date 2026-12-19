@@ -13,6 +13,11 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import static org.lwjgl.opengl.GL11.*;
 
 public final class HollowRenderer extends ProjectHollow.Proxy {
+    final CrystalRenderer bundles=new CrystalRenderer();
+    @Override public Crystal at(net.minecraft.util.math.BlockPos p) { return bundles.cells.get(p); }
+    @Override public void crystals(long[] data) {
+        Minecraft.getMinecraft().addScheduledTask(()->bundles.sync(data));
+    }
     final Atmosphere atmosphere=new Atmosphere();
     @Override public void air(int state) {
         Minecraft.getMinecraft().addScheduledTask(()->atmosphere.set(state));
@@ -30,13 +35,13 @@ public final class HollowRenderer extends ProjectHollow.Proxy {
     }
 
     @SubscribeEvent public void unload(WorldEvent.Unload event) {
-        if (event.getWorld().isRemote) { view=new double[0]; cracks=new long[0]; atmosphere.reset(); }
+        if (event.getWorld().isRemote) { view=new double[0]; cracks=new long[0]; atmosphere.reset(); bundles.sync(new long[0]); }
     }
 
     @SubscribeEvent public void draw(RenderWorldLastEvent event) {
         Minecraft mc=Minecraft.getMinecraft();
         Entity e=mc.getRenderViewEntity();
-        if (e==null || e.dimension!=0 || (view.length==0 && cracks.length==0)) return;
+        if (e==null || e.dimension!=0 || (view.length==0 && cracks.length==0 && bundles.cells.isEmpty())) return;
         float t=event.getPartialTicks();
         Vec3d camera=ActiveRenderInfo.projectViewFromEntity(e,t);
         double x=e.lastTickPosX+(e.posX-e.lastTickPosX)*t;
@@ -69,6 +74,7 @@ public final class HollowRenderer extends ProjectHollow.Proxy {
                     sphere(r,d,n,phase);
                 } finally { glPopMatrix(); }
             }
+            bundles.draw(x,y,z);
             FractureRenderer.draw(cracks,x,y,z,camera,phase);
         } finally { glPopAttrib(); }
     }

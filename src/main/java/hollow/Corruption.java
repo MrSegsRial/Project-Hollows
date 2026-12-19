@@ -3,6 +3,7 @@ package hollow;
 import java.util.*;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.*;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.Chunk;
 import hollow.Matter.Kind;
@@ -10,6 +11,9 @@ import hollow.Matter.Kind;
 final class Corruption {
     final HollowManager manager;
     int turn;
+    int localTurn;
+    long localAttempts,localChanges;
+    static long sum(long a,long b) { return a+Math.min(Long.MAX_VALUE-a,b); }
     Corruption(HollowManager m) { manager=m; }
 
     static double depth(double radius,Random rng) {
@@ -51,9 +55,9 @@ final class Corruption {
     }
 
     static void emit(Hollow h) {
-        long units=h.rate+h.remainder;
+        long units=sum(h.rate,h.remainder);
         h.remainder=units%1000;
-        h.emitted+=credit(h,units/1000);
+        h.emitted=sum(h.emitted,credit(h,units/1000));
     }
 
     void process(WorldServer w,boolean distribute,boolean generate) {
@@ -83,10 +87,10 @@ final class Corruption {
             r.audit(c);
             if(r.cells.isEmpty()) continue;
             Hollow first=Collections.min(candidates,Comparator.comparing(h->h.id));
-            if(covers(first,c,r)) first.rate+=r.rate();
+            if(covers(first,c,r)) first.rate=sum(first.rate,r.rate());
             else for(Map.Entry<Integer,Kind> e:r.cells.entrySet()) {
                 Hollow h=owner(candidates,Residue.position(c,e.getKey()));
-                if(h!=null) h.rate+=e.getValue().value(HollowConfig.milliEpcPerSecond);
+                if(h!=null) h.rate=sum(h.rate,e.getValue().value(HollowConfig.milliEpcPerSecond));
             }
         }
         if(distribute) for(Hollow h:active) emit(h);
@@ -104,7 +108,7 @@ final class Corruption {
     }
 
     void attempt(WorldServer w,Hollow h,List<Chunk> chunks) {
-        h.attempts++;
+        h.attempts=sum(h.attempts,1);
         Random rng=manager.random;
         Chunk c=chunks.get(rng.nextInt(chunks.size()));
         int x=c.x*16+rng.nextInt(16),z=c.z*16+rng.nextInt(16);
@@ -116,6 +120,7 @@ final class Corruption {
         int high=Math.min(top,(int)Math.floor(h.y+extent-.5));
         if(high<low) return;
         int y=rng.nextBoolean()?high:low+rng.nextInt(high-low+1);
+        if(y==high && high<255 && Matter.source(c.getBlockState(x,high+1,z))!=null) y++;
         BlockPos p=new BlockPos(x,y,z);
         transform(w,h,p,rng);
     }
@@ -124,24 +129,70 @@ final class Corruption {
         if(p.getY()<0 || p.getY()>255 || !w.isBlockLoaded(p) || !w.getWorldBorder().contains(p)
             || owner(manager.sorted,p)!=h) return false;
         IBlockState old=w.getBlockState(p);
-        Kind k=Matter.source(old.getBlock());
+        Kind k=Matter.source(old);
         if(k==null || old.getBlock().hasTileEntity(old) || w.getTileEntity(p)!=null ||
             Arrays.asList(HollowConfig.exclusions).contains(String.valueOf(old.getBlock().getRegistryName()))) return false;
         if(rng.nextInt(100)>=h.variant.chance(k)) return false;
+        if(k==Kind.DOUBLE_PLANT) {
+            BlockPos bottom=old.getBlock().getMetaFromState(old)>=8?p.down():p;
+            BlockPos top=bottom.up();
+            if(bottom.getY()<0 || top.getY()>255 || owner(manager.sorted,bottom)!=h || owner(manager.sorted,top)!=h
+                || w.getBlockState(bottom).getBlock()!=old.getBlock() || w.getBlockState(top).getBlock()!=old.getBlock()
+                || w.getTileEntity(bottom)!=null || w.getTileEntity(top)!=null) return false;
+            IBlockState a=w.getBlockState(bottom);
+            if(!w.setBlockState(bottom,k.block.getStateFromMeta(k.meta(a)),Matter.SYNC_CELL)) return false;
+            if(!w.setBlockState(top,k.block.getStateFromMeta(8 | (k.meta(a)&7)),Matter.SYNC_CELL)) {
+                w.setBlockState(bottom,a,Matter.SYNC_CELL);
+                return false;
+            }
+            reward(h,k,2);
+            return true;
+        }
         if(k==Kind.STONE && rng.nextInt(1000)<HollowConfig.orePermille) k=Kind.ORE;
-        if(!replace(w,h,p,k)) return false;
-        BlockPos above=p.up();
-        if(p.getY()<255 && k!=Kind.LEAVES && rng.nextInt(1000)<HollowConfig.formationPermille
-            && owner(manager.sorted,above)==h && w.getBlockState(above).getBlock()==net.minecraft.init.Blocks.AIR
-            && w.checkNoEntityCollision(new AxisAlignedBB(above))) replace(w,h,above,Kind.FORMATION);
+        IBlockState next=k.block.getStateFromMeta(k.meta(old));
+        if(!w.setBlockState(p,next,Matter.SYNC_CELL) || w.getBlockState(p).getBlock()!=k.block) return false;
+        reward(h,k,1);
+        if(rng.nextInt(1000)<HollowConfig.formationPermille) manager.crystals.seed(p,h);
         return true;
     }
 
-    private boolean replace(WorldServer w,Hollow h,BlockPos p,Kind k) {
-        if(!w.setBlockState(p,k.block.getDefaultState(),2) || w.getBlockState(p).getBlock()!=k.block) return false;
-        h.transformed++;
-        h.initialGain+=credit(h,k.value(HollowConfig.reward));
+    private void reward(Hollow h,Kind k,int count) {
+        h.transformed=sum(h.transformed,count);
+        h.initialGain=sum(h.initialGain,credit(h,(long)count*k.value(HollowConfig.reward)));
         manager.markDirty();
-        return true;
+    }
+
+    void local(WorldServer w) {
+        if(manager.sorted.isEmpty() || HollowConfig.localBudget==0) return;
+        Map<Hollow,List<Chunk>> pools=new LinkedHashMap<>();
+        for(Chunk c:w.getChunkProvider().getLoadedChunks()) {
+            Residue r=Residue.existing(c);
+            if(r==null || r.cells.isEmpty()) continue;
+            for(Hollow h:manager.sorted) if(h.remaining==0 && intersects(h,c))
+                pools.computeIfAbsent(h,k->new ArrayList<>()).add(c);
+        }
+        if(pools.isEmpty()) return;
+        Random rng=manager.random;
+        List<Hollow> list=new ArrayList<>(pools.keySet());
+        int n=Math.min(HollowConfig.localBudget,list.size()*HollowConfig.hollowAttempts);
+        for(int i=0;i<n;i++) {
+            localTurn%=list.size();
+            Hollow h=list.get(localTurn++);
+            List<Chunk> pool=pools.get(h);
+            Chunk c=pool.get(rng.nextInt(pool.size()));
+            Residue r=Residue.at(c);
+            if(r.cells.isEmpty()) continue;
+            int lo=r.cells.firstKey(),hi=r.cells.lastKey();
+            int key=r.cells.ceilingKey(lo+rng.nextInt(hi-lo+1));
+            BlockPos source=Residue.position(c,key);
+            if(owner(manager.sorted,source)!=h || Matter.kind(c.getBlockState(source).getBlock())!=r.cells.get(key)) continue;
+            localAttempts=sum(localAttempts,1);
+            if(!r.cells.get(key).part() && rng.nextInt(1000)<HollowConfig.formationPermille)
+                manager.crystals.seed(source,h);
+            EnumFacing side=EnumFacing.values()[rng.nextInt(6)];
+            BlockPos p=source.offset(side,rng.nextInt(4)==0?1+rng.nextInt(HollowConfig.localRadius):1);
+            if(transform(w,h,p,rng)) localChanges=sum(localChanges,1);
+        }
+        manager.markDirty();
     }
 }
