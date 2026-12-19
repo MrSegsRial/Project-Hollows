@@ -5,6 +5,12 @@
 
 Left to right, the second row shows attack, charge, lunge, slam and flight. Each panel is framed independently. These offline renders use directional lighting and bloom.
 
+## Miasma
+
+![Miasma lineup](miasma/previews/lineup.png)
+
+[Watch the performance](miasma/previews/performance.mp4) · [Hear the mix](miasma/previews/miasma.mp3) · [Import and cue guide](miasma/README.md)
+
 ## Cacophony Soundscapes
 
 ![Cacophony lineup](cacophony/previews/lineup.png)
@@ -41,7 +47,7 @@ python3 shared/solar_reel.py
 python3 shared/check_library.py
 ```
 
-The catalog check stages all twenty species into a temporary directory. The Java verifier accepts species folders from all four rosters. Test armor overlap and the clearance of the new crowns and wings in game. Suggested body hitboxes exclude decorative extensions. The timing table below applies to both rosters except for the additional Irradiant radiance clip.
+The catalog check stages all 25 species into a temporary directory. The Java verifier accepts species folders from all five rosters. Test armor overlap and the clearance of the new crowns and wings in game. Suggested body hitboxes exclude decorative extensions. The timing table below applies to both rosters except for the additional Irradiant radiance clip.
 
 ## Dimensions
 
@@ -62,7 +68,7 @@ Bind bounds include spikes, tails and outstretched wings. Suggested collision si
 
 ## Library and import
 
-[asset_index.json](asset_index.json) lists stable IDs and paths relative to this directory. Manifest file references are relative to the species folder. Petra, Irradiant, Inverto and Cacophony each contain five species. Miasma, Nilak and Black Death are reserved. Use lowercase snake case and variant_species IDs. For additions follow the Petra manifest structure and retain the runtime filenames. Include models, animations, textures, previews and a README in each species directory. Refresh the index with shared/catalog.py after adding a manifest. This regenerates metadata for all four rosters from the source rigs.
+[asset_index.json](asset_index.json) lists stable IDs and paths relative to this directory. Manifest file references are relative to the species folder. Petra, Irradiant, Inverto, Cacophony and Miasma each contain five species. Nilak and Black Death are reserved. Use lowercase snake case and variant_species IDs. For additions follow the Petra manifest structure and retain the runtime filenames. Include models, animations, textures, previews and a README in each species directory. Refresh the index with shared/catalog.py after adding a manifest. This regenerates metadata for all five rosters from the source rigs.
 
 From the primary repository root fetch the library without switching development branches. Review any local changes first. Use a fresh destination for staging.
 
