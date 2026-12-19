@@ -45,9 +45,9 @@ for s in [-1,1]:
         z=f+2+i*(4 if Q else 1.4)
         spike((s*w*.42,c,z),(s*(w+i*.4),c+(10 if B else 6)-i*.9,z+4),w*.27)
 bone('core','torso',[0,c,front])
-for r,t,z in [(1.65,2,0),(1.26,4,-.45),(.69,5,-.85)]:
+for r,t,z in [(1.65,2,0),(1.26,4,-.45),(.65,5,-1.28 if B else -1.04)]:
     gem((0,c+1.6*r,front+z),(0,c-1.9*r,front+z),r*w*.28,t,.68,.48,5)
-h=c+(1 if Q or A or B else 4);z=f-(5 if Q else 2)
+h=c+(1 if Q or A else 3 if R else 5 if B else 4);z=f-(5 if Q or R else 2)
 bone('head','torso',[0,h,z])
 gem((0,h+2,z+1),(0,h-1,z-6),2.8,0,.68)
 for s in [-1,1]:
@@ -58,9 +58,9 @@ for s in [-1,1]:
 if A:spike((0,h,z-4),(0,h-3,z-8),1.4,2)
 if Q or A:
     for i in range(3):
-        p=(0,y+i,7+i*4)
+        p=(0,y+i*(0 if A else 1),7+i*4)
         bone('tail'+str(i),'torso' if not i else 'tail'+str(i-1),p)
-        spike(p,(0,y+i+2,15+i*4),2.4-i*.45,1 if i<2 else 3)
+        spike(p,(0,y if A else y+i+2,15+i*4),2.4-i*.45,1 if i<2 else 3)
 for s,L in [(-1,'L'),(1,'R')]:
     for fore in ([False,True] if Q else [False]):
         l=('front' if fore else 'leg')+L
@@ -84,6 +84,8 @@ for s,L in [(-1,'L'),(1,'R')]:
     bone(l,'torso',a)
     r=5 if B else 1.65 if R or A else 2.7
     gem(a,b,r);shell((a[0],c+3,f),b,r*1.19)
+    if R:
+        spike(a,(s*4,c+11,f+8),1.7)
     if not A:
         for i in range(4 if B else 2):
             spike((a[0],c,f+i),(s*(w+5+i),c+(10 if B else 6)-i*1.7+(s if H else 0),f+i*2),r*.58,3 if i%2==0 else 1)
@@ -92,11 +94,15 @@ for s,L in [(-1,'L'),(1,'R')]:
     if A:
         for i in range(8):
             p=V(b)+(V(d)-b)*i/8
-            spike(p,p+[s*(4+i*.85),-6+i*.8,11-i*.55],1.86,3 if i%3==0 else 1)
+            spike(p,p+[s*(4+i*.85),-13+i*1.35,5-i*.25],1.86,3 if i%3==0 else 1)
     else:
         spike(b,(s*(w+11),b[1]+4,b[2]+3),r*.64)
         bone('hand'+L,l+'Joint',d)
         gem(V(d)+[0,2,0],V(d)+[0,-3,-1],r*.85,1)
+        if R:
+            spike(d,(s*16,6,-7),1.65,3)
+            spike((s*15,8,-7),(s*10,3,-17),1.1,2)
+        if B: shell(V(d)+[0,4,0],V(d)+[0,-5,-2],5.1)
         for j in [-1,0,1]:
             spike(V(d)+[j*r*.43,0,0],V(d)+[j*r*.89,-4+abs(j),-11+abs(j)*3 if R else -4],r*.42,3 if R else 2)
 pts=np.vstack([m['vertices'] for b in bones for m in b['parts']])
