@@ -1,0 +1,108 @@
+import numpy as np, json, sys, base64, uuid
+from pathlib import Path
+from PIL import Image,ImageDraw
+V=np.array
+name=sys.argv[1]
+out=Path(name);out.mkdir(exist_ok=True)
+H,Q,R,B,A=[name==n for n in 'humanoid quadruped hunter heavy avian'.split()]
+scale=[2.55,1.85,2.9,4.15,1.25][[H,Q,R,B,A].index(True)]
+bones=[]
+def bone(n,p,o):
+    global cur
+    cur=dict(name=n,parent=p,pivot=list(o),parts=[])
+    bones.append(cur)
+def gem(a,b,w,t=0,end=.52,depth=1,k=6):
+    a,b=V(a),V(b); d=b-a; z=d/np.linalg.norm(d)
+    u=np.cross(z,[0,0,1] if abs(z[2])<.9 else [0,1,0]);u/=np.linalg.norm(u)
+    v=np.cross(z,u)
+    pts=[a]
+    for h,r in [(.24,1),(.76,end)]:
+        for i in range(k):
+            f=(2*i+.5*h)*np.pi/k
+            pts.append(a+h*d+w*r*(u*np.cos(f)+depth*v*np.sin(f)))
+    pts.append(b)
+    faces=[]
+    for i in range(k):
+        j=(i+1)%k+1;i+=1
+        faces.extend([[0,j,i],[i,j,j+k],[i,j+k,i+k],[i+k,j+k,2*k+1]])
+    cur['parts'].append(dict(tile=t,vertices=pts,faces=faces))
+def spike(a,b,w,t=3):gem(a,b,w,t,.24,1,4)
+def shell(a,b,w):gem(a,b,w,1,.75,.86)
+y=14 if Q else 10 if A else 22 if R else 17
+c=y+(1 if Q else 2 if A else 9)
+w=10 if B else 3.3 if R or A else 5
+f=-8 if Q else -2 if A else -4 if R else -1
+bone('root','',[0,0,0]);bone('pelvis','root',[0,y,0])
+gem((0,y-3,1),(0,y+3,0),w*.74,0,.8)
+bone('torso','pelvis',[0,y,0])
+gem((0,c+4,f),(0,y-3,1),w,0,.59,.8,8)
+if Q or A:gem((0,c,f),(0,y,10 if Q else 5),w,0,.9)
+front=f-w*.8
+for s in [-1,1]:
+    for j in range(3):
+        shell((s*w*.85,c+2-j*2,f),(s*.6,c-1-j*1.6,front+.6),w*(.36-.045*j))
+    for i in range(4 if Q else 3):
+        z=f+2+i*(4 if Q else 1.4)
+        spike((s*w*.42,c,z),(s*(w+i*.4),c+(10 if B else 6)-i*.9,z+4),w*.27)
+bone('core','torso',[0,c,front])
+for r,t,z in [(1.65,2,0),(1.26,4,-.45),(.69,5,-.85)]:
+    gem((0,c+1.6*r,front+z),(0,c-1.9*r,front+z),r*w*.28,t,.68,.48,5)
+h=c+(1 if Q or A or B else 4);z=f-(5 if Q else 2)
+bone('head','torso',[0,h,z])
+gem((0,h+2,z+1),(0,h-1,z-6),2.8,0,.68)
+for s in [-1,1]:
+    shell((s*2,h+2,z),(s*.45,h-1,z-6),1.25)
+    spike((s*2,h+1,z),(s*(6 if Q else 3),h+(2 if B else 7 if R else 5),z+3),1.2)
+    spike((s*2,h+.7,z-3),(s*.15,h-.3,z-6),.43,5)
+    if Q:spike((s*1.6,h,z-4),(s*1.4,h-4,z-6),.7,2)
+if A:spike((0,h,z-4),(0,h-3,z-8),1.4,2)
+if Q or A:
+    for i in range(3):
+        p=(0,y+i,7+i*4)
+        bone('tail'+str(i),'torso' if not i else 'tail'+str(i-1),p)
+        spike(p,(0,y+i+2,15+i*4),2.4-i*.45,1 if i<2 else 3)
+for s,L in [(-1,'L'),(1,'R')]:
+    for fore in ([False,True] if Q else [False]):
+        l=('front' if fore else 'leg')+L
+        x=s*(4 if Q else 5 if B else 2 if A else 3)
+        a=(x,y,-7 if fore else 7 if Q else 0)
+        b=(x*1.4,y*.57,a[2]+(2 if fore else -3))
+        d=(x*1.38,2,a[2]+(2 if not fore else -1))
+        r=4 if B else 1.25 if A else 2.25
+        bone(l,'torso' if fore else 'pelvis',a)
+        gem(a,b,r,0,.76);shell((x*1.18,y,a[2]),b,r*.92)
+        bone(l+'Knee',l,b)
+        gem(b,d,r*.74);shell((b[0],b[1]+.6,b[2]-1),d,r*.78)
+        spike(b,(x*1.8,b[1]+2,b[2]-2),r*.58)
+        bone(l+'Foot',l+'Knee',d)
+        for j in [-1,0,1]:spike(d,(d[0]+j*r*.83,0,d[2]-r*1.6+abs(j)),r*.52,2)
+    if Q:continue
+    a=(s*w,c+1,f)
+    b=(s*(w+(8 if A or B else 5)),c+(4 if A else -10 if R else -7),f+2)
+    d=(s*(23 if A else w+7),c+(2 if A else -18 if R else -15),f-5)
+    l=('wing' if A else 'arm')+L
+    bone(l,'torso',a)
+    r=5 if B else 1.65 if R or A else 2.7
+    gem(a,b,r);shell((a[0],c+3,f),b,r*1.19)
+    if not A:
+        for i in range(4 if B else 2):
+            spike((a[0],c,f+i),(s*(w+5+i),c+(10 if B else 6)-i*1.7+(s if H else 0),f+i*2),r*.58,3 if i%2==0 else 1)
+    bone(l+'Joint',l,b)
+    gem(b,d,r);shell((b[0],b[1]+1,b[2]-1),d,r*1.16)
+    if A:
+        for i in range(8):
+            p=V(b)+(V(d)-b)*i/8
+            spike(p,p+[s*(4+i*.85),-6+i*.8,11-i*.55],1.86,3 if i%3==0 else 1)
+    else:
+        spike(b,(s*(w+11),b[1]+4,b[2]+3),r*.64)
+        bone('hand'+L,l+'Joint',d)
+        gem(V(d)+[0,2,0],V(d)+[0,-3,-1],r*.85,1)
+        for j in [-1,0,1]:
+            spike(V(d)+[j*r*.43,0,0],V(d)+[j*r*.89,-4+abs(j),-11+abs(j)*3 if R else -4],r*.42,3 if R else 2)
+pts=np.vstack([m['vertices'] for b in bones for m in b['parts']])
+factor=scale/np.ptp(pts[:,1])
+for b in bones:
+    for m in b['parts']:m['vertices']=(V(m['vertices'])*factor).round(5).tolist()
+    b['pivot']=(V(b['pivot'])*factor).round(5).tolist()
+(out/'rig.json').write_text(json.dumps(bones,separators=(',',':')))
+print(name,np.ptp(pts,axis=0)*factor)
