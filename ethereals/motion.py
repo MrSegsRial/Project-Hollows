@@ -34,8 +34,10 @@ for key,t,hit in [('attack',26 if h else 14,14 if h else 7),('heavy_attack',40 i
     wind=dict(stance(132 if big else -29),torso=[16,23],head=[12])
     strike=dict(stance(55 if big else 83),torso=[-46 if key=='slam' else -26,-18],head=[-24 if q else 13],pelvis=[0,0,0,0,-.16 if big else -.06,-.49 if key in ['charge','lunge'] else -.1])
     if q:
+        strike.update(torso=[-9 if key=='charge' else -13,-6],head=[-8])
         strike.update(frontL=[47],frontR=[47],tail0=[-25])
         if key=='charge':wind.update(legL=[38],legR=[38],torso=[-13])
+    if key=='slam': strike.update(torso=[-40],armL=[47],armR=[47],pelvis=[0,0,0,0,-.25,-.14])
     if a: strike.update(wingL=[0,46,-22],wingR=[0,-46,22])
     if not (q or a or big or key=='lunge'):strike['armL']=[-22]
     hits=[hit];poses=[(0,{}),((hit-4)/t,wind),(hit/t,strike)]
