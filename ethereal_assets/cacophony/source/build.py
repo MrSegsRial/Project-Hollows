@@ -159,6 +159,26 @@ for s,L in [(-1,'L'),(1,'R')]:
         for j in [-1,0,1]:
             arch(d+[j*u,-3*u,-u],d+[j*2*u,-8*u,-u],d+[j*1.6*u,-9*u,-5*u],.64*u)
 # Special anatomy
+if A:
+    use('head')
+    spike(head+[0,0,-2*u],head-[0,2*u,8*u],1.49*u,2)
+    for s,L in [(-1,'L'),(1,'R')]:
+        use('throat')
+        arch(head+[s*u,0,0],head+[s*3*u,-3*u,-5*u],core+[s*u,0,0],.59*u)
+        a=use('wing'+L+'Joint')
+        tip=a+[s*14*u,3*u,0]
+        tendon(a,tip,1.49*u)
+        for j in range(4):
+            v=a+(tip-a)*j/4
+            bone('reed'+L+str(j),'wing'+L+'Joint',v)
+            flute(v,v+[s*(4+j)*u,(4+j)*u,2*u],1.41*u)
+            for l in range(2):
+                start=v+[s*l*1.54*u,0,0]
+                end=start+[s*(6+j*2)*u,(-13+3*j+l)*u,(6-j)*u]
+                spike(start,end,1.64*u,1 if l else 2)
+                arch(start,start+[s*3*u,-6*u,0],end,.52*u)
+        use('tail2')
+        spike(at('tail2'),at('tail2')+[s*7*u,-4*u,16*u],1.42*u,2)
 if B:
     use('torso')
     gem(c+[0,2*u,0],pel,7.41*u,0,.77)
