@@ -51,4 +51,13 @@ public class HollowConfig {
     public static double[] speed={4.5,7,8,9,9,5,7.5,9,8,10};
     public static double armorScale=.5,bodyScale=1,coreScale=2,cameraShake=.32;
     public static int radianceDamage=9,radianceRange=16,radianceCooldown=160;
+    public static int toleranceMin=90,toleranceMax=220,effectTicks=60;
+    public static double exposure=1,playerThreshold=.65;
+    public static String[] protectedEntities={"minecraft:armor_stand","minecraft:ender_dragon","minecraft:wither"};
+    public static String[] mappings={"minecraft:villager=0","minecraft:zombie=0","minecraft:husk=0","minecraft:skeleton=0",
+        "minecraft:cow=1","minecraft:pig=1","minecraft:sheep=1","minecraft:mooshroom=1","minecraft:donkey=1",
+        "minecraft:wolf=2","minecraft:ocelot=2","minecraft:rabbit=2","minecraft:horse=2",
+        "minecraft:polar_bear=3","minecraft:villager_golem=3","minecraft:chicken=4","minecraft:parrot=4"};
+    public static int populationLimit=96,spawnBudget=12,firstDelay=20,spawnSeconds=75;
+    public static int[] deathLoss={250,300,400,1200,180};
 }
