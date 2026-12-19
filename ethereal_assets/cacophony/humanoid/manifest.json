@@ -1,0 +1,1101 @@
+{
+  "id": "cacophony_humanoid",
+  "variant": "cacophony",
+  "editable": {
+    "format": "Blockbench free 4.10",
+    "path": "models/humanoid.bbmodel"
+  },
+  "runtime": {
+    "model": "models/rig.json",
+    "base": "textures/skin.png",
+    "emissive": "textures/light.png",
+    "core_emissive": "textures/core_emissive.png",
+    "motion": "animations/motion.json"
+  },
+  "model_format": "EtherealMesh indexed triangles JSON v1",
+  "bounds": {
+    "center": [
+      0.0,
+      1.316498,
+      -0.304892
+    ],
+    "dimensions": [
+      2.064614,
+      2.632997,
+      1.050705
+    ]
+  },
+  "coordinates": {
+    "units": "blocks",
+    "runtime_scale": 1,
+    "editor_units_per_block": 16,
+    "order": "XYZ",
+    "up": "+Y",
+    "forward": "-Z",
+    "origin": "root at ground",
+    "space": "absolute bind pose",
+    "rotation": "XYZ degrees"
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.23857,
+        0.0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "pivot": [
+        0.0,
+        1.23857,
+        0.0
+      ]
+    },
+    "core": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.85057,
+        -0.46264
+      ]
+    },
+    "nucleus": {
+      "parent": "core",
+      "pivot": [
+        0.0,
+        1.85057,
+        -0.46264
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.18571,
+        -0.21857
+      ]
+    },
+    "legL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.21857,
+        1.23857,
+        0.0
+      ]
+    },
+    "legLKnee": {
+      "parent": "legL",
+      "pivot": [
+        -0.306,
+        0.70599,
+        -0.21857
+      ]
+    },
+    "legLFoot": {
+      "parent": "legLKnee",
+      "pivot": [
+        -0.30163,
+        0.14571,
+        0.14571
+      ]
+    },
+    "armL": {
+      "parent": "torso",
+      "pivot": [
+        -0.36429,
+        1.96714,
+        -0.07286
+      ]
+    },
+    "armLJoint": {
+      "parent": "armL",
+      "pivot": [
+        -0.72857,
+        1.38429,
+        0.07286
+      ]
+    },
+    "handL": {
+      "parent": "armLJoint",
+      "pivot": [
+        -0.87429,
+        0.80143,
+        -0.43714
+      ]
+    },
+    "legR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.21857,
+        1.23857,
+        0.0
+      ]
+    },
+    "legRKnee": {
+      "parent": "legR",
+      "pivot": [
+        0.306,
+        0.70599,
+        -0.21857
+      ]
+    },
+    "legRFoot": {
+      "parent": "legRKnee",
+      "pivot": [
+        0.30163,
+        0.14571,
+        0.14571
+      ]
+    },
+    "armR": {
+      "parent": "torso",
+      "pivot": [
+        0.36429,
+        1.96714,
+        -0.07286
+      ]
+    },
+    "armRJoint": {
+      "parent": "armR",
+      "pivot": [
+        0.72857,
+        1.38429,
+        0.07286
+      ]
+    },
+    "handR": {
+      "parent": "armRJoint",
+      "pivot": [
+        0.87429,
+        0.80143,
+        -0.43714
+      ]
+    },
+    "throat": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.0543099999999996,
+        -0.36456999999999995
+      ]
+    },
+    "membrane": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.85057,
+        -0.1572976
+      ]
+    },
+    "ribsL": {
+      "parent": "torso",
+      "pivot": [
+        -0.304045,
+        1.9746700000000001,
+        -0.08429760000000001
+      ]
+    },
+    "ribsR": {
+      "parent": "torso",
+      "pivot": [
+        0.304045,
+        1.9746700000000001,
+        -0.08429760000000001
+      ]
+    },
+    "jaw": {
+      "parent": "head",
+      "pivot": [
+        0.0,
+        2.11271,
+        -0.21857
+      ]
+    }
+  },
+  "core": {
+    "bone": "core",
+    "center_bone": "nucleus",
+    "pivot": [
+      0.0,
+      1.85057,
+      -0.46264
+    ],
+    "pulse_period_ticks": 32,
+    "center": [
+      0.001787,
+      1.85057,
+      -0.457199
+    ],
+    "dimensions": [
+      0.347249,
+      0.348072,
+      0.259218
+    ]
+  },
+  "suggested_body_hitbox": {
+    "center": [
+      0,
+      1.175,
+      0
+    ],
+    "dimensions": [
+      0.95,
+      2.35,
+      0.95
+    ]
+  },
+  "suggested_core_hitbox": {
+    "bone": "nucleus",
+    "center": [
+      0.0,
+      1.85057,
+      -0.510812
+    ],
+    "dimensions": [
+      0.221236,
+      0.2701,
+      0.151992
+    ]
+  },
+  "ticks_per_second": 20,
+  "animations": {
+    "idle": {
+      "duration_ticks": 52,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "walk": {
+      "duration_ticks": 22,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "run": {
+      "duration_ticks": 14,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "attack": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": [
+        7
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          2
+        ],
+        "impact": [
+          7
+        ],
+        "recovery": 10
+      }
+    },
+    "heavy_attack": {
+      "duration_ticks": 26,
+      "loop": false,
+      "impact_ticks": [
+        16
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          11
+        ],
+        "impact": [
+          16
+        ],
+        "recovery": 19
+      }
+    },
+    "hurt": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "death": {
+      "duration_ticks": 38,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "spawn": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "resonance_idle": {
+      "duration_ticks": 52,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "acoustic_buildup": {
+      "duration_ticks": 22,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "chamber_expansion": {
+      "duration_ticks": 18,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "acoustic_recovery": {
+      "duration_ticks": 20,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "sonic_pulse": {
+      "duration_ticks": 30,
+      "loop": false,
+      "impact_ticks": [
+        15
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          10
+        ],
+        "impact": [
+          15
+        ],
+        "recovery": 18
+      }
+    },
+    "sustained": {
+      "duration_ticks": 51,
+      "loop": false,
+      "impact_ticks": [
+        15,
+        23,
+        31
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          10,
+          18,
+          26
+        ],
+        "impact": [
+          15,
+          23,
+          31
+        ],
+        "recovery": 34
+      }
+    },
+    "resonance_overload": {
+      "duration_ticks": 46,
+      "loop": false,
+      "impact_ticks": [
+        24
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          19
+        ],
+        "impact": [
+          24
+        ],
+        "recovery": 27
+      }
+    },
+    "rib_chorus": {
+      "duration_ticks": 44,
+      "loop": false,
+      "impact_ticks": [
+        18,
+        26
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          13,
+          21
+        ],
+        "impact": [
+          18,
+          26
+        ],
+        "recovery": 29
+      }
+    }
+  },
+  "dependencies": [
+    "Minecraft Forge 1.12.2 client",
+    "Java 8",
+    "LWJGL 2 compatibility OpenGL",
+    "Gson",
+    "shared/runtime/EtherealMesh.java"
+  ],
+  "limitations": [
+    "Offline renders only. Forge and Blockbench unverified.",
+    "Rigid joints may clip. No IK or automatic clip transitions.",
+    "Immediate mode requires profiling. Bloom is preview only."
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:cacophony_humanoid.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "cacophony/source/sound.py",
+    "events": {
+      "idle": {
+        "description": "Resting call \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "idle": [
+            0
+          ],
+          "resonance_idle": [
+            0
+          ]
+        },
+        "volume": 0.25,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 1.21,
+            "peak_dbfs": -6.33,
+            "peak_dbtp_4x": -6.32
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 1.21,
+            "peak_dbfs": -6.68,
+            "peak_dbtp_4x": -6.67
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 1.21,
+            "peak_dbfs": -6.27,
+            "peak_dbtp_4x": -6.27
+          }
+        ]
+      },
+      "detect": {
+        "description": "Detect \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "on_detect": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.5571,
+            "peak_dbfs": -7.38,
+            "peak_dbtp_4x": -7.37
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.5571,
+            "peak_dbfs": -6.54,
+            "peak_dbtp_4x": -6.54
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Aggression \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 1.49,
+            "peak_dbfs": -6.78,
+            "peak_dbtp_4x": -6.78
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 1.49,
+            "peak_dbfs": -7.14,
+            "peak_dbtp_4x": -7.14
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Hurt \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.41,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.50068,
+            "peak_dbfs": -7.29,
+            "peak_dbtp_4x": -7.28
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.4771,
+            "peak_dbfs": -7.19,
+            "peak_dbtp_4x": -7.19
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.50068,
+            "peak_dbfs": -7.18,
+            "peak_dbtp_4x": -7.18
+          }
+        ]
+      },
+      "spawn": {
+        "description": "Spawn \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "spawn": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/spawn_1.ogg",
+            "seconds": 0.9071,
+            "peak_dbfs": -6.95,
+            "peak_dbtp_4x": -6.94
+          },
+          {
+            "file": "sounds/spawn_2.ogg",
+            "seconds": 0.9071,
+            "peak_dbfs": -6.62,
+            "peak_dbtp_4x": -6.62
+          }
+        ]
+      },
+      "death": {
+        "description": "Unstable collapse \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.49,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 1.9,
+            "peak_dbfs": -6.69,
+            "peak_dbtp_4x": -6.68
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 1.9,
+            "peak_dbfs": -6.55,
+            "peak_dbtp_4x": -6.55
+          }
+        ]
+      },
+      "walk": {
+        "description": "Walk contact \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "walk": [
+            0,
+            11.0
+          ]
+        },
+        "volume": 0.31,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.3271,
+            "peak_dbfs": -6.44,
+            "peak_dbtp_4x": -6.43
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.3271,
+            "peak_dbfs": -6.77,
+            "peak_dbtp_4x": -6.76
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.3271,
+            "peak_dbfs": -6.54,
+            "peak_dbtp_4x": -6.52
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.3271,
+            "peak_dbfs": -5.85,
+            "peak_dbtp_4x": -5.83
+          }
+        ]
+      },
+      "run": {
+        "description": "Run contact \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "run": [
+            0,
+            7.0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.3271,
+            "peak_dbfs": -5.79,
+            "peak_dbtp_4x": -5.77
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.3271,
+            "peak_dbfs": -6.59,
+            "peak_dbtp_4x": -6.59
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.3271,
+            "peak_dbfs": -6.66,
+            "peak_dbtp_4x": -6.66
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.3271,
+            "peak_dbfs": -6.25,
+            "peak_dbtp_4x": -6.22
+          }
+        ]
+      },
+      "attack": {
+        "description": "Contact accent \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "attack": [
+            7
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.4671,
+            "peak_dbfs": -7.28,
+            "peak_dbtp_4x": -7.27
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.4671,
+            "peak_dbfs": -8.19,
+            "peak_dbtp_4x": -8.18
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.4671,
+            "peak_dbfs": -7.49,
+            "peak_dbtp_4x": -7.48
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Contact accent \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "heavy_attack": [
+            16
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.7071,
+            "peak_dbfs": -6.69,
+            "peak_dbtp_4x": -6.68
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.7071,
+            "peak_dbfs": -6.32,
+            "peak_dbtp_4x": -6.32
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 0.7071,
+            "peak_dbfs": -6.44,
+            "peak_dbtp_4x": -6.44
+          }
+        ]
+      },
+      "buildup": {
+        "description": "Pressure rise \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "acoustic_buildup": [
+            0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/buildup_1.ogg",
+            "seconds": 1.1,
+            "peak_dbfs": -8.33,
+            "peak_dbtp_4x": -8.32
+          },
+          {
+            "file": "sounds/buildup_2.ogg",
+            "seconds": 1.1,
+            "peak_dbfs": -8.34,
+            "peak_dbtp_4x": -8.33
+          }
+        ]
+      },
+      "expand": {
+        "description": "Chamber opening \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "chamber_expansion": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/expand_1.ogg",
+            "seconds": 0.8971,
+            "peak_dbfs": -7.2,
+            "peak_dbtp_4x": -7.19
+          },
+          {
+            "file": "sounds/expand_2.ogg",
+            "seconds": 0.8971,
+            "peak_dbfs": -7.33,
+            "peak_dbtp_4x": -7.33
+          }
+        ]
+      },
+      "sonic_pulse_wind": {
+        "description": "Inhale before sonic_pulse \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "sonic_pulse": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/sonic_pulse_wind_1.ogg",
+            "seconds": 0.6971,
+            "peak_dbfs": -8.92,
+            "peak_dbtp_4x": -8.92
+          },
+          {
+            "file": "sounds/sonic_pulse_wind_2.ogg",
+            "seconds": 0.6971,
+            "peak_dbfs": -9.02,
+            "peak_dbtp_4x": -9.01
+          }
+        ]
+      },
+      "sonic_pulse": {
+        "description": "Resonant discharge \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "sonic_pulse": [
+            15
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/sonic_pulse_1.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -6.52,
+            "peak_dbtp_4x": -6.51
+          },
+          {
+            "file": "sounds/sonic_pulse_2.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -6.51,
+            "peak_dbtp_4x": -6.5
+          }
+        ]
+      },
+      "sustained_wind": {
+        "description": "Inhale before sustained \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "sustained": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/sustained_wind_1.ogg",
+            "seconds": 0.6971,
+            "peak_dbfs": -8.85,
+            "peak_dbtp_4x": -8.85
+          },
+          {
+            "file": "sounds/sustained_wind_2.ogg",
+            "seconds": 0.6971,
+            "peak_dbfs": -8.85,
+            "peak_dbtp_4x": -8.84
+          }
+        ]
+      },
+      "sustained": {
+        "description": "Resonant discharge \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "sustained": [
+            15,
+            23,
+            31
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/sustained_1.ogg",
+            "seconds": 0.37211,
+            "peak_dbfs": -8.16,
+            "peak_dbtp_4x": -8.15
+          },
+          {
+            "file": "sounds/sustained_2.ogg",
+            "seconds": 0.37211,
+            "peak_dbfs": -7.48,
+            "peak_dbtp_4x": -7.48
+          },
+          {
+            "file": "sounds/sustained_3.ogg",
+            "seconds": 0.37211,
+            "peak_dbfs": -8.1,
+            "peak_dbtp_4x": -8.09
+          }
+        ]
+      },
+      "resonance_overload_wind": {
+        "description": "Inhale before resonance_overload \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "resonance_overload": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/resonance_overload_wind_1.ogg",
+            "seconds": 1.15,
+            "peak_dbfs": -7.92,
+            "peak_dbtp_4x": -7.92
+          },
+          {
+            "file": "sounds/resonance_overload_wind_2.ogg",
+            "seconds": 1.15,
+            "peak_dbfs": -8.22,
+            "peak_dbtp_4x": -8.21
+          }
+        ]
+      },
+      "resonance_overload": {
+        "description": "Resonant discharge \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "resonance_overload": [
+            24
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/resonance_overload_1.ogg",
+            "seconds": 0.85188,
+            "peak_dbfs": -6.47,
+            "peak_dbtp_4x": -6.47
+          },
+          {
+            "file": "sounds/resonance_overload_2.ogg",
+            "seconds": 0.85188,
+            "peak_dbfs": -6.44,
+            "peak_dbtp_4x": -6.44
+          }
+        ]
+      },
+      "rib_chorus_wind": {
+        "description": "Inhale before rib_chorus \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "rib_chorus": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/rib_chorus_wind_1.ogg",
+            "seconds": 0.8471,
+            "peak_dbfs": -9.58,
+            "peak_dbtp_4x": -9.58
+          },
+          {
+            "file": "sounds/rib_chorus_wind_2.ogg",
+            "seconds": 0.8722,
+            "peak_dbfs": -8.18,
+            "peak_dbtp_4x": -8.17
+          }
+        ]
+      },
+      "rib_chorus": {
+        "description": "Resonant discharge \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "rib_chorus": [
+            18,
+            26
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/rib_chorus_1.ogg",
+            "seconds": 0.37211,
+            "peak_dbfs": -8.21,
+            "peak_dbtp_4x": -8.21
+          },
+          {
+            "file": "sounds/rib_chorus_2.ogg",
+            "seconds": 0.37211,
+            "peak_dbfs": -8.12,
+            "peak_dbtp_4x": -8.12
+          },
+          {
+            "file": "sounds/rib_chorus_3.ogg",
+            "seconds": 0.37211,
+            "peak_dbfs": -8.05,
+            "peak_dbtp_4x": -8.04
+          }
+        ]
+      },
+      "recovery": {
+        "description": "Vented breath \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "acoustic_recovery": [
+            0
+          ],
+          "sonic_pulse": [
+            18
+          ],
+          "sustained": [
+            34
+          ],
+          "resonance_overload": [
+            27
+          ],
+          "rib_chorus": [
+            29
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/recovery_1.ogg",
+            "seconds": 0.5071,
+            "peak_dbfs": -6.45,
+            "peak_dbtp_4x": -6.45
+          },
+          {
+            "file": "sounds/recovery_2.ogg",
+            "seconds": 0.5071,
+            "peak_dbfs": -7.48,
+            "peak_dbtp_4x": -7.48
+          }
+        ]
+      }
+    }
+  }
+}

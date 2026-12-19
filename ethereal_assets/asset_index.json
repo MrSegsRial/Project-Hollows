@@ -2,6 +2,11 @@
   "schema_version": 1,
   "species": [
     {
+      "id": "cacophony_humanoid",
+      "manifest": "cacophony/humanoid/manifest.json",
+      "sounds": "cacophony/humanoid/sounds/events.json"
+    },
+    {
       "id": "inverto_avian",
       "manifest": "inverto/avian/manifest.json",
       "sounds": "inverto/avian/sounds/events.json"

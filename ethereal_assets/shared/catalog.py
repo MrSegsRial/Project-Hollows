@@ -13,7 +13,7 @@ def bounds(rig,names=None):
     return dict(center=((v.max(0)+v.min(0))/2).round(6).tolist(),
                 dimensions=np.ptp(v,axis=0).round(6).tolist())
 
-for variant,name in [(v,n) for v in ('petra','irradiant','inverto') for n in sizes if Path(v,n,'models/rig.json').exists()]:
+for variant,name in [(v,n) for v in ('petra','irradiant','inverto','cacophony') for n in sizes if Path(v,n,'models/rig.json').exists()]:
     width,height=sizes[name]
     folder=Path(variant,name)
     rig=json.loads((folder/'models/rig.json').read_text())
@@ -46,6 +46,9 @@ for variant,name in [(v,n) for v in ('petra','irradiant','inverto') for n in siz
     if variant=='inverto':
         meta['core']['orbit_bone']='orbit'
         meta['limitations'].append('Host renderer must honor hide_ticks for complete disappearance. See inverto/README.md.')
+    if variant=='cacophony':
+        for cue,clip in motion.items():
+            if 'markers' in clip:clips[cue]['markers']=clip['markers']
     if (folder/"sounds/events.json").exists():
         meta["audio"]=dict(catalog="sounds/events.json",event_prefix="projecthollow:"+species+".",**json.loads((folder/"sounds/events.json").read_text()))
     write(folder/'manifest.json',meta)
