@@ -7,6 +7,11 @@
       "sounds": "cacophony/humanoid/sounds/events.json"
     },
     {
+      "id": "cacophony_quadruped",
+      "manifest": "cacophony/quadruped/manifest.json",
+      "sounds": "cacophony/quadruped/sounds/events.json"
+    },
+    {
       "id": "inverto_avian",
       "manifest": "inverto/avian/manifest.json",
       "sounds": "inverto/avian/sounds/events.json"

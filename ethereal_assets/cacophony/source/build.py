@@ -159,6 +159,21 @@ for s,L in [(-1,'L'),(1,'R')]:
         for j in [-1,0,1]:
             arch(d+[j*u,-3*u,-u],d+[j*2*u,-8*u,-u],d+[j*1.6*u,-9*u,-5*u],.64*u)
 # Special anatomy
+if Q:
+    use('head')
+    gem(head+[0,u,-u],head-[0,.28*u,7.1*u],1.86*u,0,.73)
+    for s in [-1,1]:
+        flute(head+[s*u,u,0],head+[s*4*u,3.6*u,3*u],1.36*u)
+        spike(head+[s*1.25*u,0,-5*u],head+[s*1.41*u,-3.1*u,-6.4*u],u*.74,2)
+    use('jaw')
+    gem(head-[0,u,u],head-[0,1.4*u,7*u],1.45*u,0,.78,.64)
+    gem(head-[0,.62*u,2*u],head-[0,.93*u,6.74*u],1.03*u,4,.67,.46)
+    for j in range(5):
+        a=c+(at('tail0')-c)*j/5+[0,u,0]
+        bone('pipe'+str(j),'torso',a)
+        s=(-1)**j
+        flute(a,a+[s*(2.5+j*.39)*u,(6-j*.43)*u,(2+j*.88)*u],(2.4-.16*j)*u,.85)
+        arch(a+[0,u,0],a+[-s*6*u,4*u,0],a+[-s*4*u,-u,2*u],u*.79)
 for b in bones:
     for part in b['parts']:part['vertices']=V(part['vertices']).round(6).tolist()
 (out/'models/rig.json').write_text(json.dumps(bones,separators=(',',':')))

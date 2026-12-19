@@ -14,7 +14,7 @@ scale=[1,1,.83,1.66,.71][idx]
 def air(t,pressure,spread=0):
     # Rotate about dorsolateral hinges, moving the ribs off the light source.
     vibrate=sin(2.41*t+.67)*pressure
-    pose={'jaw':[pressure*29+3*vibrate],'throat':[3*vibrate,0,0,0,.019*vibrate,-.075*pressure*scale],
+    pose={'jaw':[-pressure*29+3*vibrate],'throat':[3*vibrate,0,0,0,.019*vibrate,-.075*pressure*scale],
           'membrane':[0,0,0,0,.018*vibrate,-scale*(.061*pressure+.046*vibrate)],
           'nucleus':[0,0,0,0,0,-scale*(.039*pressure+.019*vibrate)]}
     for s,L in [(-1,'L'),(1,'R')]:
