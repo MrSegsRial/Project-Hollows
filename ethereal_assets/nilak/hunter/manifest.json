@@ -1,0 +1,1370 @@
+{
+  "id": "nilak_hunter",
+  "variant": "nilak",
+  "editable": {
+    "format": "Blockbench free 4.10",
+    "path": "models/hunter.bbmodel"
+  },
+  "runtime": {
+    "model": "models/rig.json",
+    "base": "textures/skin.png",
+    "emissive": "textures/light.png",
+    "core_emissive": "textures/core_emissive.png",
+    "motion": "animations/motion.json"
+  },
+  "model_format": "EtherealMesh indexed triangles JSON v1",
+  "bounds": {
+    "center": [
+      0.014431,
+      1.362554,
+      -0.546445
+    ],
+    "dimensions": [
+      2.456397,
+      2.729267,
+      1.92051
+    ]
+  },
+  "coordinates": {
+    "units": "blocks",
+    "runtime_scale": 1,
+    "editor_units_per_block": 16,
+    "order": "XYZ",
+    "up": "+Y",
+    "forward": "-Z",
+    "origin": "root at ground",
+    "space": "absolute bind pose",
+    "rotation": "XYZ degrees"
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.51905,
+        0.0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "pivot": [
+        0.0,
+        1.51905,
+        0.0
+      ]
+    },
+    "core": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.04036,
+        -0.55169
+      ]
+    },
+    "nucleus": {
+      "parent": "core",
+      "pivot": [
+        0.0,
+        2.04036,
+        -0.55169
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.34762,
+        -0.62143
+      ]
+    },
+    "legL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.20714,
+        1.51905,
+        0.0
+      ]
+    },
+    "legLKnee": {
+      "parent": "legL",
+      "pivot": [
+        -0.29,
+        0.86586,
+        -0.20714
+      ]
+    },
+    "legLFoot": {
+      "parent": "legLKnee",
+      "pivot": [
+        -0.28586,
+        0.1381,
+        0.1381
+      ]
+    },
+    "armL": {
+      "parent": "torso",
+      "pivot": [
+        -0.22786,
+        2.20952,
+        -0.27619
+      ]
+    },
+    "armLJoint": {
+      "parent": "armL",
+      "pivot": [
+        -0.5731,
+        1.45,
+        -0.1381
+      ]
+    },
+    "handL": {
+      "parent": "armLJoint",
+      "pivot": [
+        -0.71119,
+        0.89762,
+        -0.62143
+      ]
+    },
+    "legR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.20714,
+        1.51905,
+        0.0
+      ]
+    },
+    "legRKnee": {
+      "parent": "legR",
+      "pivot": [
+        0.29,
+        0.86586,
+        -0.20714
+      ]
+    },
+    "legRFoot": {
+      "parent": "legRKnee",
+      "pivot": [
+        0.28586,
+        0.1381,
+        0.1381
+      ]
+    },
+    "armR": {
+      "parent": "torso",
+      "pivot": [
+        0.22786,
+        2.20952,
+        -0.27619
+      ]
+    },
+    "armRJoint": {
+      "parent": "armR",
+      "pivot": [
+        0.5731,
+        1.45,
+        -0.1381
+      ]
+    },
+    "handR": {
+      "parent": "armRJoint",
+      "pivot": [
+        0.71119,
+        0.89762,
+        -0.62143
+      ]
+    },
+    "breastL": {
+      "parent": "torso",
+      "pivot": [
+        -0.10488000000000001,
+        1.9030500000000001,
+        -0.48407
+      ]
+    },
+    "edgeL": {
+      "parent": "handL",
+      "pivot": [
+        -0.71119,
+        0.89762,
+        -0.62143
+      ]
+    },
+    "shelfL": {
+      "parent": "torso",
+      "pivot": [
+        -0.22786,
+        2.20952,
+        -0.27619
+      ]
+    },
+    "breastR": {
+      "parent": "torso",
+      "pivot": [
+        0.10488000000000001,
+        1.9030500000000001,
+        -0.48407
+      ]
+    },
+    "edgeR": {
+      "parent": "handR",
+      "pivot": [
+        0.71119,
+        0.89762,
+        -0.62143
+      ]
+    },
+    "shelfR": {
+      "parent": "torso",
+      "pivot": [
+        0.22786,
+        2.20952,
+        -0.27619
+      ]
+    }
+  },
+  "core": {
+    "bone": "core",
+    "center_bone": "nucleus",
+    "pivot": [
+      0.0,
+      2.04036,
+      -0.55169
+    ],
+    "pulse_period_ticks": 32,
+    "center": [
+      0.0,
+      2.04036,
+      -0.524649
+    ],
+    "dimensions": [
+      0.309162,
+      0.309162,
+      0.27139
+    ]
+  },
+  "suggested_body_hitbox": {
+    "center": [
+      0,
+      1.225,
+      0
+    ],
+    "dimensions": [
+      0.84,
+      2.45,
+      0.84
+    ]
+  },
+  "suggested_core_hitbox": {
+    "bone": "nucleus",
+    "center": [
+      0.004668,
+      2.04036,
+      -0.601503
+    ],
+    "dimensions": [
+      0.118035,
+      0.20511,
+      0.117682
+    ]
+  },
+  "ticks_per_second": 20,
+  "animations": {
+    "idle": {
+      "duration_ticks": 48,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "walk": {
+      "duration_ticks": 16,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "run": {
+      "duration_ticks": 10,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "attack": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": [
+        7
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          3
+        ],
+        "impact": [
+          7
+        ],
+        "recovery": 10
+      }
+    },
+    "heavy_attack": {
+      "duration_ticks": 26,
+      "loop": false,
+      "impact_ticks": [
+        16
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          12
+        ],
+        "impact": [
+          16
+        ],
+        "recovery": 19
+      }
+    },
+    "lunge": {
+      "duration_ticks": 18,
+      "loop": false,
+      "impact_ticks": [
+        10
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          6
+        ],
+        "impact": [
+          10
+        ],
+        "recovery": 13
+      }
+    },
+    "rapid": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": [
+        5,
+        11
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          1,
+          7
+        ],
+        "impact": [
+          5,
+          11
+        ],
+        "recovery": 14
+      }
+    },
+    "hurt": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "death": {
+      "duration_ticks": 38,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "spawn": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "expansion": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "compression": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "frost_buildup": {
+      "duration_ticks": 18,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "recovery": {
+      "duration_ticks": 13,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "thermal_fracture": {
+      "duration_ticks": 17,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "glacial_discharge": {
+      "duration_ticks": 29,
+      "loop": false,
+      "impact_ticks": [
+        13
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          9
+        ],
+        "impact": [
+          13
+        ],
+        "recovery": 16
+      }
+    },
+    "edge_flurry": {
+      "duration_ticks": 26,
+      "loop": false,
+      "impact_ticks": [
+        10,
+        15,
+        20
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          6,
+          11,
+          16
+        ],
+        "impact": [
+          10,
+          15,
+          20
+        ],
+        "recovery": 23
+      }
+    },
+    "lance_dash": {
+      "duration_ticks": 20,
+      "loop": false,
+      "impact_ticks": [
+        10
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          6
+        ],
+        "impact": [
+          10
+        ],
+        "recovery": 13
+      }
+    }
+  },
+  "dependencies": [
+    "Minecraft Forge 1.12.2 client",
+    "Java 8",
+    "LWJGL 2 compatibility OpenGL",
+    "Gson",
+    "shared/runtime/EtherealMesh.java"
+  ],
+  "limitations": [
+    "Offline renders only. Forge and Blockbench unverified.",
+    "Rigid joints may clip. No IK or automatic clip transitions.",
+    "Immediate mode requires profiling. Bloom is preview only."
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:nilak_hunter.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "nilak/source/sound.py",
+    "events": {
+      "idle": {
+        "description": "Resting call \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.25,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 0.8712,
+            "peak_dbfs": -6.25,
+            "peak_dbtp_4x": -6.22,
+            "decoded_seconds": 0.89252
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 0.8712,
+            "peak_dbfs": -5.8,
+            "peak_dbtp_4x": -5.79,
+            "decoded_seconds": 0.8683
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 0.8712,
+            "peak_dbfs": -6.02,
+            "peak_dbtp_4x": -5.99,
+            "decoded_seconds": 0.89252
+          }
+        ]
+      },
+      "detect": {
+        "description": "Detect \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "on_detect": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.4032,
+            "peak_dbfs": -8.77,
+            "peak_dbtp_4x": -8.76,
+            "decoded_seconds": 0.40029
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.4032,
+            "peak_dbfs": -9.03,
+            "peak_dbtp_4x": -9.03,
+            "decoded_seconds": 0.40029
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Aggression \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 1.07279,
+            "peak_dbfs": -7.35,
+            "peak_dbtp_4x": -7.33,
+            "decoded_seconds": 1.07279
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 1.07279,
+            "peak_dbfs": -7.84,
+            "peak_dbtp_4x": -7.84,
+            "decoded_seconds": 1.07279
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Hurt \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.41,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.3456,
+            "peak_dbfs": -9.71,
+            "peak_dbtp_4x": -9.7,
+            "decoded_seconds": 0.3427
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.3456,
+            "peak_dbfs": -9.18,
+            "peak_dbtp_4x": -9.18,
+            "decoded_seconds": 0.3427
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.3456,
+            "peak_dbfs": -9.33,
+            "peak_dbtp_4x": -9.32,
+            "decoded_seconds": 0.3427
+          }
+        ]
+      },
+      "spawn": {
+        "description": "Spawn \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "spawn": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/spawn_1.ogg",
+            "seconds": 0.65519,
+            "peak_dbfs": -8.21,
+            "peak_dbtp_4x": -8.2,
+            "decoded_seconds": 0.65229
+          },
+          {
+            "file": "sounds/spawn_2.ogg",
+            "seconds": 0.65519,
+            "peak_dbfs": -8.31,
+            "peak_dbtp_4x": -8.31,
+            "decoded_seconds": 0.65229
+          }
+        ]
+      },
+      "death": {
+        "description": "Unstable collapse \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.49,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 1.9,
+            "peak_dbfs": -5.76,
+            "peak_dbtp_4x": -5.76,
+            "decoded_seconds": 1.9
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 1.9,
+            "peak_dbfs": -5.98,
+            "peak_dbtp_4x": -5.98,
+            "decoded_seconds": 1.9
+          }
+        ]
+      },
+      "walk": {
+        "description": "Walk contact \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "walk": [
+            0,
+            8.0
+          ]
+        },
+        "volume": 0.31,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.2376,
+            "peak_dbfs": -6.54,
+            "peak_dbtp_4x": -6.54,
+            "decoded_seconds": 0.23469
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.2376,
+            "peak_dbfs": -7.24,
+            "peak_dbtp_4x": -7.24,
+            "decoded_seconds": 0.23469
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.2376,
+            "peak_dbfs": -5.94,
+            "peak_dbtp_4x": -5.93,
+            "decoded_seconds": 0.23469
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.2376,
+            "peak_dbfs": -6.11,
+            "peak_dbtp_4x": -6.1,
+            "decoded_seconds": 0.23469
+          }
+        ]
+      },
+      "run": {
+        "description": "Run contact \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "run": [
+            0,
+            5.0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.2376,
+            "peak_dbfs": -6.24,
+            "peak_dbtp_4x": -6.23,
+            "decoded_seconds": 0.23469
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.2376,
+            "peak_dbfs": -6.37,
+            "peak_dbtp_4x": -6.36,
+            "decoded_seconds": 0.23469
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.2376,
+            "peak_dbfs": -6.44,
+            "peak_dbtp_4x": -6.43,
+            "decoded_seconds": 0.23469
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.2376,
+            "peak_dbfs": -6.58,
+            "peak_dbtp_4x": -6.58,
+            "decoded_seconds": 0.23469
+          }
+        ]
+      },
+      "attack": {
+        "description": "Contact accent \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "attack": [
+            7
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.33839,
+            "peak_dbfs": -6.26,
+            "peak_dbtp_4x": -6.25,
+            "decoded_seconds": 0.33549
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.33839,
+            "peak_dbfs": -6.42,
+            "peak_dbtp_4x": -6.41,
+            "decoded_seconds": 0.33549
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.33839,
+            "peak_dbfs": -6.3,
+            "peak_dbtp_4x": -6.29,
+            "decoded_seconds": 0.33549
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Contact accent \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "heavy_attack": [
+            16
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.5112,
+            "peak_dbfs": -5.98,
+            "peak_dbtp_4x": -5.98,
+            "decoded_seconds": 0.5083
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.5112,
+            "peak_dbfs": -6.34,
+            "peak_dbtp_4x": -6.31,
+            "decoded_seconds": 0.5083
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 0.5112,
+            "peak_dbfs": -6.4,
+            "peak_dbtp_4x": -6.39,
+            "decoded_seconds": 0.5083
+          }
+        ]
+      },
+      "rapid": {
+        "description": "Contact accent \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "rapid": [
+            5,
+            11
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/rapid_1.ogg",
+            "seconds": 0.21,
+            "peak_dbfs": -9.67,
+            "peak_dbtp_4x": -9.66,
+            "decoded_seconds": 0.2071
+          },
+          {
+            "file": "sounds/rapid_2.ogg",
+            "seconds": 0.21,
+            "peak_dbfs": -9.71,
+            "peak_dbtp_4x": -9.66,
+            "decoded_seconds": 0.2071
+          },
+          {
+            "file": "sounds/rapid_3.ogg",
+            "seconds": 0.21,
+            "peak_dbfs": -9.48,
+            "peak_dbtp_4x": -9.47,
+            "decoded_seconds": 0.2071
+          }
+        ]
+      },
+      "lunge": {
+        "description": "Contact accent \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "lunge": [
+            10
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/lunge_1.ogg",
+            "seconds": 0.38,
+            "peak_dbfs": -9.02,
+            "peak_dbtp_4x": -9.02,
+            "decoded_seconds": 0.3771
+          },
+          {
+            "file": "sounds/lunge_2.ogg",
+            "seconds": 0.38,
+            "peak_dbfs": -9.44,
+            "peak_dbtp_4x": -9.43,
+            "decoded_seconds": 0.3771
+          },
+          {
+            "file": "sounds/lunge_3.ogg",
+            "seconds": 0.38,
+            "peak_dbfs": -8.93,
+            "peak_dbtp_4x": -8.91,
+            "decoded_seconds": 0.3771
+          }
+        ]
+      },
+      "buildup": {
+        "description": "Pressure rise \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "frost_buildup": [
+            0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/buildup_1.ogg",
+            "seconds": 0.9,
+            "peak_dbfs": -8.69,
+            "peak_dbtp_4x": -8.69,
+            "decoded_seconds": 0.92154
+          },
+          {
+            "file": "sounds/buildup_2.ogg",
+            "seconds": 0.9,
+            "peak_dbfs": -9.06,
+            "peak_dbtp_4x": -9.04,
+            "decoded_seconds": 0.8971
+          }
+        ]
+      },
+      "expansion": {
+        "description": "expansion plate movement \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "expansion": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/expansion_1.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -6.93,
+            "peak_dbtp_4x": -6.92,
+            "decoded_seconds": 0.7971
+          },
+          {
+            "file": "sounds/expansion_2.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -7.05,
+            "peak_dbtp_4x": -7.04,
+            "decoded_seconds": 0.7971
+          }
+        ]
+      },
+      "compression": {
+        "description": "compression plate movement \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "compression": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/compression_1.ogg",
+            "seconds": 0.6,
+            "peak_dbfs": -7.19,
+            "peak_dbtp_4x": -7.19,
+            "decoded_seconds": 0.5971
+          },
+          {
+            "file": "sounds/compression_2.ogg",
+            "seconds": 0.6,
+            "peak_dbfs": -7.42,
+            "peak_dbtp_4x": -7.41,
+            "decoded_seconds": 0.5971
+          }
+        ]
+      },
+      "thermal_fracture": {
+        "description": "thermal_fracture plate movement \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "thermal_fracture": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/thermal_fracture_1.ogg",
+            "seconds": 0.85,
+            "peak_dbfs": -6.23,
+            "peak_dbtp_4x": -6.22,
+            "decoded_seconds": 0.8722
+          },
+          {
+            "file": "sounds/thermal_fracture_2.ogg",
+            "seconds": 0.85,
+            "peak_dbfs": -5.95,
+            "peak_dbtp_4x": -5.95,
+            "decoded_seconds": 0.8722
+          }
+        ]
+      },
+      "glacial_discharge_wind": {
+        "description": "Inhale before glacial_discharge \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "glacial_discharge": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/glacial_discharge_wind_1.ogg",
+            "seconds": 0.6,
+            "peak_dbfs": -8.86,
+            "peak_dbtp_4x": -8.84,
+            "decoded_seconds": 0.5971
+          },
+          {
+            "file": "sounds/glacial_discharge_wind_2.ogg",
+            "seconds": 0.6,
+            "peak_dbfs": -8.69,
+            "peak_dbtp_4x": -8.68,
+            "decoded_seconds": 0.5971
+          }
+        ]
+      },
+      "glacial_discharge": {
+        "description": "Fracture impact \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "glacial_discharge": [
+            13
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/glacial_discharge_1.ogg",
+            "seconds": 0.5976,
+            "peak_dbfs": -7.98,
+            "peak_dbtp_4x": -7.96,
+            "decoded_seconds": 0.59469
+          },
+          {
+            "file": "sounds/glacial_discharge_2.ogg",
+            "seconds": 0.5976,
+            "peak_dbfs": -7.04,
+            "peak_dbtp_4x": -7.02,
+            "decoded_seconds": 0.59469
+          }
+        ]
+      },
+      "edge_flurry_wind": {
+        "description": "Inhale before edge_flurry \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "edge_flurry": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/edge_flurry_wind_1.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -8.62,
+            "peak_dbtp_4x": -8.6,
+            "decoded_seconds": 0.4471
+          },
+          {
+            "file": "sounds/edge_flurry_wind_2.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -8.85,
+            "peak_dbtp_4x": -8.84,
+            "decoded_seconds": 0.4471
+          }
+        ]
+      },
+      "edge_flurry": {
+        "description": "Fracture impact \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "edge_flurry": [
+            10,
+            15,
+            20
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/edge_flurry_1.ogg",
+            "seconds": 0.22499,
+            "peak_dbfs": -7.68,
+            "peak_dbtp_4x": -7.67,
+            "decoded_seconds": 0.22209
+          },
+          {
+            "file": "sounds/edge_flurry_2.ogg",
+            "seconds": 0.22499,
+            "peak_dbfs": -6.64,
+            "peak_dbtp_4x": -6.63,
+            "decoded_seconds": 0.22209
+          },
+          {
+            "file": "sounds/edge_flurry_3.ogg",
+            "seconds": 0.22499,
+            "peak_dbfs": -7.35,
+            "peak_dbtp_4x": -7.33,
+            "decoded_seconds": 0.22209
+          }
+        ]
+      },
+      "lance_dash_wind": {
+        "description": "Inhale before lance_dash \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "lance_dash": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/lance_dash_wind_1.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -8.83,
+            "peak_dbtp_4x": -8.82,
+            "decoded_seconds": 0.4471
+          },
+          {
+            "file": "sounds/lance_dash_wind_2.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -8.41,
+            "peak_dbtp_4x": -8.41,
+            "decoded_seconds": 0.4471
+          }
+        ]
+      },
+      "lance_dash": {
+        "description": "Fracture impact \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "lance_dash": [
+            10
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/lance_dash_1.ogg",
+            "seconds": 0.5,
+            "peak_dbfs": -6.16,
+            "peak_dbtp_4x": -6.15,
+            "decoded_seconds": 0.4971
+          },
+          {
+            "file": "sounds/lance_dash_2.ogg",
+            "seconds": 0.5,
+            "peak_dbfs": -6.23,
+            "peak_dbtp_4x": -6.22,
+            "decoded_seconds": 0.4971
+          }
+        ]
+      },
+      "attack_wind": {
+        "description": "Short vocal intake before attack \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_wind_1.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -9.06,
+            "peak_dbtp_4x": -9.05,
+            "decoded_seconds": 0.2971
+          },
+          {
+            "file": "sounds/attack_wind_2.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -8.71,
+            "peak_dbtp_4x": -8.71,
+            "decoded_seconds": 0.2971
+          }
+        ]
+      },
+      "heavy_attack_wind": {
+        "description": "Short vocal intake before heavy_attack \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "heavy_attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_wind_1.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -7.96,
+            "peak_dbtp_4x": -7.95,
+            "decoded_seconds": 0.7471
+          },
+          {
+            "file": "sounds/heavy_attack_wind_2.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -8.88,
+            "peak_dbtp_4x": -8.87,
+            "decoded_seconds": 0.7471
+          }
+        ]
+      },
+      "lunge_wind": {
+        "description": "Short vocal intake before lunge \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "lunge": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/lunge_wind_1.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -8.85,
+            "peak_dbtp_4x": -8.85,
+            "decoded_seconds": 0.4471
+          },
+          {
+            "file": "sounds/lunge_wind_2.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -9.05,
+            "peak_dbtp_4x": -9.05,
+            "decoded_seconds": 0.4471
+          }
+        ]
+      },
+      "rapid_wind": {
+        "description": "Short vocal intake before rapid \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "rapid": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/rapid_wind_1.ogg",
+            "seconds": 0.2,
+            "peak_dbfs": -8.78,
+            "peak_dbtp_4x": -8.75,
+            "decoded_seconds": 0.1971
+          },
+          {
+            "file": "sounds/rapid_wind_2.ogg",
+            "seconds": 0.2,
+            "peak_dbfs": -8.9,
+            "peak_dbtp_4x": -8.88,
+            "decoded_seconds": 0.1971
+          }
+        ]
+      },
+      "recovery": {
+        "description": "Cold exhale \u00b7 rising blade whistle and brittle ring",
+        "cues_ticks": {
+          "recovery": [
+            0
+          ],
+          "glacial_discharge": [
+            16
+          ],
+          "edge_flurry": [
+            23
+          ],
+          "lance_dash": [
+            13
+          ],
+          "attack": [
+            10
+          ],
+          "heavy_attack": [
+            19
+          ],
+          "lunge": [
+            13
+          ],
+          "rapid": [
+            14
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/recovery_1.ogg",
+            "seconds": 0.36721,
+            "peak_dbfs": -8.07,
+            "peak_dbtp_4x": -8.07,
+            "decoded_seconds": 0.36431
+          },
+          {
+            "file": "sounds/recovery_2.ogg",
+            "seconds": 0.36721,
+            "peak_dbfs": -7.25,
+            "peak_dbtp_4x": -7.24,
+            "decoded_seconds": 0.36431
+          }
+        ]
+      }
+    }
+  }
+}

@@ -13,7 +13,7 @@ def bounds(rig,names=None):
     return dict(center=((v.max(0)+v.min(0))/2).round(6).tolist(),
                 dimensions=np.ptp(v,axis=0).round(6).tolist())
 
-for variant,name in [(v,n) for v in ('petra','irradiant','inverto','cacophony','miasma') for n in sizes if Path(v,n,'models/rig.json').exists()]:
+for variant,name in [(v,n) for v in ('petra','irradiant','inverto','cacophony','miasma','nilak') for n in sizes if Path(v,n,'models/rig.json').exists()]:
     width,height=sizes[name]
     folder=Path(variant,name)
     rig=json.loads((folder/'models/rig.json').read_text())
@@ -46,16 +46,16 @@ for variant,name in [(v,n) for v in ('petra','irradiant','inverto','cacophony','
     if variant=='inverto':
         meta['core']['orbit_bone']='orbit'
         meta['limitations'].append('Host renderer must honor hide_ticks for complete disappearance. See inverto/README.md.')
-    if variant in ('cacophony','miasma'):
+    if variant in ('cacophony','miasma','nilak'):
         for cue,clip in motion.items():
             if 'markers' in clip:clips[cue]['markers']=clip['markers']
     if (folder/"sounds/events.json").exists():
         meta["audio"]=dict(catalog="sounds/events.json",event_prefix="projecthollow:"+species+".",**json.loads((folder/"sounds/events.json").read_text()))
     write(folder/'manifest.json',meta)
+    pictures='![Nilak roster](../previews/lineup.png)' if variant=='nilak' else '![Bind-style idle view](previews/preview.png)\n![32 tick core pulse](previews/core.gif)'
     (folder/'README.md').write_text(f"""# {species}
 
-![Bind-style idle view](previews/preview.png)
-![32 tick core pulse](previews/core.gif)
+{pictures}
 
 Follow the [Forge import guide](../../README.md) using `{species}`. See [manifest.json](manifest.json) for relative runtime paths, exact hierarchy and timing. Edit the free-format project in models. The runtime uses rig.json and animations/motion.json.
 
@@ -71,12 +71,13 @@ The torso carries core and its child nucleus. Both pivot at {pivot}. The target 
     if variant=='petra' and name=='heavy':
         with (folder/'README.md').open('a') as f:
             f.write("\n[Heavy sprint, charge, transitions and footfall timing](animations/LOCOMOTION.md)\n")
-    if variant in ('cacophony','miasma'):
+    if variant in ('cacophony','miasma','nilak'):
         def cell(values):
             return ', '.join(map(str,values)) or '—'
         with (folder/'README.md').open('a') as guide:
+            media='' if variant=='nilak' else '[Performance GIF](previews/performance.gif) · '
             print(f"""
-[Performance GIF](previews/performance.gif) · [{variant.title()} handoff](../README.md) · [Sound definitions](sounds/events.json)
+{media}[{variant.title()} handoff](../README.md) · [Sound definitions](sounds/events.json)
 
 ## Local animation ticks
 

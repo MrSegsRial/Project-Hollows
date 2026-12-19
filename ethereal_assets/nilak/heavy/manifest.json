@@ -1,0 +1,1645 @@
+{
+  "id": "nilak_heavy",
+  "variant": "nilak",
+  "editable": {
+    "format": "Blockbench free 4.10",
+    "path": "models/heavy.bbmodel"
+  },
+  "runtime": {
+    "model": "models/rig.json",
+    "base": "textures/skin.png",
+    "emissive": "textures/light.png",
+    "core_emissive": "textures/core_emissive.png",
+    "motion": "animations/motion.json"
+  },
+  "model_format": "EtherealMesh indexed triangles JSON v1",
+  "bounds": {
+    "center": [
+      0.025883,
+      2.112221,
+      -0.28016
+    ],
+    "dimensions": [
+      5.434201,
+      4.271928,
+      2.686307
+    ]
+  },
+  "coordinates": {
+    "units": "blocks",
+    "runtime_scale": 1,
+    "editor_units_per_block": 16,
+    "order": "XYZ",
+    "up": "+Y",
+    "forward": "-Z",
+    "origin": "root at ground",
+    "space": "absolute bind pose",
+    "rotation": "XYZ degrees"
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.93518,
+        0.0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "pivot": [
+        0.0,
+        1.93518,
+        0.0
+      ]
+    },
+    "core": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.91985,
+        -1.25218
+      ]
+    },
+    "nucleus": {
+      "parent": "core",
+      "pivot": [
+        0.0,
+        2.91985,
+        -1.25218
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        3.52886,
+        -0.3415
+      ]
+    },
+    "legL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.56917,
+        1.93518,
+        0.0
+      ]
+    },
+    "legLKnee": {
+      "parent": "legL",
+      "pivot": [
+        -0.79684,
+        1.10305,
+        -0.3415
+      ]
+    },
+    "legLFoot": {
+      "parent": "legLKnee",
+      "pivot": [
+        -0.78546,
+        0.22767,
+        0.22767
+      ]
+    },
+    "armL": {
+      "parent": "torso",
+      "pivot": [
+        -1.13834,
+        3.07353,
+        -0.11383
+      ]
+    },
+    "armLJoint": {
+      "parent": "armL",
+      "pivot": [
+        -2.04902,
+        2.16285,
+        0.11383
+      ]
+    },
+    "handL": {
+      "parent": "armLJoint",
+      "pivot": [
+        -1.93518,
+        1.25218,
+        -0.68301
+      ]
+    },
+    "legR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.56917,
+        1.93518,
+        0.0
+      ]
+    },
+    "legRKnee": {
+      "parent": "legR",
+      "pivot": [
+        0.79684,
+        1.10305,
+        -0.3415
+      ]
+    },
+    "legRFoot": {
+      "parent": "legRKnee",
+      "pivot": [
+        0.78546,
+        0.22767,
+        0.22767
+      ]
+    },
+    "armR": {
+      "parent": "torso",
+      "pivot": [
+        1.13834,
+        3.07353,
+        -0.11383
+      ]
+    },
+    "armRJoint": {
+      "parent": "armR",
+      "pivot": [
+        2.04902,
+        2.16285,
+        0.11383
+      ]
+    },
+    "handR": {
+      "parent": "armRJoint",
+      "pivot": [
+        1.93518,
+        1.25218,
+        -0.68301
+      ]
+    },
+    "breastL": {
+      "parent": "torso",
+      "pivot": [
+        -0.24952320000000003,
+        2.5931716,
+        -1.14046
+      ]
+    },
+    "shelfL": {
+      "parent": "torso",
+      "pivot": [
+        -1.13834,
+        3.07353,
+        -0.11383
+      ]
+    },
+    "ridgeL0": {
+      "parent": "torso",
+      "pivot": [
+        -0.38304,
+        2.7252,
+        0.456
+      ]
+    },
+    "ridgeL1": {
+      "parent": "torso",
+      "pivot": [
+        -0.48906,
+        2.7252,
+        0.42863999999999997
+      ]
+    },
+    "ridgeL2": {
+      "parent": "torso",
+      "pivot": [
+        -0.5950799999999999,
+        2.7252,
+        0.40128
+      ]
+    },
+    "ridgeL3": {
+      "parent": "torso",
+      "pivot": [
+        -0.7011000000000001,
+        2.7252,
+        0.37392000000000003
+      ]
+    },
+    "ridgeL4": {
+      "parent": "torso",
+      "pivot": [
+        -0.8071200000000001,
+        2.7252,
+        0.34656000000000003
+      ]
+    },
+    "breastR": {
+      "parent": "torso",
+      "pivot": [
+        0.24952320000000003,
+        2.5931716,
+        -1.14046
+      ]
+    },
+    "shelfR": {
+      "parent": "torso",
+      "pivot": [
+        1.13834,
+        3.07353,
+        -0.11383
+      ]
+    },
+    "ridgeR0": {
+      "parent": "torso",
+      "pivot": [
+        0.38304,
+        2.7252,
+        0.456
+      ]
+    },
+    "ridgeR1": {
+      "parent": "torso",
+      "pivot": [
+        0.48906,
+        2.7252,
+        0.42863999999999997
+      ]
+    },
+    "ridgeR2": {
+      "parent": "torso",
+      "pivot": [
+        0.5950799999999999,
+        2.7252,
+        0.40128
+      ]
+    },
+    "ridgeR3": {
+      "parent": "torso",
+      "pivot": [
+        0.7011000000000001,
+        2.7252,
+        0.37392000000000003
+      ]
+    },
+    "ridgeR4": {
+      "parent": "torso",
+      "pivot": [
+        0.8071200000000001,
+        2.7252,
+        0.34656000000000003
+      ]
+    }
+  },
+  "core": {
+    "bone": "core",
+    "center_bone": "nucleus",
+    "pivot": [
+      0.0,
+      2.91985,
+      -1.25218
+    ],
+    "pulse_period_ticks": 32,
+    "center": [
+      0.0,
+      2.91985,
+      -1.159815
+    ],
+    "dimensions": [
+      1.056016,
+      1.056016,
+      0.926998
+    ]
+  },
+  "suggested_body_hitbox": {
+    "center": [
+      0,
+      1.775,
+      0
+    ],
+    "dimensions": [
+      2.2,
+      3.55,
+      2.2
+    ]
+  },
+  "suggested_core_hitbox": {
+    "bone": "nucleus",
+    "center": [
+      0.015943,
+      2.91985,
+      -1.422328
+    ],
+    "dimensions": [
+      0.403176,
+      0.700598,
+      0.401971
+    ]
+  },
+  "ticks_per_second": 20,
+  "animations": {
+    "idle": {
+      "duration_ticks": 84,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "walk": {
+      "duration_ticks": 32,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "run": {
+      "duration_ticks": 20,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "attack": {
+      "duration_ticks": 26,
+      "loop": false,
+      "impact_ticks": [
+        14
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          4
+        ],
+        "impact": [
+          14
+        ],
+        "recovery": 21
+      }
+    },
+    "heavy_attack": {
+      "duration_ticks": 40,
+      "loop": false,
+      "impact_ticks": [
+        24
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          14
+        ],
+        "impact": [
+          24
+        ],
+        "recovery": 31
+      }
+    },
+    "slam": {
+      "duration_ticks": 50,
+      "loop": false,
+      "impact_ticks": [
+        30
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          20
+        ],
+        "impact": [
+          30
+        ],
+        "recovery": 37
+      }
+    },
+    "hurt": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "death": {
+      "duration_ticks": 65,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "spawn": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "sprint": {
+      "duration_ticks": 18,
+      "loop": true,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 9,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        6.2,
+        6.2
+      ]
+    },
+    "charge": {
+      "duration_ticks": 14,
+      "loop": true,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 7,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        8.4,
+        8.4
+      ]
+    },
+    "walk_to_sprint": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 12,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        2.1,
+        6.2
+      ]
+    },
+    "sprint_stop": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 8,
+          "foot": "R"
+        },
+        {
+          "tick": 20,
+          "foot": "L"
+        }
+      ],
+      "speed_bps": [
+        6.2,
+        0
+      ]
+    },
+    "sprint_to_charge": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 8.5,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        6.2,
+        8.4
+      ]
+    },
+    "charge_to_sprint": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 7.5,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        8.4,
+        6.2
+      ]
+    },
+    "expansion": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "compression": {
+      "duration_ticks": 28,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "frost_buildup": {
+      "duration_ticks": 42,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "recovery": {
+      "duration_ticks": 36,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "thermal_fracture": {
+      "duration_ticks": 39,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "glacial_discharge": {
+      "duration_ticks": 49,
+      "loop": false,
+      "impact_ticks": [
+        33
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          23
+        ],
+        "impact": [
+          33
+        ],
+        "recovery": 40
+      }
+    },
+    "shelf_crush": {
+      "duration_ticks": 62,
+      "loop": false,
+      "impact_ticks": [
+        35
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          25
+        ],
+        "impact": [
+          35
+        ],
+        "recovery": 42
+      }
+    },
+    "fault_slam": {
+      "duration_ticks": 68,
+      "loop": false,
+      "impact_ticks": [
+        34,
+        48
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          24,
+          38
+        ],
+        "impact": [
+          34,
+          48
+        ],
+        "recovery": 55
+      }
+    },
+    "pursuit": {
+      "duration_ticks": 20,
+      "loop": true,
+      "impact_ticks": [],
+      "foot_contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 10,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        4.1,
+        4.1
+      ]
+    }
+  },
+  "dependencies": [
+    "Minecraft Forge 1.12.2 client",
+    "Java 8",
+    "LWJGL 2 compatibility OpenGL",
+    "Gson",
+    "shared/runtime/EtherealMesh.java"
+  ],
+  "limitations": [
+    "Offline renders only. Forge and Blockbench unverified.",
+    "Rigid joints may clip. No IK or automatic clip transitions.",
+    "Immediate mode requires profiling. Bloom is preview only."
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:nilak_heavy.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "nilak/source/sound.py",
+    "events": {
+      "idle": {
+        "description": "Resting call \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.25,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 2.22639,
+            "peak_dbfs": -7.1,
+            "peak_dbtp_4x": -7.1,
+            "decoded_seconds": 2.22639
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 2.22639,
+            "peak_dbfs": -6.72,
+            "peak_dbtp_4x": -6.71,
+            "decoded_seconds": 2.22639
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 2.22639,
+            "peak_dbfs": -6.19,
+            "peak_dbtp_4x": -6.18,
+            "decoded_seconds": 2.22639
+          }
+        ]
+      },
+      "detect": {
+        "description": "Detect \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "on_detect": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 1.03041,
+            "peak_dbfs": -8.29,
+            "peak_dbtp_4x": -8.29,
+            "decoded_seconds": 1.03041
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 1.03041,
+            "peak_dbfs": -9.04,
+            "peak_dbtp_4x": -9.03,
+            "decoded_seconds": 1.03041
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Aggression \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 2.74161,
+            "peak_dbfs": -7.91,
+            "peak_dbtp_4x": -7.89,
+            "decoded_seconds": 2.74161
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 2.74161,
+            "peak_dbfs": -8.01,
+            "peak_dbtp_4x": -8.0,
+            "decoded_seconds": 2.74161
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Hurt \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.41,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.8832,
+            "peak_dbfs": -8.14,
+            "peak_dbtp_4x": -8.14,
+            "decoded_seconds": 0.88029
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.8832,
+            "peak_dbfs": -7.43,
+            "peak_dbtp_4x": -7.42,
+            "decoded_seconds": 0.90413
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.8832,
+            "peak_dbfs": -8.13,
+            "peak_dbtp_4x": -8.12,
+            "decoded_seconds": 0.88029
+          }
+        ]
+      },
+      "spawn": {
+        "description": "Spawn \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "spawn": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/spawn_1.ogg",
+            "seconds": 1.6744,
+            "peak_dbfs": -7.85,
+            "peak_dbtp_4x": -7.85,
+            "decoded_seconds": 1.6744
+          },
+          {
+            "file": "sounds/spawn_2.ogg",
+            "seconds": 1.6744,
+            "peak_dbfs": -8.55,
+            "peak_dbtp_4x": -8.54,
+            "decoded_seconds": 1.6744
+          }
+        ]
+      },
+      "death": {
+        "description": "Unstable collapse \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.49,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 3.25,
+            "peak_dbfs": -6.84,
+            "peak_dbtp_4x": -6.84,
+            "decoded_seconds": 3.25
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 3.25,
+            "peak_dbfs": -7.52,
+            "peak_dbtp_4x": -7.52,
+            "decoded_seconds": 3.25
+          }
+        ]
+      },
+      "walk": {
+        "description": "Walk contact \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "walk": [
+            0,
+            16.0
+          ]
+        },
+        "volume": 0.31,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.60721,
+            "peak_dbfs": -7.71,
+            "peak_dbtp_4x": -7.71,
+            "decoded_seconds": 0.60431
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.60721,
+            "peak_dbfs": -6.89,
+            "peak_dbtp_4x": -6.88,
+            "decoded_seconds": 0.62839
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.60721,
+            "peak_dbfs": -5.89,
+            "peak_dbtp_4x": -5.89,
+            "decoded_seconds": 0.60431
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.60721,
+            "peak_dbfs": -6.09,
+            "peak_dbtp_4x": -6.08,
+            "decoded_seconds": 0.60431
+          }
+        ]
+      },
+      "run": {
+        "description": "Run contact \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "run": [
+            0,
+            10.0
+          ],
+          "pursuit": [
+            0,
+            10
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.60721,
+            "peak_dbfs": -6.69,
+            "peak_dbtp_4x": -6.68,
+            "decoded_seconds": 0.60431
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.60721,
+            "peak_dbfs": -8.32,
+            "peak_dbtp_4x": -8.32,
+            "decoded_seconds": 0.60431
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.60721,
+            "peak_dbfs": -5.94,
+            "peak_dbtp_4x": -5.93,
+            "decoded_seconds": 0.60431
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.60721,
+            "peak_dbfs": -6.34,
+            "peak_dbtp_4x": -6.34,
+            "decoded_seconds": 0.60431
+          }
+        ]
+      },
+      "attack": {
+        "description": "Contact accent \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "attack": [
+            14
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.86481,
+            "peak_dbfs": -6.43,
+            "peak_dbtp_4x": -6.42,
+            "decoded_seconds": 0.8619
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.86481,
+            "peak_dbfs": -6.78,
+            "peak_dbtp_4x": -6.78,
+            "decoded_seconds": 0.8619
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.86481,
+            "peak_dbfs": -6.41,
+            "peak_dbtp_4x": -6.4,
+            "decoded_seconds": 0.8619
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Contact accent \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "heavy_attack": [
+            24
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 1.30639,
+            "peak_dbfs": -6.23,
+            "peak_dbtp_4x": -6.23,
+            "decoded_seconds": 1.30639
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 1.30639,
+            "peak_dbfs": -6.19,
+            "peak_dbtp_4x": -6.19,
+            "decoded_seconds": 1.30639
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 1.30639,
+            "peak_dbfs": -6.32,
+            "peak_dbtp_4x": -6.32,
+            "decoded_seconds": 1.30639
+          }
+        ]
+      },
+      "slam": {
+        "description": "Contact accent \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "slam": [
+            30
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/slam_1.ogg",
+            "seconds": 1.6,
+            "peak_dbfs": -6.33,
+            "peak_dbtp_4x": -6.32,
+            "decoded_seconds": 1.6
+          },
+          {
+            "file": "sounds/slam_2.ogg",
+            "seconds": 1.6,
+            "peak_dbfs": -6.73,
+            "peak_dbtp_4x": -6.71,
+            "decoded_seconds": 1.6
+          },
+          {
+            "file": "sounds/slam_3.ogg",
+            "seconds": 1.6,
+            "peak_dbfs": -6.35,
+            "peak_dbtp_4x": -6.34,
+            "decoded_seconds": 1.6
+          }
+        ]
+      },
+      "charge": {
+        "description": "Charge entry \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "charge": [
+            0
+          ]
+        },
+        "volume": 0.53,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/charge_1.ogg",
+            "seconds": 2.392,
+            "peak_dbfs": -7.98,
+            "peak_dbtp_4x": -7.97,
+            "decoded_seconds": 2.392
+          },
+          {
+            "file": "sounds/charge_2.ogg",
+            "seconds": 2.392,
+            "peak_dbfs": -7.93,
+            "peak_dbtp_4x": -7.92,
+            "decoded_seconds": 2.392
+          }
+        ]
+      },
+      "sprint": {
+        "description": "Pursuit stride \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "sprint": [
+            0,
+            9
+          ],
+          "walk_to_sprint": [
+            0,
+            12
+          ],
+          "sprint_stop": [
+            0,
+            8,
+            20
+          ],
+          "sprint_to_charge": [
+            0,
+            8.5
+          ],
+          "charge_to_sprint": [
+            0,
+            7.5
+          ]
+        },
+        "volume": 0.45,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/sprint_1.ogg",
+            "seconds": 0.68,
+            "peak_dbfs": -5.91,
+            "peak_dbtp_4x": -5.91,
+            "decoded_seconds": 0.6771
+          },
+          {
+            "file": "sounds/sprint_2.ogg",
+            "seconds": 0.68,
+            "peak_dbfs": -6.09,
+            "peak_dbtp_4x": -6.08,
+            "decoded_seconds": 0.6771
+          },
+          {
+            "file": "sounds/sprint_3.ogg",
+            "seconds": 0.68,
+            "peak_dbfs": -6.07,
+            "peak_dbtp_4x": -6.07,
+            "decoded_seconds": 0.6771
+          },
+          {
+            "file": "sounds/sprint_4.ogg",
+            "seconds": 0.68,
+            "peak_dbfs": -6.35,
+            "peak_dbtp_4x": -6.35,
+            "decoded_seconds": 0.6771
+          }
+        ]
+      },
+      "charge_step": {
+        "description": "Ram contact \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "charge": [
+            0,
+            7
+          ]
+        },
+        "volume": 0.49,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/charge_step_1.ogg",
+            "seconds": 0.71,
+            "peak_dbfs": -6.11,
+            "peak_dbtp_4x": -6.1,
+            "decoded_seconds": 0.7071
+          },
+          {
+            "file": "sounds/charge_step_2.ogg",
+            "seconds": 0.71,
+            "peak_dbfs": -6.28,
+            "peak_dbtp_4x": -6.27,
+            "decoded_seconds": 0.7071
+          },
+          {
+            "file": "sounds/charge_step_3.ogg",
+            "seconds": 0.71,
+            "peak_dbfs": -6.65,
+            "peak_dbtp_4x": -6.64,
+            "decoded_seconds": 0.7071
+          },
+          {
+            "file": "sounds/charge_step_4.ogg",
+            "seconds": 0.71,
+            "peak_dbfs": -5.97,
+            "peak_dbtp_4x": -5.96,
+            "decoded_seconds": 0.7071
+          }
+        ]
+      },
+      "brake": {
+        "description": "Heel drag \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "sprint_stop": [
+            8
+          ]
+        },
+        "volume": 0.47,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/brake_1.ogg",
+            "seconds": 0.68,
+            "peak_dbfs": -8.47,
+            "peak_dbtp_4x": -8.46,
+            "decoded_seconds": 0.6771
+          },
+          {
+            "file": "sounds/brake_2.ogg",
+            "seconds": 0.68,
+            "peak_dbfs": -8.61,
+            "peak_dbtp_4x": -8.6,
+            "decoded_seconds": 0.6771
+          }
+        ]
+      },
+      "buildup": {
+        "description": "Pressure rise \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "frost_buildup": [
+            0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/buildup_1.ogg",
+            "seconds": 2.1,
+            "peak_dbfs": -7.5,
+            "peak_dbtp_4x": -7.5,
+            "decoded_seconds": 2.1
+          },
+          {
+            "file": "sounds/buildup_2.ogg",
+            "seconds": 2.1,
+            "peak_dbfs": -6.48,
+            "peak_dbtp_4x": -6.48,
+            "decoded_seconds": 2.1
+          }
+        ]
+      },
+      "expansion": {
+        "description": "expansion plate movement \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "expansion": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/expansion_1.ogg",
+            "seconds": 1.7,
+            "peak_dbfs": -6.53,
+            "peak_dbtp_4x": -6.52,
+            "decoded_seconds": 1.7
+          },
+          {
+            "file": "sounds/expansion_2.ogg",
+            "seconds": 1.7,
+            "peak_dbfs": -6.56,
+            "peak_dbtp_4x": -6.55,
+            "decoded_seconds": 1.7
+          }
+        ]
+      },
+      "compression": {
+        "description": "compression plate movement \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "compression": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/compression_1.ogg",
+            "seconds": 1.4,
+            "peak_dbfs": -6.03,
+            "peak_dbtp_4x": -6.03,
+            "decoded_seconds": 1.4
+          },
+          {
+            "file": "sounds/compression_2.ogg",
+            "seconds": 1.4,
+            "peak_dbfs": -7.77,
+            "peak_dbtp_4x": -7.76,
+            "decoded_seconds": 1.4
+          }
+        ]
+      },
+      "thermal_fracture": {
+        "description": "thermal_fracture plate movement \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "thermal_fracture": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/thermal_fracture_1.ogg",
+            "seconds": 1.95,
+            "peak_dbfs": -6.83,
+            "peak_dbtp_4x": -6.82,
+            "decoded_seconds": 1.95
+          },
+          {
+            "file": "sounds/thermal_fracture_2.ogg",
+            "seconds": 1.95,
+            "peak_dbfs": -5.82,
+            "peak_dbtp_4x": -5.8,
+            "decoded_seconds": 1.95
+          }
+        ]
+      },
+      "glacial_discharge_wind": {
+        "description": "Inhale before glacial_discharge \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "glacial_discharge": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/glacial_discharge_wind_1.ogg",
+            "seconds": 1.5,
+            "peak_dbfs": -6.68,
+            "peak_dbtp_4x": -6.68,
+            "decoded_seconds": 1.5
+          },
+          {
+            "file": "sounds/glacial_discharge_wind_2.ogg",
+            "seconds": 1.5,
+            "peak_dbfs": -7.21,
+            "peak_dbtp_4x": -7.21,
+            "decoded_seconds": 1.5
+          }
+        ]
+      },
+      "glacial_discharge": {
+        "description": "Fracture impact \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "glacial_discharge": [
+            33
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/glacial_discharge_1.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -7.2,
+            "peak_dbtp_4x": -7.19,
+            "decoded_seconds": 0.7971
+          },
+          {
+            "file": "sounds/glacial_discharge_2.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -6.86,
+            "peak_dbtp_4x": -6.85,
+            "decoded_seconds": 0.7971
+          }
+        ]
+      },
+      "shelf_crush_wind": {
+        "description": "Inhale before shelf_crush \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "shelf_crush": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/shelf_crush_wind_1.ogg",
+            "seconds": 1.6,
+            "peak_dbfs": -7.08,
+            "peak_dbtp_4x": -7.08,
+            "decoded_seconds": 1.6
+          },
+          {
+            "file": "sounds/shelf_crush_wind_2.ogg",
+            "seconds": 1.6,
+            "peak_dbfs": -7.01,
+            "peak_dbtp_4x": -7.0,
+            "decoded_seconds": 1.6
+          }
+        ]
+      },
+      "shelf_crush": {
+        "description": "Fracture impact \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "shelf_crush": [
+            35
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/shelf_crush_1.ogg",
+            "seconds": 1.35,
+            "peak_dbfs": -6.19,
+            "peak_dbtp_4x": -6.17,
+            "decoded_seconds": 1.35
+          },
+          {
+            "file": "sounds/shelf_crush_2.ogg",
+            "seconds": 1.35,
+            "peak_dbfs": -6.08,
+            "peak_dbtp_4x": -6.07,
+            "decoded_seconds": 1.35
+          }
+        ]
+      },
+      "fault_slam_wind": {
+        "description": "Inhale before fault_slam \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "fault_slam": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/fault_slam_wind_1.ogg",
+            "seconds": 1.55,
+            "peak_dbfs": -7.41,
+            "peak_dbtp_4x": -7.4,
+            "decoded_seconds": 1.55
+          },
+          {
+            "file": "sounds/fault_slam_wind_2.ogg",
+            "seconds": 1.55,
+            "peak_dbfs": -7.54,
+            "peak_dbtp_4x": -7.53,
+            "decoded_seconds": 1.55
+          }
+        ]
+      },
+      "fault_slam": {
+        "description": "Fracture impact \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "fault_slam": [
+            34,
+            48
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/fault_slam_1.ogg",
+            "seconds": 0.67501,
+            "peak_dbfs": -7.18,
+            "peak_dbtp_4x": -7.17,
+            "decoded_seconds": 0.67211
+          },
+          {
+            "file": "sounds/fault_slam_2.ogg",
+            "seconds": 0.67501,
+            "peak_dbfs": -6.8,
+            "peak_dbtp_4x": -6.79,
+            "decoded_seconds": 0.67211
+          },
+          {
+            "file": "sounds/fault_slam_3.ogg",
+            "seconds": 0.67501,
+            "peak_dbfs": -7.08,
+            "peak_dbtp_4x": -7.08,
+            "decoded_seconds": 0.67211
+          }
+        ]
+      },
+      "attack_wind": {
+        "description": "Short vocal intake before attack \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_wind_1.ogg",
+            "seconds": 0.55,
+            "peak_dbfs": -9.24,
+            "peak_dbtp_4x": -9.24,
+            "decoded_seconds": 0.5471
+          },
+          {
+            "file": "sounds/attack_wind_2.ogg",
+            "seconds": 0.55,
+            "peak_dbfs": -7.17,
+            "peak_dbtp_4x": -7.16,
+            "decoded_seconds": 0.5471
+          }
+        ]
+      },
+      "heavy_attack_wind": {
+        "description": "Short vocal intake before heavy_attack \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "heavy_attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_wind_1.ogg",
+            "seconds": 1.05,
+            "peak_dbfs": -6.61,
+            "peak_dbtp_4x": -6.6,
+            "decoded_seconds": 1.05
+          },
+          {
+            "file": "sounds/heavy_attack_wind_2.ogg",
+            "seconds": 1.05,
+            "peak_dbfs": -7.18,
+            "peak_dbtp_4x": -7.18,
+            "decoded_seconds": 1.05
+          }
+        ]
+      },
+      "slam_wind": {
+        "description": "Short vocal intake before slam \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "slam": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/slam_wind_1.ogg",
+            "seconds": 1.35,
+            "peak_dbfs": -7.95,
+            "peak_dbtp_4x": -7.94,
+            "decoded_seconds": 1.35
+          },
+          {
+            "file": "sounds/slam_wind_2.ogg",
+            "seconds": 1.35,
+            "peak_dbfs": -7.86,
+            "peak_dbtp_4x": -7.86,
+            "decoded_seconds": 1.35
+          }
+        ]
+      },
+      "recovery": {
+        "description": "Cold exhale \u00b7 glacial pressure and rolling fracture",
+        "cues_ticks": {
+          "recovery": [
+            0
+          ],
+          "glacial_discharge": [
+            40
+          ],
+          "shelf_crush": [
+            42
+          ],
+          "fault_slam": [
+            55
+          ],
+          "attack": [
+            21
+          ],
+          "heavy_attack": [
+            31
+          ],
+          "slam": [
+            37
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/recovery_1.ogg",
+            "seconds": 0.93839,
+            "peak_dbfs": -7.71,
+            "peak_dbtp_4x": -7.7,
+            "decoded_seconds": 0.93549
+          },
+          {
+            "file": "sounds/recovery_2.ogg",
+            "seconds": 0.93839,
+            "peak_dbfs": -7.0,
+            "peak_dbtp_4x": -6.99,
+            "decoded_seconds": 0.93549
+          }
+        ]
+      }
+    }
+  }
+}

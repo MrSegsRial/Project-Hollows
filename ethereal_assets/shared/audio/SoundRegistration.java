@@ -51,5 +51,12 @@ public final class SoundRegistration {
         add(event, "miasma_hunter", organic + " rapid lunge lunge_wind rapid_wind saw_cross_wind saw_cross hook_thrust_wind hook_thrust");
         add(event, "miasma_heavy", organic + " slam charge sprint charge_step brake slam_wind carapace_crush_wind carapace_crush brood_heave_wind brood_heave");
         add(event, "miasma_avian", organic + " wing takeoff landing talon_dive_wind talon_dive wing_shear_wind wing_shear");
+
+        String glacial = common + " spawn buildup expansion compression thermal_fracture glacial_discharge_wind glacial_discharge attack_wind heavy_attack_wind recovery";
+        add(event, "nilak_humanoid", glacial + " rime_rake rime_rake_wind split_claw split_claw_wind");
+        add(event, "nilak_quadruped", glacial + " charge charge_hit fang_lunge fang_lunge_wind ice_pounce ice_pounce_wind");
+        add(event, "nilak_hunter", glacial + " edge_flurry edge_flurry_wind lance_dash lance_dash_wind lunge lunge_wind rapid rapid_wind");
+        add(event, "nilak_heavy", glacial + " brake charge charge_step fault_slam fault_slam_wind shelf_crush shelf_crush_wind slam slam_wind sprint");
+        add(event, "nilak_avian", glacial + " frost_dive frost_dive_wind landing takeoff wing wing_cut wing_cut_wind");
     }
 }

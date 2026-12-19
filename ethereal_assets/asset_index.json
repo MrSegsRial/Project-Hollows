@@ -102,6 +102,31 @@
       "sounds": "miasma/quadruped/sounds/events.json"
     },
     {
+      "id": "nilak_avian",
+      "manifest": "nilak/avian/manifest.json",
+      "sounds": "nilak/avian/sounds/events.json"
+    },
+    {
+      "id": "nilak_heavy",
+      "manifest": "nilak/heavy/manifest.json",
+      "sounds": "nilak/heavy/sounds/events.json"
+    },
+    {
+      "id": "nilak_humanoid",
+      "manifest": "nilak/humanoid/manifest.json",
+      "sounds": "nilak/humanoid/sounds/events.json"
+    },
+    {
+      "id": "nilak_hunter",
+      "manifest": "nilak/hunter/manifest.json",
+      "sounds": "nilak/hunter/sounds/events.json"
+    },
+    {
+      "id": "nilak_quadruped",
+      "manifest": "nilak/quadruped/manifest.json",
+      "sounds": "nilak/quadruped/sounds/events.json"
+    },
+    {
       "id": "petra_avian",
       "manifest": "petra/avian/manifest.json",
       "sounds": "petra/avian/sounds/events.json"

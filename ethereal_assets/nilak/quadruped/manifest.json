@@ -1,0 +1,1355 @@
+{
+  "id": "nilak_quadruped",
+  "variant": "nilak",
+  "editable": {
+    "format": "Blockbench free 4.10",
+    "path": "models/quadruped.bbmodel"
+  },
+  "runtime": {
+    "model": "models/rig.json",
+    "base": "textures/skin.png",
+    "emissive": "textures/light.png",
+    "core_emissive": "textures/core_emissive.png",
+    "motion": "animations/motion.json"
+  },
+  "model_format": "EtherealMesh indexed triangles JSON v1",
+  "bounds": {
+    "center": [
+      0.005979,
+      1.041945,
+      0.05721
+    ],
+    "dimensions": [
+      1.399534,
+      2.089522,
+      3.8305
+    ]
+  },
+  "coordinates": {
+    "units": "blocks",
+    "runtime_scale": 1,
+    "editor_units_per_block": 16,
+    "order": "XYZ",
+    "up": "+Y",
+    "forward": "-Z",
+    "origin": "root at ground",
+    "space": "absolute bind pose",
+    "rotation": "XYZ degrees"
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.23333,
+        0.0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "pivot": [
+        0.0,
+        1.23333,
+        0.0
+      ]
+    },
+    "core": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.1056,
+        -1.25976
+      ]
+    },
+    "nucleus": {
+      "parent": "core",
+      "pivot": [
+        0.0,
+        1.1056,
+        -1.25976
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.40952,
+        -1.14524
+      ]
+    },
+    "tail0": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.23333,
+        0.61667
+      ]
+    },
+    "tail1": {
+      "parent": "tail0",
+      "pivot": [
+        0.0,
+        1.32143,
+        0.96905
+      ]
+    },
+    "tail2": {
+      "parent": "tail1",
+      "pivot": [
+        0.0,
+        1.40952,
+        1.32143
+      ]
+    },
+    "legL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.35238,
+        1.23333,
+        0.61667
+      ]
+    },
+    "legLKnee": {
+      "parent": "legL",
+      "pivot": [
+        -0.49333,
+        0.703,
+        0.35238
+      ]
+    },
+    "legLFoot": {
+      "parent": "legLKnee",
+      "pivot": [
+        -0.48629,
+        0.17619,
+        0.79286
+      ]
+    },
+    "frontL": {
+      "parent": "torso",
+      "pivot": [
+        -0.35238,
+        1.23333,
+        -0.61667
+      ]
+    },
+    "frontLKnee": {
+      "parent": "frontL",
+      "pivot": [
+        -0.49333,
+        0.703,
+        -0.44048
+      ]
+    },
+    "frontLFoot": {
+      "parent": "frontLKnee",
+      "pivot": [
+        -0.48629,
+        0.17619,
+        -0.70476
+      ]
+    },
+    "legR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.35238,
+        1.23333,
+        0.61667
+      ]
+    },
+    "legRKnee": {
+      "parent": "legR",
+      "pivot": [
+        0.49333,
+        0.703,
+        0.35238
+      ]
+    },
+    "legRFoot": {
+      "parent": "legRKnee",
+      "pivot": [
+        0.48629,
+        0.17619,
+        0.79286
+      ]
+    },
+    "frontR": {
+      "parent": "torso",
+      "pivot": [
+        0.35238,
+        1.23333,
+        -0.61667
+      ]
+    },
+    "frontRKnee": {
+      "parent": "frontR",
+      "pivot": [
+        0.49333,
+        0.703,
+        -0.44048
+      ]
+    },
+    "frontRFoot": {
+      "parent": "frontRKnee",
+      "pivot": [
+        0.48629,
+        0.17619,
+        -0.70476
+      ]
+    },
+    "jaw": {
+      "parent": "head",
+      "pivot": [
+        0.0,
+        1.3285200000000001,
+        -1.22624
+      ]
+    },
+    "breastL": {
+      "parent": "torso",
+      "pivot": [
+        -0.12312000000000001,
+        0.94441,
+        -1.18038
+      ]
+    },
+    "shelfL": {
+      "parent": "torso",
+      "pivot": [
+        -0.35238,
+        1.23333,
+        -0.61667
+      ]
+    },
+    "ridgeL0": {
+      "parent": "torso",
+      "pivot": [
+        -0.14904,
+        1.32891,
+        0.5670000000000001
+      ]
+    },
+    "ridgeL1": {
+      "parent": "torso",
+      "pivot": [
+        -0.14904,
+        1.32891,
+        0.26244
+      ]
+    },
+    "ridgeL2": {
+      "parent": "torso",
+      "pivot": [
+        -0.14904,
+        1.32891,
+        -0.04211999999999997
+      ]
+    },
+    "ridgeL3": {
+      "parent": "torso",
+      "pivot": [
+        -0.14904,
+        1.32891,
+        -0.34667999999999993
+      ]
+    },
+    "ridgeL4": {
+      "parent": "torso",
+      "pivot": [
+        -0.14904,
+        1.32891,
+        -0.6512399999999999
+      ]
+    },
+    "breastR": {
+      "parent": "torso",
+      "pivot": [
+        0.12312000000000001,
+        0.94441,
+        -1.18038
+      ]
+    },
+    "shelfR": {
+      "parent": "torso",
+      "pivot": [
+        0.35238,
+        1.23333,
+        -0.61667
+      ]
+    },
+    "ridgeR0": {
+      "parent": "torso",
+      "pivot": [
+        0.14904,
+        1.32891,
+        0.5670000000000001
+      ]
+    },
+    "ridgeR1": {
+      "parent": "torso",
+      "pivot": [
+        0.14904,
+        1.32891,
+        0.26244
+      ]
+    },
+    "ridgeR2": {
+      "parent": "torso",
+      "pivot": [
+        0.14904,
+        1.32891,
+        -0.04211999999999997
+      ]
+    },
+    "ridgeR3": {
+      "parent": "torso",
+      "pivot": [
+        0.14904,
+        1.32891,
+        -0.34667999999999993
+      ]
+    },
+    "ridgeR4": {
+      "parent": "torso",
+      "pivot": [
+        0.14904,
+        1.32891,
+        -0.6512399999999999
+      ]
+    }
+  },
+  "core": {
+    "bone": "core",
+    "center_bone": "nucleus",
+    "pivot": [
+      0.0,
+      1.1056,
+      -1.25976
+    ],
+    "pulse_period_ticks": 32,
+    "center": [
+      0.0,
+      1.1056,
+      -1.225519
+    ],
+    "dimensions": [
+      0.391476,
+      0.391476,
+      0.343647
+    ]
+  },
+  "suggested_body_hitbox": {
+    "center": [
+      0,
+      0.7,
+      0
+    ],
+    "dimensions": [
+      1.25,
+      1.4,
+      1.25
+    ]
+  },
+  "suggested_core_hitbox": {
+    "bone": "nucleus",
+    "center": [
+      0.00591,
+      1.1056,
+      -1.322836
+    ],
+    "dimensions": [
+      0.149461,
+      0.259718,
+      0.149014
+    ]
+  },
+  "ticks_per_second": 20,
+  "animations": {
+    "idle": {
+      "duration_ticks": 54,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "walk": {
+      "duration_ticks": 22,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "run": {
+      "duration_ticks": 14,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "attack": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": [
+        7
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          2
+        ],
+        "impact": [
+          7
+        ],
+        "recovery": 10
+      }
+    },
+    "heavy_attack": {
+      "duration_ticks": 26,
+      "loop": false,
+      "impact_ticks": [
+        16
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          11
+        ],
+        "impact": [
+          16
+        ],
+        "recovery": 19
+      }
+    },
+    "charge": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": [
+        14
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          9
+        ],
+        "impact": [
+          14
+        ],
+        "recovery": 17
+      }
+    },
+    "hurt": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "death": {
+      "duration_ticks": 42,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "spawn": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "expansion": {
+      "duration_ticks": 19,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "compression": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "frost_buildup": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "recovery": {
+      "duration_ticks": 18,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "thermal_fracture": {
+      "duration_ticks": 23,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "glacial_discharge": {
+      "duration_ticks": 32,
+      "loop": false,
+      "impact_ticks": [
+        16
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          11
+        ],
+        "impact": [
+          16
+        ],
+        "recovery": 19
+      }
+    },
+    "ice_pounce": {
+      "duration_ticks": 32,
+      "loop": false,
+      "impact_ticks": [
+        18
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          13
+        ],
+        "impact": [
+          18
+        ],
+        "recovery": 21
+      }
+    },
+    "fang_lunge": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": [
+        12
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          7
+        ],
+        "impact": [
+          12
+        ],
+        "recovery": 15
+      }
+    }
+  },
+  "dependencies": [
+    "Minecraft Forge 1.12.2 client",
+    "Java 8",
+    "LWJGL 2 compatibility OpenGL",
+    "Gson",
+    "shared/runtime/EtherealMesh.java"
+  ],
+  "limitations": [
+    "Offline renders only. Forge and Blockbench unverified.",
+    "Rigid joints may clip. No IK or automatic clip transitions.",
+    "Immediate mode requires profiling. Bloom is preview only."
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:nilak_quadruped.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "nilak/source/sound.py",
+    "events": {
+      "idle": {
+        "description": "Resting call \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.25,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 1.3673,
+            "peak_dbfs": -7.61,
+            "peak_dbtp_4x": -7.6,
+            "decoded_seconds": 1.3673
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 1.3673,
+            "peak_dbfs": -6.7,
+            "peak_dbtp_4x": -6.7,
+            "decoded_seconds": 1.3673
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 1.3673,
+            "peak_dbfs": -6.44,
+            "peak_dbtp_4x": -6.44,
+            "decoded_seconds": 1.3673
+          }
+        ]
+      },
+      "detect": {
+        "description": "Detect \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "on_detect": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.63279,
+            "peak_dbfs": -9.6,
+            "peak_dbtp_4x": -9.6,
+            "decoded_seconds": 0.62989
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.63279,
+            "peak_dbfs": -9.51,
+            "peak_dbtp_4x": -9.51,
+            "decoded_seconds": 0.62989
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Aggression \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 1.6837,
+            "peak_dbfs": -8.46,
+            "peak_dbtp_4x": -8.45,
+            "decoded_seconds": 1.6837
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 1.6837,
+            "peak_dbfs": -8.82,
+            "peak_dbtp_4x": -8.81,
+            "decoded_seconds": 1.6837
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Hurt \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.41,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.5424,
+            "peak_dbfs": -9.77,
+            "peak_dbtp_4x": -9.76,
+            "decoded_seconds": 0.5395
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.5424,
+            "peak_dbfs": -8.86,
+            "peak_dbtp_4x": -8.85,
+            "decoded_seconds": 0.5395
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.5424,
+            "peak_dbfs": -9.18,
+            "peak_dbtp_4x": -9.17,
+            "decoded_seconds": 0.5395
+          }
+        ]
+      },
+      "spawn": {
+        "description": "Spawn \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "spawn": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/spawn_1.ogg",
+            "seconds": 1.0283,
+            "peak_dbfs": -9.2,
+            "peak_dbtp_4x": -9.19,
+            "decoded_seconds": 1.0283
+          },
+          {
+            "file": "sounds/spawn_2.ogg",
+            "seconds": 1.0283,
+            "peak_dbfs": -9.13,
+            "peak_dbtp_4x": -9.12,
+            "decoded_seconds": 1.0283
+          }
+        ]
+      },
+      "death": {
+        "description": "Unstable collapse \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.49,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 2.1,
+            "peak_dbfs": -8.03,
+            "peak_dbtp_4x": -8.02,
+            "decoded_seconds": 2.1
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 2.1,
+            "peak_dbfs": -8.1,
+            "peak_dbtp_4x": -8.1,
+            "decoded_seconds": 2.1
+          }
+        ]
+      },
+      "walk": {
+        "description": "Walk contact \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "walk": [
+            0,
+            11.0
+          ]
+        },
+        "volume": 0.31,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.3729,
+            "peak_dbfs": -6.77,
+            "peak_dbtp_4x": -6.76,
+            "decoded_seconds": 0.39329
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.3729,
+            "peak_dbfs": -6.59,
+            "peak_dbtp_4x": -6.58,
+            "decoded_seconds": 0.37
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.3729,
+            "peak_dbfs": -6.6,
+            "peak_dbtp_4x": -6.59,
+            "decoded_seconds": 0.37
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.3729,
+            "peak_dbfs": -6.49,
+            "peak_dbtp_4x": -6.48,
+            "decoded_seconds": 0.39329
+          }
+        ]
+      },
+      "run": {
+        "description": "Run contact \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "run": [
+            0,
+            7.0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.3729,
+            "peak_dbfs": -5.89,
+            "peak_dbtp_4x": -5.88,
+            "decoded_seconds": 0.39329
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.3729,
+            "peak_dbfs": -6.57,
+            "peak_dbtp_4x": -6.56,
+            "decoded_seconds": 0.37
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.3729,
+            "peak_dbfs": -6.42,
+            "peak_dbtp_4x": -6.4,
+            "decoded_seconds": 0.37
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.3729,
+            "peak_dbfs": -6.1,
+            "peak_dbtp_4x": -6.08,
+            "decoded_seconds": 0.37
+          }
+        ]
+      },
+      "attack": {
+        "description": "Contact accent \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "attack": [
+            7
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.53111,
+            "peak_dbfs": -6.29,
+            "peak_dbtp_4x": -6.28,
+            "decoded_seconds": 0.55293
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.53111,
+            "peak_dbfs": -6.15,
+            "peak_dbtp_4x": -6.14,
+            "decoded_seconds": 0.55293
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.53111,
+            "peak_dbfs": -5.93,
+            "peak_dbtp_4x": -5.92,
+            "decoded_seconds": 0.52821
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Contact accent \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "heavy_attack": [
+            16
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.80229,
+            "peak_dbfs": -6.44,
+            "peak_dbtp_4x": -6.43,
+            "decoded_seconds": 0.79939
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.80229,
+            "peak_dbfs": -6.42,
+            "peak_dbtp_4x": -6.41,
+            "decoded_seconds": 0.82286
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 0.80229,
+            "peak_dbfs": -6.25,
+            "peak_dbtp_4x": -6.24,
+            "decoded_seconds": 0.79939
+          }
+        ]
+      },
+      "charge": {
+        "description": "Charge entry \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "charge": [
+            0
+          ]
+        },
+        "volume": 0.53,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/charge_1.ogg",
+            "seconds": 1.469,
+            "peak_dbfs": -8.34,
+            "peak_dbtp_4x": -8.33,
+            "decoded_seconds": 1.469
+          },
+          {
+            "file": "sounds/charge_2.ogg",
+            "seconds": 1.469,
+            "peak_dbfs": -8.74,
+            "peak_dbtp_4x": -8.73,
+            "decoded_seconds": 1.469
+          }
+        ]
+      },
+      "buildup": {
+        "description": "Pressure rise \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "frost_buildup": [
+            0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/buildup_1.ogg",
+            "seconds": 1.2,
+            "peak_dbfs": -8.29,
+            "peak_dbtp_4x": -8.29,
+            "decoded_seconds": 1.2
+          },
+          {
+            "file": "sounds/buildup_2.ogg",
+            "seconds": 1.2,
+            "peak_dbfs": -8.45,
+            "peak_dbtp_4x": -8.45,
+            "decoded_seconds": 1.2
+          }
+        ]
+      },
+      "expansion": {
+        "description": "expansion plate movement \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "expansion": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/expansion_1.ogg",
+            "seconds": 0.95,
+            "peak_dbfs": -7.36,
+            "peak_dbtp_4x": -7.34,
+            "decoded_seconds": 0.9471
+          },
+          {
+            "file": "sounds/expansion_2.ogg",
+            "seconds": 0.95,
+            "peak_dbfs": -7.77,
+            "peak_dbtp_4x": -7.76,
+            "decoded_seconds": 0.9471
+          }
+        ]
+      },
+      "compression": {
+        "description": "compression plate movement \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "compression": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/compression_1.ogg",
+            "seconds": 0.7,
+            "peak_dbfs": -7.85,
+            "peak_dbtp_4x": -7.85,
+            "decoded_seconds": 0.6971
+          },
+          {
+            "file": "sounds/compression_2.ogg",
+            "seconds": 0.7,
+            "peak_dbfs": -8.18,
+            "peak_dbtp_4x": -8.18,
+            "decoded_seconds": 0.6971
+          }
+        ]
+      },
+      "thermal_fracture": {
+        "description": "thermal_fracture plate movement \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "thermal_fracture": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/thermal_fracture_1.ogg",
+            "seconds": 1.15,
+            "peak_dbfs": -6.47,
+            "peak_dbtp_4x": -6.44,
+            "decoded_seconds": 1.15
+          },
+          {
+            "file": "sounds/thermal_fracture_2.ogg",
+            "seconds": 1.15,
+            "peak_dbfs": -6.62,
+            "peak_dbtp_4x": -6.62,
+            "decoded_seconds": 1.15
+          }
+        ]
+      },
+      "glacial_discharge_wind": {
+        "description": "Inhale before glacial_discharge \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "glacial_discharge": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/glacial_discharge_wind_1.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -8.14,
+            "peak_dbtp_4x": -8.13,
+            "decoded_seconds": 0.7471
+          },
+          {
+            "file": "sounds/glacial_discharge_wind_2.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -8.13,
+            "peak_dbtp_4x": -8.12,
+            "decoded_seconds": 0.7471
+          }
+        ]
+      },
+      "glacial_discharge": {
+        "description": "Fracture impact \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "glacial_discharge": [
+            16
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/glacial_discharge_1.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -6.83,
+            "peak_dbtp_4x": -6.83,
+            "decoded_seconds": 0.7971
+          },
+          {
+            "file": "sounds/glacial_discharge_2.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -6.25,
+            "peak_dbtp_4x": -6.24,
+            "decoded_seconds": 0.7971
+          }
+        ]
+      },
+      "ice_pounce_wind": {
+        "description": "Inhale before ice_pounce \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "ice_pounce": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/ice_pounce_wind_1.ogg",
+            "seconds": 0.85,
+            "peak_dbfs": -8.57,
+            "peak_dbtp_4x": -8.56,
+            "decoded_seconds": 0.8722
+          },
+          {
+            "file": "sounds/ice_pounce_wind_2.ogg",
+            "seconds": 0.85,
+            "peak_dbfs": -8.62,
+            "peak_dbtp_4x": -8.62,
+            "decoded_seconds": 0.8471
+          }
+        ]
+      },
+      "ice_pounce": {
+        "description": "Fracture impact \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "ice_pounce": [
+            18
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/ice_pounce_1.ogg",
+            "seconds": 0.7,
+            "peak_dbfs": -6.46,
+            "peak_dbtp_4x": -6.45,
+            "decoded_seconds": 0.6971
+          },
+          {
+            "file": "sounds/ice_pounce_2.ogg",
+            "seconds": 0.7,
+            "peak_dbfs": -6.11,
+            "peak_dbtp_4x": -6.11,
+            "decoded_seconds": 0.6971
+          }
+        ]
+      },
+      "fang_lunge_wind": {
+        "description": "Inhale before fang_lunge \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "fang_lunge": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/fang_lunge_wind_1.ogg",
+            "seconds": 0.55,
+            "peak_dbfs": -7.65,
+            "peak_dbtp_4x": -7.65,
+            "decoded_seconds": 0.5471
+          },
+          {
+            "file": "sounds/fang_lunge_wind_2.ogg",
+            "seconds": 0.55,
+            "peak_dbfs": -8.59,
+            "peak_dbtp_4x": -8.59,
+            "decoded_seconds": 0.5471
+          }
+        ]
+      },
+      "fang_lunge": {
+        "description": "Fracture impact \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "fang_lunge": [
+            12
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/fang_lunge_1.ogg",
+            "seconds": 0.6,
+            "peak_dbfs": -6.55,
+            "peak_dbtp_4x": -6.54,
+            "decoded_seconds": 0.62259
+          },
+          {
+            "file": "sounds/fang_lunge_2.ogg",
+            "seconds": 0.6,
+            "peak_dbfs": -6.11,
+            "peak_dbtp_4x": -6.11,
+            "decoded_seconds": 0.62259
+          }
+        ]
+      },
+      "attack_wind": {
+        "description": "Short vocal intake before attack \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_wind_1.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -8.17,
+            "peak_dbtp_4x": -8.16,
+            "decoded_seconds": 0.32073
+          },
+          {
+            "file": "sounds/attack_wind_2.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -7.7,
+            "peak_dbtp_4x": -7.69,
+            "decoded_seconds": 0.32073
+          }
+        ]
+      },
+      "heavy_attack_wind": {
+        "description": "Short vocal intake before heavy_attack \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "heavy_attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_wind_1.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -8.59,
+            "peak_dbtp_4x": -8.58,
+            "decoded_seconds": 0.7471
+          },
+          {
+            "file": "sounds/heavy_attack_wind_2.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -8.7,
+            "peak_dbtp_4x": -8.7,
+            "decoded_seconds": 0.77061
+          }
+        ]
+      },
+      "charge_hit": {
+        "description": "Jaw and chest contact \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "charge": [
+            14
+          ]
+        },
+        "volume": 0.46,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/charge_hit_1.ogg",
+            "seconds": 0.42,
+            "peak_dbfs": -6.15,
+            "peak_dbtp_4x": -6.14,
+            "decoded_seconds": 0.4171
+          },
+          {
+            "file": "sounds/charge_hit_2.ogg",
+            "seconds": 0.42,
+            "peak_dbfs": -6.19,
+            "peak_dbtp_4x": -6.18,
+            "decoded_seconds": 0.4171
+          }
+        ]
+      },
+      "recovery": {
+        "description": "Cold exhale \u00b7 snarling bass under splintering plates",
+        "cues_ticks": {
+          "recovery": [
+            0
+          ],
+          "glacial_discharge": [
+            19
+          ],
+          "ice_pounce": [
+            21
+          ],
+          "fang_lunge": [
+            15
+          ],
+          "attack": [
+            10
+          ],
+          "heavy_attack": [
+            19
+          ],
+          "charge": [
+            17
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/recovery_1.ogg",
+            "seconds": 0.5763,
+            "peak_dbfs": -7.48,
+            "peak_dbtp_4x": -7.48,
+            "decoded_seconds": 0.5734
+          },
+          {
+            "file": "sounds/recovery_2.ogg",
+            "seconds": 0.5763,
+            "peak_dbfs": -7.92,
+            "peak_dbtp_4x": -7.92,
+            "decoded_seconds": 0.5734
+          }
+        ]
+      }
+    }
+  }
+}
