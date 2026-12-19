@@ -180,6 +180,29 @@ if Q:
         use(l+'Knee')
         blade(b+[s*u,u,0],V(rig[l+'Foot']['pivot'])+[s*u,0,0],1.7*u,2,1)
 
+if R:
+    use('torso')
+    gem(head,chest,u*2,0,.97)
+    for s,L in [(-1,'L'),(1,'R')]:
+        a=use('arm'+L)
+        for i in range(2):
+            pair(a+[0,-i*u,0],a+[s*(5+i)*u,(9-i*4)*u,10*u],1.28*u)
+        d=use('hand'+L)
+        elbow=V(rig['arm'+L+'Joint']['pivot'])
+        # Curved sickle with luminous cutting edge
+        arc=[d+[s*x*u,y*u,z*u] for x,y,z in [(0,0,0),(3,-3,-1),(4,-6,-4),(3,-9,-9),(0,-11,-16)]]
+        for i,(start,end) in enumerate(zip(arc,arc[1:])):
+            gem(start-(end-start)*.19,end+(end-start)*.19,u*(1.67-i*.32),1,.81,.71,4)
+            ray(start-[0,0,u],end-[0,0,u*.68],u*.28)
+        use('pelvis')
+        blade(pel+[s*u,0,0],pel+[s*7*u,-11*u,15*u],1.3*u,1)
+    o=head+[0,2*u,3*u]
+    bone('aureole','torso',o)
+    for s in [-1,1]:
+        for j in range(3):
+            blade(o+[s*(4-j)*u,0,j*u],o+[s*(1+j)*u,(10-j*2)*u,j*u],.74*u,3 if j==1 else 1)
+    gem(o,o+[0,10*u,0],.69*u,5,.56)
+
 for b in bones:
     for m in b['parts']:m['vertices']=V(m['vertices']).round(6).tolist()
 (out/'models/rig.json').write_text(json.dumps(bones,separators=(',',':')))

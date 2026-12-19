@@ -6,6 +6,10 @@
       "manifest": "irradiant/humanoid/manifest.json"
     },
     {
+      "id": "irradiant_hunter",
+      "manifest": "irradiant/hunter/manifest.json"
+    },
+    {
       "id": "irradiant_quadruped",
       "manifest": "irradiant/quadruped/manifest.json"
     },
