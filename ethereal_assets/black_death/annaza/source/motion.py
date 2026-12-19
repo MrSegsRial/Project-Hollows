@@ -19,7 +19,9 @@ trail=arm(-39,29,27,139,-24,24)
 guard=arm(29,1,77,-35,19,52)
 def pose(l=ready,r=lead,lean=-6,yaw=-11,sink=.076,shift=0,step=.146,spin=0,nod=0,roll=0,offset=0):
     return np.array([*l,*r,lean,yaw,sink,shift,step,spin,nod,roll,offset],float)
-still=pose(low,low,0,0,.025,0,.017,nod=-4)
+restL=arm(-12,16,25,136,-19,9)
+restR=arm(-7,13,29,39,-36,16)
+still=pose(restL,restR,-3,-14,.065,-.024,.187,nod=-6)
 combat=pose()
 block=pose(guard,cross,-9,6,.139,step=.255)
 pred=pose(trail,arm(14,18,53,27,-12),-19,-22,.175,.04,.29,nod=6)
@@ -102,10 +104,16 @@ def gait(k,T,speed,lean,span,up,side=0,back=1,phase=1):
         def stride(s):
             q=s*c
             return arm(8+lean*.92+q*(12+span*28),17+span*9,31-q*8,64-lean*1.95-q*13,-26+q*8,14)
+        if k=='walk':
+            # Settle after contact, then carry the pelvis over the support leg.
+            setdown=math.exp(-((t%16-2)/2.8)**2)
+            frames.append((t,pose(arm(-10-10*c,16,23,131-6*c,-19,10),arm(-5+9*c,16,27,36+9*c,-34,18),
+                -6-2*setdown,-9+9*c,.094+.053*setdown+.019*math.cos(2*a),-.071*math.sin(a),0,nod=-5,roll=2*math.sin(a))))
+            continue
         frames.append((t,pose(stride(-1),stride(1),lean,13*c,.125+.05*math.cos(2*a)+.03*span,.049*math.sin(a),0,nod=-lean*.15)))
     clip(k,frames,True,foot,phase=[phase] if phase==2 else [1,2],speed_bps=speed,direction=[-side,-back])
     clips[k].update(contacts=[dict(tick=0,foot='L'),dict(tick=T/2,foot='R')],speed_bps=[speed,speed])
-seq('idle',(0,still),(34,still),(49,pose(low,low,.6,0,.019,0,.017,nod=-2.7)),(72,still),(96,still),loop=True)
+seq('idle',(0,still),(34,still),(49,pose(restL,restR,-2.3,-14,.057,-.024,.187,nod=-4.7)),(72,still),(96,still),loop=True)
 seq('combat_idle',(0,combat),(23,pose(ready,lead,-8,-15,.09,.018,.146)),(52,combat),loop=True)
 for args in [('walk',32,1.55,-3,.32,.102),('pursuit',20,3.9,-14,.42,.185),('sprint',14,6.6,-26,.46,.276),('strafe_left',24,2.5,-9,.233,.13,1,0),('strafe_right',24,2.5,-9,.233,.13,-1,0),('walk_back',28,1.9,-5,.32,.14,0,-1)]:gait(*args)
 for s,L in [(-1,'left'),(1,'right')]:
