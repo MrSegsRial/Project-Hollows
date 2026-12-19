@@ -18,7 +18,7 @@ public class Ethereal extends EntityMob {
     static final DataParameter<Float> GAIT=EntityDataManager.createKey(Ethereal.class,DataSerializers.FLOAT);
     static final DataParameter<String> ACTION=EntityDataManager.createKey(Ethereal.class,DataSerializers.STRING);
     static final DataParameter<Integer> CUE=EntityDataManager.createKey(Ethereal.class,DataSerializers.VARINT);
-    public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian","inverto_humanoid","inverto_quadruped","inverto_hunter","inverto_heavy","inverto_avian"};
+    public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian","inverto_humanoid","inverto_quadruped","inverto_hunter","inverto_heavy","inverto_avian","cacophony_humanoid","cacophony_quadruped","cacophony_hunter","cacophony_heavy","cacophony_avian"};
     final HeavyMotion heavy=new HeavyMotion();
     int nextIdle,fading;
     private boolean deathRecorded;
@@ -104,6 +104,7 @@ public class Ethereal extends EntityMob {
         int t=Math.min(c.duration_ticks,ticksExisted-start);
         return c.hide_ticks!=null&&t>=c.hide_ticks[0]&&(t<=c.hide_ticks[1]||action.equals("death")||action.equals("disappear"));
     }
+    final Signature moves=new Signature();
     int signature;
     int nextRay,roar,debugUntil;
     boolean engaged;
@@ -181,12 +182,14 @@ public class Ethereal extends EntityMob {
     }
     public void fall(float distance,float multiplier){if(role()!=4)super.fall(distance,multiplier);}
     void change(String next){if(!action.equals(next))play(next);}
-    void impact(EntityLivingBase target,double reach,boolean special){
-        if(target==null || !target.isEntityAlive() || !canEntityBeSeen(target) || getDistance(target)>reach+target.width*.5)return;
-        if(action.equals("rapid") && ticksExisted-start==11)target.hurtResistantTime=0;
+    boolean impact(EntityLivingBase target,double reach,boolean special){
+        if(target==null || !target.isEntityAlive() || !canEntityBeSeen(target) || getDistance(target)>reach+target.width*.5)return false;
+        int[] hits=species().clips.get(action).impact_ticks;
+        if(hits.length>1&&ticksExisted-start>hits[0]&&target.getRevengeTarget()==this)target.hurtResistantTime=0;
         boolean landed=target.attackEntityFrom(DamageSource.causeMobDamage(this),action.equals("radiance")?HollowConfig.radianceDamage:
             value(special?HollowConfig.specialDamage:HollowConfig.basicDamage));
-        if(landed&&special)target.knockBack(this,.8f,posX-target.posX,posZ-target.posZ);
+        if(landed&&special&&hits.length<=1)target.knockBack(this,.8f,posX-target.posX,posZ-target.posZ);
+        return landed;
     }
     void effects(){
         ((WorldServer)world).spawnParticle(EnumParticleTypes.CLOUD,posX,posY+.05,posZ,18,1,.12,1,.04);
@@ -231,12 +234,14 @@ public class Ethereal extends EntityMob {
                 impact(t,HollowConfig.radianceRange,true);
             }
         }
+        if(Signature.rush(action)&&type()>=15&&clip.impact_ticks.length>0&&age<=clip.impact_ticks[0]&&d>2)desired=1;
         if(action.equals("teleport_attack")){
             if(age==clip.hide_ticks[0]&&d<=HollowConfig.signatureRange)Blink.behind(this,t);
             if(age>clip.hide_ticks[1]&&age<clip.impact_ticks[0]&&d>2)desired=.7;
         }
         for(int at:clip.impact_ticks)if(age==at){
-            if(action.equals("slam")){
+            if(Signature.special(this)){Signature.hit(this,t);}
+            else if(action.equals("slam")){
                 effects();
                 for(EntityPlayer p:world.getEntitiesWithinAABB(EntityPlayer.class,getEntityBoundingBox().grow(5)))impact(p,5,true);
             }else impact(t,reach+.7,!action.equals("attack")&&!action.equals("rapid"));
@@ -245,6 +250,10 @@ public class Ethereal extends EntityMob {
         if(action.equals("lunge")&&age<=10 || action.equals("charge")&&age<=14)desired=1;
         if(!clip.loop){
             if(age<clip.duration_ticks)return;
+            if(moves.pending!=null){
+                String next=moves.pending;moves.pending=null;
+                if(t!=null){play(next);return;}
+            }
             switch(action){
                 case "fragment":play("reassemble");return;
                 case "takeoff":play("flight");return;
@@ -259,7 +268,7 @@ public class Ethereal extends EntityMob {
         if(r==4&&!hasNoGravity()&&d>3){setNoGravity(true);play("takeoff");return;}
         if(type()>=10&&ticksExisted>=signature&&d<=HollowConfig.signatureRange&&canEntityBeSeen(t)){
             signature=ticksExisted+HollowConfig.signatureCooldown;
-            play("teleport_attack");return;
+            moves.begin(this,d);return;
         }
         if(type()/5==1 && d>4 && d<HollowConfig.radianceRange && ticksExisted>=nextRay && canEntityBeSeen(t)){
             play("radiance");nextRay=ticksExisted+Math.max(40,HollowConfig.radianceCooldown);return;
@@ -313,7 +322,7 @@ public class Ethereal extends EntityMob {
     }
     private int warning(){
         EntityLivingBase t=getAttackTarget();
-        boolean slam=action.equals("slam");
+        boolean slam=action.equals("slam")||Signature.area(action);
         if(!isEntityAlive()||(!slam&&(!(t instanceof EntityPlayer)||!canEntityBeSeen(t))))return 0;
         int age=ticksExisted-start;
         int left=countdown(age,species().clips.get(action).impact_ticks);
@@ -330,7 +339,7 @@ public class Ethereal extends EntityMob {
     }
     public int dodgeCue(EntityPlayer viewer){
         int code=dataManager.get(CUE);
-        if(code>=-8&&code<0)return getDistance(viewer)<=5.7?-code:0;
+        if(code>=-8&&code<0)return getDistance(viewer)<=(action.equals("slam")?5.7:HollowConfig.waveRadius+.4)?-code:0;
         return (code>>4)==viewer.getEntityId()?code&15:0;
     }
 }

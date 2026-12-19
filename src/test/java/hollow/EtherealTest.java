@@ -16,7 +16,7 @@ public class EtherealTest {
     }
 
     @Test public void motionAndNuclei()throws Exception{
-        assertEquals(15,Species.roster.size());
+        assertEquals(20,Species.roster.size());
         for(String id:Species.roster.keySet()){
             Species s=Species.roster.get(id);
             String root="/assets/projecthollow/ethereal_assets/"+id.replace('_','/')+"/";
@@ -48,7 +48,7 @@ public class EtherealTest {
                     files.add(path);
                 }
             }
-            assertEquals(573,files.size());
+            assertEquals(908,files.size());
         }
     }
 
@@ -67,7 +67,7 @@ public class EtherealTest {
         assertEquals(44,loaded.age);
         for(EtherVariant v:EtherVariant.values()){
             Hollow other=new Hollow(v,0,4,0,100000,m.random);
-            assertEquals(v==EtherVariant.PETRA||v==EtherVariant.INVERTO||v==EtherVariant.IRRADIANT,Population.offset(other)>=0);
+            assertEquals(v==EtherVariant.PETRA||v==EtherVariant.CACOPHONY||v==EtherVariant.INVERTO||v==EtherVariant.IRRADIANT,Population.offset(other)>=0);
         }
     }
 }

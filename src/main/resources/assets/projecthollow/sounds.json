@@ -1651,5 +1651,1030 @@
       "projecthollow:ethereals/inverto_quadruped/distortion_windup_1",
       "projecthollow:ethereals/inverto_quadruped/distortion_windup_2"
     ]
+  },
+  "cacophony_avian.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/idle_1",
+      "projecthollow:ethereals/cacophony_avian/idle_2",
+      "projecthollow:ethereals/cacophony_avian/idle_3"
+    ]
+  },
+  "cacophony_avian.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/detect_1",
+      "projecthollow:ethereals/cacophony_avian/detect_2"
+    ]
+  },
+  "cacophony_avian.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/aggression_1",
+      "projecthollow:ethereals/cacophony_avian/aggression_2"
+    ]
+  },
+  "cacophony_avian.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/hurt_1",
+      "projecthollow:ethereals/cacophony_avian/hurt_2",
+      "projecthollow:ethereals/cacophony_avian/hurt_3"
+    ]
+  },
+  "cacophony_avian.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/spawn_1",
+      "projecthollow:ethereals/cacophony_avian/spawn_2"
+    ]
+  },
+  "cacophony_avian.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/death_1",
+      "projecthollow:ethereals/cacophony_avian/death_2"
+    ]
+  },
+  "cacophony_avian.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/walk_1",
+      "projecthollow:ethereals/cacophony_avian/walk_2",
+      "projecthollow:ethereals/cacophony_avian/walk_3",
+      "projecthollow:ethereals/cacophony_avian/walk_4"
+    ]
+  },
+  "cacophony_avian.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/run_1",
+      "projecthollow:ethereals/cacophony_avian/run_2",
+      "projecthollow:ethereals/cacophony_avian/run_3",
+      "projecthollow:ethereals/cacophony_avian/run_4"
+    ]
+  },
+  "cacophony_avian.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/attack_1",
+      "projecthollow:ethereals/cacophony_avian/attack_2",
+      "projecthollow:ethereals/cacophony_avian/attack_3"
+    ]
+  },
+  "cacophony_avian.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/heavy_attack_1",
+      "projecthollow:ethereals/cacophony_avian/heavy_attack_2",
+      "projecthollow:ethereals/cacophony_avian/heavy_attack_3"
+    ]
+  },
+  "cacophony_avian.wing": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/wing_1",
+      "projecthollow:ethereals/cacophony_avian/wing_2",
+      "projecthollow:ethereals/cacophony_avian/wing_3",
+      "projecthollow:ethereals/cacophony_avian/wing_4"
+    ]
+  },
+  "cacophony_avian.takeoff": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/takeoff_1",
+      "projecthollow:ethereals/cacophony_avian/takeoff_2"
+    ]
+  },
+  "cacophony_avian.landing": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/landing_1",
+      "projecthollow:ethereals/cacophony_avian/landing_2"
+    ]
+  },
+  "cacophony_avian.buildup": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/buildup_1",
+      "projecthollow:ethereals/cacophony_avian/buildup_2"
+    ]
+  },
+  "cacophony_avian.expand": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/expand_1",
+      "projecthollow:ethereals/cacophony_avian/expand_2"
+    ]
+  },
+  "cacophony_avian.sonic_pulse_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/sonic_pulse_wind_1",
+      "projecthollow:ethereals/cacophony_avian/sonic_pulse_wind_2"
+    ]
+  },
+  "cacophony_avian.sonic_pulse": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/sonic_pulse_1",
+      "projecthollow:ethereals/cacophony_avian/sonic_pulse_2"
+    ]
+  },
+  "cacophony_avian.sustained_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/sustained_wind_1",
+      "projecthollow:ethereals/cacophony_avian/sustained_wind_2"
+    ]
+  },
+  "cacophony_avian.sustained": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/sustained_1",
+      "projecthollow:ethereals/cacophony_avian/sustained_2",
+      "projecthollow:ethereals/cacophony_avian/sustained_3"
+    ]
+  },
+  "cacophony_avian.resonance_overload_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/resonance_overload_wind_1",
+      "projecthollow:ethereals/cacophony_avian/resonance_overload_wind_2"
+    ]
+  },
+  "cacophony_avian.resonance_overload": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/resonance_overload_1",
+      "projecthollow:ethereals/cacophony_avian/resonance_overload_2"
+    ]
+  },
+  "cacophony_avian.sonic_scream_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/sonic_scream_wind_1",
+      "projecthollow:ethereals/cacophony_avian/sonic_scream_wind_2"
+    ]
+  },
+  "cacophony_avian.sonic_scream": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/sonic_scream_1",
+      "projecthollow:ethereals/cacophony_avian/sonic_scream_2",
+      "projecthollow:ethereals/cacophony_avian/sonic_scream_3"
+    ]
+  },
+  "cacophony_avian.aerial_dive_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/aerial_dive_wind_1",
+      "projecthollow:ethereals/cacophony_avian/aerial_dive_wind_2"
+    ]
+  },
+  "cacophony_avian.aerial_dive": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/aerial_dive_1",
+      "projecthollow:ethereals/cacophony_avian/aerial_dive_2"
+    ]
+  },
+  "cacophony_avian.attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/attack_wind_1",
+      "projecthollow:ethereals/cacophony_avian/attack_wind_2"
+    ]
+  },
+  "cacophony_avian.heavy_attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/heavy_attack_wind_1",
+      "projecthollow:ethereals/cacophony_avian/heavy_attack_wind_2"
+    ]
+  },
+  "cacophony_avian.recovery": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_avian/recovery_1",
+      "projecthollow:ethereals/cacophony_avian/recovery_2"
+    ]
+  },
+  "cacophony_heavy.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/idle_1",
+      "projecthollow:ethereals/cacophony_heavy/idle_2",
+      "projecthollow:ethereals/cacophony_heavy/idle_3"
+    ]
+  },
+  "cacophony_heavy.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/detect_1",
+      "projecthollow:ethereals/cacophony_heavy/detect_2"
+    ]
+  },
+  "cacophony_heavy.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/aggression_1",
+      "projecthollow:ethereals/cacophony_heavy/aggression_2"
+    ]
+  },
+  "cacophony_heavy.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/hurt_1",
+      "projecthollow:ethereals/cacophony_heavy/hurt_2",
+      "projecthollow:ethereals/cacophony_heavy/hurt_3"
+    ]
+  },
+  "cacophony_heavy.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/spawn_1",
+      "projecthollow:ethereals/cacophony_heavy/spawn_2"
+    ]
+  },
+  "cacophony_heavy.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/death_1",
+      "projecthollow:ethereals/cacophony_heavy/death_2"
+    ]
+  },
+  "cacophony_heavy.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/walk_1",
+      "projecthollow:ethereals/cacophony_heavy/walk_2",
+      "projecthollow:ethereals/cacophony_heavy/walk_3",
+      "projecthollow:ethereals/cacophony_heavy/walk_4"
+    ]
+  },
+  "cacophony_heavy.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/run_1",
+      "projecthollow:ethereals/cacophony_heavy/run_2",
+      "projecthollow:ethereals/cacophony_heavy/run_3",
+      "projecthollow:ethereals/cacophony_heavy/run_4"
+    ]
+  },
+  "cacophony_heavy.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/attack_1",
+      "projecthollow:ethereals/cacophony_heavy/attack_2",
+      "projecthollow:ethereals/cacophony_heavy/attack_3"
+    ]
+  },
+  "cacophony_heavy.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/heavy_attack_1",
+      "projecthollow:ethereals/cacophony_heavy/heavy_attack_2",
+      "projecthollow:ethereals/cacophony_heavy/heavy_attack_3"
+    ]
+  },
+  "cacophony_heavy.slam": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/slam_1",
+      "projecthollow:ethereals/cacophony_heavy/slam_2",
+      "projecthollow:ethereals/cacophony_heavy/slam_3"
+    ]
+  },
+  "cacophony_heavy.charge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/charge_1",
+      "projecthollow:ethereals/cacophony_heavy/charge_2"
+    ]
+  },
+  "cacophony_heavy.sprint": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/sprint_1",
+      "projecthollow:ethereals/cacophony_heavy/sprint_2",
+      "projecthollow:ethereals/cacophony_heavy/sprint_3",
+      "projecthollow:ethereals/cacophony_heavy/sprint_4"
+    ]
+  },
+  "cacophony_heavy.charge_step": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/charge_step_1",
+      "projecthollow:ethereals/cacophony_heavy/charge_step_2",
+      "projecthollow:ethereals/cacophony_heavy/charge_step_3",
+      "projecthollow:ethereals/cacophony_heavy/charge_step_4"
+    ]
+  },
+  "cacophony_heavy.brake": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/brake_1",
+      "projecthollow:ethereals/cacophony_heavy/brake_2"
+    ]
+  },
+  "cacophony_heavy.buildup": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/buildup_1",
+      "projecthollow:ethereals/cacophony_heavy/buildup_2"
+    ]
+  },
+  "cacophony_heavy.expand": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/expand_1",
+      "projecthollow:ethereals/cacophony_heavy/expand_2"
+    ]
+  },
+  "cacophony_heavy.sonic_pulse_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/sonic_pulse_wind_1",
+      "projecthollow:ethereals/cacophony_heavy/sonic_pulse_wind_2"
+    ]
+  },
+  "cacophony_heavy.sonic_pulse": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/sonic_pulse_1",
+      "projecthollow:ethereals/cacophony_heavy/sonic_pulse_2"
+    ]
+  },
+  "cacophony_heavy.sustained_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/sustained_wind_1",
+      "projecthollow:ethereals/cacophony_heavy/sustained_wind_2"
+    ]
+  },
+  "cacophony_heavy.sustained": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/sustained_1",
+      "projecthollow:ethereals/cacophony_heavy/sustained_2",
+      "projecthollow:ethereals/cacophony_heavy/sustained_3"
+    ]
+  },
+  "cacophony_heavy.resonance_overload_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/resonance_overload_wind_1",
+      "projecthollow:ethereals/cacophony_heavy/resonance_overload_wind_2"
+    ]
+  },
+  "cacophony_heavy.resonance_overload": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/resonance_overload_1",
+      "projecthollow:ethereals/cacophony_heavy/resonance_overload_2"
+    ]
+  },
+  "cacophony_heavy.shockwave_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/shockwave_wind_1",
+      "projecthollow:ethereals/cacophony_heavy/shockwave_wind_2"
+    ]
+  },
+  "cacophony_heavy.shockwave": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/shockwave_1",
+      "projecthollow:ethereals/cacophony_heavy/shockwave_2"
+    ]
+  },
+  "cacophony_heavy.seismic_chord_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/seismic_chord_wind_1",
+      "projecthollow:ethereals/cacophony_heavy/seismic_chord_wind_2"
+    ]
+  },
+  "cacophony_heavy.seismic_chord": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/seismic_chord_1",
+      "projecthollow:ethereals/cacophony_heavy/seismic_chord_2",
+      "projecthollow:ethereals/cacophony_heavy/seismic_chord_3"
+    ]
+  },
+  "cacophony_heavy.attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/attack_wind_1",
+      "projecthollow:ethereals/cacophony_heavy/attack_wind_2"
+    ]
+  },
+  "cacophony_heavy.heavy_attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/heavy_attack_wind_1",
+      "projecthollow:ethereals/cacophony_heavy/heavy_attack_wind_2"
+    ]
+  },
+  "cacophony_heavy.slam_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/slam_wind_1",
+      "projecthollow:ethereals/cacophony_heavy/slam_wind_2"
+    ]
+  },
+  "cacophony_heavy.recovery": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_heavy/recovery_1",
+      "projecthollow:ethereals/cacophony_heavy/recovery_2"
+    ]
+  },
+  "cacophony_humanoid.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/idle_1",
+      "projecthollow:ethereals/cacophony_humanoid/idle_2",
+      "projecthollow:ethereals/cacophony_humanoid/idle_3"
+    ]
+  },
+  "cacophony_humanoid.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/detect_1",
+      "projecthollow:ethereals/cacophony_humanoid/detect_2"
+    ]
+  },
+  "cacophony_humanoid.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/aggression_1",
+      "projecthollow:ethereals/cacophony_humanoid/aggression_2"
+    ]
+  },
+  "cacophony_humanoid.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/hurt_1",
+      "projecthollow:ethereals/cacophony_humanoid/hurt_2",
+      "projecthollow:ethereals/cacophony_humanoid/hurt_3"
+    ]
+  },
+  "cacophony_humanoid.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/spawn_1",
+      "projecthollow:ethereals/cacophony_humanoid/spawn_2"
+    ]
+  },
+  "cacophony_humanoid.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/death_1",
+      "projecthollow:ethereals/cacophony_humanoid/death_2"
+    ]
+  },
+  "cacophony_humanoid.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/walk_1",
+      "projecthollow:ethereals/cacophony_humanoid/walk_2",
+      "projecthollow:ethereals/cacophony_humanoid/walk_3",
+      "projecthollow:ethereals/cacophony_humanoid/walk_4"
+    ]
+  },
+  "cacophony_humanoid.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/run_1",
+      "projecthollow:ethereals/cacophony_humanoid/run_2",
+      "projecthollow:ethereals/cacophony_humanoid/run_3",
+      "projecthollow:ethereals/cacophony_humanoid/run_4"
+    ]
+  },
+  "cacophony_humanoid.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/attack_1",
+      "projecthollow:ethereals/cacophony_humanoid/attack_2",
+      "projecthollow:ethereals/cacophony_humanoid/attack_3"
+    ]
+  },
+  "cacophony_humanoid.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/heavy_attack_1",
+      "projecthollow:ethereals/cacophony_humanoid/heavy_attack_2",
+      "projecthollow:ethereals/cacophony_humanoid/heavy_attack_3"
+    ]
+  },
+  "cacophony_humanoid.buildup": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/buildup_1",
+      "projecthollow:ethereals/cacophony_humanoid/buildup_2"
+    ]
+  },
+  "cacophony_humanoid.expand": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/expand_1",
+      "projecthollow:ethereals/cacophony_humanoid/expand_2"
+    ]
+  },
+  "cacophony_humanoid.sonic_pulse_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/sonic_pulse_wind_1",
+      "projecthollow:ethereals/cacophony_humanoid/sonic_pulse_wind_2"
+    ]
+  },
+  "cacophony_humanoid.sonic_pulse": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/sonic_pulse_1",
+      "projecthollow:ethereals/cacophony_humanoid/sonic_pulse_2"
+    ]
+  },
+  "cacophony_humanoid.sustained_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/sustained_wind_1",
+      "projecthollow:ethereals/cacophony_humanoid/sustained_wind_2"
+    ]
+  },
+  "cacophony_humanoid.sustained": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/sustained_1",
+      "projecthollow:ethereals/cacophony_humanoid/sustained_2",
+      "projecthollow:ethereals/cacophony_humanoid/sustained_3"
+    ]
+  },
+  "cacophony_humanoid.resonance_overload_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/resonance_overload_wind_1",
+      "projecthollow:ethereals/cacophony_humanoid/resonance_overload_wind_2"
+    ]
+  },
+  "cacophony_humanoid.resonance_overload": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/resonance_overload_1",
+      "projecthollow:ethereals/cacophony_humanoid/resonance_overload_2"
+    ]
+  },
+  "cacophony_humanoid.rib_chorus_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/rib_chorus_wind_1",
+      "projecthollow:ethereals/cacophony_humanoid/rib_chorus_wind_2"
+    ]
+  },
+  "cacophony_humanoid.rib_chorus": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/rib_chorus_1",
+      "projecthollow:ethereals/cacophony_humanoid/rib_chorus_2",
+      "projecthollow:ethereals/cacophony_humanoid/rib_chorus_3"
+    ]
+  },
+  "cacophony_humanoid.attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/attack_wind_1",
+      "projecthollow:ethereals/cacophony_humanoid/attack_wind_2"
+    ]
+  },
+  "cacophony_humanoid.heavy_attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/heavy_attack_wind_1",
+      "projecthollow:ethereals/cacophony_humanoid/heavy_attack_wind_2"
+    ]
+  },
+  "cacophony_humanoid.recovery": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_humanoid/recovery_1",
+      "projecthollow:ethereals/cacophony_humanoid/recovery_2"
+    ]
+  },
+  "cacophony_hunter.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/idle_1",
+      "projecthollow:ethereals/cacophony_hunter/idle_2",
+      "projecthollow:ethereals/cacophony_hunter/idle_3"
+    ]
+  },
+  "cacophony_hunter.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/detect_1",
+      "projecthollow:ethereals/cacophony_hunter/detect_2"
+    ]
+  },
+  "cacophony_hunter.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/aggression_1",
+      "projecthollow:ethereals/cacophony_hunter/aggression_2"
+    ]
+  },
+  "cacophony_hunter.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/hurt_1",
+      "projecthollow:ethereals/cacophony_hunter/hurt_2",
+      "projecthollow:ethereals/cacophony_hunter/hurt_3"
+    ]
+  },
+  "cacophony_hunter.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/spawn_1",
+      "projecthollow:ethereals/cacophony_hunter/spawn_2"
+    ]
+  },
+  "cacophony_hunter.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/death_1",
+      "projecthollow:ethereals/cacophony_hunter/death_2"
+    ]
+  },
+  "cacophony_hunter.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/walk_1",
+      "projecthollow:ethereals/cacophony_hunter/walk_2",
+      "projecthollow:ethereals/cacophony_hunter/walk_3",
+      "projecthollow:ethereals/cacophony_hunter/walk_4"
+    ]
+  },
+  "cacophony_hunter.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/run_1",
+      "projecthollow:ethereals/cacophony_hunter/run_2",
+      "projecthollow:ethereals/cacophony_hunter/run_3",
+      "projecthollow:ethereals/cacophony_hunter/run_4"
+    ]
+  },
+  "cacophony_hunter.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/attack_1",
+      "projecthollow:ethereals/cacophony_hunter/attack_2",
+      "projecthollow:ethereals/cacophony_hunter/attack_3"
+    ]
+  },
+  "cacophony_hunter.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/heavy_attack_1",
+      "projecthollow:ethereals/cacophony_hunter/heavy_attack_2",
+      "projecthollow:ethereals/cacophony_hunter/heavy_attack_3"
+    ]
+  },
+  "cacophony_hunter.rapid": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/rapid_1",
+      "projecthollow:ethereals/cacophony_hunter/rapid_2",
+      "projecthollow:ethereals/cacophony_hunter/rapid_3"
+    ]
+  },
+  "cacophony_hunter.lunge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/lunge_1",
+      "projecthollow:ethereals/cacophony_hunter/lunge_2",
+      "projecthollow:ethereals/cacophony_hunter/lunge_3"
+    ]
+  },
+  "cacophony_hunter.buildup": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/buildup_1",
+      "projecthollow:ethereals/cacophony_hunter/buildup_2"
+    ]
+  },
+  "cacophony_hunter.expand": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/expand_1",
+      "projecthollow:ethereals/cacophony_hunter/expand_2"
+    ]
+  },
+  "cacophony_hunter.sonic_pulse_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/sonic_pulse_wind_1",
+      "projecthollow:ethereals/cacophony_hunter/sonic_pulse_wind_2"
+    ]
+  },
+  "cacophony_hunter.sonic_pulse": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/sonic_pulse_1",
+      "projecthollow:ethereals/cacophony_hunter/sonic_pulse_2"
+    ]
+  },
+  "cacophony_hunter.sustained_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/sustained_wind_1",
+      "projecthollow:ethereals/cacophony_hunter/sustained_wind_2"
+    ]
+  },
+  "cacophony_hunter.sustained": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/sustained_1",
+      "projecthollow:ethereals/cacophony_hunter/sustained_2",
+      "projecthollow:ethereals/cacophony_hunter/sustained_3"
+    ]
+  },
+  "cacophony_hunter.resonance_overload_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/resonance_overload_wind_1",
+      "projecthollow:ethereals/cacophony_hunter/resonance_overload_wind_2"
+    ]
+  },
+  "cacophony_hunter.resonance_overload": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/resonance_overload_1",
+      "projecthollow:ethereals/cacophony_hunter/resonance_overload_2"
+    ]
+  },
+  "cacophony_hunter.fork_lunge_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/fork_lunge_wind_1",
+      "projecthollow:ethereals/cacophony_hunter/fork_lunge_wind_2"
+    ]
+  },
+  "cacophony_hunter.fork_lunge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/fork_lunge_1",
+      "projecthollow:ethereals/cacophony_hunter/fork_lunge_2"
+    ]
+  },
+  "cacophony_hunter.blade_trill_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/blade_trill_wind_1",
+      "projecthollow:ethereals/cacophony_hunter/blade_trill_wind_2"
+    ]
+  },
+  "cacophony_hunter.blade_trill": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/blade_trill_1",
+      "projecthollow:ethereals/cacophony_hunter/blade_trill_2",
+      "projecthollow:ethereals/cacophony_hunter/blade_trill_3"
+    ]
+  },
+  "cacophony_hunter.attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/attack_wind_1",
+      "projecthollow:ethereals/cacophony_hunter/attack_wind_2"
+    ]
+  },
+  "cacophony_hunter.heavy_attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/heavy_attack_wind_1",
+      "projecthollow:ethereals/cacophony_hunter/heavy_attack_wind_2"
+    ]
+  },
+  "cacophony_hunter.lunge_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/lunge_wind_1",
+      "projecthollow:ethereals/cacophony_hunter/lunge_wind_2"
+    ]
+  },
+  "cacophony_hunter.rapid_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/rapid_wind_1",
+      "projecthollow:ethereals/cacophony_hunter/rapid_wind_2"
+    ]
+  },
+  "cacophony_hunter.recovery": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_hunter/recovery_1",
+      "projecthollow:ethereals/cacophony_hunter/recovery_2"
+    ]
+  },
+  "cacophony_quadruped.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/idle_1",
+      "projecthollow:ethereals/cacophony_quadruped/idle_2",
+      "projecthollow:ethereals/cacophony_quadruped/idle_3"
+    ]
+  },
+  "cacophony_quadruped.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/detect_1",
+      "projecthollow:ethereals/cacophony_quadruped/detect_2"
+    ]
+  },
+  "cacophony_quadruped.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/aggression_1",
+      "projecthollow:ethereals/cacophony_quadruped/aggression_2"
+    ]
+  },
+  "cacophony_quadruped.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/hurt_1",
+      "projecthollow:ethereals/cacophony_quadruped/hurt_2",
+      "projecthollow:ethereals/cacophony_quadruped/hurt_3"
+    ]
+  },
+  "cacophony_quadruped.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/spawn_1",
+      "projecthollow:ethereals/cacophony_quadruped/spawn_2"
+    ]
+  },
+  "cacophony_quadruped.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/death_1",
+      "projecthollow:ethereals/cacophony_quadruped/death_2"
+    ]
+  },
+  "cacophony_quadruped.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/walk_1",
+      "projecthollow:ethereals/cacophony_quadruped/walk_2",
+      "projecthollow:ethereals/cacophony_quadruped/walk_3",
+      "projecthollow:ethereals/cacophony_quadruped/walk_4"
+    ]
+  },
+  "cacophony_quadruped.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/run_1",
+      "projecthollow:ethereals/cacophony_quadruped/run_2",
+      "projecthollow:ethereals/cacophony_quadruped/run_3",
+      "projecthollow:ethereals/cacophony_quadruped/run_4"
+    ]
+  },
+  "cacophony_quadruped.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/attack_1",
+      "projecthollow:ethereals/cacophony_quadruped/attack_2",
+      "projecthollow:ethereals/cacophony_quadruped/attack_3"
+    ]
+  },
+  "cacophony_quadruped.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/heavy_attack_1",
+      "projecthollow:ethereals/cacophony_quadruped/heavy_attack_2",
+      "projecthollow:ethereals/cacophony_quadruped/heavy_attack_3"
+    ]
+  },
+  "cacophony_quadruped.charge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/charge_1",
+      "projecthollow:ethereals/cacophony_quadruped/charge_2"
+    ]
+  },
+  "cacophony_quadruped.buildup": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/buildup_1",
+      "projecthollow:ethereals/cacophony_quadruped/buildup_2"
+    ]
+  },
+  "cacophony_quadruped.expand": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/expand_1",
+      "projecthollow:ethereals/cacophony_quadruped/expand_2"
+    ]
+  },
+  "cacophony_quadruped.sonic_pulse_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/sonic_pulse_wind_1",
+      "projecthollow:ethereals/cacophony_quadruped/sonic_pulse_wind_2"
+    ]
+  },
+  "cacophony_quadruped.sonic_pulse": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/sonic_pulse_1",
+      "projecthollow:ethereals/cacophony_quadruped/sonic_pulse_2"
+    ]
+  },
+  "cacophony_quadruped.sustained_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/sustained_wind_1",
+      "projecthollow:ethereals/cacophony_quadruped/sustained_wind_2"
+    ]
+  },
+  "cacophony_quadruped.sustained": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/sustained_1",
+      "projecthollow:ethereals/cacophony_quadruped/sustained_2",
+      "projecthollow:ethereals/cacophony_quadruped/sustained_3"
+    ]
+  },
+  "cacophony_quadruped.resonance_overload_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/resonance_overload_wind_1",
+      "projecthollow:ethereals/cacophony_quadruped/resonance_overload_wind_2"
+    ]
+  },
+  "cacophony_quadruped.resonance_overload": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/resonance_overload_1",
+      "projecthollow:ethereals/cacophony_quadruped/resonance_overload_2"
+    ]
+  },
+  "cacophony_quadruped.howl_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/howl_wind_1",
+      "projecthollow:ethereals/cacophony_quadruped/howl_wind_2"
+    ]
+  },
+  "cacophony_quadruped.howl": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/howl_1",
+      "projecthollow:ethereals/cacophony_quadruped/howl_2",
+      "projecthollow:ethereals/cacophony_quadruped/howl_3"
+    ]
+  },
+  "cacophony_quadruped.pounce_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/pounce_wind_1",
+      "projecthollow:ethereals/cacophony_quadruped/pounce_wind_2"
+    ]
+  },
+  "cacophony_quadruped.pounce": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/pounce_1",
+      "projecthollow:ethereals/cacophony_quadruped/pounce_2"
+    ]
+  },
+  "cacophony_quadruped.attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/attack_wind_1",
+      "projecthollow:ethereals/cacophony_quadruped/attack_wind_2"
+    ]
+  },
+  "cacophony_quadruped.heavy_attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/heavy_attack_wind_1",
+      "projecthollow:ethereals/cacophony_quadruped/heavy_attack_wind_2"
+    ]
+  },
+  "cacophony_quadruped.charge_hit": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/charge_hit_1",
+      "projecthollow:ethereals/cacophony_quadruped/charge_hit_2"
+    ]
+  },
+  "cacophony_quadruped.recovery": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/cacophony_quadruped/recovery_1",
+      "projecthollow:ethereals/cacophony_quadruped/recovery_2"
+    ]
   }
 }

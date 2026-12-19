@@ -27,7 +27,7 @@ final class Population {
         });
     }
     static int offset(Hollow h){
-        return h.variant==EtherVariant.PETRA?0:h.variant==EtherVariant.IRRADIANT?5:h.variant==EtherVariant.INVERTO?10:-1;
+        return h.variant==EtherVariant.PETRA?0:h.variant==EtherVariant.IRRADIANT?5:h.variant==EtherVariant.CACOPHONY?15:h.variant==EtherVariant.INVERTO?10:-1;
     }
     void write(NBTTagCompound root){
         NBTTagList list=new NBTTagList();
