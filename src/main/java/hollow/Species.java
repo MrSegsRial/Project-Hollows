@@ -24,13 +24,14 @@ final class Species {
         if(event!=null)mob.world.playSound(null,mob.posX,mob.posY+mob.height*.55,mob.posZ,event,SoundCategory.HOSTILE,
             Math.min(.85f,levels.get(cue)*.85f),1);
     }
-    void sounds(Ethereal mob,int age){
+    void sounds(Ethereal mob,int age,float from,float to){
         Clip c=clips.get(mob.action);
+        boolean gait=Gait.reference(mob.type(),mob.action)>0;
         int t=c.loop?age%c.duration_ticks:age;
         for(Map.Entry<String,int[]> e:c.audio.entrySet()){
             String key=e.getKey();
             if(key.equals("charge")&&age>0 || key.equals("idle")&&mob.ticksExisted<mob.nextIdle)continue;
-            for(int at:e.getValue())if(at==t){
+            for(int at:e.getValue())if(gait?Gait.crossed(age==0?-1:from,to,at,c.duration_ticks):at==t){
                 sound(mob,key);
                 if(key.equals("idle"))mob.nextIdle=mob.ticksExisted+130+mob.getRNG().nextInt(110);
             }

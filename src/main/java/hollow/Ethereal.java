@@ -15,6 +15,7 @@ import java.io.*;
 
 public class Ethereal extends EntityMob {
     static final DataParameter<Integer> TYPE=EntityDataManager.createKey(Ethereal.class,DataSerializers.VARINT);
+    static final DataParameter<Float> GAIT=EntityDataManager.createKey(Ethereal.class,DataSerializers.FLOAT);
     static final DataParameter<String> ACTION=EntityDataManager.createKey(Ethereal.class,DataSerializers.STRING);
     public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian"};
     final HeavyMotion heavy=new HeavyMotion();
@@ -23,8 +24,25 @@ public class Ethereal extends EntityMob {
     private float heading;
     Species species(){return Species.roster.get(id());}
     public void select(int i){dataManager.set(TYPE,i); stats();setHealth(getMaxHealth());}
+    private float lastPhase,phase;
+    public float clipTime(float partial){
+        if(Gait.reference(type(),action)==0)return ticksExisted-start+partial;
+        return lastPhase+(phase-lastPhase)*partial;
+    }
     public void onUpdate(){
+        double x=posX,z=posZ;
         super.onUpdate();
+        double reference=Gait.reference(type(),action);
+        if(reference>0){
+            lastPhase=phase;
+            if(world.isRemote){
+                phase=dataManager.get(GAIT);
+                if(phase<lastPhase || phase-lastPhase>5)lastPhase=phase;
+            }else{
+                phase=debugUntil>ticksExisted?phase+1:Gait.advance(phase,Math.hypot(posX-x,posZ-z),reference);
+                dataManager.set(GAIT,phase);
+            }
+        }
         if(!world.isRemote && owner!=null && dimension==0){
             HollowManager m=HollowManager.get((WorldServer)world);
             Hollow h=m.all.get(owner);
@@ -33,12 +51,12 @@ public class Ethereal extends EntityMob {
                 if(++fading>=15+Math.floorMod(getEntityId(),65)){m.population.release(this,false);setDead();}
             }
         }
-        if(!world.isRemote && !action.equals("death"))species().sounds(this,ticksExisted-start);
+        if(!world.isRemote && !action.equals("death"))species().sounds(this,ticksExisted-start,lastPhase,phase);
     }
     public UUID owner;
     public int start;
     public String action="idle",previous="idle";
-    public int oldTime;
+    public float oldTime;
     public Ethereal(World world) {
         super(world);
         setSize(.95f,2.35f);
@@ -48,6 +66,7 @@ public class Ethereal extends EntityMob {
     protected void entityInit() {
         super.entityInit();
         dataManager.register(TYPE,0);
+        dataManager.register(GAIT,0f);
         dataManager.register(ACTION,"idle:0");
     }
     public int type(){return dataManager.get(TYPE);}
@@ -59,7 +78,9 @@ public class Ethereal extends EntityMob {
         if(key.equals(ACTION)){
             if(!world.isRemote)heavy.resetApproach();
             previous=action;
-            oldTime=ticksExisted-start;
+            oldTime=clipTime(1);
+            phase=lastPhase=0;
+            if(!world.isRemote)dataManager.set(GAIT,0f);
             start=ticksExisted;
             action=dataManager.get(ACTION).split(":")[0];
         }
@@ -103,7 +124,7 @@ public class Ethereal extends EntityMob {
     }
     AxisAlignedBB core(){
         Skeleton rig=rigs.computeIfAbsent(type(),this::loadRig);
-        float[][] pose=rig.sample(action,ticksExisted-start,0,0);
+        float[][] pose=rig.sample(action,clipTime(1),0,0);
         float[] c=species().center,s=species().size;
         AxisAlignedBB box=null;
         for(int i=0;i<8;i++){
@@ -178,7 +199,7 @@ public class Ethereal extends EntityMob {
                 roar=ticksExisted+10;
                 engaged=true;
             }
-            if(ticksExisted==roar)species().sound(this,"aggression");
+            if(ticksExisted==roar && r!=3)species().sound(this,"aggression");
             float targetYaw=(float)Math.toDegrees(Math.atan2(t.posZ-posZ,t.posX-posX))-90;
             float turn=r==3?HeavyMotion.turn(action):action.equals("charge")?2:22;
             rotationYaw+=MathHelper.clamp(MathHelper.wrapDegrees(targetYaw-rotationYaw),-turn,turn);

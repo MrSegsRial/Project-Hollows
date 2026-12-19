@@ -6,7 +6,7 @@ import java.io.Reader;
 import java.util.Map;
 
 
-/** Client only. Supply a bound atlas and a modelview in block units. */
+/** Shared pose sampling for rendering and server-side nucleus tests. */
 public class Skeleton {
     static class Part { int tile; float[][] vertices; int[][] faces; }
     static class Bone { String name, parent; float[] pivot; Part[] parts; }
@@ -51,15 +51,43 @@ public class Skeleton {
                 pose[i][1] += yaw;
             }
         }
+        if(name.equals("walk") && clips.containsKey("sprint")){
+            // Heavy rigs share the same hierarchy. Preserve the authored torso and arm sway.
+            plant(pose,"legL",t);
+            plant(pose,"legR",(t+16)%32);
+        }
         return pose;
     }
+    private int bone(String name){
+        for(int i=0;i<bones.length;i++)if(bones[i].name.equals(name))return i;
+        throw new IllegalArgumentException(name);
+    }
+    // Two-link sagittal solve. During stance the ankle moves back at exactly the
+    // distance the entity moved forward. The return stroke lands with matched velocity.
+    private void plant(float[][] pose,String side,double t){
+        int hip=bone(side),knee=bone(side+"Knee"),foot=bone(side+"Foot");
+        float[] h=bones[hip].pivot,k=bones[knee].pivot,f=bones[foot].pivot;
+        double a=Math.hypot(h[1]-k[1],h[2]-k[2]),b=Math.hypot(k[1]-f[1],k[2]-f[2]);
+        double swing=Math.max(0,(t-16)/16);
+        double z=2.1/20*(t-8-32*HeavyMotion.ease(0,1,swing));
+        double down=h[1]+pose[bone("pelvis")][4]-.282-.32*Math.pow(Math.sin(Math.PI*swing),2);
+        double d=Math.min(a+b-1e-6,Math.hypot(z,down));
+        double bindA=Math.atan2(h[2]-k[2],h[1]-k[1]);
+        double bindB=Math.atan2(f[2]-k[2],k[1]-f[1]);
+        pose[hip][0]=(float)Math.toDegrees(Math.atan2(-z,down)+Math.acos((d*d+a*a-b*b)/(2*a*d))-bindA);
+        pose[knee][0]=(float)Math.toDegrees(bindA+bindB-Math.acos((d*d-a*a-b*b)/(2*a*b)));
+        pose[foot][0]=-pose[hip][0]-pose[knee][0];
+    }
+
     private static void add(float[] dst,float[] src,float weight) {
         if (src!=null) for(int i=0;i<src.length;i++) dst[i]+=weight*src[i];
     }
 
 
     Vec3d transform(Vec3d point,float[][] pose) {
-        String name="nucleus";
+        return transformBone(point,pose,"nucleus");
+    }
+    Vec3d transformBone(Vec3d point,float[][] pose,String name){
         for(int depth=0;depth<bones.length && !name.isEmpty();depth++){
             for(int i=0;i<bones.length;i++)if(bones[i].name.equals(name)){
                 Bone b=bones[i];
