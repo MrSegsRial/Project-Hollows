@@ -13,20 +13,24 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import static org.lwjgl.opengl.GL11.*;
 
 public final class HollowRenderer extends ProjectHollow.Proxy {
+    final Atmosphere atmosphere=new Atmosphere();
+    @Override public void air(int state) {
+        Minecraft.getMinecraft().addScheduledTask(()->atmosphere.set(state));
+    }
     private long[] cracks=new long[0];
     @Override public void fractures(long[] data) {
         Minecraft.getMinecraft().addScheduledTask(()->{ cracks=data; });
     }
     private double[] view=new double[0];
 
-    public HollowRenderer() { MinecraftForge.EVENT_BUS.register(this); }
+    public HollowRenderer() { MinecraftForge.EVENT_BUS.register(this); MinecraftForge.EVENT_BUS.register(atmosphere); }
 
     @Override public void receive(double[] data) {
         Minecraft.getMinecraft().addScheduledTask(()->{ view=data; });
     }
 
     @SubscribeEvent public void unload(WorldEvent.Unload event) {
-        if (event.getWorld().isRemote) { view=new double[0]; cracks=new long[0]; }
+        if (event.getWorld().isRemote) { view=new double[0]; cracks=new long[0]; atmosphere.reset(); }
     }
 
     @SubscribeEvent public void draw(RenderWorldLastEvent event) {

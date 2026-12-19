@@ -1,0 +1,10 @@
+tile.projecthollow.ether_dirt.name=Ether-Contaminated Dirt
+tile.projecthollow.ether_grass.name=Ether-Contaminated Grass
+tile.projecthollow.ether_stone.name=Ether-Infused Stone
+tile.projecthollow.ether_cobblestone.name=Ether-Contaminated Cobblestone
+tile.projecthollow.ether_sand.name=Ether-Contaminated Sand
+tile.projecthollow.ether_log.name=Ether-Infused Log
+tile.projecthollow.ether_leaves.name=Ether-Corrupted Leaves
+tile.projecthollow.ether_ore.name=Ether Crystal Ore
+tile.projecthollow.ether_formation.name=Ether Crystal Formation
+item.projecthollow.ether_crystal.name=Ether Crystal

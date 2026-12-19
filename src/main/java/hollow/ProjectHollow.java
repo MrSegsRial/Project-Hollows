@@ -11,11 +11,12 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid="projecthollow",name="Project Hollow",version="0.0.2",acceptableRemoteVersions="[0.0.2]",acceptedMinecraftVersions="[1.12.2]")
+@Mod(modid="projecthollow",name="Project Hollow",version="0.0.3",acceptableRemoteVersions="[0.0.3]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
     public static class Proxy {
         public void fractures(long[] positions) {}
+        public void air(int state) {}
         public void receive(double[] geometry) {}
     }
     @SidedProxy(clientSide="hollow.client.HollowRenderer",serverSide="hollow.ProjectHollow$Proxy")
@@ -25,6 +26,7 @@ public final class ProjectHollow {
     private static final Map<EntityPlayerMP,double[]> last=new WeakHashMap<>();
 
     @Mod.EventHandler public void init(FMLPreInitializationEvent event) {
+        channel.registerMessage(PacketAir.class,PacketAir.class,2,Side.CLIENT);
         channel.registerMessage(PacketFissures.class,PacketFissures.class,1,Side.CLIENT);
         channel.registerMessage(PacketHollowSync.class,PacketHollowSync.class,0,Side.CLIENT);
     }
@@ -44,12 +46,21 @@ public final class ProjectHollow {
             m.elapsed=0;
             if (!m.all.isEmpty()) m.advance(dt);
         }
+        long now=w.getTotalWorldTime();
+        if(now%20==0 || now%HollowConfig.corruptionInterval==0)
+            m.corruption.process(w,now%20==0,now%HollowConfig.corruptionInterval==0);
         m.space.update(w);
         if (w.getTotalWorldTime()%10!=0) return;
         last.keySet().removeIf(p->p.world!=w || !w.playerEntities.contains(p));
         sent.keySet().retainAll(last.keySet());
         for (net.minecraft.entity.player.EntityPlayer player:w.playerEntities) {
             EntityPlayerMP p=(EntityPlayerMP)player;
+            Distortion.Travel travel=m.space.players.get(p.getUniqueID());
+            int air=PacketAir.state(m,travel.inside);
+            if(air!=travel.air || !last.containsKey(p)) {
+                channel.sendTo(new PacketAir(air),p);
+                travel.air=air;
+            }
             long[] nearby=m.space.rifts.values().stream().filter(f->f.pos.distanceSqToCenter(p.posX,p.posY,p.posZ)<144*144)
                 .mapToLong(f->f.pos.toLong()).toArray();
             if(!Arrays.equals(sent.get(p),nearby)) {

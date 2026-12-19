@@ -4,6 +4,15 @@ import net.minecraftforge.common.config.Config;
 
 @Config(modid = "projecthollow")
 public class HollowConfig {
+    @Config.RangeInt(min=1,max=1200) public static int corruptionInterval=10;
+    @Config.RangeInt(min=0,max=4096) public static int globalAttempts=96;
+    @Config.RangeInt(min=1,max=512) public static int hollowAttempts=16;
+    @Config.RangeInt(min=0,max=1000) public static int orePermille=35, formationPermille=18;
+    @Config.RangeInt(min=0,max=100) public static int depthMin=15, depthMax=20, atmosphere=55, particles=3;
+    public static String[] exclusions={"minecraft:bedrock","minecraft:command_block","minecraft:barrier"};
+    public static int[] chancePercent={65,75,24,32,60,40,75,24,100};
+    public static int[] reward={2,3,5,4,2,4,1,12,8};
+    public static int[] milliEpcPerSecond={2,3,4,3,2,4,1,25,40};
     @Config.RangeInt(min=1,max=1200) public static int cooldownTicks=100;
     @Config.RangeInt(min=1,max=512) public static int fissureSpacing=48;
     @Config.RangeInt(min=0,max=2048) public static int maxFissures=256;
@@ -16,7 +25,6 @@ public class HollowConfig {
     @Config.RangeInt(min=1,max=3600) public static int collapseSeconds = 30;
     @Config.RangeInt(min=8,max=96) public static int segments = 48;
     @Config.RangeInt(min=32,max=512) public static int visibility = 192;
-    @Config.RangeInt(min=0) public static int futureCorruptionBudget = 32;
     @Config.RangeInt(min=1,max=10000) public static int minLimitRadius = 200;
     @Config.RangeInt(min=1,max=10000) public static int maxLimitRadius = 1000;
 }

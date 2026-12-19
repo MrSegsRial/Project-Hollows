@@ -17,6 +17,10 @@ public final class CommandHollow extends CommandBase {
         if (s.getEntityWorld().provider.getDimension()!=0) throw new CommandException("Overworld only");
         float yaw=s.getCommandSenderEntity()==null?0:s.getCommandSenderEntity().rotationYaw;
         HollowManager m=HollowManager.get(server.getWorld(0));
+        if(args.length>0 && args[0].equals("corruption")) {
+            s.sendMessage(new TextComponentString(report(m,s,args)));
+            return;
+        }
         String reply=args.length>0 && args[0].equals("fissure")?fissure(m,server.getWorld(0),s,args):run(m,s.getPositionVector(),yaw,args);
         s.sendMessage(new TextComponentString(reply));
     }
@@ -42,6 +46,7 @@ public final class CommandHollow extends CommandBase {
             h=new Hollow(type,p.x-Math.sin(angle)*(r+12),p.y,p.z+Math.cos(angle)*(r+12),
                 Math.max(HollowConfig.depletion+1L,HollowConfig.zenlessLimit/10),m.random);
             h.resize(r);
+            m.place(h);
             m.all.put(h.id,h);
         } else {
             if (a.length<2 || a.length>3) throw new WrongUsageException(getUsage(null));
@@ -110,5 +115,38 @@ public final class CommandHollow extends CommandBase {
             if(p!=null) return "Created "+space.add(h,p,type);
         }
         throw new CommandException("No safe nearby site. Stand inside the Hollow on open ground.");
+    }
+
+    private String report(HollowManager m,ICommandSender s,String[] args) throws CommandException {
+        if(args.length==2 && "chunk".equals(args[1])) {
+            net.minecraft.world.chunk.Chunk c=m.world.getChunk(s.getPosition());
+            Residue r=Residue.at(c);
+            r.audit(c);
+            return "Chunk "+c.x+","+c.z+" | "+r.cells.size()+" contaminated | "+r.rate()+
+                " mEPC/s | dirt grass stone cobble sand log leaves ore formation "+Arrays.toString(r.counts);
+        }
+        if(args.length==3 && Arrays.asList("info","step","epc").contains(args[1])) {
+            UUID id;
+            try { id=UUID.fromString(args[2]); }
+            catch(IllegalArgumentException e) { throw new CommandException("Expected Hollow UUID"); }
+            Hollow h=m.all.get(id);
+            if(h==null) throw new CommandException("Unknown Hollow");
+            if(args[1].equals("step")) {
+                if(h.remaining>0) throw new CommandException("Hollow is collapsing");
+                List<net.minecraft.world.chunk.Chunk> pool=new ArrayList<>();
+                for(net.minecraft.world.chunk.Chunk c:m.world.getChunkProvider().getLoadedChunks())
+                    if(Corruption.intersects(h,c)) pool.add(c);
+                if(pool.isEmpty()) throw new CommandException("No loaded chunks intersect this Hollow");
+                int n=Math.min(HollowConfig.globalAttempts,HollowConfig.hollowAttempts);
+                long before=h.transformed;
+                for(int i=0;i<n;i++) m.corruption.attempt(m.world,h,pool);
+                m.markDirty();
+                return n+" attempts, "+(h.transformed-before)+" new blocks";
+            }
+            if(args[1].equals("epc")) return "EPC "+h.epc+" | lifetime passive +"+h.passive+
+                " | transformation +"+h.initialGain+" | emissions +"+h.emitted+" | last "+h.rate+" mEPC/s";
+            return h.id+" | "+h.attempts+" attempts | "+h.transformed+" lifetime conversions | "+h.rate+" mEPC/s";
+        }
+        throw new WrongUsageException("/hollow corruption chunk | info|epc|step <hollow_id>");
     }
 }

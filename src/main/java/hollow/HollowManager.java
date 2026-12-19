@@ -13,6 +13,12 @@ public final class HollowManager extends WorldSavedData {
     final Random random=new Random();
     final Distortion space=new Distortion(this);
     int elapsed;
+    final Corruption corruption=new Corruption(this);
+    WorldServer world;
+
+    void place(Hollow h) {
+        if(world!=null) h.y=Corruption.center(world,h.x,h.z,h.radius,random);
+    }
 
     public HollowManager(String name) { super(name); }
 
@@ -23,6 +29,7 @@ public final class HollowManager extends WorldSavedData {
             m=new HollowManager(KEY);
             storage.setData(KEY,m);
         }
+        m.world=world;
         return m;
     }
 
@@ -69,6 +76,7 @@ public final class HollowManager extends WorldSavedData {
             boolean alreadyAbove=h.epc>h.limit;
             long production=h.fraction+(long)ticks*HollowConfig.passivePerSecond;
             h.fraction=(int)(production%20);
+            h.passive+=Math.min(Long.MAX_VALUE-h.epc,production/20);
             h.setEpc(h.epc+Math.min(Long.MAX_VALUE-h.epc,production/20));
             if (alreadyAbove && (h.above+=ticks)>=h.required) {
                 long share=h.epc/5;
@@ -80,7 +88,7 @@ public final class HollowManager extends WorldSavedData {
                     h.z+h.radius*Math.sin(angle),share,random));
             }
         }
-        for (Hollow h:children) all.put(h.id,h);
+        for (Hollow h:children) { place(h); all.put(h.id,h); }
         changed();
     }
 
@@ -97,6 +105,7 @@ public final class HollowManager extends WorldSavedData {
             Fissure f=Fissure.load(fissures.getCompoundTagAt(i));
             space.rifts.put(f.id,f);
         }
+        corruption.turn=tag.getInteger("corruptionTurn");
         elapsed=tag.getInteger("elapsed");
         index();
     }
@@ -108,6 +117,7 @@ public final class HollowManager extends WorldSavedData {
         NBTTagList fissures=new NBTTagList();
         for(Fissure f:space.rifts.values()) fissures.appendTag(f.save());
         tag.setTag("fissures",fissures);
+        tag.setInteger("corruptionTurn",corruption.turn);
         tag.setInteger("elapsed",elapsed);
         return tag;
     }

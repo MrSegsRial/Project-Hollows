@@ -6,8 +6,10 @@ import net.minecraft.nbt.NBTTagCompound;
 public final class Hollow {
     final UUID id;
     final EtherVariant variant;
-    final double x,y,z;
+    final double x,z;
+    double y;
     final long limit;
+    long attempts, transformed, initialGain, emitted, passive, remainder, rate;
     long epc;
     double coefficient, radius;
     int above, required, fraction, remaining;
@@ -72,6 +74,12 @@ public final class Hollow {
         n.setInteger("required",required);
         n.setInteger("fraction",fraction);
         n.setInteger("remaining",remaining);
+        n.setLong("attempts",attempts);
+        n.setLong("transformed",transformed);
+        n.setLong("initialGain",initialGain);
+        n.setLong("emitted",emitted);
+        n.setLong("passive",passive);
+        n.setLong("remainder",remainder);
         return n;
     }
 
@@ -84,6 +92,12 @@ public final class Hollow {
         h.required=n.getInteger("required");
         h.fraction=n.getInteger("fraction");
         h.remaining=n.getInteger("remaining");
+        h.attempts=n.getLong("attempts");
+        h.transformed=n.getLong("transformed");
+        h.initialGain=n.getLong("initialGain");
+        h.emitted=n.getLong("emitted");
+        h.passive=n.getLong("passive");
+        h.remainder=n.getLong("remainder");
         return h;
     }
 }

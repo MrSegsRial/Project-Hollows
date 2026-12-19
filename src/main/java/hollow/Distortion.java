@@ -18,6 +18,7 @@ final class Distortion {
     static class Travel {
         Set<UUID> inside=Collections.emptySet();
         long ready;
+        int air=-1;
         boolean touching;
         boolean entered(boolean contact,long now) {
             boolean trigger=contact && !touching && now>=ready;
