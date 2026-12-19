@@ -419,6 +419,28 @@
         ],
         "recovery": 27
       }
+    },
+    "parry": {
+      "duration_ticks": 15,
+      "loop": false,
+      "impact_ticks": [],
+      "parry": {
+        "role": "defender",
+        "contact": 5,
+        "redirect": 7,
+        "recovery": 10
+      }
+    },
+    "parried": {
+      "duration_ticks": 7,
+      "loop": false,
+      "impact_ticks": [],
+      "parry": {
+        "role": "attacker",
+        "contact": 0,
+        "recoil": 3,
+        "recovery": 5
+      }
     }
   },
   "dependencies": [

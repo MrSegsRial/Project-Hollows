@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import numpy as np
+from animations.parry import add as add_parry
 
 sizes=dict(humanoid=(.95,2.35),quadruped=(1.25,1.4),hunter=(.84,2.45),
            heavy=(2.2,3.55),avian=(.65,.95))
@@ -18,12 +19,17 @@ for variant,name in [(v,n) for v in ('petra','irradiant','inverto','cacophony','
     folder=Path(variant,name)
     rig=json.loads((folder/'models/rig.json').read_text())
     motion=json.loads((folder/'animations/motion.json').read_text())
+    add_parry(motion,rig,name)
+    formatted=variant in ('petra','irradiant','inverto')
+    encoded=json.dumps(motion,indent=1) if formatted else json.dumps(motion,separators=(',',':'))
+    (folder/'animations/motion.json').write_text(encoded+('\n' if variant=='inverto' else ''))
     pivot=next(b['pivot'] for b in rig if b['name']=='core')
     socket=bounds(rig,['core','nucleus','orbit'])
     target=bounds(rig,['nucleus'])
     clips={k:dict(duration_ticks=v['ticks'],loop=v['loop'],impact_ticks=v['impact'])
            for k,v in motion.items()}
     for key,clip in motion.items():
+        if 'parry' in clip:clips[key]['parry']=clip['parry']
         if 'hide_ticks' in clip:clips[key]['hide_ticks']=clip['hide_ticks']
         if "contacts" in clip:
             clips[key].update(foot_contacts=clip["contacts"],speed_bps=clip["speed_bps"])

@@ -39,5 +39,7 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | glacial_discharge | 29 | no | 10 | 13 | 16 | glacial_discharge_wind @ 0, glacial_discharge @ 13, recovery @ 16 |
 | edge_flurry | 26 | no | 7, 12, 17 | 10, 15, 20 | 23 | edge_flurry_wind @ 0, edge_flurry @ 10, edge_flurry @ 15, edge_flurry @ 20, recovery @ 23 |
 | lance_dash | 20 | no | 7 | 10 | 13 | lance_dash_wind @ 0, lance_dash @ 10, recovery @ 13 |
+| parry | 11 | no | — | — | — | — |
+| parried | 7 | no | — | — | — | — |
 
 Detection and aggression are separate state-entry cues. All gains, pitch ranges, lengths and decoded peaks appear in the sound definitions.

@@ -303,6 +303,28 @@
       "duration_ticks": 34,
       "loop": false,
       "impact_ticks": []
+    },
+    "parry": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": [],
+      "parry": {
+        "role": "defender",
+        "contact": 5,
+        "redirect": 7,
+        "recovery": 9
+      }
+    },
+    "parried": {
+      "duration_ticks": 7,
+      "loop": false,
+      "impact_ticks": [],
+      "parry": {
+        "role": "attacker",
+        "contact": 0,
+        "recoil": 3,
+        "recovery": 5
+      }
     }
   },
   "dependencies": [

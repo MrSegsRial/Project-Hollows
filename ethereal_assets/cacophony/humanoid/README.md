@@ -38,5 +38,7 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | sustained | 51 | no | 10, 18, 26 | 15, 23, 31 | 34 | sustained_wind @ 0, sustained @ 15, sustained @ 23, sustained @ 31, recovery @ 34 |
 | resonance_overload | 46 | no | 19 | 24 | 27 | resonance_overload_wind @ 0, resonance_overload @ 24, recovery @ 27 |
 | rib_chorus | 44 | no | 13, 21 | 18, 26 | 29 | rib_chorus_wind @ 0, rib_chorus @ 18, rib_chorus @ 26, recovery @ 29 |
+| parry | 15 | no | — | — | — | — |
+| parried | 7 | no | — | — | — | — |
 
 Detection and aggression are separate state-entry cues. All gains, pitch ranges, lengths and decoded peaks appear in the sound definitions.

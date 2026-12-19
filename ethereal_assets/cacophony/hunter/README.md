@@ -41,5 +41,7 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | resonance_overload | 41 | no | 15 | 19 | 22 | resonance_overload_wind @ 0, resonance_overload @ 19, recovery @ 22 |
 | fork_lunge | 21 | no | 7 | 11 | 14 | fork_lunge_wind @ 0, fork_lunge @ 11, recovery @ 14 |
 | blade_trill | 28 | no | 6, 11, 15 | 10, 14, 18 | 21 | blade_trill_wind @ 0, blade_trill @ 10, blade_trill @ 14, blade_trill @ 18, recovery @ 21 |
+| parry | 11 | no | — | — | — | — |
+| parried | 7 | no | — | — | — | — |
 
 Detection and aggression are separate state-entry cues. All gains, pitch ranges, lengths and decoded peaks appear in the sound definitions.

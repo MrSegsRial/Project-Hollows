@@ -40,5 +40,7 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | glacial_discharge | 33 | no | 14 | 17 | 20 | glacial_discharge_wind @ 0, glacial_discharge @ 17, recovery @ 20 |
 | frost_dive | 36 | no | 19 | 22 | 25 | frost_dive_wind @ 0, frost_dive @ 22, recovery @ 25 |
 | wing_cut | 30 | no | 10, 17 | 13, 20 | 23 | wing_cut_wind @ 0, wing_cut @ 13, wing_cut @ 20, recovery @ 23 |
+| parry | 13 | no | — | — | — | — |
+| parried | 7 | no | — | — | — | — |
 
 Detection and aggression are separate state-entry cues. All gains, pitch ranges, lengths and decoded peaks appear in the sound definitions.

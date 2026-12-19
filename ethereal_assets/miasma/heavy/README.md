@@ -46,5 +46,7 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | carapace_crush | 58 | no | 23 | 32 | 38 | carapace_crush_wind @ 0, carapace_crush @ 32, recovery @ 38 |
 | brood_heave | 61 | no | 18, 32 | 27, 41 | 47 | brood_heave_wind @ 0, brood_heave @ 27, brood_heave @ 41, recovery @ 47 |
 | pursuit | 20 | yes | — | — | — | run @ 0, run @ 10 |
+| parry | 22 | no | — | — | — | — |
+| parried | 7 | no | — | — | — | — |
 
 Detection and aggression are separate state-entry cues. All gains, pitch ranges, lengths and decoded peaks appear in the sound definitions.

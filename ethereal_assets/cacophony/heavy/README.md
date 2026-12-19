@@ -47,5 +47,7 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | shockwave | 64 | no | 26 | 34 | 40 | shockwave_wind @ 0, shockwave @ 34, recovery @ 40 |
 | seismic_chord | 78 | no | 30, 44 | 38, 52 | 58 | seismic_chord_wind @ 0, seismic_chord @ 38, seismic_chord @ 52, recovery @ 58 |
 | pursuit | 20 | yes | — | — | — | run @ 0, run @ 10 |
+| parry | 22 | no | — | — | — | — |
+| parried | 7 | no | — | — | — | — |
 
 Detection and aggression are separate state-entry cues. All gains, pitch ranges, lengths and decoded peaks appear in the sound definitions.

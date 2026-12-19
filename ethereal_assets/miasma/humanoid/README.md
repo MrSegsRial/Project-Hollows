@@ -38,5 +38,7 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | discharge | 35 | no | 13 | 18 | 21 | discharge_wind @ 0, discharge @ 18, recovery @ 21 |
 | tendon_snap | 29 | no | 8 | 13 | 16 | tendon_snap_wind @ 0, tendon_snap @ 13, recovery @ 16 |
 | raking_frenzy | 36 | no | 10, 16 | 15, 21 | 24 | raking_frenzy_wind @ 0, raking_frenzy @ 15, raking_frenzy @ 21, recovery @ 24 |
+| parry | 15 | no | — | — | — | — |
+| parried | 7 | no | — | — | — | — |
 
 Detection and aggression are separate state-entry cues. All gains, pitch ranges, lengths and decoded peaks appear in the sound definitions.

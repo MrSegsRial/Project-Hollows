@@ -45,5 +45,7 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | shelf_crush | 62 | no | 32 | 35 | 42 | shelf_crush_wind @ 0, shelf_crush @ 35, recovery @ 42 |
 | fault_slam | 68 | no | 31, 45 | 34, 48 | 55 | fault_slam_wind @ 0, fault_slam @ 34, fault_slam @ 48, recovery @ 55 |
 | pursuit | 20 | yes | — | — | — | run @ 0, run @ 10 |
+| parry | 22 | no | — | — | — | — |
+| parried | 7 | no | — | — | — | — |
 
 Detection and aggression are separate state-entry cues. All gains, pitch ranges, lengths and decoded peaks appear in the sound definitions.
