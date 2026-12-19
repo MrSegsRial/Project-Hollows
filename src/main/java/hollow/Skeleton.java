@@ -87,7 +87,7 @@ public class Skeleton {
     Vec3d transform(Vec3d point,float[][] pose) {
         return transformBone(point,pose,"nucleus");
     }
-    Vec3d transformBone(Vec3d point,float[][] pose,String name){
+    public Vec3d transformBone(Vec3d point,float[][] pose,String name){
         for(int depth=0;depth<bones.length && !name.isEmpty();depth++){
             for(int i=0;i<bones.length;i++)if(bones[i].name.equals(name)){
                 Bone b=bones[i];

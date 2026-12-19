@@ -4,6 +4,7 @@ import net.minecraftforge.common.config.Config;
 
 @Config(modid = "projecthollow")
 public class HollowConfig {
+    @Config.RangeInt(min=1,max=128) public static int huntRange=32,huntInterval=10;
     @Config.RangeInt(min=1,max=20) public static int parryWindow=3,failedCooldown=12,successRecovery=3;
     @Config.RangeInt(min=10,max=180) public static int parryArc=120;
     @Config.RangeInt(min=1,max=400) public static int dischargeTicks=45;
