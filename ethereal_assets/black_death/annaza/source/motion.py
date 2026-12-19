@@ -183,4 +183,18 @@ chase=pose(trail,arm(-31,16,28,149,-13),-28,-16,.18,step=.34)
 attack('crimson_pursuit',[(0,combat),(5,pred),(9,chase),(14,pose(trail,trail,-24,16,.169,step=-.333)),(19,chase),(23,behind),(28,slashR),(32,endR),(41,combat)],
        [hit(28,'R','closing',19)],[[0,0,0],[5,0,-.25],[12,0,-2.37],[23,0,-6.41],[28,0,-7.13],[41,0,-7.13]],markers=dict(accelerate=1,close=23))
 score['crimson_pursuit']['allowed_next']+=['left_return','deaths_embrace']
+# One curve across every cut. Section boundaries are shared poses, not idle resets.
+fv=[(0,pred),(6,chase),(11,pose(trail,trail,-23,16,.17,step=-.33)),(16,chase),(19,behind),(24,slashR),
+    (28,pose(high,follow,-12,27,.179)),(31,loadL),(35,slashL),(39,pose(follow,high,-9,-31,.196)),(42,loadR),(46,slashR),
+    (50,pose(trail,follow,-22,38,.203)),(53,switch),(57,slashL),(61,pose(follow,wide,-12,-31,.17)),(64,behind),(68,decap),
+    (72,endR),(78,windup),(83,wheel(0)),(90,wheel(164)),(98,wheel(360)),(103,revolved(vanish)),
+    (109,revolved(vanish)),(114,revolved(behind)),(120,revolved(behind)),(125,revolved(decap)),(129,revolved(endR)),
+    (137,revolved(crossed)),(142,revolved(crossed)),(149,revolved(retreat)),(153,revolved(retreat)),
+    (157,revolved(rush)),(159,revolved(xhit)),(163,revolved(release)),(170,revolved(release)),(179,revolved(pred))]
+beats=[hit(24,'R','closing',14)]+[hit(t,side,'chain',t-8,'blue',3) for t,side in zip([35,46,57,68],'LRLR')]
+beats.extend([hit(90,'LR','rotation',73,'gold',8),hit(125,'R','execution',114,'red',4),hit(159,'LR','cross',130,'red',7)])
+attack('final_verdict',fv,beats,[[0,0,0],[5,0,-.47],[19,0,-5.93],[24,0,-6.36],[68,0,-7.68],[103,0,-7.68],[113,0,-7.68],[114,0,0],[125,0,-.53],[142,0,-.53],[149,0,.37],[153,0,.37],[159,0,-2.77],[179,0,-2.77]],
+       phase=[2],hide_ticks=[104,113],markers=dict(sweep=[83,98],wind=99,disappear=104,reappear=114,reanchor=114,cross=137,backward_step=142,lunge=153),
+       sections={key:[a,b] for key,a,b in zip(['pursuit','left_high','right_high','left_low','right_level','rotation','execution','twin_crimson','recover'],[0,27,38,49,60,72,98,129,166],[27,38,49,60,72,98,129,166,179])})
+score['final_verdict']['allowed_next']=['phase_two_idle','phase_two_advance']
 export()
