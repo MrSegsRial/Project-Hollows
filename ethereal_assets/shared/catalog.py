@@ -94,6 +94,8 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 entries=[]
 for path in sorted(Path('.').glob('*/*/manifest.json')):
     entries.append(dict(id=json.loads(path.read_text())['id'],manifest=path.as_posix()))
+    if entries[-1]['id']=='black_death_annaza':
+        entries[-1].update(classification='boss',variant='black_death',normal_roster=False)
     if (path.parent/"sounds/events.json").exists():entries[-1]["sounds"]=(path.parent/"sounds/events.json").as_posix()
 assert len(set(e['id'] for e in entries))==len(entries)
 write(Path('asset_index.json'),dict(schema_version=1,species=entries))

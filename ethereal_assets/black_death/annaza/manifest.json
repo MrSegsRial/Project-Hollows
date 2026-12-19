@@ -1,0 +1,2181 @@
+{
+  "id": "black_death_annaza",
+  "display_name": "Annaza, The Death Judge",
+  "variant": "black_death",
+  "classification": "boss",
+  "roster": "unique",
+  "editable": {
+    "format": "Blockbench free 4.10",
+    "path": "models/annaza.bbmodel"
+  },
+  "runtime": {
+    "model": "models/rig.json",
+    "motion": "animations/motion.json",
+    "base": "textures/skin.png",
+    "emissive": "textures/light.png",
+    "core_emissive": "textures/core_emissive.png",
+    "phase_body": "textures/phase_two_light.png",
+    "phase_core": "textures/phase_two_core.png",
+    "combat": "animations/combat.json",
+    "blades": "animations/blades.json",
+    "fx_ash": "effects/ash.png",
+    "fx_cross": "effects/cross.png",
+    "fx_ember": "effects/ember.png",
+    "fx_flare": "effects/flare.png",
+    "fx_spark": "effects/spark.png",
+    "fx_sweep": "effects/sweep.png",
+    "fx_trail": "effects/trail.png",
+    "fx_wind": "effects/wind.png"
+  },
+  "model_format": "EtherealMesh indexed triangles JSON v1",
+  "bounds": {
+    "center": [
+      0.0,
+      1.60519,
+      -0.636518
+    ],
+    "dimensions": [
+      1.509,
+      3.217621,
+      2.546969
+    ]
+  },
+  "body_bounds": {
+    "center": [
+      0.0,
+      1.60519,
+      -0.063
+    ],
+    "dimensions": [
+      1.509,
+      3.217621,
+      1.399932
+    ]
+  },
+  "coordinates": {
+    "units": "blocks",
+    "runtime_scale": 1,
+    "editor_units_per_block": 16,
+    "order": "XYZ",
+    "up": "+Y",
+    "forward": "-Z",
+    "origin": "ground",
+    "space": "absolute bind pose",
+    "rotation": "XYZ degrees"
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.48,
+        0.0
+      ]
+    },
+    "abdomen": {
+      "parent": "pelvis",
+      "pivot": [
+        0.0,
+        1.54,
+        0.0
+      ]
+    },
+    "chest": {
+      "parent": "abdomen",
+      "pivot": [
+        0.0,
+        1.91,
+        0.0
+      ]
+    },
+    "core": {
+      "parent": "chest",
+      "pivot": [
+        0.0,
+        2.177,
+        -0.282
+      ]
+    },
+    "nucleus": {
+      "parent": "core",
+      "pivot": [
+        0.0,
+        2.177,
+        -0.282
+      ]
+    },
+    "neck": {
+      "parent": "chest",
+      "pivot": [
+        0.0,
+        2.397,
+        0.0
+      ]
+    },
+    "head": {
+      "parent": "neck",
+      "pivot": [
+        0.0,
+        2.55,
+        -0.043
+      ]
+    },
+    "helmet": {
+      "parent": "head",
+      "pivot": [
+        0.0,
+        2.79,
+        -0.07
+      ]
+    },
+    "kasa": {
+      "parent": "helmet",
+      "pivot": [
+        0.0,
+        2.96,
+        -0.064
+      ]
+    },
+    "sashL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.112,
+        1.52,
+        0.181
+      ]
+    },
+    "waistL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.184,
+        1.51,
+        -0.037
+      ]
+    },
+    "legL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.172,
+        1.48,
+        0.0
+      ]
+    },
+    "legLKnee": {
+      "parent": "legL",
+      "pivot": [
+        -0.217,
+        0.815,
+        -0.11
+      ]
+    },
+    "legLFoot": {
+      "parent": "legLKnee",
+      "pivot": [
+        -0.25,
+        0.152,
+        0.033
+      ]
+    },
+    "shoulderL": {
+      "parent": "chest",
+      "pivot": [
+        -0.397,
+        2.343,
+        0.0
+      ]
+    },
+    "upperL": {
+      "parent": "shoulderL",
+      "pivot": [
+        -0.397,
+        2.343,
+        0.0
+      ]
+    },
+    "lowerL": {
+      "parent": "upperL",
+      "pivot": [
+        -0.397,
+        1.817,
+        0.0
+      ]
+    },
+    "handL": {
+      "parent": "lowerL",
+      "pivot": [
+        -0.397,
+        1.307,
+        0.0
+      ]
+    },
+    "swordL": {
+      "parent": "handL",
+      "pivot": [
+        -0.397,
+        1.307,
+        0.0
+      ]
+    },
+    "sashR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.112,
+        1.52,
+        0.181
+      ]
+    },
+    "waistR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.184,
+        1.51,
+        -0.037
+      ]
+    },
+    "legR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.172,
+        1.48,
+        0.0
+      ]
+    },
+    "legRKnee": {
+      "parent": "legR",
+      "pivot": [
+        0.217,
+        0.815,
+        -0.11
+      ]
+    },
+    "legRFoot": {
+      "parent": "legRKnee",
+      "pivot": [
+        0.25,
+        0.152,
+        0.033
+      ]
+    },
+    "shoulderR": {
+      "parent": "chest",
+      "pivot": [
+        0.397,
+        2.343,
+        0.0
+      ]
+    },
+    "upperR": {
+      "parent": "shoulderR",
+      "pivot": [
+        0.397,
+        2.343,
+        0.0
+      ]
+    },
+    "lowerR": {
+      "parent": "upperR",
+      "pivot": [
+        0.397,
+        1.817,
+        0.0
+      ]
+    },
+    "handR": {
+      "parent": "lowerR",
+      "pivot": [
+        0.397,
+        1.307,
+        0.0
+      ]
+    },
+    "swordR": {
+      "parent": "handR",
+      "pivot": [
+        0.397,
+        1.307,
+        0.0
+      ]
+    }
+  },
+  "weapons": {
+    "L": {
+      "bone": "swordL",
+      "parent": "handL",
+      "source": "models/swordL.json",
+      "pivot": [
+        -0.397,
+        1.307,
+        0.0
+      ],
+      "grip_translation": [
+        0,
+        0,
+        0
+      ],
+      "grip_rotation_xyz": [
+        0,
+        0,
+        0
+      ],
+      "blade_local": [
+        [
+          0,
+          0.0,
+          -0.219
+        ],
+        [
+          0,
+          0.03275,
+          -0.964
+        ],
+        [
+          0,
+          0.131,
+          -1.709
+        ]
+      ],
+      "swept_capsule_radius": 0.061
+    },
+    "R": {
+      "bone": "swordR",
+      "parent": "handR",
+      "source": "models/swordR.json",
+      "pivot": [
+        0.397,
+        1.307,
+        0.0
+      ],
+      "grip_translation": [
+        0,
+        0,
+        0
+      ],
+      "grip_rotation_xyz": [
+        0,
+        0,
+        0
+      ],
+      "blade_local": [
+        [
+          0,
+          0.0,
+          -0.219
+        ],
+        [
+          0,
+          0.03275,
+          -1.064
+        ],
+        [
+          0,
+          0.131,
+          -1.909
+        ]
+      ],
+      "swept_capsule_radius": 0.061
+    }
+  },
+  "core": {
+    "bone": "core",
+    "center_bone": "nucleus",
+    "pivot": [
+      0.0,
+      2.177,
+      -0.282
+    ],
+    "pulse_period_ticks": 32,
+    "center": [
+      0.0,
+      2.177,
+      -0.315802
+    ],
+    "dimensions": [
+      0.354,
+      0.336674,
+      0.257604
+    ]
+  },
+  "suggested_body_hitbox": {
+    "center": [
+      0,
+      1.54,
+      0
+    ],
+    "dimensions": [
+      0.91,
+      3.08,
+      0.91
+    ]
+  },
+  "suggested_core_hitbox": {
+    "bone": "nucleus",
+    "center": [
+      0.0,
+      2.177,
+      -0.373194
+    ],
+    "dimensions": [
+      0.162,
+      0.250112,
+      0.142819
+    ]
+  },
+  "ticks_per_second": 20,
+  "animations": {
+    "idle": {
+      "duration_ticks": 96,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "combat_idle": {
+      "duration_ticks": 52,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "walk": {
+      "duration_ticks": 32,
+      "loop": true,
+      "impact_ticks": [],
+      "contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 16.0,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        1.55,
+        1.55
+      ]
+    },
+    "pursuit": {
+      "duration_ticks": 20,
+      "loop": true,
+      "impact_ticks": [],
+      "contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 10.0,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        3.9,
+        3.9
+      ]
+    },
+    "sprint": {
+      "duration_ticks": 14,
+      "loop": true,
+      "impact_ticks": [],
+      "contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 7.0,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        6.6,
+        6.6
+      ]
+    },
+    "strafe_left": {
+      "duration_ticks": 24,
+      "loop": true,
+      "impact_ticks": [],
+      "contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 12.0,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        2.5,
+        2.5
+      ]
+    },
+    "strafe_right": {
+      "duration_ticks": 24,
+      "loop": true,
+      "impact_ticks": [],
+      "contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 12.0,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        2.5,
+        2.5
+      ]
+    },
+    "walk_back": {
+      "duration_ticks": 28,
+      "loop": true,
+      "impact_ticks": [],
+      "contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 14.0,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        1.9,
+        1.9
+      ]
+    },
+    "sidestep_left": {
+      "duration_ticks": 15,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "turn_left": {
+      "duration_ticks": 17,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "sidestep_right": {
+      "duration_ticks": 15,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "turn_right": {
+      "duration_ticks": 17,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "backstep": {
+      "duration_ticks": 21,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "accelerate": {
+      "duration_ticks": 15,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "brake": {
+      "duration_ticks": 21,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "stagger": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "heavy_stagger": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "defensive_stance": {
+      "duration_ticks": 40,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "parry_reaction": {
+      "duration_ticks": 17,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "guard_break": {
+      "duration_ticks": 27,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "recovery": {
+      "duration_ticks": 22,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "spawn": {
+      "duration_ticks": 58,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "death": {
+      "duration_ticks": 78,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "right_draw": {
+      "duration_ticks": 27,
+      "loop": false,
+      "impact_ticks": [
+        13
+      ],
+      "markers": {
+        "anticipation": [
+          0
+        ],
+        "warning": [
+          5
+        ],
+        "bright": [
+          10
+        ],
+        "impact": [
+          13
+        ],
+        "recovery": [
+          17
+        ],
+        "blue_cue": [
+          10
+        ]
+      }
+    },
+    "left_return": {
+      "duration_ticks": 23,
+      "loop": false,
+      "impact_ticks": [
+        11
+      ],
+      "markers": {
+        "anticipation": [
+          0
+        ],
+        "warning": [
+          3
+        ],
+        "bright": [
+          8
+        ],
+        "impact": [
+          11
+        ],
+        "recovery": [
+          15
+        ],
+        "blue_cue": [
+          8
+        ]
+      }
+    },
+    "overhead": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": [
+        18
+      ],
+      "markers": {
+        "anticipation": [
+          0
+        ],
+        "warning": [
+          10
+        ],
+        "bright": [
+          15
+        ],
+        "impact": [
+          18
+        ],
+        "recovery": [
+          22
+        ],
+        "blue_cue": []
+      }
+    },
+    "needle": {
+      "duration_ticks": 25,
+      "loop": false,
+      "impact_ticks": [
+        12
+      ],
+      "markers": {
+        "anticipation": [
+          0
+        ],
+        "warning": [
+          4
+        ],
+        "bright": [
+          9
+        ],
+        "impact": [
+          12
+        ],
+        "recovery": [
+          16
+        ],
+        "blue_cue": [
+          9
+        ]
+      }
+    },
+    "flank_left": {
+      "duration_ticks": 27,
+      "loop": false,
+      "impact_ticks": [
+        13
+      ],
+      "markers": {
+        "anticipation": [
+          0
+        ],
+        "warning": [
+          5
+        ],
+        "bright": [
+          10
+        ],
+        "impact": [
+          13
+        ],
+        "recovery": [
+          17
+        ],
+        "blue_cue": [
+          10
+        ]
+      }
+    },
+    "flank_right": {
+      "duration_ticks": 27,
+      "loop": false,
+      "impact_ticks": [
+        13
+      ],
+      "markers": {
+        "anticipation": [
+          0
+        ],
+        "warning": [
+          5
+        ],
+        "bright": [
+          10
+        ],
+        "impact": [
+          13
+        ],
+        "recovery": [
+          17
+        ],
+        "blue_cue": [
+          10
+        ]
+      }
+    },
+    "low_reap": {
+      "duration_ticks": 31,
+      "loop": false,
+      "impact_ticks": [
+        16
+      ],
+      "markers": {
+        "anticipation": [
+          0
+        ],
+        "warning": [
+          8
+        ],
+        "bright": [
+          13
+        ],
+        "impact": [
+          16
+        ],
+        "recovery": [
+          20
+        ],
+        "blue_cue": [
+          13
+        ]
+      }
+    },
+    "alternating_pair": {
+      "duration_ticks": 33,
+      "loop": false,
+      "impact_ticks": [
+        11,
+        21
+      ],
+      "markers": {
+        "anticipation": [
+          0,
+          12
+        ],
+        "warning": [
+          3,
+          13
+        ],
+        "bright": [
+          8,
+          18
+        ],
+        "impact": [
+          11,
+          21
+        ],
+        "recovery": [
+          15,
+          25
+        ],
+        "blue_cue": [
+          8,
+          18
+        ]
+      }
+    },
+    "twin_crimson": {
+      "duration_ticks": 58,
+      "loop": false,
+      "impact_ticks": [
+        34
+      ],
+      "markers": {
+        "anticipation": [
+          0
+        ],
+        "warning": [
+          26
+        ],
+        "bright": [
+          31
+        ],
+        "impact": [
+          34
+        ],
+        "recovery": [
+          43
+        ],
+        "blue_cue": []
+      }
+    },
+    "execution": {
+      "duration_ticks": 69,
+      "loop": false,
+      "impact_ticks": [
+        52
+      ],
+      "markers": {
+        "anticipation": [
+          42
+        ],
+        "warning": [
+          44
+        ],
+        "bright": [
+          49
+        ],
+        "impact": [
+          52
+        ],
+        "recovery": [
+          58
+        ],
+        "blue_cue": []
+      },
+      "hide_ticks": [
+        32,
+        41
+      ]
+    },
+    "rejection": {
+      "duration_ticks": 11,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "rejection_hold": {
+      "duration_ticks": 28,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "deflect_left": {
+      "duration_ticks": 7,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "deflect_right": {
+      "duration_ticks": 7,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "rejection_counter": {
+      "duration_ticks": 18,
+      "loop": false,
+      "impact_ticks": [
+        4
+      ],
+      "markers": {
+        "anticipation": [
+          0
+        ],
+        "warning": [
+          0
+        ],
+        "bright": [
+          1
+        ],
+        "impact": [
+          4
+        ],
+        "recovery": [
+          8
+        ],
+        "blue_cue": []
+      }
+    },
+    "rejection_exit": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "deaths_embrace": {
+      "duration_ticks": 51,
+      "loop": false,
+      "impact_ticks": [
+        24
+      ],
+      "markers": {
+        "anticipation": [
+          0
+        ],
+        "warning": [
+          16
+        ],
+        "bright": [
+          21
+        ],
+        "impact": [
+          24
+        ],
+        "recovery": [
+          35
+        ],
+        "blue_cue": []
+      }
+    },
+    "false_judgement": {
+      "duration_ticks": 43,
+      "loop": false,
+      "impact_ticks": [
+        27
+      ],
+      "markers": {
+        "anticipation": [
+          17
+        ],
+        "warning": [
+          19
+        ],
+        "bright": [
+          24
+        ],
+        "impact": [
+          27
+        ],
+        "recovery": [
+          31
+        ],
+        "blue_cue": [
+          24
+        ]
+      }
+    },
+    "crimson_pursuit": {
+      "duration_ticks": 41,
+      "loop": false,
+      "impact_ticks": [
+        28
+      ],
+      "markers": {
+        "anticipation": [
+          19
+        ],
+        "warning": [
+          20
+        ],
+        "bright": [
+          25
+        ],
+        "impact": [
+          28
+        ],
+        "recovery": [
+          32
+        ],
+        "blue_cue": [
+          25
+        ]
+      }
+    },
+    "final_verdict": {
+      "duration_ticks": 179,
+      "loop": false,
+      "impact_ticks": [
+        24,
+        35,
+        46,
+        57,
+        68,
+        90,
+        125,
+        159
+      ],
+      "markers": {
+        "anticipation": [
+          14,
+          27,
+          38,
+          49,
+          60,
+          73,
+          114,
+          130
+        ],
+        "warning": [
+          16,
+          27,
+          38,
+          49,
+          60,
+          82,
+          117,
+          151
+        ],
+        "bright": [
+          21,
+          32,
+          43,
+          54,
+          65,
+          87,
+          122,
+          156
+        ],
+        "impact": [
+          24,
+          35,
+          46,
+          57,
+          68,
+          90,
+          125,
+          159
+        ],
+        "recovery": [
+          28,
+          38,
+          49,
+          60,
+          71,
+          98,
+          129,
+          166
+        ],
+        "blue_cue": [
+          21,
+          32,
+          43,
+          54,
+          65
+        ]
+      },
+      "hide_ticks": [
+        104,
+        113
+      ]
+    },
+    "judgement_of_the_death_judge": {
+      "duration_ticks": 55,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "phase_two_idle": {
+      "duration_ticks": 31,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "phase_two_advance": {
+      "duration_ticks": 16,
+      "loop": true,
+      "impact_ticks": [],
+      "contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 8.0,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        5.85,
+        5.85
+      ]
+    },
+    "phase_two_sprint": {
+      "duration_ticks": 12,
+      "loop": true,
+      "impact_ticks": [],
+      "contacts": [
+        {
+          "tick": 0,
+          "foot": "L"
+        },
+        {
+          "tick": 6.0,
+          "foot": "R"
+        }
+      ],
+      "speed_bps": [
+        9.9,
+        9.9
+      ]
+    },
+    "phase_two_entry": {
+      "duration_ticks": 9,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "phase_two_reset": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "phase_two_rend": {
+      "duration_ticks": 26,
+      "loop": false,
+      "impact_ticks": [
+        9,
+        17
+      ],
+      "markers": {
+        "anticipation": [
+          0,
+          10
+        ],
+        "warning": [
+          1,
+          10
+        ],
+        "bright": [
+          6,
+          14
+        ],
+        "impact": [
+          9,
+          17
+        ],
+        "recovery": [
+          13,
+          21
+        ],
+        "blue_cue": [
+          6,
+          14
+        ]
+      }
+    }
+  },
+  "combat": "animations/combat.json",
+  "phase_two": {
+    "trigger_health_fraction": 0.5,
+    "defense_multiplier": 0.6,
+    "attack_multiplier": 2,
+    "speed_multiplier": 1.5,
+    "glow_tick": 42,
+    "pulse": false,
+    "body_map": "textures/phase_two_light.png",
+    "core_map": "textures/phase_two_core.png",
+    "transition": "judgement_of_the_death_judge",
+    "reaction": "use shorter phase-two clips, preserve authored dodge intervals"
+  },
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:black_death_annaza.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "black_death/annaza/source/audio.py",
+    "events": {
+      "step": {
+        "description": "Soft sole and two plate rattles",
+        "cues_ticks": {
+          "walk": [
+            0,
+            16.0
+          ],
+          "strafe_left": [
+            0,
+            12.0
+          ],
+          "strafe_right": [
+            0,
+            12.0
+          ],
+          "walk_back": [
+            0,
+            14.0
+          ],
+          "execution": [
+            1,
+            17
+          ],
+          "turn_left": [
+            4
+          ],
+          "turn_right": [
+            4
+          ]
+        },
+        "volume": 0.24,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/step_1.ogg",
+            "seconds": 0.35,
+            "peak_dbfs": -7.26,
+            "peak_dbtp_4x": -7.26
+          },
+          {
+            "file": "sounds/step_2.ogg",
+            "seconds": 0.35,
+            "peak_dbfs": -6.61,
+            "peak_dbtp_4x": -6.61
+          },
+          {
+            "file": "sounds/step_3.ogg",
+            "seconds": 0.35,
+            "peak_dbfs": -6.7,
+            "peak_dbtp_4x": -6.69
+          },
+          {
+            "file": "sounds/step_4.ogg",
+            "seconds": 0.35,
+            "peak_dbfs": -6.82,
+            "peak_dbtp_4x": -6.77
+          }
+        ]
+      },
+      "dash": {
+        "description": "Rapid armor pass",
+        "cues_ticks": {
+          "pursuit": [
+            0,
+            10.0
+          ],
+          "sprint": [
+            0,
+            7.0
+          ],
+          "phase_two_advance": [
+            0,
+            8.0
+          ],
+          "phase_two_sprint": [
+            0,
+            6.0
+          ],
+          "accelerate": [
+            5
+          ],
+          "crimson_pursuit": [
+            9,
+            15,
+            21
+          ],
+          "final_verdict": [
+            8,
+            14,
+            19
+          ],
+          "backstep": [
+            4
+          ],
+          "sidestep_left": [
+            4
+          ],
+          "sidestep_right": [
+            4
+          ]
+        },
+        "volume": 0.34,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/dash_1.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -9.68,
+            "peak_dbtp_4x": -9.68
+          },
+          {
+            "file": "sounds/dash_2.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -8.12,
+            "peak_dbtp_4x": -8.11
+          },
+          {
+            "file": "sounds/dash_3.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -8.37,
+            "peak_dbtp_4x": -8.34
+          }
+        ]
+      },
+      "brake": {
+        "description": "Dragging foot",
+        "cues_ticks": {
+          "brake": [
+            3
+          ]
+        },
+        "volume": 0.31,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/brake_1.ogg",
+            "seconds": 0.5,
+            "peak_dbfs": -11.55,
+            "peak_dbtp_4x": -11.54
+          },
+          {
+            "file": "sounds/brake_2.ogg",
+            "seconds": 0.5,
+            "peak_dbfs": -11.21,
+            "peak_dbtp_4x": -11.2
+          }
+        ]
+      },
+      "armor": {
+        "description": "Loose lamellar ties",
+        "cues_ticks": {
+          "combat_idle": [
+            23
+          ],
+          "heavy_stagger": [
+            12
+          ],
+          "false_judgement": [
+            15
+          ],
+          "judgement_of_the_death_judge": [
+            7
+          ]
+        },
+        "volume": 0.21,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/armor_1.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -7.79,
+            "peak_dbtp_4x": -7.72
+          },
+          {
+            "file": "sounds/armor_2.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -7.13,
+            "peak_dbtp_4x": -7.08
+          },
+          {
+            "file": "sounds/armor_3.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -6.61,
+            "peak_dbtp_4x": -6.61
+          },
+          {
+            "file": "sounds/armor_4.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -6.84,
+            "peak_dbtp_4x": -6.81
+          }
+        ]
+      },
+      "retreat": {
+        "description": "Heel and drawn steel warning",
+        "cues_ticks": {
+          "twin_crimson": [
+            16
+          ],
+          "final_verdict": [
+            142
+          ]
+        },
+        "volume": 0.46,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/retreat_1.ogg",
+            "seconds": 0.5,
+            "peak_dbfs": -6.79,
+            "peak_dbtp_4x": -6.76
+          }
+        ]
+      },
+      "breath": {
+        "description": "Quiet hollow breath",
+        "cues_ticks": {
+          "idle": [
+            46
+          ]
+        },
+        "volume": 0.11,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/breath_1.ogg",
+            "seconds": 1.4,
+            "peak_dbfs": -6.56,
+            "peak_dbtp_4x": -6.55
+          },
+          {
+            "file": "sounds/breath_2.ogg",
+            "seconds": 1.4,
+            "peak_dbfs": -6.24,
+            "peak_dbtp_4x": -6.24
+          }
+        ]
+      },
+      "phase_breath": {
+        "description": "Double pitched exhale",
+        "cues_ticks": {
+          "phase_two_idle": [
+            3
+          ]
+        },
+        "volume": 0.22,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/phase_breath_1.ogg",
+            "seconds": 1.1,
+            "peak_dbfs": -7.72,
+            "peak_dbtp_4x": -7.71
+          },
+          {
+            "file": "sounds/phase_breath_2.ogg",
+            "seconds": 1.1,
+            "peak_dbfs": -8.74,
+            "peak_dbtp_4x": -8.74
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Muffled guttural interruption",
+        "cues_ticks": {
+          "death": [
+            9
+          ],
+          "stagger": [
+            1
+          ],
+          "heavy_stagger": [
+            2
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.55,
+            "peak_dbfs": -8.94,
+            "peak_dbtp_4x": -8.94
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.55,
+            "peak_dbfs": -7.26,
+            "peak_dbtp_4x": -7.25
+          }
+        ]
+      },
+      "fall": {
+        "description": "Sinking armor and a fading blade",
+        "cues_ticks": {
+          "death": [
+            39
+          ]
+        },
+        "volume": 0.51,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/fall_1.ogg",
+            "seconds": 1.9,
+            "peak_dbfs": -7.79,
+            "peak_dbtp_4x": -7.79
+          }
+        ]
+      },
+      "awaken": {
+        "description": "Hollow breath under drawn steel",
+        "cues_ticks": {
+          "spawn": [
+            12
+          ]
+        },
+        "volume": 0.31,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/awaken_1.ogg",
+            "seconds": 1.8,
+            "peak_dbfs": -8.88,
+            "peak_dbtp_4x": -8.87
+          }
+        ]
+      },
+      "vanish": {
+        "description": "Wind vacuum ending at disappearance",
+        "cues_ticks": {
+          "execution": [
+            27
+          ],
+          "final_verdict": [
+            99
+          ]
+        },
+        "volume": 0.49,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/vanish_1.ogg",
+            "seconds": 0.25,
+            "peak_dbfs": -10.67,
+            "peak_dbtp_4x": -10.65
+          }
+        ]
+      },
+      "appear": {
+        "description": "Short return gust",
+        "cues_ticks": {
+          "execution": [
+            42
+          ],
+          "final_verdict": [
+            114
+          ]
+        },
+        "volume": 0.32,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/appear_1.ogg",
+            "seconds": 0.25,
+            "peak_dbfs": -8.71,
+            "peak_dbtp_4x": -8.7
+          }
+        ]
+      },
+      "rush": {
+        "description": "Accelerating pressure",
+        "cues_ticks": {
+          "crimson_pursuit": [
+            3
+          ],
+          "final_verdict": [
+            4
+          ]
+        },
+        "volume": 0.41,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/rush_1.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -10.08,
+            "peak_dbtp_4x": -10.08
+          }
+        ]
+      },
+      "swing": {
+        "description": "Cutting air",
+        "cues_ticks": {
+          "right_draw": [
+            10
+          ],
+          "left_return": [
+            8
+          ],
+          "overhead": [
+            15
+          ],
+          "needle": [
+            9
+          ],
+          "flank_left": [
+            10
+          ],
+          "flank_right": [
+            10
+          ],
+          "low_reap": [
+            13
+          ],
+          "alternating_pair": [
+            8,
+            18
+          ],
+          "twin_crimson": [
+            31
+          ],
+          "deaths_embrace": [
+            21
+          ],
+          "false_judgement": [
+            24
+          ],
+          "crimson_pursuit": [
+            25
+          ],
+          "final_verdict": [
+            21,
+            87,
+            156
+          ],
+          "phase_two_rend": [
+            6,
+            14
+          ]
+        },
+        "volume": 0.38,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/swing_1.ogg",
+            "seconds": 0.2,
+            "peak_dbfs": -9.63,
+            "peak_dbtp_4x": -9.62
+          },
+          {
+            "file": "sounds/swing_2.ogg",
+            "seconds": 0.2,
+            "peak_dbfs": -8.91,
+            "peak_dbtp_4x": -8.9
+          },
+          {
+            "file": "sounds/swing_3.ogg",
+            "seconds": 0.2,
+            "peak_dbfs": -9.13,
+            "peak_dbtp_4x": -9.12
+          },
+          {
+            "file": "sounds/swing_4.ogg",
+            "seconds": 0.2,
+            "peak_dbfs": -9.49,
+            "peak_dbtp_4x": -9.49
+          }
+        ]
+      },
+      "snap": {
+        "description": "Short counter sweep",
+        "cues_ticks": {
+          "execution": [
+            49
+          ],
+          "rejection_counter": [
+            1
+          ],
+          "final_verdict": [
+            32,
+            43,
+            54,
+            65,
+            122
+          ]
+        },
+        "volume": 0.34,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/snap_1.ogg",
+            "seconds": 0.15,
+            "peak_dbfs": -7.96,
+            "peak_dbtp_4x": -7.96
+          },
+          {
+            "file": "sounds/snap_2.ogg",
+            "seconds": 0.15,
+            "peak_dbfs": -8.09,
+            "peak_dbtp_4x": -8.08
+          }
+        ]
+      },
+      "orbit": {
+        "description": "Two passes of displaced air",
+        "cues_ticks": {
+          "deaths_embrace": [
+            18
+          ],
+          "final_verdict": [
+            83
+          ]
+        },
+        "volume": 0.5,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/orbit_1.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -8.96,
+            "peak_dbtp_4x": -8.94
+          }
+        ]
+      },
+      "feint": {
+        "description": "Aborted rising whistle",
+        "cues_ticks": {
+          "false_judgement": [
+            7
+          ]
+        },
+        "volume": 0.37,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/feint_1.ogg",
+            "seconds": 0.35,
+            "peak_dbfs": -8.98,
+            "peak_dbtp_4x": -8.97
+          }
+        ]
+      },
+      "phase": {
+        "description": "Four detuned bells and a low pulse",
+        "cues_ticks": {
+          "judgement_of_the_death_judge": [
+            16
+          ]
+        },
+        "volume": 0.51,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/phase_1.ogg",
+            "seconds": 1.95,
+            "peak_dbfs": -9.58,
+            "peak_dbtp_4x": -9.58
+          }
+        ]
+      },
+      "charge": {
+        "description": "Crimson pressure crest",
+        "cues_ticks": {
+          "twin_crimson": [
+            23
+          ],
+          "final_verdict": [
+            148
+          ]
+        },
+        "volume": 0.38,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/charge_1.ogg",
+            "seconds": 0.55,
+            "peak_dbfs": -9.87,
+            "peak_dbtp_4x": -9.86
+          }
+        ]
+      },
+      "verdict": {
+        "description": "Three rising resonances",
+        "cues_ticks": {
+          "final_verdict": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/verdict_1.ogg",
+            "seconds": 1.0,
+            "peak_dbfs": -9.64,
+            "peak_dbtp_4x": -9.63
+          }
+        ]
+      },
+      "cross": {
+        "description": "Staggered twin metallic impacts",
+        "cues_ticks": {
+          "twin_crimson": [
+            34
+          ],
+          "final_verdict": [
+            159
+          ]
+        },
+        "volume": 0.58,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/cross_1.ogg",
+            "seconds": 1.1,
+            "peak_dbfs": -7.65,
+            "peak_dbtp_4x": -7.65
+          }
+        ]
+      },
+      "clash": {
+        "description": "Deflection and brittle spark",
+        "cues_ticks": {
+          "parry_reaction": [
+            1
+          ],
+          "deflect_left": [
+            1
+          ],
+          "deflect_right": [
+            1
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/clash_1.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -7.32,
+            "peak_dbtp_4x": -7.31
+          },
+          {
+            "file": "sounds/clash_2.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -7.76,
+            "peak_dbtp_4x": -7.74
+          },
+          {
+            "file": "sounds/clash_3.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -6.46,
+            "peak_dbtp_4x": -6.45
+          }
+        ]
+      },
+      "sever": {
+        "description": "Dry high slash after silence",
+        "cues_ticks": {
+          "execution": [
+            52
+          ],
+          "final_verdict": [
+            125
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/sever_1.ogg",
+            "seconds": 0.7,
+            "peak_dbfs": -6.55,
+            "peak_dbtp_4x": -6.54
+          }
+        ]
+      },
+      "cut_l": {
+        "description": "Short blade ring",
+        "cues_ticks": {
+          "left_return": [
+            11
+          ],
+          "flank_left": [
+            13
+          ],
+          "alternating_pair": [
+            11
+          ],
+          "false_judgement": [
+            27
+          ],
+          "final_verdict": [
+            35,
+            57
+          ],
+          "phase_two_rend": [
+            17
+          ]
+        },
+        "volume": 0.46,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/cut_l_1.ogg",
+            "seconds": 0.4,
+            "peak_dbfs": -7.05,
+            "peak_dbtp_4x": -7.04
+          },
+          {
+            "file": "sounds/cut_l_2.ogg",
+            "seconds": 0.4,
+            "peak_dbfs": -7.47,
+            "peak_dbtp_4x": -7.41
+          },
+          {
+            "file": "sounds/cut_l_3.ogg",
+            "seconds": 0.4,
+            "peak_dbfs": -7.03,
+            "peak_dbtp_4x": -7.0
+          }
+        ]
+      },
+      "cut_r": {
+        "description": "Long blade ring",
+        "cues_ticks": {
+          "right_draw": [
+            13
+          ],
+          "overhead": [
+            18
+          ],
+          "flank_right": [
+            13
+          ],
+          "low_reap": [
+            16
+          ],
+          "alternating_pair": [
+            21
+          ],
+          "rejection_counter": [
+            4
+          ],
+          "crimson_pursuit": [
+            28
+          ],
+          "final_verdict": [
+            24,
+            46,
+            68
+          ],
+          "phase_two_rend": [
+            9
+          ]
+        },
+        "volume": 0.47,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/cut_r_1.ogg",
+            "seconds": 0.4,
+            "peak_dbfs": -7.69,
+            "peak_dbtp_4x": -7.69
+          },
+          {
+            "file": "sounds/cut_r_2.ogg",
+            "seconds": 0.4,
+            "peak_dbfs": -6.71,
+            "peak_dbtp_4x": -6.7
+          },
+          {
+            "file": "sounds/cut_r_3.ogg",
+            "seconds": 0.4,
+            "peak_dbfs": -6.44,
+            "peak_dbtp_4x": -6.43
+          }
+        ]
+      },
+      "guard": {
+        "description": "Guards meet twice",
+        "cues_ticks": {
+          "rejection": [
+            6
+          ],
+          "twin_crimson": [
+            11
+          ],
+          "final_verdict": [
+            137
+          ]
+        },
+        "volume": 0.37,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/guard_1.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -8.76,
+            "peak_dbtp_4x": -8.7
+          }
+        ]
+      },
+      "fracture": {
+        "description": "Armor splits in three",
+        "cues_ticks": {
+          "deaths_embrace": [
+            24
+          ],
+          "final_verdict": [
+            90
+          ],
+          "guard_break": [
+            4
+          ]
+        },
+        "volume": 0.5,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/fracture_1.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -7.36,
+            "peak_dbtp_4x": -7.36
+          },
+          {
+            "file": "sounds/fracture_2.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -6.01,
+            "peak_dbtp_4x": -5.98
+          }
+        ]
+      },
+      "pierce": {
+        "description": "Narrow tip impact",
+        "cues_ticks": {
+          "needle": [
+            12
+          ]
+        },
+        "volume": 0.46,
+        "pitch": [
+          0.976,
+          1.024
+        ],
+        "takes": [
+          {
+            "file": "sounds/pierce_1.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -6.26,
+            "peak_dbtp_4x": -6.24
+          },
+          {
+            "file": "sounds/pierce_2.ogg",
+            "seconds": 0.45,
+            "peak_dbfs": -6.14,
+            "peak_dbtp_4x": -6.12
+          }
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    "Forge 1.12.2",
+    "Java 8",
+    "Gson",
+    "LWJGL 2",
+    "EtherealMesh or Skeleton"
+  ],
+  "limitations": [
+    "Boss sidecars require host support. See README.md.",
+    "Suggested travel must be applied externally.",
+    "Offline renders only. No Forge or editor round trip."
+  ]
+}

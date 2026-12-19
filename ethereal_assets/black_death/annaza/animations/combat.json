@@ -1,0 +1,2549 @@
+{
+  "schema": "annaza/1",
+  "ticks_per_second": 20,
+  "phase_two": {
+    "trigger_health_fraction": 0.5,
+    "defense_multiplier": 0.6,
+    "attack_multiplier": 2,
+    "speed_multiplier": 1.5,
+    "glow_tick": 42,
+    "pulse": false,
+    "body_map": "textures/phase_two_light.png",
+    "core_map": "textures/phase_two_core.png",
+    "transition": "judgement_of_the_death_judge",
+    "reaction": "use shorter phase-two clips, preserve authored dodge intervals"
+  },
+  "weapons": {
+    "L": {
+      "bone": "swordL",
+      "parent": "handL",
+      "source": "models/swordL.json",
+      "pivot": [
+        -0.397,
+        1.307,
+        0.0
+      ],
+      "grip_translation": [
+        0,
+        0,
+        0
+      ],
+      "grip_rotation_xyz": [
+        0,
+        0,
+        0
+      ],
+      "blade_local": [
+        [
+          0,
+          0.0,
+          -0.219
+        ],
+        [
+          0,
+          0.03275,
+          -0.964
+        ],
+        [
+          0,
+          0.131,
+          -1.709
+        ]
+      ],
+      "swept_capsule_radius": 0.061
+    },
+    "R": {
+      "bone": "swordR",
+      "parent": "handR",
+      "source": "models/swordR.json",
+      "pivot": [
+        0.397,
+        1.307,
+        0.0
+      ],
+      "grip_translation": [
+        0,
+        0,
+        0
+      ],
+      "grip_rotation_xyz": [
+        0,
+        0,
+        0
+      ],
+      "blade_local": [
+        [
+          0,
+          0.0,
+          -0.219
+        ],
+        [
+          0,
+          0.03275,
+          -1.064
+        ],
+        [
+          0,
+          0.131,
+          -1.909
+        ]
+      ],
+      "swept_capsule_radius": 0.061
+    }
+  },
+  "effects": {
+    "ash": "effects/ash.png",
+    "cross": "effects/cross.png",
+    "ember": "effects/ember.png",
+    "flare": "effects/flare.png",
+    "spark": "effects/spark.png",
+    "sweep": "effects/sweep.png",
+    "trail": "effects/trail.png",
+    "wind": "effects/wind.png"
+  },
+  "blade_samples": "animations/blades.json",
+  "clips": {
+    "idle": {
+      "duration": 96,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "idle",
+      "loop": true,
+      "sound_cues": {
+        "breath": [
+          46
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "combat_idle": {
+      "duration": 52,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "combat_idle",
+      "loop": true,
+      "sound_cues": {
+        "armor": [
+          23
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "walk": {
+      "duration": 32,
+      "phase": [
+        1,
+        2
+      ],
+      "speed_bps": 1.55,
+      "direction": [
+        0,
+        -1
+      ],
+      "id": "walk",
+      "loop": true,
+      "sound_cues": {
+        "step": [
+          0,
+          16.0
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "pursuit": {
+      "duration": 20,
+      "phase": [
+        1,
+        2
+      ],
+      "speed_bps": 3.9,
+      "direction": [
+        0,
+        -1
+      ],
+      "id": "pursuit",
+      "loop": true,
+      "sound_cues": {
+        "dash": [
+          0,
+          10.0
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "sprint": {
+      "duration": 14,
+      "phase": [
+        1,
+        2
+      ],
+      "speed_bps": 6.6,
+      "direction": [
+        0,
+        -1
+      ],
+      "id": "sprint",
+      "loop": true,
+      "sound_cues": {
+        "dash": [
+          0,
+          7.0
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "strafe_left": {
+      "duration": 24,
+      "phase": [
+        1,
+        2
+      ],
+      "speed_bps": 2.5,
+      "direction": [
+        -1,
+        0
+      ],
+      "id": "strafe_left",
+      "loop": true,
+      "sound_cues": {
+        "step": [
+          0,
+          12.0
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "strafe_right": {
+      "duration": 24,
+      "phase": [
+        1,
+        2
+      ],
+      "speed_bps": 2.5,
+      "direction": [
+        1,
+        0
+      ],
+      "id": "strafe_right",
+      "loop": true,
+      "sound_cues": {
+        "step": [
+          0,
+          12.0
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "walk_back": {
+      "duration": 28,
+      "phase": [
+        1,
+        2
+      ],
+      "speed_bps": 1.9,
+      "direction": [
+        0,
+        1
+      ],
+      "id": "walk_back",
+      "loop": true,
+      "sound_cues": {
+        "step": [
+          0,
+          14.0
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "sidestep_left": {
+      "duration": 15,
+      "phase": [
+        1,
+        2
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          11,
+          -1.42,
+          0
+        ],
+        [
+          15,
+          -1.65,
+          0
+        ]
+      ],
+      "id": "sidestep_left",
+      "loop": false,
+      "sound_cues": {
+        "dash": [
+          4
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "turn_left": {
+      "duration": 17,
+      "phase": [
+        1,
+        2
+      ],
+      "root_yaw": 90,
+      "id": "turn_left",
+      "loop": false,
+      "sound_cues": {
+        "step": [
+          4
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "sidestep_right": {
+      "duration": 15,
+      "phase": [
+        1,
+        2
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          11,
+          1.42,
+          0
+        ],
+        [
+          15,
+          1.65,
+          0
+        ]
+      ],
+      "id": "sidestep_right",
+      "loop": false,
+      "sound_cues": {
+        "dash": [
+          4
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "turn_right": {
+      "duration": 17,
+      "phase": [
+        1,
+        2
+      ],
+      "root_yaw": -90,
+      "id": "turn_right",
+      "loop": false,
+      "sound_cues": {
+        "step": [
+          4
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "backstep": {
+      "duration": 21,
+      "phase": [
+        1,
+        2
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          13,
+          0,
+          1.72
+        ],
+        [
+          21,
+          0,
+          1.8
+        ]
+      ],
+      "id": "backstep",
+      "loop": false,
+      "sound_cues": {
+        "dash": [
+          4
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "accelerate": {
+      "duration": 15,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "accelerate",
+      "loop": false,
+      "sound_cues": {
+        "dash": [
+          5
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "brake": {
+      "duration": 21,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "brake",
+      "loop": false,
+      "sound_cues": {
+        "brake": [
+          3
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "stagger": {
+      "duration": 16,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "stagger",
+      "loop": false,
+      "sound_cues": {
+        "hurt": [
+          1
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "heavy_stagger": {
+      "duration": 34,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "heavy_stagger",
+      "loop": false,
+      "sound_cues": {
+        "armor": [
+          12
+        ],
+        "hurt": [
+          2
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "defensive_stance": {
+      "duration": 40,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "defensive_stance",
+      "loop": true,
+      "sound_cues": {},
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "parry_reaction": {
+      "duration": 17,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "parry_reaction",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          1
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 1,
+          "end": 5,
+          "anchor": "swordR",
+          "count": 7
+        }
+      ],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "guard_break": {
+      "duration": 27,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "guard_break",
+      "loop": false,
+      "sound_cues": {
+        "fracture": [
+          4
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "recovery"
+      ]
+    },
+    "recovery": {
+      "duration": 22,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "recovery",
+      "loop": false,
+      "sound_cues": {},
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "spawn": {
+      "duration": 58,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "spawn",
+      "loop": false,
+      "sound_cues": {
+        "awaken": [
+          12
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "idle"
+      ]
+    },
+    "death": {
+      "duration": 78,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "death",
+      "loop": false,
+      "sound_cues": {
+        "hurt": [
+          9
+        ],
+        "fall": [
+          39
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "ash",
+          "start": 34,
+          "end": 78,
+          "anchor": "chest",
+          "count": 34
+        },
+        {
+          "sprite": "ember",
+          "start": 37,
+          "end": 61,
+          "anchor": "nucleus",
+          "count": 12
+        }
+      ],
+      "visibility": [],
+      "allowed_next": []
+    },
+    "right_draw": {
+      "duration": 27,
+      "phase": [
+        1,
+        2
+      ],
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 5,
+          "bright": 10,
+          "indicator": "blue",
+          "impact": 13,
+          "recovery": 17,
+          "blades": "R",
+          "style": "cut",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          27,
+          0,
+          0
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection",
+        "left_return"
+      ],
+      "id": "right_draw",
+      "loop": false,
+      "sound_cues": {
+        "swing": [
+          10
+        ],
+        "cut_r": [
+          13
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 10,
+          "end": 16,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "right_draw",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "left_return": {
+      "duration": 23,
+      "phase": [
+        1,
+        2
+      ],
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 3,
+          "bright": 8,
+          "indicator": "blue",
+          "impact": 11,
+          "recovery": 15,
+          "blades": "L",
+          "style": "rise",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          23,
+          0,
+          0
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "left_return",
+      "loop": false,
+      "sound_cues": {
+        "swing": [
+          8
+        ],
+        "cut_l": [
+          11
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 8,
+          "end": 14,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "left_return",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "overhead": {
+      "duration": 34,
+      "phase": [
+        1,
+        2
+      ],
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 10,
+          "bright": 15,
+          "indicator": "gold",
+          "impact": 18,
+          "recovery": 22,
+          "blades": "R",
+          "style": "cleave",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          34,
+          0,
+          0
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "overhead",
+      "loop": false,
+      "sound_cues": {
+        "swing": [
+          15
+        ],
+        "cut_r": [
+          18
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 15,
+          "end": 21,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "overhead",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "needle": {
+      "duration": 25,
+      "phase": [
+        1,
+        2
+      ],
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 4,
+          "bright": 9,
+          "indicator": "blue",
+          "impact": 12,
+          "recovery": 16,
+          "blades": "R",
+          "style": "thrust",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          -1.26
+        ],
+        [
+          25,
+          0,
+          -1.26
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "needle",
+      "loop": false,
+      "sound_cues": {
+        "swing": [
+          9
+        ],
+        "pierce": [
+          12
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 9,
+          "end": 15,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "needle",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "flank_left": {
+      "duration": 27,
+      "phase": [
+        1,
+        2
+      ],
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 5,
+          "bright": 10,
+          "indicator": "blue",
+          "impact": 13,
+          "recovery": 17,
+          "blades": "L",
+          "style": "outward",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          -0.94,
+          -0.26
+        ],
+        [
+          27,
+          -0.94,
+          -0.26
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "flank_left",
+      "loop": false,
+      "sound_cues": {
+        "swing": [
+          10
+        ],
+        "cut_l": [
+          13
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 10,
+          "end": 16,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "flank_left",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "flank_right": {
+      "duration": 27,
+      "phase": [
+        1,
+        2
+      ],
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 5,
+          "bright": 10,
+          "indicator": "blue",
+          "impact": 13,
+          "recovery": 17,
+          "blades": "R",
+          "style": "outward",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          0.94,
+          -0.26
+        ],
+        [
+          27,
+          0.94,
+          -0.26
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "flank_right",
+      "loop": false,
+      "sound_cues": {
+        "swing": [
+          10
+        ],
+        "cut_r": [
+          13
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 10,
+          "end": 16,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "flank_right",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "low_reap": {
+      "duration": 31,
+      "phase": [
+        1,
+        2
+      ],
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 8,
+          "bright": 13,
+          "indicator": "blue",
+          "impact": 16,
+          "recovery": 20,
+          "blades": "R",
+          "style": "low",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          31,
+          0,
+          0
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "low_reap",
+      "loop": false,
+      "sound_cues": {
+        "swing": [
+          13
+        ],
+        "cut_r": [
+          16
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 13,
+          "end": 19,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "low_reap",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "alternating_pair": {
+      "duration": 33,
+      "phase": [
+        1,
+        2
+      ],
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 3,
+          "bright": 8,
+          "indicator": "blue",
+          "impact": 11,
+          "recovery": 15,
+          "blades": "L",
+          "style": "cut",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        },
+        {
+          "anticipation": 12,
+          "warning": 13,
+          "bright": 18,
+          "indicator": "blue",
+          "impact": 21,
+          "recovery": 25,
+          "blades": "R",
+          "style": "cut",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          33,
+          0,
+          0
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "alternating_pair",
+      "loop": false,
+      "sound_cues": {
+        "swing": [
+          8,
+          18
+        ],
+        "cut_l": [
+          11
+        ],
+        "cut_r": [
+          21
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 8,
+          "end": 14,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 18,
+          "end": 24,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "alternating_pair",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "twin_crimson": {
+      "duration": 58,
+      "phase": [
+        1,
+        2
+      ],
+      "markers": {
+        "cross": 11,
+        "backward_step": 16,
+        "plant": 24,
+        "lunge": 28,
+        "impact": 34,
+        "recovery": 43
+      },
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 26,
+          "bright": 31,
+          "indicator": "red",
+          "impact": 34,
+          "recovery": 43,
+          "blades": "LR",
+          "style": "cross",
+          "parryable": false,
+          "fatal": true,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0.87
+        ],
+        [
+          28,
+          0,
+          0.87
+        ],
+        [
+          34,
+          0,
+          -2.32
+        ],
+        [
+          38,
+          0,
+          -2.61
+        ],
+        [
+          58,
+          0,
+          -2.61
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "twin_crimson",
+      "loop": false,
+      "sound_cues": {
+        "retreat": [
+          16
+        ],
+        "swing": [
+          31
+        ],
+        "charge": [
+          23
+        ],
+        "cross": [
+          34
+        ],
+        "guard": [
+          11
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 31,
+          "end": 37,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 31,
+          "end": 37,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "cross",
+          "start": 34,
+          "end": 39,
+          "anchor": "blade_intersection",
+          "count": 1,
+          "width": 2.6
+        }
+      ],
+      "visibility": [],
+      "trajectory": "twin_crimson",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "execution": {
+      "duration": 69,
+      "phase": [
+        1,
+        2
+      ],
+      "hide_ticks": [
+        32,
+        41
+      ],
+      "markers": {
+        "wind": 27,
+        "disappear": 32,
+        "reappear": 42,
+        "reanchor": 42
+      },
+      "strikes": [
+        {
+          "anticipation": 42,
+          "warning": 44,
+          "bright": 49,
+          "indicator": "red",
+          "impact": 52,
+          "recovery": 58,
+          "blades": "R",
+          "style": "execution",
+          "parryable": false,
+          "fatal": true,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          31,
+          0,
+          -1.47
+        ],
+        [
+          41,
+          0,
+          -1.47
+        ],
+        [
+          42,
+          0,
+          0
+        ],
+        [
+          52,
+          0,
+          -0.57
+        ],
+        [
+          69,
+          0,
+          -0.57
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "execution",
+      "loop": false,
+      "sound_cues": {
+        "step": [
+          1,
+          17
+        ],
+        "vanish": [
+          27
+        ],
+        "appear": [
+          42
+        ],
+        "snap": [
+          49
+        ],
+        "sever": [
+          52
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 49,
+          "end": 55,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "wind",
+          "start": 28,
+          "end": 32,
+          "anchor": "chest",
+          "count": 2
+        },
+        {
+          "sprite": "ember",
+          "start": 42,
+          "end": 47,
+          "anchor": "chest",
+          "count": 9
+        }
+      ],
+      "visibility": [
+        32,
+        41
+      ],
+      "trajectory": "execution",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "rejection": {
+      "duration": 11,
+      "phase": [
+        1,
+        2
+      ],
+      "allowed_next": [
+        "rejection_hold"
+      ],
+      "id": "rejection",
+      "loop": false,
+      "sound_cues": {
+        "guard": [
+          6
+        ]
+      },
+      "effects": [],
+      "visibility": []
+    },
+    "rejection_hold": {
+      "duration": 28,
+      "phase": [
+        1,
+        2
+      ],
+      "defensive_window": [
+        0,
+        27
+      ],
+      "allowed_next": [
+        "deflect_left",
+        "deflect_right",
+        "rejection_exit"
+      ],
+      "id": "rejection_hold",
+      "loop": true,
+      "sound_cues": {},
+      "effects": [],
+      "visibility": []
+    },
+    "deflect_left": {
+      "duration": 7,
+      "phase": [
+        1,
+        2
+      ],
+      "markers": {
+        "clash": 1
+      },
+      "allowed_next": [
+        "rejection_counter"
+      ],
+      "id": "deflect_left",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          1
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 1,
+          "end": 5,
+          "anchor": "swordL",
+          "count": 7
+        }
+      ],
+      "visibility": []
+    },
+    "deflect_right": {
+      "duration": 7,
+      "phase": [
+        1,
+        2
+      ],
+      "markers": {
+        "clash": 1
+      },
+      "allowed_next": [
+        "rejection_counter"
+      ],
+      "id": "deflect_right",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          1
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 1,
+          "end": 5,
+          "anchor": "swordR",
+          "count": 7
+        }
+      ],
+      "visibility": []
+    },
+    "rejection_counter": {
+      "duration": 18,
+      "phase": [
+        1,
+        2
+      ],
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 0,
+          "bright": 1,
+          "indicator": "gold",
+          "impact": 4,
+          "recovery": 8,
+          "blades": "R",
+          "style": "riposte",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "rejection_counter",
+      "loop": false,
+      "sound_cues": {
+        "snap": [
+          1
+        ],
+        "cut_r": [
+          4
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 1,
+          "end": 7,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "rejection_counter",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "rejection_exit": {
+      "duration": 14,
+      "phase": [
+        1,
+        2
+      ],
+      "id": "rejection_exit",
+      "loop": false,
+      "sound_cues": {},
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "combat_idle"
+      ]
+    },
+    "deaths_embrace": {
+      "duration": 51,
+      "phase": [
+        1,
+        2
+      ],
+      "markers": {
+        "extension": 18,
+        "sweep": [
+          18,
+          34
+        ]
+      },
+      "coverage_degrees": 360,
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 16,
+          "bright": 21,
+          "indicator": "gold",
+          "impact": 24,
+          "recovery": 35,
+          "blades": "LR",
+          "style": "rotation",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          51,
+          0,
+          0
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "deaths_embrace",
+      "loop": false,
+      "sound_cues": {
+        "swing": [
+          21
+        ],
+        "orbit": [
+          18
+        ],
+        "fracture": [
+          24
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 18,
+          "end": 34,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 18,
+          "end": 34,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "sweep",
+          "start": 18,
+          "end": 34,
+          "anchor": "root",
+          "count": 1,
+          "coverage": 360,
+          "radius": 2.86
+        }
+      ],
+      "visibility": [],
+      "trajectory": "deaths_embrace",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "false_judgement": {
+      "duration": 43,
+      "phase": [
+        1,
+        2
+      ],
+      "markers": {
+        "false_anticipation": 0,
+        "cancel": 14,
+        "real_transition": 17
+      },
+      "strikes": [
+        {
+          "anticipation": 17,
+          "warning": 19,
+          "bright": 24,
+          "indicator": "blue",
+          "impact": 27,
+          "recovery": 31,
+          "blades": "L",
+          "style": "reversal",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          43,
+          0,
+          0
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection"
+      ],
+      "id": "false_judgement",
+      "loop": false,
+      "sound_cues": {
+        "armor": [
+          15
+        ],
+        "swing": [
+          24
+        ],
+        "feint": [
+          7
+        ],
+        "cut_l": [
+          27
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 24,
+          "end": 30,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "false_judgement",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "crimson_pursuit": {
+      "duration": 41,
+      "phase": [
+        1,
+        2
+      ],
+      "markers": {
+        "accelerate": 1,
+        "close": 23
+      },
+      "strikes": [
+        {
+          "anticipation": 19,
+          "warning": 20,
+          "bright": 25,
+          "indicator": "blue",
+          "impact": 28,
+          "recovery": 32,
+          "blades": "R",
+          "style": "closing",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          -0.25
+        ],
+        [
+          12,
+          0,
+          -2.37
+        ],
+        [
+          23,
+          0,
+          -6.41
+        ],
+        [
+          28,
+          0,
+          -7.13
+        ],
+        [
+          41,
+          0,
+          -7.13
+        ]
+      ],
+      "allowed_next": [
+        "combat_idle",
+        "backstep",
+        "rejection",
+        "left_return",
+        "deaths_embrace"
+      ],
+      "id": "crimson_pursuit",
+      "loop": false,
+      "sound_cues": {
+        "dash": [
+          9,
+          15,
+          21
+        ],
+        "rush": [
+          3
+        ],
+        "swing": [
+          25
+        ],
+        "cut_r": [
+          28
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 25,
+          "end": 31,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "crimson_pursuit",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "final_verdict": {
+      "duration": 179,
+      "phase": [
+        2
+      ],
+      "hide_ticks": [
+        104,
+        113
+      ],
+      "markers": {
+        "sweep": [
+          83,
+          98
+        ],
+        "wind": 99,
+        "disappear": 104,
+        "reappear": 114,
+        "reanchor": 114,
+        "cross": 137,
+        "backward_step": 142,
+        "lunge": 153
+      },
+      "sections": {
+        "pursuit": [
+          0,
+          27
+        ],
+        "left_high": [
+          27,
+          38
+        ],
+        "right_high": [
+          38,
+          49
+        ],
+        "left_low": [
+          49,
+          60
+        ],
+        "right_level": [
+          60,
+          72
+        ],
+        "rotation": [
+          72,
+          98
+        ],
+        "execution": [
+          98,
+          129
+        ],
+        "twin_crimson": [
+          129,
+          166
+        ],
+        "recover": [
+          166,
+          179
+        ]
+      },
+      "strikes": [
+        {
+          "anticipation": 14,
+          "warning": 16,
+          "bright": 21,
+          "indicator": "blue",
+          "impact": 24,
+          "recovery": 28,
+          "blades": "R",
+          "style": "closing",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        },
+        {
+          "anticipation": 27,
+          "warning": 27,
+          "bright": 32,
+          "indicator": "blue",
+          "impact": 35,
+          "recovery": 38,
+          "blades": "L",
+          "style": "chain",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        },
+        {
+          "anticipation": 38,
+          "warning": 38,
+          "bright": 43,
+          "indicator": "blue",
+          "impact": 46,
+          "recovery": 49,
+          "blades": "R",
+          "style": "chain",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        },
+        {
+          "anticipation": 49,
+          "warning": 49,
+          "bright": 54,
+          "indicator": "blue",
+          "impact": 57,
+          "recovery": 60,
+          "blades": "L",
+          "style": "chain",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        },
+        {
+          "anticipation": 60,
+          "warning": 60,
+          "bright": 65,
+          "indicator": "blue",
+          "impact": 68,
+          "recovery": 71,
+          "blades": "R",
+          "style": "chain",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        },
+        {
+          "anticipation": 73,
+          "warning": 82,
+          "bright": 87,
+          "indicator": "gold",
+          "impact": 90,
+          "recovery": 98,
+          "blades": "LR",
+          "style": "rotation",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        },
+        {
+          "anticipation": 114,
+          "warning": 117,
+          "bright": 122,
+          "indicator": "red",
+          "impact": 125,
+          "recovery": 129,
+          "blades": "R",
+          "style": "execution",
+          "parryable": false,
+          "fatal": true,
+          "dodgeable": true
+        },
+        {
+          "anticipation": 130,
+          "warning": 151,
+          "bright": 156,
+          "indicator": "red",
+          "impact": 159,
+          "recovery": 166,
+          "blades": "LR",
+          "style": "cross",
+          "parryable": false,
+          "fatal": true,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          -0.47
+        ],
+        [
+          19,
+          0,
+          -5.93
+        ],
+        [
+          24,
+          0,
+          -6.36
+        ],
+        [
+          68,
+          0,
+          -7.68
+        ],
+        [
+          103,
+          0,
+          -7.68
+        ],
+        [
+          113,
+          0,
+          -7.68
+        ],
+        [
+          114,
+          0,
+          0
+        ],
+        [
+          125,
+          0,
+          -0.53
+        ],
+        [
+          142,
+          0,
+          -0.53
+        ],
+        [
+          149,
+          0,
+          0.37
+        ],
+        [
+          153,
+          0,
+          0.37
+        ],
+        [
+          159,
+          0,
+          -2.77
+        ],
+        [
+          179,
+          0,
+          -2.77
+        ]
+      ],
+      "allowed_next": [
+        "phase_two_idle",
+        "phase_two_advance"
+      ],
+      "id": "final_verdict",
+      "loop": false,
+      "sound_cues": {
+        "dash": [
+          8,
+          14,
+          19
+        ],
+        "retreat": [
+          142
+        ],
+        "vanish": [
+          99
+        ],
+        "appear": [
+          114
+        ],
+        "rush": [
+          4
+        ],
+        "swing": [
+          21,
+          87,
+          156
+        ],
+        "snap": [
+          32,
+          43,
+          54,
+          65,
+          122
+        ],
+        "orbit": [
+          83
+        ],
+        "charge": [
+          148
+        ],
+        "verdict": [
+          0
+        ],
+        "cross": [
+          159
+        ],
+        "sever": [
+          125
+        ],
+        "cut_l": [
+          35,
+          57
+        ],
+        "cut_r": [
+          24,
+          46,
+          68
+        ],
+        "guard": [
+          137
+        ],
+        "fracture": [
+          90
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 21,
+          "end": 27,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 32,
+          "end": 38,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 43,
+          "end": 49,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 54,
+          "end": 60,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 65,
+          "end": 71,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 83,
+          "end": 98,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 83,
+          "end": 98,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "sweep",
+          "start": 83,
+          "end": 98,
+          "anchor": "root",
+          "count": 1,
+          "coverage": 360,
+          "radius": 2.86
+        },
+        {
+          "sprite": "trail",
+          "start": 122,
+          "end": 128,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 156,
+          "end": 162,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 156,
+          "end": 162,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "cross",
+          "start": 159,
+          "end": 164,
+          "anchor": "blade_intersection",
+          "count": 1,
+          "width": 2.6
+        },
+        {
+          "sprite": "wind",
+          "start": 100,
+          "end": 104,
+          "anchor": "chest",
+          "count": 2
+        },
+        {
+          "sprite": "ember",
+          "start": 114,
+          "end": 119,
+          "anchor": "chest",
+          "count": 9
+        }
+      ],
+      "visibility": [
+        104,
+        113
+      ],
+      "trajectory": "final_verdict",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    },
+    "judgement_of_the_death_judge": {
+      "duration": 55,
+      "phase": [
+        1
+      ],
+      "markers": {
+        "lower": 13,
+        "tremble": 16,
+        "flare": 34,
+        "permanent_glow": 42,
+        "resume": 55
+      },
+      "allowed_next": [
+        "phase_two_idle",
+        "phase_two_advance",
+        "final_verdict"
+      ],
+      "id": "judgement_of_the_death_judge",
+      "loop": false,
+      "sound_cues": {
+        "armor": [
+          7
+        ],
+        "phase": [
+          16
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "flare",
+          "start": 16,
+          "end": 49,
+          "anchor": "nucleus",
+          "count": 1
+        },
+        {
+          "sprite": "ember",
+          "start": 34,
+          "end": 51,
+          "anchor": "chest",
+          "count": 22
+        }
+      ],
+      "visibility": []
+    },
+    "phase_two_idle": {
+      "duration": 31,
+      "phase": [
+        2
+      ],
+      "id": "phase_two_idle",
+      "loop": true,
+      "sound_cues": {
+        "phase_breath": [
+          3
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "phase_two_idle"
+      ]
+    },
+    "phase_two_advance": {
+      "duration": 16,
+      "phase": [
+        2
+      ],
+      "speed_bps": 5.85,
+      "direction": [
+        0,
+        -1
+      ],
+      "id": "phase_two_advance",
+      "loop": true,
+      "sound_cues": {
+        "dash": [
+          0,
+          8.0
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "phase_two_idle"
+      ]
+    },
+    "phase_two_sprint": {
+      "duration": 12,
+      "phase": [
+        2
+      ],
+      "speed_bps": 9.9,
+      "direction": [
+        0,
+        -1
+      ],
+      "id": "phase_two_sprint",
+      "loop": true,
+      "sound_cues": {
+        "dash": [
+          0,
+          6.0
+        ]
+      },
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "phase_two_idle"
+      ]
+    },
+    "phase_two_entry": {
+      "duration": 9,
+      "phase": [
+        2
+      ],
+      "allowed_next": [
+        "right_draw@9"
+      ],
+      "id": "phase_two_entry",
+      "loop": false,
+      "sound_cues": {},
+      "effects": [],
+      "visibility": []
+    },
+    "phase_two_reset": {
+      "duration": 12,
+      "phase": [
+        2
+      ],
+      "id": "phase_two_reset",
+      "loop": false,
+      "sound_cues": {},
+      "effects": [],
+      "visibility": [],
+      "allowed_next": [
+        "phase_two_idle"
+      ]
+    },
+    "phase_two_rend": {
+      "duration": 26,
+      "phase": [
+        2
+      ],
+      "strikes": [
+        {
+          "anticipation": 0,
+          "warning": 1,
+          "bright": 6,
+          "indicator": "blue",
+          "impact": 9,
+          "recovery": 13,
+          "blades": "R",
+          "style": "cut",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        },
+        {
+          "anticipation": 10,
+          "warning": 10,
+          "bright": 14,
+          "indicator": "blue",
+          "impact": 17,
+          "recovery": 21,
+          "blades": "L",
+          "style": "cut",
+          "parryable": true,
+          "fatal": false,
+          "dodgeable": true
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          26,
+          0,
+          0
+        ]
+      ],
+      "allowed_next": [
+        "phase_two_idle",
+        "phase_two_reset@5"
+      ],
+      "id": "phase_two_rend",
+      "loop": false,
+      "sound_cues": {
+        "swing": [
+          6,
+          14
+        ],
+        "cut_l": [
+          17
+        ],
+        "cut_r": [
+          9
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "trail",
+          "start": 6,
+          "end": 12,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 3
+        },
+        {
+          "sprite": "trail",
+          "start": 14,
+          "end": 20,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 3
+        }
+      ],
+      "visibility": [],
+      "trajectory": "phase_two_rend",
+      "weapon_set": "LR",
+      "volume": "swept_capsules"
+    }
+  }
+}

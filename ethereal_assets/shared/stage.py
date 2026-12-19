@@ -23,6 +23,9 @@ for key in ids:
     meta=json.loads(path.read_text())
     assert key==meta['id'] and key==meta['variant']+'_'+path.parent.name
     allowed={'models/rig.json','textures/skin.png','textures/light.png','textures/core_emissive.png','animations/motion.json'}
+    if key=='black_death_annaza':
+        allowed.update({'textures/phase_two_light.png','textures/phase_two_core.png','animations/combat.json','animations/blades.json'})
+        allowed.update('effects/'+sprite+'.png' for sprite in 'ash cross ember flare spark sweep trail wind'.split())
     assert set(meta['runtime'].values())==allowed
     for rel in sorted(allowed) if not audio_only else ():
         copy(path.parent/rel,dest/'src/main/resources/assets/projecthollow/ethereal_assets'/path.parent.relative_to(root)/rel)
