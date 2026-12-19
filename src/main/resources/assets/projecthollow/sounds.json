@@ -3639,5 +3639,968 @@
       "projecthollow:ethereals/miasma_quadruped/recovery_1",
       "projecthollow:ethereals/miasma_quadruped/recovery_2"
     ]
+  },
+  "nilak_avian.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/idle_1",
+      "projecthollow:ethereals/nilak_avian/idle_2",
+      "projecthollow:ethereals/nilak_avian/idle_3"
+    ]
+  },
+  "nilak_avian.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/detect_1",
+      "projecthollow:ethereals/nilak_avian/detect_2"
+    ]
+  },
+  "nilak_avian.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/aggression_1",
+      "projecthollow:ethereals/nilak_avian/aggression_2"
+    ]
+  },
+  "nilak_avian.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/hurt_1",
+      "projecthollow:ethereals/nilak_avian/hurt_2",
+      "projecthollow:ethereals/nilak_avian/hurt_3"
+    ]
+  },
+  "nilak_avian.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/spawn_1",
+      "projecthollow:ethereals/nilak_avian/spawn_2"
+    ]
+  },
+  "nilak_avian.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/death_1",
+      "projecthollow:ethereals/nilak_avian/death_2"
+    ]
+  },
+  "nilak_avian.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/walk_1",
+      "projecthollow:ethereals/nilak_avian/walk_2",
+      "projecthollow:ethereals/nilak_avian/walk_3",
+      "projecthollow:ethereals/nilak_avian/walk_4"
+    ]
+  },
+  "nilak_avian.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/run_1",
+      "projecthollow:ethereals/nilak_avian/run_2",
+      "projecthollow:ethereals/nilak_avian/run_3",
+      "projecthollow:ethereals/nilak_avian/run_4"
+    ]
+  },
+  "nilak_avian.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/attack_1",
+      "projecthollow:ethereals/nilak_avian/attack_2",
+      "projecthollow:ethereals/nilak_avian/attack_3"
+    ]
+  },
+  "nilak_avian.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/heavy_attack_1",
+      "projecthollow:ethereals/nilak_avian/heavy_attack_2",
+      "projecthollow:ethereals/nilak_avian/heavy_attack_3"
+    ]
+  },
+  "nilak_avian.wing": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/wing_1",
+      "projecthollow:ethereals/nilak_avian/wing_2",
+      "projecthollow:ethereals/nilak_avian/wing_3",
+      "projecthollow:ethereals/nilak_avian/wing_4"
+    ]
+  },
+  "nilak_avian.takeoff": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/takeoff_1",
+      "projecthollow:ethereals/nilak_avian/takeoff_2"
+    ]
+  },
+  "nilak_avian.landing": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/landing_1",
+      "projecthollow:ethereals/nilak_avian/landing_2"
+    ]
+  },
+  "nilak_avian.buildup": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/buildup_1",
+      "projecthollow:ethereals/nilak_avian/buildup_2"
+    ]
+  },
+  "nilak_avian.expansion": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/expansion_1",
+      "projecthollow:ethereals/nilak_avian/expansion_2"
+    ]
+  },
+  "nilak_avian.compression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/compression_1",
+      "projecthollow:ethereals/nilak_avian/compression_2"
+    ]
+  },
+  "nilak_avian.thermal_fracture": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/thermal_fracture_1",
+      "projecthollow:ethereals/nilak_avian/thermal_fracture_2"
+    ]
+  },
+  "nilak_avian.glacial_discharge_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/glacial_discharge_wind_1",
+      "projecthollow:ethereals/nilak_avian/glacial_discharge_wind_2"
+    ]
+  },
+  "nilak_avian.glacial_discharge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/glacial_discharge_1",
+      "projecthollow:ethereals/nilak_avian/glacial_discharge_2"
+    ]
+  },
+  "nilak_avian.frost_dive_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/frost_dive_wind_1",
+      "projecthollow:ethereals/nilak_avian/frost_dive_wind_2"
+    ]
+  },
+  "nilak_avian.frost_dive": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/frost_dive_1",
+      "projecthollow:ethereals/nilak_avian/frost_dive_2"
+    ]
+  },
+  "nilak_avian.wing_cut_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/wing_cut_wind_1",
+      "projecthollow:ethereals/nilak_avian/wing_cut_wind_2"
+    ]
+  },
+  "nilak_avian.wing_cut": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/wing_cut_1",
+      "projecthollow:ethereals/nilak_avian/wing_cut_2",
+      "projecthollow:ethereals/nilak_avian/wing_cut_3"
+    ]
+  },
+  "nilak_avian.attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/attack_wind_1",
+      "projecthollow:ethereals/nilak_avian/attack_wind_2"
+    ]
+  },
+  "nilak_avian.heavy_attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/heavy_attack_wind_1",
+      "projecthollow:ethereals/nilak_avian/heavy_attack_wind_2"
+    ]
+  },
+  "nilak_avian.recovery": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_avian/recovery_1",
+      "projecthollow:ethereals/nilak_avian/recovery_2"
+    ]
+  },
+  "nilak_heavy.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/idle_1",
+      "projecthollow:ethereals/nilak_heavy/idle_2",
+      "projecthollow:ethereals/nilak_heavy/idle_3"
+    ]
+  },
+  "nilak_heavy.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/detect_1",
+      "projecthollow:ethereals/nilak_heavy/detect_2"
+    ]
+  },
+  "nilak_heavy.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/aggression_1",
+      "projecthollow:ethereals/nilak_heavy/aggression_2"
+    ]
+  },
+  "nilak_heavy.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/hurt_1",
+      "projecthollow:ethereals/nilak_heavy/hurt_2",
+      "projecthollow:ethereals/nilak_heavy/hurt_3"
+    ]
+  },
+  "nilak_heavy.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/spawn_1",
+      "projecthollow:ethereals/nilak_heavy/spawn_2"
+    ]
+  },
+  "nilak_heavy.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/death_1",
+      "projecthollow:ethereals/nilak_heavy/death_2"
+    ]
+  },
+  "nilak_heavy.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/walk_1",
+      "projecthollow:ethereals/nilak_heavy/walk_2",
+      "projecthollow:ethereals/nilak_heavy/walk_3",
+      "projecthollow:ethereals/nilak_heavy/walk_4"
+    ]
+  },
+  "nilak_heavy.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/run_1",
+      "projecthollow:ethereals/nilak_heavy/run_2",
+      "projecthollow:ethereals/nilak_heavy/run_3",
+      "projecthollow:ethereals/nilak_heavy/run_4"
+    ]
+  },
+  "nilak_heavy.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/attack_1",
+      "projecthollow:ethereals/nilak_heavy/attack_2",
+      "projecthollow:ethereals/nilak_heavy/attack_3"
+    ]
+  },
+  "nilak_heavy.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/heavy_attack_1",
+      "projecthollow:ethereals/nilak_heavy/heavy_attack_2",
+      "projecthollow:ethereals/nilak_heavy/heavy_attack_3"
+    ]
+  },
+  "nilak_heavy.slam": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/slam_1",
+      "projecthollow:ethereals/nilak_heavy/slam_2",
+      "projecthollow:ethereals/nilak_heavy/slam_3"
+    ]
+  },
+  "nilak_heavy.charge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/charge_1",
+      "projecthollow:ethereals/nilak_heavy/charge_2"
+    ]
+  },
+  "nilak_heavy.sprint": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/sprint_1",
+      "projecthollow:ethereals/nilak_heavy/sprint_2",
+      "projecthollow:ethereals/nilak_heavy/sprint_3",
+      "projecthollow:ethereals/nilak_heavy/sprint_4"
+    ]
+  },
+  "nilak_heavy.charge_step": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/charge_step_1",
+      "projecthollow:ethereals/nilak_heavy/charge_step_2",
+      "projecthollow:ethereals/nilak_heavy/charge_step_3",
+      "projecthollow:ethereals/nilak_heavy/charge_step_4"
+    ]
+  },
+  "nilak_heavy.brake": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/brake_1",
+      "projecthollow:ethereals/nilak_heavy/brake_2"
+    ]
+  },
+  "nilak_heavy.buildup": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/buildup_1",
+      "projecthollow:ethereals/nilak_heavy/buildup_2"
+    ]
+  },
+  "nilak_heavy.expansion": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/expansion_1",
+      "projecthollow:ethereals/nilak_heavy/expansion_2"
+    ]
+  },
+  "nilak_heavy.compression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/compression_1",
+      "projecthollow:ethereals/nilak_heavy/compression_2"
+    ]
+  },
+  "nilak_heavy.thermal_fracture": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/thermal_fracture_1",
+      "projecthollow:ethereals/nilak_heavy/thermal_fracture_2"
+    ]
+  },
+  "nilak_heavy.glacial_discharge_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/glacial_discharge_wind_1",
+      "projecthollow:ethereals/nilak_heavy/glacial_discharge_wind_2"
+    ]
+  },
+  "nilak_heavy.glacial_discharge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/glacial_discharge_1",
+      "projecthollow:ethereals/nilak_heavy/glacial_discharge_2"
+    ]
+  },
+  "nilak_heavy.shelf_crush_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/shelf_crush_wind_1",
+      "projecthollow:ethereals/nilak_heavy/shelf_crush_wind_2"
+    ]
+  },
+  "nilak_heavy.shelf_crush": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/shelf_crush_1",
+      "projecthollow:ethereals/nilak_heavy/shelf_crush_2"
+    ]
+  },
+  "nilak_heavy.fault_slam_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/fault_slam_wind_1",
+      "projecthollow:ethereals/nilak_heavy/fault_slam_wind_2"
+    ]
+  },
+  "nilak_heavy.fault_slam": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/fault_slam_1",
+      "projecthollow:ethereals/nilak_heavy/fault_slam_2",
+      "projecthollow:ethereals/nilak_heavy/fault_slam_3"
+    ]
+  },
+  "nilak_heavy.attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/attack_wind_1",
+      "projecthollow:ethereals/nilak_heavy/attack_wind_2"
+    ]
+  },
+  "nilak_heavy.heavy_attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/heavy_attack_wind_1",
+      "projecthollow:ethereals/nilak_heavy/heavy_attack_wind_2"
+    ]
+  },
+  "nilak_heavy.slam_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/slam_wind_1",
+      "projecthollow:ethereals/nilak_heavy/slam_wind_2"
+    ]
+  },
+  "nilak_heavy.recovery": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_heavy/recovery_1",
+      "projecthollow:ethereals/nilak_heavy/recovery_2"
+    ]
+  },
+  "nilak_humanoid.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/idle_1",
+      "projecthollow:ethereals/nilak_humanoid/idle_2",
+      "projecthollow:ethereals/nilak_humanoid/idle_3"
+    ]
+  },
+  "nilak_humanoid.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/detect_1",
+      "projecthollow:ethereals/nilak_humanoid/detect_2"
+    ]
+  },
+  "nilak_humanoid.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/aggression_1",
+      "projecthollow:ethereals/nilak_humanoid/aggression_2"
+    ]
+  },
+  "nilak_humanoid.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/hurt_1",
+      "projecthollow:ethereals/nilak_humanoid/hurt_2",
+      "projecthollow:ethereals/nilak_humanoid/hurt_3"
+    ]
+  },
+  "nilak_humanoid.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/spawn_1",
+      "projecthollow:ethereals/nilak_humanoid/spawn_2"
+    ]
+  },
+  "nilak_humanoid.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/death_1",
+      "projecthollow:ethereals/nilak_humanoid/death_2"
+    ]
+  },
+  "nilak_humanoid.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/walk_1",
+      "projecthollow:ethereals/nilak_humanoid/walk_2",
+      "projecthollow:ethereals/nilak_humanoid/walk_3",
+      "projecthollow:ethereals/nilak_humanoid/walk_4"
+    ]
+  },
+  "nilak_humanoid.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/run_1",
+      "projecthollow:ethereals/nilak_humanoid/run_2",
+      "projecthollow:ethereals/nilak_humanoid/run_3",
+      "projecthollow:ethereals/nilak_humanoid/run_4"
+    ]
+  },
+  "nilak_humanoid.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/attack_1",
+      "projecthollow:ethereals/nilak_humanoid/attack_2",
+      "projecthollow:ethereals/nilak_humanoid/attack_3"
+    ]
+  },
+  "nilak_humanoid.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/heavy_attack_1",
+      "projecthollow:ethereals/nilak_humanoid/heavy_attack_2",
+      "projecthollow:ethereals/nilak_humanoid/heavy_attack_3"
+    ]
+  },
+  "nilak_humanoid.buildup": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/buildup_1",
+      "projecthollow:ethereals/nilak_humanoid/buildup_2"
+    ]
+  },
+  "nilak_humanoid.expansion": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/expansion_1",
+      "projecthollow:ethereals/nilak_humanoid/expansion_2"
+    ]
+  },
+  "nilak_humanoid.compression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/compression_1",
+      "projecthollow:ethereals/nilak_humanoid/compression_2"
+    ]
+  },
+  "nilak_humanoid.thermal_fracture": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/thermal_fracture_1",
+      "projecthollow:ethereals/nilak_humanoid/thermal_fracture_2"
+    ]
+  },
+  "nilak_humanoid.glacial_discharge_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/glacial_discharge_wind_1",
+      "projecthollow:ethereals/nilak_humanoid/glacial_discharge_wind_2"
+    ]
+  },
+  "nilak_humanoid.glacial_discharge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/glacial_discharge_1",
+      "projecthollow:ethereals/nilak_humanoid/glacial_discharge_2"
+    ]
+  },
+  "nilak_humanoid.rime_rake_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/rime_rake_wind_1",
+      "projecthollow:ethereals/nilak_humanoid/rime_rake_wind_2"
+    ]
+  },
+  "nilak_humanoid.rime_rake": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/rime_rake_1",
+      "projecthollow:ethereals/nilak_humanoid/rime_rake_2"
+    ]
+  },
+  "nilak_humanoid.split_claw_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/split_claw_wind_1",
+      "projecthollow:ethereals/nilak_humanoid/split_claw_wind_2"
+    ]
+  },
+  "nilak_humanoid.split_claw": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/split_claw_1",
+      "projecthollow:ethereals/nilak_humanoid/split_claw_2",
+      "projecthollow:ethereals/nilak_humanoid/split_claw_3"
+    ]
+  },
+  "nilak_humanoid.attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/attack_wind_1",
+      "projecthollow:ethereals/nilak_humanoid/attack_wind_2"
+    ]
+  },
+  "nilak_humanoid.heavy_attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/heavy_attack_wind_1",
+      "projecthollow:ethereals/nilak_humanoid/heavy_attack_wind_2"
+    ]
+  },
+  "nilak_humanoid.recovery": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_humanoid/recovery_1",
+      "projecthollow:ethereals/nilak_humanoid/recovery_2"
+    ]
+  },
+  "nilak_hunter.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/idle_1",
+      "projecthollow:ethereals/nilak_hunter/idle_2",
+      "projecthollow:ethereals/nilak_hunter/idle_3"
+    ]
+  },
+  "nilak_hunter.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/detect_1",
+      "projecthollow:ethereals/nilak_hunter/detect_2"
+    ]
+  },
+  "nilak_hunter.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/aggression_1",
+      "projecthollow:ethereals/nilak_hunter/aggression_2"
+    ]
+  },
+  "nilak_hunter.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/hurt_1",
+      "projecthollow:ethereals/nilak_hunter/hurt_2",
+      "projecthollow:ethereals/nilak_hunter/hurt_3"
+    ]
+  },
+  "nilak_hunter.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/spawn_1",
+      "projecthollow:ethereals/nilak_hunter/spawn_2"
+    ]
+  },
+  "nilak_hunter.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/death_1",
+      "projecthollow:ethereals/nilak_hunter/death_2"
+    ]
+  },
+  "nilak_hunter.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/walk_1",
+      "projecthollow:ethereals/nilak_hunter/walk_2",
+      "projecthollow:ethereals/nilak_hunter/walk_3",
+      "projecthollow:ethereals/nilak_hunter/walk_4"
+    ]
+  },
+  "nilak_hunter.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/run_1",
+      "projecthollow:ethereals/nilak_hunter/run_2",
+      "projecthollow:ethereals/nilak_hunter/run_3",
+      "projecthollow:ethereals/nilak_hunter/run_4"
+    ]
+  },
+  "nilak_hunter.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/attack_1",
+      "projecthollow:ethereals/nilak_hunter/attack_2",
+      "projecthollow:ethereals/nilak_hunter/attack_3"
+    ]
+  },
+  "nilak_hunter.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/heavy_attack_1",
+      "projecthollow:ethereals/nilak_hunter/heavy_attack_2",
+      "projecthollow:ethereals/nilak_hunter/heavy_attack_3"
+    ]
+  },
+  "nilak_hunter.rapid": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/rapid_1",
+      "projecthollow:ethereals/nilak_hunter/rapid_2",
+      "projecthollow:ethereals/nilak_hunter/rapid_3"
+    ]
+  },
+  "nilak_hunter.lunge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/lunge_1",
+      "projecthollow:ethereals/nilak_hunter/lunge_2",
+      "projecthollow:ethereals/nilak_hunter/lunge_3"
+    ]
+  },
+  "nilak_hunter.buildup": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/buildup_1",
+      "projecthollow:ethereals/nilak_hunter/buildup_2"
+    ]
+  },
+  "nilak_hunter.expansion": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/expansion_1",
+      "projecthollow:ethereals/nilak_hunter/expansion_2"
+    ]
+  },
+  "nilak_hunter.compression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/compression_1",
+      "projecthollow:ethereals/nilak_hunter/compression_2"
+    ]
+  },
+  "nilak_hunter.thermal_fracture": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/thermal_fracture_1",
+      "projecthollow:ethereals/nilak_hunter/thermal_fracture_2"
+    ]
+  },
+  "nilak_hunter.glacial_discharge_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/glacial_discharge_wind_1",
+      "projecthollow:ethereals/nilak_hunter/glacial_discharge_wind_2"
+    ]
+  },
+  "nilak_hunter.glacial_discharge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/glacial_discharge_1",
+      "projecthollow:ethereals/nilak_hunter/glacial_discharge_2"
+    ]
+  },
+  "nilak_hunter.edge_flurry_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/edge_flurry_wind_1",
+      "projecthollow:ethereals/nilak_hunter/edge_flurry_wind_2"
+    ]
+  },
+  "nilak_hunter.edge_flurry": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/edge_flurry_1",
+      "projecthollow:ethereals/nilak_hunter/edge_flurry_2",
+      "projecthollow:ethereals/nilak_hunter/edge_flurry_3"
+    ]
+  },
+  "nilak_hunter.lance_dash_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/lance_dash_wind_1",
+      "projecthollow:ethereals/nilak_hunter/lance_dash_wind_2"
+    ]
+  },
+  "nilak_hunter.lance_dash": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/lance_dash_1",
+      "projecthollow:ethereals/nilak_hunter/lance_dash_2"
+    ]
+  },
+  "nilak_hunter.attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/attack_wind_1",
+      "projecthollow:ethereals/nilak_hunter/attack_wind_2"
+    ]
+  },
+  "nilak_hunter.heavy_attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/heavy_attack_wind_1",
+      "projecthollow:ethereals/nilak_hunter/heavy_attack_wind_2"
+    ]
+  },
+  "nilak_hunter.lunge_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/lunge_wind_1",
+      "projecthollow:ethereals/nilak_hunter/lunge_wind_2"
+    ]
+  },
+  "nilak_hunter.rapid_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/rapid_wind_1",
+      "projecthollow:ethereals/nilak_hunter/rapid_wind_2"
+    ]
+  },
+  "nilak_hunter.recovery": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_hunter/recovery_1",
+      "projecthollow:ethereals/nilak_hunter/recovery_2"
+    ]
+  },
+  "nilak_quadruped.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/idle_1",
+      "projecthollow:ethereals/nilak_quadruped/idle_2",
+      "projecthollow:ethereals/nilak_quadruped/idle_3"
+    ]
+  },
+  "nilak_quadruped.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/detect_1",
+      "projecthollow:ethereals/nilak_quadruped/detect_2"
+    ]
+  },
+  "nilak_quadruped.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/aggression_1",
+      "projecthollow:ethereals/nilak_quadruped/aggression_2"
+    ]
+  },
+  "nilak_quadruped.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/hurt_1",
+      "projecthollow:ethereals/nilak_quadruped/hurt_2",
+      "projecthollow:ethereals/nilak_quadruped/hurt_3"
+    ]
+  },
+  "nilak_quadruped.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/spawn_1",
+      "projecthollow:ethereals/nilak_quadruped/spawn_2"
+    ]
+  },
+  "nilak_quadruped.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/death_1",
+      "projecthollow:ethereals/nilak_quadruped/death_2"
+    ]
+  },
+  "nilak_quadruped.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/walk_1",
+      "projecthollow:ethereals/nilak_quadruped/walk_2",
+      "projecthollow:ethereals/nilak_quadruped/walk_3",
+      "projecthollow:ethereals/nilak_quadruped/walk_4"
+    ]
+  },
+  "nilak_quadruped.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/run_1",
+      "projecthollow:ethereals/nilak_quadruped/run_2",
+      "projecthollow:ethereals/nilak_quadruped/run_3",
+      "projecthollow:ethereals/nilak_quadruped/run_4"
+    ]
+  },
+  "nilak_quadruped.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/attack_1",
+      "projecthollow:ethereals/nilak_quadruped/attack_2",
+      "projecthollow:ethereals/nilak_quadruped/attack_3"
+    ]
+  },
+  "nilak_quadruped.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/heavy_attack_1",
+      "projecthollow:ethereals/nilak_quadruped/heavy_attack_2",
+      "projecthollow:ethereals/nilak_quadruped/heavy_attack_3"
+    ]
+  },
+  "nilak_quadruped.charge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/charge_1",
+      "projecthollow:ethereals/nilak_quadruped/charge_2"
+    ]
+  },
+  "nilak_quadruped.buildup": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/buildup_1",
+      "projecthollow:ethereals/nilak_quadruped/buildup_2"
+    ]
+  },
+  "nilak_quadruped.expansion": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/expansion_1",
+      "projecthollow:ethereals/nilak_quadruped/expansion_2"
+    ]
+  },
+  "nilak_quadruped.compression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/compression_1",
+      "projecthollow:ethereals/nilak_quadruped/compression_2"
+    ]
+  },
+  "nilak_quadruped.thermal_fracture": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/thermal_fracture_1",
+      "projecthollow:ethereals/nilak_quadruped/thermal_fracture_2"
+    ]
+  },
+  "nilak_quadruped.glacial_discharge_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/glacial_discharge_wind_1",
+      "projecthollow:ethereals/nilak_quadruped/glacial_discharge_wind_2"
+    ]
+  },
+  "nilak_quadruped.glacial_discharge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/glacial_discharge_1",
+      "projecthollow:ethereals/nilak_quadruped/glacial_discharge_2"
+    ]
+  },
+  "nilak_quadruped.ice_pounce_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/ice_pounce_wind_1",
+      "projecthollow:ethereals/nilak_quadruped/ice_pounce_wind_2"
+    ]
+  },
+  "nilak_quadruped.ice_pounce": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/ice_pounce_1",
+      "projecthollow:ethereals/nilak_quadruped/ice_pounce_2"
+    ]
+  },
+  "nilak_quadruped.fang_lunge_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/fang_lunge_wind_1",
+      "projecthollow:ethereals/nilak_quadruped/fang_lunge_wind_2"
+    ]
+  },
+  "nilak_quadruped.fang_lunge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/fang_lunge_1",
+      "projecthollow:ethereals/nilak_quadruped/fang_lunge_2"
+    ]
+  },
+  "nilak_quadruped.attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/attack_wind_1",
+      "projecthollow:ethereals/nilak_quadruped/attack_wind_2"
+    ]
+  },
+  "nilak_quadruped.heavy_attack_wind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/heavy_attack_wind_1",
+      "projecthollow:ethereals/nilak_quadruped/heavy_attack_wind_2"
+    ]
+  },
+  "nilak_quadruped.charge_hit": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/charge_hit_1",
+      "projecthollow:ethereals/nilak_quadruped/charge_hit_2"
+    ]
+  },
+  "nilak_quadruped.recovery": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/nilak_quadruped/recovery_1",
+      "projecthollow:ethereals/nilak_quadruped/recovery_2"
+    ]
   }
 }

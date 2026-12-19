@@ -6915,5 +6915,1945 @@
    "heavy_attack_wind": 0.36,
    "recovery": 0.28
   }
+ },
+ "nilak_humanoid": {
+  "body": [
+   0.95,
+   2.35,
+   0.95
+  ],
+  "center": [
+   0.0,
+   1.85057,
+   -0.430496
+  ],
+  "size": [
+   0.367512,
+   0.367512,
+   0.322611
+  ],
+  "clips": {
+   "idle": {
+    "duration_ticks": 72,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "idle": [
+      0
+     ]
+    }
+   },
+   "walk": {
+    "duration_ticks": 22,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "walk": [
+      0,
+      11
+     ]
+    }
+   },
+   "run": {
+    "duration_ticks": 14,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "run": [
+      0,
+      7
+     ]
+    }
+   },
+   "attack": {
+    "duration_ticks": 14,
+    "loop": false,
+    "impact_ticks": [
+     7
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      0
+     ],
+     "blue_cue": [
+      4
+     ],
+     "impact": [
+      7
+     ],
+     "recovery": 10
+    },
+    "audio": {
+     "attack": [
+      7
+     ],
+     "attack_wind": [
+      0
+     ],
+     "recovery": [
+      10
+     ]
+    }
+   },
+   "heavy_attack": {
+    "duration_ticks": 26,
+    "loop": false,
+    "impact_ticks": [
+     16
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      8
+     ],
+     "blue_cue": [
+      13
+     ],
+     "impact": [
+      16
+     ],
+     "recovery": 19
+    },
+    "audio": {
+     "heavy_attack": [
+      16
+     ],
+     "heavy_attack_wind": [
+      0
+     ],
+     "recovery": [
+      19
+     ]
+    }
+   },
+   "hurt": {
+    "duration_ticks": 12,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "hurt": [
+      0
+     ]
+    }
+   },
+   "death": {
+    "duration_ticks": 46,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "death": [
+      0
+     ]
+    }
+   },
+   "spawn": {
+    "duration_ticks": 34,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "spawn": [
+      0
+     ]
+    }
+   },
+   "expansion": {
+    "duration_ticks": 22,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "expansion": [
+      0
+     ]
+    }
+   },
+   "compression": {
+    "duration_ticks": 18,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "compression": [
+      0
+     ]
+    }
+   },
+   "frost_buildup": {
+    "duration_ticks": 28,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "buildup": [
+      0
+     ]
+    }
+   },
+   "recovery": {
+    "duration_ticks": 21,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "recovery": [
+      0
+     ]
+    }
+   },
+   "thermal_fracture": {
+    "duration_ticks": 26,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "thermal_fracture": [
+      0
+     ]
+    }
+   },
+   "glacial_discharge": {
+    "duration_ticks": 35,
+    "loop": false,
+    "impact_ticks": [
+     19
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      11
+     ],
+     "blue_cue": [
+      16
+     ],
+     "impact": [
+      19
+     ],
+     "recovery": 22
+    },
+    "audio": {
+     "glacial_discharge_wind": [
+      0
+     ],
+     "glacial_discharge": [
+      19
+     ],
+     "recovery": [
+      22
+     ]
+    }
+   },
+   "rime_rake": {
+    "duration_ticks": 30,
+    "loop": false,
+    "impact_ticks": [
+     16
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      8
+     ],
+     "blue_cue": [
+      13
+     ],
+     "impact": [
+      16
+     ],
+     "recovery": 19
+    },
+    "audio": {
+     "rime_rake_wind": [
+      0
+     ],
+     "rime_rake": [
+      16
+     ],
+     "recovery": [
+      19
+     ]
+    }
+   },
+   "split_claw": {
+    "duration_ticks": 38,
+    "loop": false,
+    "impact_ticks": [
+     18,
+     24
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      10,
+      18
+     ],
+     "blue_cue": [
+      15,
+      21
+     ],
+     "impact": [
+      18,
+      24
+     ],
+     "recovery": 27
+    },
+    "audio": {
+     "split_claw_wind": [
+      0
+     ],
+     "split_claw": [
+      18,
+      24
+     ],
+     "recovery": [
+      27
+     ]
+    }
+   }
+  },
+  "levels": {
+   "idle": 0.25,
+   "detect": 0.44,
+   "aggression": 0.55,
+   "hurt": 0.41,
+   "spawn": 0.44,
+   "death": 0.49,
+   "walk": 0.31,
+   "run": 0.39,
+   "attack": 0.52,
+   "heavy_attack": 0.52,
+   "buildup": 0.39,
+   "expansion": 0.35,
+   "compression": 0.35,
+   "thermal_fracture": 0.35,
+   "glacial_discharge_wind": 0.42,
+   "glacial_discharge": 0.56,
+   "rime_rake_wind": 0.42,
+   "rime_rake": 0.56,
+   "split_claw_wind": 0.42,
+   "split_claw": 0.56,
+   "attack_wind": 0.36,
+   "heavy_attack_wind": 0.36,
+   "recovery": 0.28
+  }
+ },
+ "nilak_quadruped": {
+  "body": [
+   1.25,
+   1.4,
+   1.25
+  ],
+  "center": [
+   0.0,
+   1.1056,
+   -1.225519
+  ],
+  "size": [
+   0.391476,
+   0.391476,
+   0.343647
+  ],
+  "clips": {
+   "idle": {
+    "duration_ticks": 54,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "idle": [
+      0
+     ]
+    }
+   },
+   "walk": {
+    "duration_ticks": 22,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "walk": [
+      0,
+      11
+     ]
+    }
+   },
+   "run": {
+    "duration_ticks": 14,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "run": [
+      0,
+      7
+     ]
+    }
+   },
+   "attack": {
+    "duration_ticks": 14,
+    "loop": false,
+    "impact_ticks": [
+     7
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      0
+     ],
+     "blue_cue": [
+      4
+     ],
+     "impact": [
+      7
+     ],
+     "recovery": 10
+    },
+    "audio": {
+     "attack": [
+      7
+     ],
+     "attack_wind": [
+      0
+     ],
+     "recovery": [
+      10
+     ]
+    }
+   },
+   "heavy_attack": {
+    "duration_ticks": 26,
+    "loop": false,
+    "impact_ticks": [
+     16
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      8
+     ],
+     "blue_cue": [
+      13
+     ],
+     "impact": [
+      16
+     ],
+     "recovery": 19
+    },
+    "audio": {
+     "heavy_attack": [
+      16
+     ],
+     "heavy_attack_wind": [
+      0
+     ],
+     "recovery": [
+      19
+     ]
+    }
+   },
+   "charge": {
+    "duration_ticks": 24,
+    "loop": false,
+    "impact_ticks": [
+     14
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      6
+     ],
+     "blue_cue": [
+      11
+     ],
+     "impact": [
+      14
+     ],
+     "recovery": 17
+    },
+    "audio": {
+     "charge": [
+      0
+     ],
+     "charge_hit": [
+      14
+     ],
+     "recovery": [
+      17
+     ]
+    }
+   },
+   "hurt": {
+    "duration_ticks": 12,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "hurt": [
+      0
+     ]
+    }
+   },
+   "death": {
+    "duration_ticks": 42,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "death": [
+      0
+     ]
+    }
+   },
+   "spawn": {
+    "duration_ticks": 34,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "spawn": [
+      0
+     ]
+    }
+   },
+   "expansion": {
+    "duration_ticks": 19,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "expansion": [
+      0
+     ]
+    }
+   },
+   "compression": {
+    "duration_ticks": 14,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "compression": [
+      0
+     ]
+    }
+   },
+   "frost_buildup": {
+    "duration_ticks": 24,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "buildup": [
+      0
+     ]
+    }
+   },
+   "recovery": {
+    "duration_ticks": 18,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "recovery": [
+      0
+     ]
+    }
+   },
+   "thermal_fracture": {
+    "duration_ticks": 23,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "thermal_fracture": [
+      0
+     ]
+    }
+   },
+   "glacial_discharge": {
+    "duration_ticks": 32,
+    "loop": false,
+    "impact_ticks": [
+     16
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      8
+     ],
+     "blue_cue": [
+      13
+     ],
+     "impact": [
+      16
+     ],
+     "recovery": 19
+    },
+    "audio": {
+     "glacial_discharge_wind": [
+      0
+     ],
+     "glacial_discharge": [
+      16
+     ],
+     "recovery": [
+      19
+     ]
+    }
+   },
+   "ice_pounce": {
+    "duration_ticks": 32,
+    "loop": false,
+    "impact_ticks": [
+     18
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      10
+     ],
+     "blue_cue": [
+      15
+     ],
+     "impact": [
+      18
+     ],
+     "recovery": 21
+    },
+    "audio": {
+     "ice_pounce_wind": [
+      0
+     ],
+     "ice_pounce": [
+      18
+     ],
+     "recovery": [
+      21
+     ]
+    }
+   },
+   "fang_lunge": {
+    "duration_ticks": 24,
+    "loop": false,
+    "impact_ticks": [
+     12
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      4
+     ],
+     "blue_cue": [
+      9
+     ],
+     "impact": [
+      12
+     ],
+     "recovery": 15
+    },
+    "audio": {
+     "fang_lunge_wind": [
+      0
+     ],
+     "fang_lunge": [
+      12
+     ],
+     "recovery": [
+      15
+     ]
+    }
+   }
+  },
+  "levels": {
+   "idle": 0.25,
+   "detect": 0.44,
+   "aggression": 0.55,
+   "hurt": 0.41,
+   "spawn": 0.44,
+   "death": 0.49,
+   "walk": 0.31,
+   "run": 0.39,
+   "attack": 0.52,
+   "heavy_attack": 0.52,
+   "charge": 0.53,
+   "buildup": 0.39,
+   "expansion": 0.35,
+   "compression": 0.35,
+   "thermal_fracture": 0.35,
+   "glacial_discharge_wind": 0.42,
+   "glacial_discharge": 0.56,
+   "ice_pounce_wind": 0.42,
+   "ice_pounce": 0.56,
+   "fang_lunge_wind": 0.42,
+   "fang_lunge": 0.56,
+   "attack_wind": 0.36,
+   "heavy_attack_wind": 0.36,
+   "charge_hit": 0.46,
+   "recovery": 0.28
+  }
+ },
+ "nilak_hunter": {
+  "body": [
+   0.84,
+   2.45,
+   0.84
+  ],
+  "center": [
+   0.0,
+   2.04036,
+   -0.524649
+  ],
+  "size": [
+   0.309162,
+   0.309162,
+   0.27139
+  ],
+  "clips": {
+   "idle": {
+    "duration_ticks": 48,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "idle": [
+      0
+     ]
+    }
+   },
+   "walk": {
+    "duration_ticks": 16,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "walk": [
+      0,
+      8
+     ]
+    }
+   },
+   "run": {
+    "duration_ticks": 10,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "run": [
+      0,
+      5
+     ]
+    }
+   },
+   "attack": {
+    "duration_ticks": 14,
+    "loop": false,
+    "impact_ticks": [
+     7
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      0
+     ],
+     "blue_cue": [
+      4
+     ],
+     "impact": [
+      7
+     ],
+     "recovery": 10
+    },
+    "audio": {
+     "attack": [
+      7
+     ],
+     "attack_wind": [
+      0
+     ],
+     "recovery": [
+      10
+     ]
+    }
+   },
+   "heavy_attack": {
+    "duration_ticks": 26,
+    "loop": false,
+    "impact_ticks": [
+     16
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      8
+     ],
+     "blue_cue": [
+      13
+     ],
+     "impact": [
+      16
+     ],
+     "recovery": 19
+    },
+    "audio": {
+     "heavy_attack": [
+      16
+     ],
+     "heavy_attack_wind": [
+      0
+     ],
+     "recovery": [
+      19
+     ]
+    }
+   },
+   "lunge": {
+    "duration_ticks": 18,
+    "loop": false,
+    "impact_ticks": [
+     10
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      2
+     ],
+     "blue_cue": [
+      7
+     ],
+     "impact": [
+      10
+     ],
+     "recovery": 13
+    },
+    "audio": {
+     "lunge": [
+      10
+     ],
+     "lunge_wind": [
+      0
+     ],
+     "recovery": [
+      13
+     ]
+    }
+   },
+   "rapid": {
+    "duration_ticks": 16,
+    "loop": false,
+    "impact_ticks": [
+     5,
+     11
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      0,
+      5
+     ],
+     "blue_cue": [
+      2,
+      8
+     ],
+     "impact": [
+      5,
+      11
+     ],
+     "recovery": 14
+    },
+    "audio": {
+     "rapid": [
+      5,
+      11
+     ],
+     "rapid_wind": [
+      0
+     ],
+     "recovery": [
+      14
+     ]
+    }
+   },
+   "hurt": {
+    "duration_ticks": 12,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "hurt": [
+      0
+     ]
+    }
+   },
+   "death": {
+    "duration_ticks": 38,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "death": [
+      0
+     ]
+    }
+   },
+   "spawn": {
+    "duration_ticks": 34,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "spawn": [
+      0
+     ]
+    }
+   },
+   "expansion": {
+    "duration_ticks": 16,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "expansion": [
+      0
+     ]
+    }
+   },
+   "compression": {
+    "duration_ticks": 12,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "compression": [
+      0
+     ]
+    }
+   },
+   "frost_buildup": {
+    "duration_ticks": 18,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "buildup": [
+      0
+     ]
+    }
+   },
+   "recovery": {
+    "duration_ticks": 13,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "recovery": [
+      0
+     ]
+    }
+   },
+   "thermal_fracture": {
+    "duration_ticks": 17,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "thermal_fracture": [
+      0
+     ]
+    }
+   },
+   "glacial_discharge": {
+    "duration_ticks": 29,
+    "loop": false,
+    "impact_ticks": [
+     13
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      5
+     ],
+     "blue_cue": [
+      10
+     ],
+     "impact": [
+      13
+     ],
+     "recovery": 16
+    },
+    "audio": {
+     "glacial_discharge_wind": [
+      0
+     ],
+     "glacial_discharge": [
+      13
+     ],
+     "recovery": [
+      16
+     ]
+    }
+   },
+   "edge_flurry": {
+    "duration_ticks": 26,
+    "loop": false,
+    "impact_ticks": [
+     10,
+     15,
+     20
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      2,
+      10,
+      15
+     ],
+     "blue_cue": [
+      7,
+      12,
+      17
+     ],
+     "impact": [
+      10,
+      15,
+      20
+     ],
+     "recovery": 23
+    },
+    "audio": {
+     "edge_flurry_wind": [
+      0
+     ],
+     "edge_flurry": [
+      10,
+      15,
+      20
+     ],
+     "recovery": [
+      23
+     ]
+    }
+   },
+   "lance_dash": {
+    "duration_ticks": 20,
+    "loop": false,
+    "impact_ticks": [
+     10
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      2
+     ],
+     "blue_cue": [
+      7
+     ],
+     "impact": [
+      10
+     ],
+     "recovery": 13
+    },
+    "audio": {
+     "lance_dash_wind": [
+      0
+     ],
+     "lance_dash": [
+      10
+     ],
+     "recovery": [
+      13
+     ]
+    }
+   }
+  },
+  "levels": {
+   "idle": 0.25,
+   "detect": 0.44,
+   "aggression": 0.55,
+   "hurt": 0.41,
+   "spawn": 0.44,
+   "death": 0.49,
+   "walk": 0.31,
+   "run": 0.39,
+   "attack": 0.52,
+   "heavy_attack": 0.52,
+   "rapid": 0.52,
+   "lunge": 0.52,
+   "buildup": 0.39,
+   "expansion": 0.35,
+   "compression": 0.35,
+   "thermal_fracture": 0.35,
+   "glacial_discharge_wind": 0.42,
+   "glacial_discharge": 0.56,
+   "edge_flurry_wind": 0.42,
+   "edge_flurry": 0.56,
+   "lance_dash_wind": 0.42,
+   "lance_dash": 0.56,
+   "attack_wind": 0.36,
+   "heavy_attack_wind": 0.36,
+   "lunge_wind": 0.36,
+   "rapid_wind": 0.36,
+   "recovery": 0.28
+  }
+ },
+ "nilak_heavy": {
+  "body": [
+   2.2,
+   3.55,
+   2.2
+  ],
+  "center": [
+   0.0,
+   2.91985,
+   -1.159815
+  ],
+  "size": [
+   1.056016,
+   1.056016,
+   0.926998
+  ],
+  "clips": {
+   "idle": {
+    "duration_ticks": 84,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "idle": [
+      0
+     ]
+    }
+   },
+   "walk": {
+    "duration_ticks": 32,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "walk": [
+      0,
+      16
+     ]
+    }
+   },
+   "run": {
+    "duration_ticks": 20,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "run": [
+      0,
+      10
+     ]
+    }
+   },
+   "attack": {
+    "duration_ticks": 26,
+    "loop": false,
+    "impact_ticks": [
+     14
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      6
+     ],
+     "blue_cue": [
+      11
+     ],
+     "impact": [
+      14
+     ],
+     "recovery": 21
+    },
+    "audio": {
+     "attack": [
+      14
+     ],
+     "attack_wind": [
+      0
+     ],
+     "recovery": [
+      21
+     ]
+    }
+   },
+   "heavy_attack": {
+    "duration_ticks": 40,
+    "loop": false,
+    "impact_ticks": [
+     24
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      16
+     ],
+     "blue_cue": [
+      21
+     ],
+     "impact": [
+      24
+     ],
+     "recovery": 31
+    },
+    "audio": {
+     "heavy_attack": [
+      24
+     ],
+     "heavy_attack_wind": [
+      0
+     ],
+     "recovery": [
+      31
+     ]
+    }
+   },
+   "slam": {
+    "duration_ticks": 50,
+    "loop": false,
+    "impact_ticks": [
+     30
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      22
+     ],
+     "blue_cue": [
+      27
+     ],
+     "impact": [
+      30
+     ],
+     "recovery": 37
+    },
+    "audio": {
+     "slam": [
+      30
+     ],
+     "slam_wind": [
+      0
+     ],
+     "recovery": [
+      37
+     ]
+    }
+   },
+   "hurt": {
+    "duration_ticks": 12,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "hurt": [
+      0
+     ]
+    }
+   },
+   "death": {
+    "duration_ticks": 65,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "death": [
+      0
+     ]
+    }
+   },
+   "spawn": {
+    "duration_ticks": 34,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "spawn": [
+      0
+     ]
+    }
+   },
+   "sprint": {
+    "duration_ticks": 18,
+    "loop": true,
+    "impact_ticks": [],
+    "foot_contacts": [
+     {
+      "tick": 0,
+      "foot": "L"
+     },
+     {
+      "tick": 9,
+      "foot": "R"
+     }
+    ],
+    "speed_bps": [
+     6.2,
+     6.2
+    ],
+    "audio": {
+     "sprint": [
+      0,
+      9
+     ]
+    }
+   },
+   "charge": {
+    "duration_ticks": 14,
+    "loop": true,
+    "impact_ticks": [],
+    "foot_contacts": [
+     {
+      "tick": 0,
+      "foot": "L"
+     },
+     {
+      "tick": 7,
+      "foot": "R"
+     }
+    ],
+    "speed_bps": [
+     8.4,
+     8.4
+    ],
+    "audio": {
+     "charge": [
+      0
+     ],
+     "charge_step": [
+      0,
+      7
+     ]
+    }
+   },
+   "walk_to_sprint": {
+    "duration_ticks": 24,
+    "loop": false,
+    "impact_ticks": [],
+    "foot_contacts": [
+     {
+      "tick": 0,
+      "foot": "L"
+     },
+     {
+      "tick": 12,
+      "foot": "R"
+     }
+    ],
+    "speed_bps": [
+     2.1,
+     6.2
+    ],
+    "audio": {
+     "sprint": [
+      0,
+      12
+     ]
+    }
+   },
+   "sprint_stop": {
+    "duration_ticks": 24,
+    "loop": false,
+    "impact_ticks": [],
+    "foot_contacts": [
+     {
+      "tick": 0,
+      "foot": "L"
+     },
+     {
+      "tick": 8,
+      "foot": "R"
+     },
+     {
+      "tick": 20,
+      "foot": "L"
+     }
+    ],
+    "speed_bps": [
+     6.2,
+     0
+    ],
+    "audio": {
+     "sprint": [
+      0,
+      8,
+      20
+     ],
+     "brake": [
+      8
+     ]
+    }
+   },
+   "sprint_to_charge": {
+    "duration_ticks": 16,
+    "loop": false,
+    "impact_ticks": [],
+    "foot_contacts": [
+     {
+      "tick": 0,
+      "foot": "L"
+     },
+     {
+      "tick": 8.5,
+      "foot": "R"
+     }
+    ],
+    "speed_bps": [
+     6.2,
+     8.4
+    ],
+    "audio": {
+     "sprint": [
+      0,
+      9
+     ]
+    }
+   },
+   "charge_to_sprint": {
+    "duration_ticks": 16,
+    "loop": false,
+    "impact_ticks": [],
+    "foot_contacts": [
+     {
+      "tick": 0,
+      "foot": "L"
+     },
+     {
+      "tick": 7.5,
+      "foot": "R"
+     }
+    ],
+    "speed_bps": [
+     8.4,
+     6.2
+    ],
+    "audio": {
+     "sprint": [
+      0,
+      8
+     ]
+    }
+   },
+   "expansion": {
+    "duration_ticks": 34,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "expansion": [
+      0
+     ]
+    }
+   },
+   "compression": {
+    "duration_ticks": 28,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "compression": [
+      0
+     ]
+    }
+   },
+   "frost_buildup": {
+    "duration_ticks": 42,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "buildup": [
+      0
+     ]
+    }
+   },
+   "recovery": {
+    "duration_ticks": 36,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "recovery": [
+      0
+     ]
+    }
+   },
+   "thermal_fracture": {
+    "duration_ticks": 39,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "thermal_fracture": [
+      0
+     ]
+    }
+   },
+   "glacial_discharge": {
+    "duration_ticks": 49,
+    "loop": false,
+    "impact_ticks": [
+     33
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      25
+     ],
+     "blue_cue": [
+      30
+     ],
+     "impact": [
+      33
+     ],
+     "recovery": 40
+    },
+    "audio": {
+     "glacial_discharge_wind": [
+      0
+     ],
+     "glacial_discharge": [
+      33
+     ],
+     "recovery": [
+      40
+     ]
+    }
+   },
+   "shelf_crush": {
+    "duration_ticks": 62,
+    "loop": false,
+    "impact_ticks": [
+     35
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      27
+     ],
+     "blue_cue": [
+      32
+     ],
+     "impact": [
+      35
+     ],
+     "recovery": 42
+    },
+    "audio": {
+     "shelf_crush_wind": [
+      0
+     ],
+     "shelf_crush": [
+      35
+     ],
+     "recovery": [
+      42
+     ]
+    }
+   },
+   "fault_slam": {
+    "duration_ticks": 68,
+    "loop": false,
+    "impact_ticks": [
+     34,
+     48
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      26,
+      40
+     ],
+     "blue_cue": [
+      31,
+      45
+     ],
+     "impact": [
+      34,
+      48
+     ],
+     "recovery": 55
+    },
+    "audio": {
+     "fault_slam_wind": [
+      0
+     ],
+     "fault_slam": [
+      34,
+      48
+     ],
+     "recovery": [
+      55
+     ]
+    }
+   },
+   "pursuit": {
+    "duration_ticks": 20,
+    "loop": true,
+    "impact_ticks": [],
+    "foot_contacts": [
+     {
+      "tick": 0,
+      "foot": "L"
+     },
+     {
+      "tick": 10,
+      "foot": "R"
+     }
+    ],
+    "speed_bps": [
+     4.1,
+     4.1
+    ],
+    "audio": {
+     "run": [
+      0,
+      10
+     ]
+    }
+   }
+  },
+  "levels": {
+   "idle": 0.25,
+   "detect": 0.44,
+   "aggression": 0.55,
+   "hurt": 0.41,
+   "spawn": 0.44,
+   "death": 0.49,
+   "walk": 0.31,
+   "run": 0.39,
+   "attack": 0.52,
+   "heavy_attack": 0.52,
+   "slam": 0.52,
+   "charge": 0.53,
+   "sprint": 0.45,
+   "charge_step": 0.49,
+   "brake": 0.47,
+   "buildup": 0.39,
+   "expansion": 0.35,
+   "compression": 0.35,
+   "thermal_fracture": 0.35,
+   "glacial_discharge_wind": 0.42,
+   "glacial_discharge": 0.56,
+   "shelf_crush_wind": 0.42,
+   "shelf_crush": 0.56,
+   "fault_slam_wind": 0.42,
+   "fault_slam": 0.56,
+   "attack_wind": 0.36,
+   "heavy_attack_wind": 0.36,
+   "slam_wind": 0.36,
+   "recovery": 0.28
+  }
+ },
+ "nilak_avian": {
+  "body": [
+   0.65,
+   0.95,
+   0.65
+  ],
+  "center": [
+   0.0,
+   0.596,
+   -0.439708
+  ],
+  "size": [
+   0.24286,
+   0.24286,
+   0.213188
+  ],
+  "clips": {
+   "idle": {
+    "duration_ticks": 52,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "idle": [
+      0
+     ]
+    }
+   },
+   "walk": {
+    "duration_ticks": 16,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "walk": [
+      0,
+      8
+     ]
+    }
+   },
+   "run": {
+    "duration_ticks": 10,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "run": [
+      0,
+      5
+     ]
+    }
+   },
+   "attack": {
+    "duration_ticks": 14,
+    "loop": false,
+    "impact_ticks": [
+     7
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      0
+     ],
+     "blue_cue": [
+      4
+     ],
+     "impact": [
+      7
+     ],
+     "recovery": 10
+    },
+    "audio": {
+     "attack": [
+      7
+     ],
+     "attack_wind": [
+      0
+     ],
+     "recovery": [
+      10
+     ]
+    }
+   },
+   "heavy_attack": {
+    "duration_ticks": 26,
+    "loop": false,
+    "impact_ticks": [
+     16
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      8
+     ],
+     "blue_cue": [
+      13
+     ],
+     "impact": [
+      16
+     ],
+     "recovery": 19
+    },
+    "audio": {
+     "heavy_attack": [
+      16
+     ],
+     "heavy_attack_wind": [
+      0
+     ],
+     "recovery": [
+      19
+     ]
+    }
+   },
+   "hurt": {
+    "duration_ticks": 12,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "hurt": [
+      0
+     ]
+    }
+   },
+   "death": {
+    "duration_ticks": 43,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "death": [
+      0
+     ]
+    }
+   },
+   "spawn": {
+    "duration_ticks": 34,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "spawn": [
+      0
+     ]
+    }
+   },
+   "flight": {
+    "duration_ticks": 14,
+    "loop": true,
+    "impact_ticks": [],
+    "audio": {
+     "wing": [
+      0
+     ]
+    }
+   },
+   "takeoff": {
+    "duration_ticks": 18,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "takeoff": [
+      1
+     ]
+    }
+   },
+   "landing": {
+    "duration_ticks": 22,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "landing": [
+      16
+     ]
+    }
+   },
+   "expansion": {
+    "duration_ticks": 18,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "expansion": [
+      0
+     ]
+    }
+   },
+   "compression": {
+    "duration_ticks": 16,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "compression": [
+      0
+     ]
+    }
+   },
+   "frost_buildup": {
+    "duration_ticks": 21,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "buildup": [
+      0
+     ]
+    }
+   },
+   "recovery": {
+    "duration_ticks": 20,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "recovery": [
+      0
+     ]
+    }
+   },
+   "thermal_fracture": {
+    "duration_ticks": 20,
+    "loop": false,
+    "impact_ticks": [],
+    "audio": {
+     "thermal_fracture": [
+      0
+     ]
+    }
+   },
+   "glacial_discharge": {
+    "duration_ticks": 33,
+    "loop": false,
+    "impact_ticks": [
+     17
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      9
+     ],
+     "blue_cue": [
+      14
+     ],
+     "impact": [
+      17
+     ],
+     "recovery": 20
+    },
+    "audio": {
+     "glacial_discharge_wind": [
+      0
+     ],
+     "glacial_discharge": [
+      17
+     ],
+     "recovery": [
+      20
+     ]
+    }
+   },
+   "frost_dive": {
+    "duration_ticks": 36,
+    "loop": false,
+    "impact_ticks": [
+     22
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      14
+     ],
+     "blue_cue": [
+      19
+     ],
+     "impact": [
+      22
+     ],
+     "recovery": 25
+    },
+    "audio": {
+     "frost_dive_wind": [
+      0
+     ],
+     "frost_dive": [
+      22
+     ],
+     "recovery": [
+      25
+     ]
+    }
+   },
+   "wing_cut": {
+    "duration_ticks": 30,
+    "loop": false,
+    "impact_ticks": [
+     13,
+     20
+    ],
+    "markers": {
+     "anticipation": 0,
+     "warning": [
+      5,
+      13
+     ],
+     "blue_cue": [
+      10,
+      17
+     ],
+     "impact": [
+      13,
+      20
+     ],
+     "recovery": 23
+    },
+    "audio": {
+     "wing_cut_wind": [
+      0
+     ],
+     "wing_cut": [
+      13,
+      20
+     ],
+     "recovery": [
+      23
+     ]
+    }
+   }
+  },
+  "levels": {
+   "idle": 0.25,
+   "detect": 0.44,
+   "aggression": 0.55,
+   "hurt": 0.41,
+   "spawn": 0.44,
+   "death": 0.49,
+   "walk": 0.31,
+   "run": 0.39,
+   "attack": 0.52,
+   "heavy_attack": 0.52,
+   "wing": 0.34,
+   "takeoff": 0.47,
+   "landing": 0.47,
+   "buildup": 0.39,
+   "expansion": 0.35,
+   "compression": 0.35,
+   "thermal_fracture": 0.35,
+   "glacial_discharge_wind": 0.42,
+   "glacial_discharge": 0.56,
+   "frost_dive_wind": 0.42,
+   "frost_dive": 0.56,
+   "wing_cut_wind": 0.42,
+   "wing_cut": 0.56,
+   "attack_wind": 0.36,
+   "heavy_attack_wind": 0.36,
+   "recovery": 0.28
+  }
  }
 }
