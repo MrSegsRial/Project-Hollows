@@ -4,6 +4,9 @@ import net.minecraftforge.common.config.Config;
 
 @Config(modid = "projecthollow")
 public class HollowConfig {
+    @Config.RangeDouble(min=.1,max=12) public static double dashDistance=3.5;
+    @Config.RangeDouble(min=1,max=60) public static double dashSpeed=17.5;
+    @Config.RangeInt(min=1,max=1200) public static int dashCooldown=14,dashProtection=3;
     @Config.RangeInt(min=1,max=1200) public static int corruptionInterval=10;
     @Config.RangeInt(min=0,max=4096) public static int globalAttempts=96;
     @Config.RangeInt(min=1,max=512) public static int hollowAttempts=16;

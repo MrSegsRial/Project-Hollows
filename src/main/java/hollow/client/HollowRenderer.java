@@ -13,7 +13,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import static org.lwjgl.opengl.GL11.*;
 
 public final class HollowRenderer extends ProjectHollow.Proxy {
-    public void models() { EtherealRender.install(); }
+    public void models() { EtherealRender.install(); DodgeClient.init(); }
     float shake;
     public void shake(Ethereal mob){ if(Minecraft.getMinecraft().player!=null) shake=(float)(HollowConfig.cameraShake*Math.max(0,1-mob.getDistance(Minecraft.getMinecraft().player)/18)); }
     @SubscribeEvent public void camera(net.minecraftforge.client.event.EntityViewRenderEvent.CameraSetup e){ e.setRoll(e.getRoll()+shake*(float)Math.sin(System.nanoTime()*5e-8));shake*=.92f; }
