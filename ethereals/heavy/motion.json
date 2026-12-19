@@ -1,0 +1,951 @@
+{
+ "idle": {
+  "ticks": 66,
+  "loop": true,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0.0,
+    "pose": {
+     "armL": [
+      4
+     ],
+     "armLJoint": [
+      0.92
+     ],
+     "armR": [
+      4
+     ],
+     "armRJoint": [
+      0.92
+     ],
+     "torso": [
+      2,
+      0,
+      0,
+      0,
+      0.022
+     ],
+     "head": [
+      -3,
+      4
+     ]
+    }
+   },
+   {
+    "time": 33.0,
+    "pose": {
+     "armL": [
+      -4
+     ],
+     "armLJoint": [
+      -0.92
+     ],
+     "armR": [
+      -4
+     ],
+     "armRJoint": [
+      -0.92
+     ],
+     "torso": [
+      -2,
+      0,
+      0,
+      0,
+      -0.022
+     ],
+     "head": [
+      3,
+      -4
+     ]
+    }
+   },
+   {
+    "time": 66.0,
+    "pose": {
+     "armL": [
+      4
+     ],
+     "armLJoint": [
+      0.92
+     ],
+     "armR": [
+      4
+     ],
+     "armRJoint": [
+      0.92
+     ],
+     "torso": [
+      2,
+      0,
+      0,
+      0,
+      0.022
+     ],
+     "head": [
+      -3,
+      4
+     ]
+    }
+   }
+  ]
+ },
+ "walk": {
+  "ticks": 32,
+  "loop": true,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0.0,
+    "pose": {
+     "torso": [
+      0,
+      3.1464
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      13.68
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      -6.84
+     ],
+     "armL": [
+      -10.6704
+     ],
+     "armLJoint": [
+      20
+     ],
+     "legR": [
+      -13.68
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      6.84
+     ],
+     "armR": [
+      10.6704
+     ],
+     "armRJoint": [
+      4
+     ]
+    }
+   },
+   {
+    "time": 8.0,
+    "pose": {
+     "torso": [
+      0,
+      0.0
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      0.045
+     ],
+     "legL": [
+      0.0
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      0.0
+     ],
+     "armL": [
+      -0.0
+     ],
+     "armLJoint": [
+      12
+     ],
+     "legR": [
+      12.0
+     ],
+     "legRKnee": [
+      -35
+     ],
+     "legRFoot": [
+      18.0
+     ],
+     "armR": [
+      0.0
+     ],
+     "armRJoint": [
+      12
+     ]
+    }
+   },
+   {
+    "time": 16.0,
+    "pose": {
+     "torso": [
+      0,
+      -3.1464
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      -13.68
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      6.84
+     ],
+     "armL": [
+      10.6704
+     ],
+     "armLJoint": [
+      4
+     ],
+     "legR": [
+      13.68
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      -6.84
+     ],
+     "armR": [
+      -10.6704
+     ],
+     "armRJoint": [
+      20
+     ]
+    }
+   },
+   {
+    "time": 24.0,
+    "pose": {
+     "torso": [
+      0,
+      0.0
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      0.045
+     ],
+     "legL": [
+      12.0
+     ],
+     "legLKnee": [
+      -35
+     ],
+     "legLFoot": [
+      18.0
+     ],
+     "armL": [
+      -0.0
+     ],
+     "armLJoint": [
+      12
+     ],
+     "legR": [
+      0.0
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      0.0
+     ],
+     "armR": [
+      0.0
+     ],
+     "armRJoint": [
+      12
+     ]
+    }
+   },
+   {
+    "time": 32.0,
+    "pose": {
+     "torso": [
+      0,
+      3.1464
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      13.68
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      -6.84
+     ],
+     "armL": [
+      -10.6704
+     ],
+     "armLJoint": [
+      20
+     ],
+     "legR": [
+      -13.68
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      6.84
+     ],
+     "armR": [
+      10.6704
+     ],
+     "armRJoint": [
+      4
+     ]
+    }
+   }
+  ]
+ },
+ "run": {
+  "ticks": 20,
+  "loop": true,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0.0,
+    "pose": {
+     "torso": [
+      -8,
+      5.9616
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      25.919999999999998
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      -12.959999999999999
+     ],
+     "armL": [
+      -20.2176
+     ],
+     "armLJoint": [
+      20
+     ],
+     "legR": [
+      -25.919999999999998
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      12.959999999999999
+     ],
+     "armR": [
+      20.2176
+     ],
+     "armRJoint": [
+      4
+     ]
+    }
+   },
+   {
+    "time": 5.0,
+    "pose": {
+     "torso": [
+      -8,
+      0.0
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      0.045
+     ],
+     "legL": [
+      0.0
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      0.0
+     ],
+     "armL": [
+      -0.0
+     ],
+     "armLJoint": [
+      12
+     ],
+     "legR": [
+      12.0
+     ],
+     "legRKnee": [
+      -47
+     ],
+     "legRFoot": [
+      18.0
+     ],
+     "armR": [
+      0.0
+     ],
+     "armRJoint": [
+      12
+     ]
+    }
+   },
+   {
+    "time": 10.0,
+    "pose": {
+     "torso": [
+      -8,
+      -5.9616
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      -25.919999999999998
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      12.959999999999999
+     ],
+     "armL": [
+      20.2176
+     ],
+     "armLJoint": [
+      4
+     ],
+     "legR": [
+      25.919999999999998
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      -12.959999999999999
+     ],
+     "armR": [
+      -20.2176
+     ],
+     "armRJoint": [
+      20
+     ]
+    }
+   },
+   {
+    "time": 15.0,
+    "pose": {
+     "torso": [
+      -8,
+      0.0
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      0.045
+     ],
+     "legL": [
+      12.0
+     ],
+     "legLKnee": [
+      -47
+     ],
+     "legLFoot": [
+      18.0
+     ],
+     "armL": [
+      -0.0
+     ],
+     "armLJoint": [
+      12
+     ],
+     "legR": [
+      0.0
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      0.0
+     ],
+     "armR": [
+      0.0
+     ],
+     "armRJoint": [
+      12
+     ]
+    }
+   },
+   {
+    "time": 20.0,
+    "pose": {
+     "torso": [
+      -8,
+      5.9616
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      25.919999999999998
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      -12.959999999999999
+     ],
+     "armL": [
+      -20.2176
+     ],
+     "armLJoint": [
+      20
+     ],
+     "legR": [
+      -25.919999999999998
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      12.959999999999999
+     ],
+     "armR": [
+      20.2176
+     ],
+     "armRJoint": [
+      4
+     ]
+    }
+   }
+  ]
+ },
+ "attack": {
+  "ticks": 26,
+  "loop": false,
+  "impact": [
+   14
+  ],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {}
+   },
+   {
+    "time": 10.0,
+    "pose": {
+     "armL": [
+      -29
+     ],
+     "armLJoint": [
+      -6.67
+     ],
+     "armR": [
+      -29
+     ],
+     "armRJoint": [
+      -6.67
+     ],
+     "torso": [
+      16,
+      23
+     ],
+     "head": [
+      12
+     ]
+    }
+   },
+   {
+    "time": 14.0,
+    "pose": {
+     "armL": [
+      -22
+     ],
+     "armLJoint": [
+      19.09
+     ],
+     "armR": [
+      83
+     ],
+     "armRJoint": [
+      19.09
+     ],
+     "torso": [
+      -26,
+      -18
+     ],
+     "head": [
+      13
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.06,
+      -0.1
+     ]
+    }
+   },
+   {
+    "time": 26,
+    "pose": {}
+   }
+  ]
+ },
+ "heavy_attack": {
+  "ticks": 40,
+  "loop": false,
+  "impact": [
+   24
+  ],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {}
+   },
+   {
+    "time": 20.0,
+    "pose": {
+     "armL": [
+      132
+     ],
+     "armLJoint": [
+      30.360000000000003
+     ],
+     "armR": [
+      132
+     ],
+     "armRJoint": [
+      30.360000000000003
+     ],
+     "torso": [
+      16,
+      23
+     ],
+     "head": [
+      12
+     ]
+    }
+   },
+   {
+    "time": 24.0,
+    "pose": {
+     "armL": [
+      55
+     ],
+     "armLJoint": [
+      12.65
+     ],
+     "armR": [
+      55
+     ],
+     "armRJoint": [
+      12.65
+     ],
+     "torso": [
+      -26,
+      -18
+     ],
+     "head": [
+      13
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.16,
+      -0.1
+     ]
+    }
+   },
+   {
+    "time": 40,
+    "pose": {}
+   }
+  ]
+ },
+ "slam": {
+  "ticks": 50,
+  "loop": false,
+  "impact": [
+   30
+  ],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {}
+   },
+   {
+    "time": 26.0,
+    "pose": {
+     "armL": [
+      132
+     ],
+     "armLJoint": [
+      30.360000000000003
+     ],
+     "armR": [
+      132
+     ],
+     "armRJoint": [
+      30.360000000000003
+     ],
+     "torso": [
+      16,
+      23
+     ],
+     "head": [
+      12
+     ]
+    }
+   },
+   {
+    "time": 30.0,
+    "pose": {
+     "armL": [
+      55
+     ],
+     "armLJoint": [
+      12.65
+     ],
+     "armR": [
+      55
+     ],
+     "armRJoint": [
+      12.65
+     ],
+     "torso": [
+      -46,
+      -18
+     ],
+     "head": [
+      13
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.16,
+      -0.1
+     ]
+    }
+   },
+   {
+    "time": 50,
+    "pose": {}
+   }
+  ]
+ },
+ "hurt": {
+  "ticks": 12,
+  "loop": false,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {}
+   },
+   {
+    "time": 3.0,
+    "pose": {
+     "armL": [
+      -20
+     ],
+     "armLJoint": [
+      -4.6000000000000005
+     ],
+     "armR": [
+      -20
+     ],
+     "armRJoint": [
+      -4.6000000000000005
+     ],
+     "torso": [
+      19,
+      0,
+      9
+     ],
+     "head": [
+      22
+     ]
+    }
+   },
+   {
+    "time": 12,
+    "pose": {}
+   }
+  ]
+ },
+ "death": {
+  "ticks": 38,
+  "loop": false,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {}
+   },
+   {
+    "time": 12.16,
+    "pose": {
+     "torso": [
+      -27
+     ],
+     "head": [
+      -23
+     ]
+    }
+   },
+   {
+    "time": 32.68,
+    "pose": {
+     "armL": [
+      -23
+     ],
+     "armLJoint": [
+      -5.29
+     ],
+     "armR": [
+      -23
+     ],
+     "armRJoint": [
+      -5.29
+     ],
+     "root": [
+      0,
+      0,
+      83,
+      0,
+      0.48
+     ],
+     "head": [
+      -32
+     ]
+    }
+   },
+   {
+    "time": 38,
+    "pose": {
+     "armL": [
+      -23
+     ],
+     "armLJoint": [
+      -5.29
+     ],
+     "armR": [
+      -23
+     ],
+     "armRJoint": [
+      -5.29
+     ],
+     "root": [
+      0,
+      0,
+      83,
+      0,
+      0.48
+     ],
+     "head": [
+      -32
+     ]
+    }
+   }
+  ]
+ },
+ "spawn": {
+  "ticks": 34,
+  "loop": false,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {
+     "root": [
+      0,
+      0,
+      0,
+      0,
+      -4.4
+     ],
+     "torso": [
+      -36
+     ]
+    }
+   },
+   {
+    "time": 24.48,
+    "pose": {
+     "armL": [
+      42
+     ],
+     "armLJoint": [
+      9.66
+     ],
+     "armR": [
+      42
+     ],
+     "armRJoint": [
+      9.66
+     ],
+     "torso": [
+      12
+     ],
+     "head": [
+      15
+     ]
+    }
+   },
+   {
+    "time": 34,
+    "pose": {}
+   }
+  ]
+ }
+}
