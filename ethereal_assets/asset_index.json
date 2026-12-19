@@ -3,23 +3,28 @@
   "species": [
     {
       "id": "petra_avian",
-      "manifest": "petra/avian/manifest.json"
+      "manifest": "petra/avian/manifest.json",
+      "sounds": "petra/avian/sounds/events.json"
     },
     {
       "id": "petra_heavy",
-      "manifest": "petra/heavy/manifest.json"
+      "manifest": "petra/heavy/manifest.json",
+      "sounds": "petra/heavy/sounds/events.json"
     },
     {
       "id": "petra_humanoid",
-      "manifest": "petra/humanoid/manifest.json"
+      "manifest": "petra/humanoid/manifest.json",
+      "sounds": "petra/humanoid/sounds/events.json"
     },
     {
       "id": "petra_hunter",
-      "manifest": "petra/hunter/manifest.json"
+      "manifest": "petra/hunter/manifest.json",
+      "sounds": "petra/hunter/sounds/events.json"
     },
     {
       "id": "petra_quadruped",
-      "manifest": "petra/quadruped/manifest.json"
+      "manifest": "petra/quadruped/manifest.json",
+      "sounds": "petra/quadruped/sounds/events.json"
     }
   ]
 }

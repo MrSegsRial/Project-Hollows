@@ -14,6 +14,7 @@ def copy(src,dst):
     dst.parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(src,dst)
 copy(root/'shared/runtime/EtherealMesh.java',dest/'src/main/java/projecthollow/client/ethereal/EtherealMesh.java')
+sounds={}
 for key in ids:
     path=catalog[key]
     meta=json.loads(path.read_text())
@@ -23,3 +24,14 @@ for key in ids:
     for rel in sorted(allowed):
         copy(path.parent/rel,dest/'src/main/resources/assets/projecthollow/ethereal_assets'/path.parent.relative_to(root)/rel)
     print(key)
+    for event,spec in meta.get('audio',{}).get('events',{}).items():
+        files=[]
+        for take in spec['takes']:
+            src=path.parent/take['file']
+            assert src.parent==path.parent/'sounds' and src.suffix=='.ogg'
+            rel=Path('ethereals',key,src.name)
+            copy(src,dest/'src/main/resources/assets/projecthollow/sounds'/rel)
+            files.append('projecthollow:'+rel.with_suffix('').as_posix())
+        sounds[key+'.'+event]={'category':'hostile','sounds':files}
+if sounds:
+    (dest/'src/main/resources/assets/projecthollow/sounds.json').write_text(json.dumps(sounds,indent=2)+'\n')

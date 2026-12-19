@@ -285,5 +285,280 @@
     "Offline renders only. Forge and Blockbench unverified.",
     "Rigid joints may clip. No IK or automatic clip transitions.",
     "Immediate mode requires profiling. Bloom is preview only."
-  ]
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:petra_humanoid.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "shared/audio/forge_voice.py",
+    "events": {
+      "idle": {
+        "description": "Resting breath \u00b7 split-throat growl and chipped glass",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 0.9875,
+            "peak_dbfs": -6.58
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 1.0374,
+            "peak_dbfs": -6.45
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 1.0003,
+            "peak_dbfs": -6.95
+          }
+        ]
+      },
+      "detect": {
+        "description": "Alert rise \u00b7 split-throat growl and chipped glass",
+        "cues_ticks": {
+          "on_detection": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.5463,
+            "peak_dbfs": -6.93
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.5329,
+            "peak_dbfs": -6.68
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Territorial roar \u00b7 split-throat growl and chipped glass",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.69,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 1.4902,
+            "peak_dbfs": -6.95
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 1.4634,
+            "peak_dbfs": -7.14
+          }
+        ]
+      },
+      "attack": {
+        "description": "Strike windup \u00b7 split-throat growl and chipped glass",
+        "cues_ticks": {
+          "attack": [
+            4
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.473,
+            "peak_dbfs": -7.46
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.4863,
+            "peak_dbfs": -7.84
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.4627,
+            "peak_dbfs": -7.56
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Overhead rush \u00b7 split-throat growl and chipped glass",
+        "cues_ticks": {
+          "heavy_attack": [
+            13
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.805,
+            "peak_dbfs": -7.18
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.8309,
+            "peak_dbfs": -7.32
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 0.8081,
+            "peak_dbfs": -7.31
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Fracture yelp \u00b7 split-throat growl and chipped glass",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.504,
+            "peak_dbfs": -7.3
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.4667,
+            "peak_dbfs": -7.58
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.4892,
+            "peak_dbfs": -7.29
+          }
+        ]
+      },
+      "death": {
+        "description": "Descending voice and shattering overtones \u00b7 split-throat growl and chipped glass",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 1.6733,
+            "peak_dbfs": -7.57
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 1.6789,
+            "peak_dbfs": -7.41
+          }
+        ]
+      },
+      "walk": {
+        "description": "Claw contact walk \u00b7 split-throat growl and chipped glass",
+        "cues_ticks": {
+          "walk": [
+            0,
+            11.0
+          ]
+        },
+        "volume": 0.32,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.3612,
+            "peak_dbfs": -5.01
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.3277,
+            "peak_dbfs": -4.26
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.3463,
+            "peak_dbfs": -5.25
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.3431,
+            "peak_dbfs": -5.24
+          }
+        ]
+      },
+      "run": {
+        "description": "Claw contact run \u00b7 split-throat growl and chipped glass",
+        "cues_ticks": {
+          "run": [
+            0,
+            7.0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.3486,
+            "peak_dbfs": -4.7
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.347,
+            "peak_dbfs": -4.93
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.3595,
+            "peak_dbfs": -4.8
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.3411,
+            "peak_dbfs": -4.73
+          }
+        ]
+      }
+    }
+  }
 }

@@ -41,6 +41,8 @@ for name,(width,height) in sizes.items():
         limitations=['Offline renders only. Forge and Blockbench unverified.',
                      'Rigid joints may clip. No IK or automatic clip transitions.',
                      'Immediate mode requires profiling. Bloom is preview only.'])
+    if (folder/"sounds/events.json").exists():
+        meta["audio"]=dict(catalog="sounds/events.json",event_prefix="projecthollow:"+species+".",**json.loads((folder/"sounds/events.json").read_text()))
     write(folder/'manifest.json',meta)
     (folder/'README.md').write_text(f"""# {species}
 
@@ -64,5 +66,6 @@ The torso carries core and its child nucleus. Both pivot at {pivot}. The target 
 entries=[]
 for path in sorted(Path('.').glob('*/*/manifest.json')):
     entries.append(dict(id=json.loads(path.read_text())['id'],manifest=path.as_posix()))
+    if (path.parent/"sounds/events.json").exists():entries[-1]["sounds"]=(path.parent/"sounds/events.json").as_posix()
 assert len(set(e['id'] for e in entries))==len(entries)
 write(Path('asset_index.json'),dict(schema_version=1,species=entries))

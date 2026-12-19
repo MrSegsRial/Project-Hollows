@@ -316,5 +316,305 @@
     "Offline renders only. Forge and Blockbench unverified.",
     "Rigid joints may clip. No IK or automatic clip transitions.",
     "Immediate mode requires profiling. Bloom is preview only."
-  ]
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:petra_quadruped.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "shared/audio/forge_voice.py",
+    "events": {
+      "idle": {
+        "description": "Resting breath \u00b7 double bark and raking claws",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 1.1836,
+            "peak_dbfs": -5.44
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 1.1327,
+            "peak_dbfs": -5.74
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 1.1199,
+            "peak_dbfs": -6.17
+          }
+        ]
+      },
+      "detect": {
+        "description": "Alert rise \u00b7 double bark and raking claws",
+        "cues_ticks": {
+          "on_detection": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.6267,
+            "peak_dbfs": -6.21
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.6385,
+            "peak_dbfs": -6.07
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Territorial roar \u00b7 double bark and raking claws",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.69,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 1.7732,
+            "peak_dbfs": -6.61
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 1.7335,
+            "peak_dbfs": -5.99
+          }
+        ]
+      },
+      "attack": {
+        "description": "Strike windup \u00b7 double bark and raking claws",
+        "cues_ticks": {
+          "attack": [
+            4
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.5646,
+            "peak_dbfs": -7.27
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.5558,
+            "peak_dbfs": -7.11
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.5607,
+            "peak_dbfs": -6.92
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Overhead rush \u00b7 double bark and raking claws",
+        "cues_ticks": {
+          "heavy_attack": [
+            13
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.9538,
+            "peak_dbfs": -7.03
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.9828,
+            "peak_dbfs": -5.59
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 1.0126,
+            "peak_dbfs": -6.91
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Fracture yelp \u00b7 double bark and raking claws",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.5757,
+            "peak_dbfs": -6.37
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.5117,
+            "peak_dbfs": -6.86
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.5341,
+            "peak_dbfs": -6.42
+          }
+        ]
+      },
+      "death": {
+        "description": "Descending voice and shattering overtones \u00b7 double bark and raking claws",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 1.8537,
+            "peak_dbfs": -6.59
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 1.9411,
+            "peak_dbfs": -6.0
+          }
+        ]
+      },
+      "walk": {
+        "description": "Claw contact walk \u00b7 double bark and raking claws",
+        "cues_ticks": {
+          "walk": [
+            0,
+            11.0
+          ]
+        },
+        "volume": 0.32,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.4098,
+            "peak_dbfs": -5.02
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.3788,
+            "peak_dbfs": -5.5
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.3991,
+            "peak_dbfs": -5.12
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.3961,
+            "peak_dbfs": -4.88
+          }
+        ]
+      },
+      "run": {
+        "description": "Claw contact run \u00b7 double bark and raking claws",
+        "cues_ticks": {
+          "run": [
+            0,
+            7.0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.4004,
+            "peak_dbfs": -5.27
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.4426,
+            "peak_dbfs": -4.76
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.3866,
+            "peak_dbfs": -4.58
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.4107,
+            "peak_dbfs": -4.57
+          }
+        ]
+      },
+      "charge": {
+        "description": "Sustained rushing bellow, once on entry \u00b7 double bark and raking claws",
+        "cues_ticks": {
+          "charge": [
+            0
+          ]
+        },
+        "volume": 0.66,
+        "pitch": [
+          0.94,
+          1.06
+        ],
+        "takes": [
+          {
+            "file": "sounds/charge_1.ogg",
+            "seconds": 1.5219,
+            "peak_dbfs": -6.53
+          },
+          {
+            "file": "sounds/charge_2.ogg",
+            "seconds": 1.5365,
+            "peak_dbfs": -6.22
+          }
+        ]
+      }
+    }
+  }
 }

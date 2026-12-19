@@ -33,10 +33,11 @@ From the same repository root run
 
 ```sh
 python3 /tmp/project-hollow-import/ethereal_assets/shared/stage.py /tmp/petra-stage petra_humanoid
+# Merge any existing sounds.json into the staged one first.
 cp -R /tmp/petra-stage/src/main/. src/main/
 ```
 
-Omit the species ID for all species, or supply multiple space-separated IDs. Review existing destinations before copying. The staging script uses Python 3 standard libraries. It includes only the client renderer and five resources per species. Never add the library itself as a resource root. Keep .bbmodel, Python generators, Verify.java, manifests, docs, GIFs and previews outside the JAR. After the usual ForgeGradle build inspect the packaged paths with jar tf on the reobfuscated JAR.
+Omit the species ID for all species, or supply multiple space-separated IDs. Review existing destinations before copying. The staging script uses Python 3 standard libraries. It includes the client renderer, five visual resources per species and any catalogued OGG files and sound definitions. See the [audio guide](shared/audio/README.md) before merging resources. Never add the library itself as a resource root. Keep .bbmodel, Python generators, Verify.java, manifests, docs, GIFs and previews outside the JAR. After the usual ForgeGradle build inspect the packaged paths with jar tf on the reobfuscated JAR.
 
 ## Forge 1.12.2 client
 

@@ -410,5 +410,469 @@
     "Offline renders only. Forge and Blockbench unverified.",
     "Rigid joints may clip. No IK or automatic clip transitions.",
     "Immediate mode requires profiling. Bloom is preview only."
-  ]
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:petra_heavy.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "shared/audio/forge_voice.py",
+    "events": {
+      "idle": {
+        "description": "Resting breath \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 1.9357,
+            "peak_dbfs": -8.43
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 1.9163,
+            "peak_dbfs": -9.04
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 1.9555,
+            "peak_dbfs": -9.13
+          }
+        ]
+      },
+      "detect": {
+        "description": "Alert rise \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "on_detection": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 1.0303,
+            "peak_dbfs": -9.36
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 1.0284,
+            "peak_dbfs": -9.65
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Territorial roar \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.69,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 3.0869,
+            "peak_dbfs": -8.38
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 2.9342,
+            "peak_dbfs": -9.11
+          }
+        ]
+      },
+      "attack": {
+        "description": "Strike windup \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "attack": [
+            9
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.8971,
+            "peak_dbfs": -9.02
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.9373,
+            "peak_dbfs": -8.85
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.8722,
+            "peak_dbfs": -9.28
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Overhead rush \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "heavy_attack": [
+            19
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 1.5235,
+            "peak_dbfs": -8.66
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 1.5563,
+            "peak_dbfs": -9.0
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 1.5267,
+            "peak_dbfs": -8.78
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Fracture yelp \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.8975,
+            "peak_dbfs": -8.99
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.9526,
+            "peak_dbfs": -8.52
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.8605,
+            "peak_dbfs": -9.28
+          }
+        ]
+      },
+      "death": {
+        "description": "Descending voice and shattering overtones \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 3.2526,
+            "peak_dbfs": -8.75
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 3.1098,
+            "peak_dbfs": -8.87
+          }
+        ]
+      },
+      "walk": {
+        "description": "Claw contact walk \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "walk": [
+            0,
+            16.0
+          ]
+        },
+        "volume": 0.32,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.6419,
+            "peak_dbfs": -4.73
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.6333,
+            "peak_dbfs": -4.85
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.6935,
+            "peak_dbfs": -5.02
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.6762,
+            "peak_dbfs": -4.83
+          }
+        ]
+      },
+      "run": {
+        "description": "Claw contact run \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "run": [
+            0,
+            10.0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.6405,
+            "peak_dbfs": -4.93
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.6178,
+            "peak_dbfs": -5.32
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.6515,
+            "peak_dbfs": -4.97
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.6529,
+            "peak_dbfs": -5.27
+          }
+        ]
+      },
+      "charge": {
+        "description": "Sustained rushing bellow, once on entry \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "charge": [
+            0
+          ]
+        },
+        "volume": 0.66,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/charge_1.ogg",
+            "seconds": 2.5277,
+            "peak_dbfs": -8.62
+          },
+          {
+            "file": "sounds/charge_2.ogg",
+            "seconds": 2.3978,
+            "peak_dbfs": -8.5
+          }
+        ]
+      },
+      "sprint": {
+        "description": "Pounding sprint contact \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "sprint": [
+            0,
+            9
+          ],
+          "walk_to_sprint": [
+            0,
+            12
+          ],
+          "sprint_to_charge": [
+            0,
+            8.5
+          ],
+          "charge_to_sprint": [
+            0,
+            7.5
+          ],
+          "sprint_stop": [
+            0,
+            8,
+            20
+          ]
+        },
+        "volume": 0.57,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/sprint_1.ogg",
+            "seconds": 0.685,
+            "peak_dbfs": -4.85
+          },
+          {
+            "file": "sounds/sprint_2.ogg",
+            "seconds": 0.6712,
+            "peak_dbfs": -4.52
+          },
+          {
+            "file": "sounds/sprint_3.ogg",
+            "seconds": 0.6659,
+            "peak_dbfs": -4.83
+          },
+          {
+            "file": "sounds/sprint_4.ogg",
+            "seconds": 0.7474,
+            "peak_dbfs": -4.69
+          }
+        ]
+      },
+      "charge_step": {
+        "description": "Ram stride \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "charge": [
+            0,
+            7
+          ]
+        },
+        "volume": 0.6,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/charge_step_1.ogg",
+            "seconds": 0.8168,
+            "peak_dbfs": -5.14
+          },
+          {
+            "file": "sounds/charge_step_2.ogg",
+            "seconds": 0.8583,
+            "peak_dbfs": -4.87
+          },
+          {
+            "file": "sounds/charge_step_3.ogg",
+            "seconds": 0.8724,
+            "peak_dbfs": -5.08
+          },
+          {
+            "file": "sounds/charge_step_4.ogg",
+            "seconds": 0.8159,
+            "peak_dbfs": -5.17
+          }
+        ]
+      },
+      "brake": {
+        "description": "Sliding armor scrape \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "sprint_stop": [
+            8
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/brake_1.ogg",
+            "seconds": 0.8112,
+            "peak_dbfs": -7.21
+          },
+          {
+            "file": "sounds/brake_2.ogg",
+            "seconds": 0.7993,
+            "peak_dbfs": -7.18
+          }
+        ]
+      },
+      "impact": {
+        "description": "Heavy fist impact \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "heavy_attack": [
+            24
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/impact_1.ogg",
+            "seconds": 0.9862,
+            "peak_dbfs": -5.93
+          },
+          {
+            "file": "sounds/impact_2.ogg",
+            "seconds": 0.9874,
+            "peak_dbfs": -6.11
+          }
+        ]
+      },
+      "slam": {
+        "description": "Ground shock and falling fragments \u00b7 subharmonic bellow and grinding iron",
+        "cues_ticks": {
+          "slam": [
+            30
+          ]
+        },
+        "volume": 0.7,
+        "pitch": [
+          0.97,
+          1.03
+        ],
+        "takes": [
+          {
+            "file": "sounds/slam_1.ogg",
+            "seconds": 2.3657,
+            "peak_dbfs": -6.14
+          },
+          {
+            "file": "sounds/slam_2.ogg",
+            "seconds": 2.255,
+            "peak_dbfs": -6.68
+          }
+        ]
+      }
+    }
+  }
 }
