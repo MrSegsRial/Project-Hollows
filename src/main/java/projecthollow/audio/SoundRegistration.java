@@ -17,6 +17,7 @@ public final class SoundRegistration {
 
     @SubscribeEvent
     public static void register(RegistryEvent.Register<SoundEvent> event) {
+        add(event,"black_death_annaza","step dash brake armor retreat breath phase_breath hurt fall awaken vanish appear rush swing snap orbit feint phase charge verdict cross clash sever cut_l cut_r guard fracture pierce");
         add(event,"irradiant_avian","idle detect aggression attack heavy_attack hurt death walk run wing takeoff landing radiance spawn");
         add(event,"irradiant_heavy","idle detect aggression attack heavy_attack hurt death walk run charge sprint charge_step brake impact slam radiance spawn");
         add(event,"irradiant_humanoid","idle detect aggression attack heavy_attack hurt death walk run radiance spawn");

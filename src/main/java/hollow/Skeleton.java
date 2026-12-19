@@ -51,7 +51,7 @@ public class Skeleton {
                 pose[i][1] += yaw;
             }
         }
-        if(name.equals("walk") && clips.containsKey("sprint")){
+        if(name.equals("walk") && clips.containsKey("sprint") && !clips.containsKey("twin_crimson")){
             // Heavy rigs share the same hierarchy. Preserve the authored torso and arm sway.
             plant(pose,"legL",t);
             plant(pose,"legR",(t+16)%32);

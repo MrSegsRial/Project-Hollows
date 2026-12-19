@@ -4602,5 +4602,197 @@
       "projecthollow:ethereals/nilak_quadruped/recovery_1",
       "projecthollow:ethereals/nilak_quadruped/recovery_2"
     ]
+  },
+  "black_death_annaza.step": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/step_1",
+      "projecthollow:ethereals/black_death_annaza/step_2",
+      "projecthollow:ethereals/black_death_annaza/step_3",
+      "projecthollow:ethereals/black_death_annaza/step_4"
+    ]
+  },
+  "black_death_annaza.dash": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/dash_1",
+      "projecthollow:ethereals/black_death_annaza/dash_2",
+      "projecthollow:ethereals/black_death_annaza/dash_3"
+    ]
+  },
+  "black_death_annaza.brake": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/brake_1",
+      "projecthollow:ethereals/black_death_annaza/brake_2"
+    ]
+  },
+  "black_death_annaza.armor": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/armor_1",
+      "projecthollow:ethereals/black_death_annaza/armor_2",
+      "projecthollow:ethereals/black_death_annaza/armor_3",
+      "projecthollow:ethereals/black_death_annaza/armor_4"
+    ]
+  },
+  "black_death_annaza.retreat": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/retreat_1"
+    ]
+  },
+  "black_death_annaza.breath": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/breath_1",
+      "projecthollow:ethereals/black_death_annaza/breath_2"
+    ]
+  },
+  "black_death_annaza.phase_breath": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/phase_breath_1",
+      "projecthollow:ethereals/black_death_annaza/phase_breath_2"
+    ]
+  },
+  "black_death_annaza.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/hurt_1",
+      "projecthollow:ethereals/black_death_annaza/hurt_2"
+    ]
+  },
+  "black_death_annaza.fall": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/fall_1"
+    ]
+  },
+  "black_death_annaza.awaken": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/awaken_1"
+    ]
+  },
+  "black_death_annaza.vanish": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/vanish_1"
+    ]
+  },
+  "black_death_annaza.appear": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/appear_1"
+    ]
+  },
+  "black_death_annaza.rush": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/rush_1"
+    ]
+  },
+  "black_death_annaza.swing": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/swing_1",
+      "projecthollow:ethereals/black_death_annaza/swing_2",
+      "projecthollow:ethereals/black_death_annaza/swing_3",
+      "projecthollow:ethereals/black_death_annaza/swing_4"
+    ]
+  },
+  "black_death_annaza.snap": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/snap_1",
+      "projecthollow:ethereals/black_death_annaza/snap_2"
+    ]
+  },
+  "black_death_annaza.orbit": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/orbit_1"
+    ]
+  },
+  "black_death_annaza.feint": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/feint_1"
+    ]
+  },
+  "black_death_annaza.phase": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/phase_1"
+    ]
+  },
+  "black_death_annaza.charge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/charge_1"
+    ]
+  },
+  "black_death_annaza.verdict": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/verdict_1"
+    ]
+  },
+  "black_death_annaza.cross": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/cross_1"
+    ]
+  },
+  "black_death_annaza.clash": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/clash_1",
+      "projecthollow:ethereals/black_death_annaza/clash_2",
+      "projecthollow:ethereals/black_death_annaza/clash_3"
+    ]
+  },
+  "black_death_annaza.sever": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/sever_1"
+    ]
+  },
+  "black_death_annaza.cut_l": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/cut_l_1",
+      "projecthollow:ethereals/black_death_annaza/cut_l_2",
+      "projecthollow:ethereals/black_death_annaza/cut_l_3"
+    ]
+  },
+  "black_death_annaza.cut_r": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/cut_r_1",
+      "projecthollow:ethereals/black_death_annaza/cut_r_2",
+      "projecthollow:ethereals/black_death_annaza/cut_r_3"
+    ]
+  },
+  "black_death_annaza.guard": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/guard_1"
+    ]
+  },
+  "black_death_annaza.fracture": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/fracture_1",
+      "projecthollow:ethereals/black_death_annaza/fracture_2"
+    ]
+  },
+  "black_death_annaza.pierce": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/pierce_1",
+      "projecthollow:ethereals/black_death_annaza/pierce_2"
+    ]
   }
 }
