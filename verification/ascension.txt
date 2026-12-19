@@ -1,0 +1,54 @@
+PROBE IRRADIANT converted and population 6
+PROBE INVERTO converted and population 5
+PROBE PETRA converted and population 3
+PROBE CACOPHONY converted and population 2
+PROBE MIASMA converted and population 6
+PROBE NILAK converted and population 6
+PROBE mixed 20 passes ns 40163536
+PROBE all cores, overlapping clocks, charge speeds, resume pass
+CONTACT cacophony_humanoid rib_chorus 2
+CONTACT cacophony_humanoid sustained 3
+CONTACT cacophony_quadruped howl 2
+CONTACT cacophony_quadruped pounce 1
+CONTACT cacophony_quadruped sustained 3
+CONTACT cacophony_hunter fork_lunge 1
+CONTACT cacophony_hunter blade_trill 3
+CONTACT cacophony_hunter sustained 3
+CONTACT cacophony_heavy shockwave 1
+CONTACT cacophony_heavy seismic_chord 2
+CONTACT cacophony_heavy sustained 3
+CONTACT cacophony_avian sonic_scream 2
+CONTACT cacophony_avian aerial_dive 1
+CONTACT cacophony_avian sustained 3
+CONTACT miasma_humanoid tendon_snap 1
+CONTACT miasma_humanoid raking_frenzy 2
+CONTACT miasma_humanoid discharge 1
+CONTACT miasma_quadruped pounce 1
+CONTACT miasma_quadruped jaw_lunge 1
+CONTACT miasma_quadruped discharge 1
+CONTACT miasma_hunter saw_cross 2
+CONTACT miasma_hunter hook_thrust 1
+CONTACT miasma_hunter discharge 1
+CONTACT miasma_heavy carapace_crush 1
+CONTACT miasma_heavy brood_heave 2
+CONTACT miasma_heavy discharge 1
+CONTACT miasma_avian talon_dive 1
+CONTACT miasma_avian wing_shear 2
+CONTACT miasma_avian discharge 1
+CONTACT nilak_humanoid rime_rake 1
+CONTACT nilak_humanoid split_claw 2
+CONTACT nilak_humanoid glacial_discharge 1
+CONTACT nilak_quadruped ice_pounce 1
+CONTACT nilak_quadruped fang_lunge 1
+CONTACT nilak_quadruped glacial_discharge 1
+CONTACT nilak_hunter edge_flurry 3
+CONTACT nilak_hunter lance_dash 1
+CONTACT nilak_hunter glacial_discharge 1
+CONTACT nilak_heavy shelf_crush 1
+CONTACT nilak_heavy fault_slam 2
+CONTACT nilak_heavy glacial_discharge 1
+CONTACT nilak_avian frost_dive 1
+CONTACT nilak_avian wing_cut 2
+CONTACT nilak_avian glacial_discharge 1
+PROBE clear and blocked blink pass
+PROBE sequential, rear, red, fatal evasion and cooldown pass

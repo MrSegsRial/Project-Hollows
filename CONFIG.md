@@ -4,14 +4,34 @@ Edit the generated lists and scalar values in config/projecthollow.cfg while sto
 
 | Key | Default | Meaning |
 |---|---:|---|
-| dashDistance | 3.5 | Horizontal blocks in open space |
-| dashSpeed | 17.5 | Average blocks per second. Duration rounds 20 × distance / speed to at least one tick. A smooth acceleration curve sets individual steps |
-| dashCooldown | 14 | Ticks from activation. An active dash cannot restart |
-| dashProtection | 3 | First moving ticks with direct attack protection, capped by dash duration |
+| dashDistance | 4 | Horizontal blocks in open space |
+| dashSpeed | 20 | Average blocks per second. Duration rounds 20 × distance / speed to at least one tick. A smooth acceleration curve sets individual steps |
+| dashCooldown | 10 | Ticks from activation. An active dash cannot restart |
+| dashProtection | 4 | First moving ticks with direct attack protection, capped by dash duration |
 | dilationRadius | 100 | Spherical radius in blocks |
 | dilationTicks | 40 | Field lifetime |
 | dilationRate | 0.15 | Fraction of normal entity updates retained. 0.15 gives an 85% reduction |
-| dilationCooldown | 160 | Ticks between perfect dodge activations |
+| dilationCooldown | 80 | Starts at field activation. Dodging still works during cooldown |
+
+## Ascension
+
+On first load, migration.ascension updates individual values matching the 0.0.4.3 defaults. Values differing from those defaults are preserved. Values deliberately set to exactly an old default cannot be distinguished. Back up your config before upgrading.
+
+| Setting | Default | Use |
+|---|---:|---|
+| parryWindow | 3 | Active ticks from key press |
+| failedCooldown | 12 | Wait after the window closes |
+| successRecovery | 3 | Wait from a successful deflection |
+| parryArc | 120 | Total horizontal protection angle in degrees |
+| signatureRange | 14 | Maximum distance for starting a signature and reaching with discharges |
+| signatureCooldown | 110 | Local ticks between signature starts |
+| waveRadius | 7 | Radial attacks in blocks |
+| dischargeTicks | 45 | Duration of Miasma poison I and Nilak slowness II |
+| huntRange, huntInterval | 32, 10 | High-level acquisition box radius and local tick interval |
+
+New species use separate 20-entry arrays. For ascHealth, ascBasic, ascSpecial and ascSpeed the five-role groups begin at 0 Inverto, 5 Cacophony, 10 Miasma and 15 Nilak. Within each group use Humanoid, Quadruped, Hunter, Heavy, Avian. Add ten to get the saved entity index. New species reuse Petra's walking and Heavy pursuit and sprint settings. Keep the original ten-entry lists unchanged.
+
+At close range new variants can select a role attack. At range, Inverto attempts a loaded, clear landing behind the target. Cacophony builds an overload every third ranged sequence. Miasma and Nilak alternate windups before discharge. These statuses do not change Ether tolerance. Direct melee gets a gold cue, waves and Heavy charges get red, ranged discharges stay blue. Successful parries give 35% extra damage on the next direct counter within 10 ticks. Standard sword checks can be extended through Parry.Weapon.
 
 ### Controller API
 

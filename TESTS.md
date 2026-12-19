@@ -1,44 +1,34 @@
-# 0.0.4.3 dodge cue
+# Ascension 0.0.5 verification
 
-27 tests passed including attack countdown boundaries and follow-up hits. Dedicated Forge loaded and saved a copied 0.0.4.2 world. The one-time migration changed the old 20-tick value to 40. Client rendering and multiplayer timing remain unverified.
+Forge 14.23.5.2860 · Minecraft 1.12.2 · Java 8 · Gradle 4.9
 
-# Dash and Time Dilation · 0.0.4.2
+## Automated checks
 
-Forge 14.23.5.2860 on Minecraft 1.12.2, Java 8u442, Gradle 4.9. [Previous verification and limitations](https://github.com/MrSegsRial/Project-Hollows/blob/58d6ce680ebefa347eb3177bf9ca6e09d01758de/TESTS.md)
+The clean build passed 30 tests. The suite checks saved index order, 30 rig and motion pairs, 90 texture paths, 480 clips, 614 sound events referencing 1,534 distinct OGG files, pose sampling, core transforms, role attacks, marker boundaries, four-step dash travel, the protection window and frontal parry math. CombatPlan tests cover a feint, two contacts, chain and phase NBT, the one-way 50% transition, numeric multipliers and execution visibility. The test-only Duelist and scene controllers are absent from the JAR.
 
-## Automated tests
+## Instrumented Forge dedicated server
 
-Clean build passed all 26 tests. The three new tests cover all eight input angles and neutral forward at two camera headings, four-step displacement, and protection eligibility before movement and on ticks 1–5. Direction coverage here is mathematical. The client exercised a subset.
+[Probe](verification/AscProbe.java) · [Results](verification/ascension.txt)
 
-## Actual Forge client with a staged encounter
+Use only a disposable normal-difficulty superflat world. Copy the probe into a separate development copy under src/main/java/hollow. Invoke AscProbe.run with the Overworld during FMLServerStartedEvent. The probe writes test terrain, spawns mobs and changes game rules.
 
-[Silent video](docs/ethereals/dodge42.mp4) · [Server positions from the recording](verification/dash.txt)
+* Six Hollows converted fully exposed cows through the living event and added natural population members via the regular scheduler with the initial delay removed. The unit suite excludes Black Death. Transformation coverage used one mapped animal per roster.
+* Thirty entities built animated core bounds. With overlapping 0.15 and 0.5 rates, all thirty and an arrow advanced three updates in twenty controlled passes, then resumed on the next pass. Both original and all four new Heavies matched their individual charge maxima on the sampled free step. Avians started in flight. Twenty mixed passes took 40.16 ms total on this instance, including the arrow and field processing. This is a short harness measurement without connected clients.
+* Marker injection against high-health targets verified 69 contacts across 44 species/clip pairs. Includes sustained pulses, mutated limb attacks, fault slam and edge flurry. The probe advanced to attack frames directly. It did not measure the natural frequency of each move. Behind-target displacement succeeded on open grass and failed against sealed geometry.
+* Forge fake-player attack events checked a sword deflection, one-use guard, recovery rejection, a second deflection after clearing the test timer, a rear miss and a red hit. A million-damage event from an isolated high-level attacker was canceled on dash tick four while field activation was locked and was allowed through on tick five. These are event checks. Full enchanted armor, totem use, latency, human reaction timing and the full boss lifecycle were not exercised.
 
-The integrated survival client sent scripted movement requests through the normal mod channel. A scene controller positioned Heavies, selected an attack animation and applied a mob damage source in third person and a moving arrow damage source in first person during step one. Both registered a perfect dodge and health stayed at 20. These were timed damage calls. Natural hit selection, live arrow interception and manual key rebinding remain unverified.
+## Actual Minecraft client
 
-The first run exposed vanilla restoring player coordinates during PlayerTick. With movement moved to WorldTick, a right dash from X 0.5 reached −0.046875, −1.25, −2.453125 and −3.0. A left dash returned to 0.5. Diagonal movement covered 3.5 blocks. A forward dash into a wall beginning at Z 5 stopped at Z 4.70, leaving the player hitbox flush against the wall. No movement correction warnings appeared in the final run.
+A development Forge client with an integrated survival server displayed six staged groups. The [renderer log](verification/rendered.txt) recorded all thirty unique IDs after the mesh passes. The scene controller selected clips and disabled autonomous combat. The client ran before the final cue metadata, entry sound and movement refinements. The launcher reported a Gradle daemon disconnect after Minecraft logged shutdown and world saving. Audio was routed to a null device. This confirms render execution, without judging every pose, flash, sound mix, or remote synchronization.
 
-## Instrumented dedicated server
+## Packaged release
 
-[Probe source](verification/DodgeProbe.java) · [Observed ticks and positions](verification/field.txt)
+The production JAR started on a dedicated server using a copy of the 0.0.4.3 test world. The owned population stayed at 8/10, the existing Petra Heavy retained its UUID and Hollow owner, and a marked chest retained its block and 3 mEPC/s chunk marker. Save and shutdown completed. A custom 5.25-block distance survived while cooldowns migrated from 14 and 160 to 10 and 80. The old default distance migrated to 4 on the earlier probe installation.
 
-In an empty superflat test copy, a server-started hook ran DodgeProbe.run on the Overworld. Two coincident fields of radius 100 used rates 0.15 and 0.50 for 20 ticks. The lowest rate won. Two Forge fake players passed the player exclusion check and direct event tests for starvation, magic and fall damage remained uncanceled.
+JAR SHA-256 `6bd40e74eee628c59e2ba678a83ef17d0481083de51ae5584771b713e59dec1a`
 
-| Subject | Age after 20 ticks | Age after 21 ticks |
-|---|---:|---:|
-| All ten Ethereals individually | 3 | 4 |
-| Moving arrow | 3 | 4 |
-| Source cow and out-of-range cow | 20 | 21 |
-| World time elapsed | 20 | 21 |
+## Remaining limits
 
-Both Heavies stayed in charge and both Avians stayed in flight. Arrow displacement reached 2.9701 blocks then 3.9404. No tested entity retained the update block flag after a world step. World-start handlers between the timing listeners consumed 14.41 ms total over 20 ticks in this small fixture, about 0.72 ms per tick. This includes other handlers and excludes network load with online players. World time progressed normally. Redstone, machines, daylight and EPC were not independently benchmarked.
-
-## Release JAR and remaining limits
-
-The uninstrumented JAR started on a dedicated server with a copied 0.0.4.1 world. It reported 8/10 owned, the existing Petra Heavy UUID and owner, the chest at (0,4,54) and its unchanged 3 mEPC/s chunk marker. Save and shutdown completed. The probe and scene controller are excluded from the JAR.
-
-* Real multiplayer, high latency, crowded fields, modded projectile classes, unloaded boundaries, and sprint, jump and water combinations need playtesting. Position corrections are server-driven. Client-only menus are checked on the normal input path. The server independently checks open containers.
-* Dilation schedules whole entity updates, so motion can look stepped. Mounts and riders are exempt. Client animation timing may differ under packet delay. The gray effect uses a translucent overlay. The cues combine existing Minecraft sounds and particles. The virtual client used null audio and its development Gradle daemon disconnected during shutdown after capture. Audible balance remains unverified.
-* The earlier same-callback rapid chunk reload issue remains open. No persistence hooks were changed.
-
-JAR SHA-256 `19fd14505a7a4cb1c7cb3522f6530616a1a54228fec688c313fd951ef0469b90`
+* No live multiplayer session, extended stress run, third-party weapon compatibility test or full hand-played parry run. The R binding is unassigned if another control has already reserved it. Dilation uses whole update steps, so slowed movement can appear stepped.
+* The high-level host is unregistered. Encounter-specific target policy, renderer, weapon socket data, timings, final balance and spawn rules belong to the future encounter. No Annaza mob or placeholder ships.
+* The [earlier same-callback chunk reload issue](https://github.com/MrSegsRial/Project-Hollows/blob/58d6ce680ebefa347eb3177bf9ca6e09d01758de/TESTS.md) remains open. Back up both world and config before upgrading.

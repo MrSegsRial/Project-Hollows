@@ -75,7 +75,13 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
     }
     public int type(){return dataManager.get(TYPE);}
     public String id(){return IDS[type()];}
-    public void play(String name){dataManager.set(ACTION,name+":"+ticksExisted);}
+    public void play(String name){
+        dataManager.set(ACTION,name+":"+ticksExisted);
+        Species.Clip c=species().clips.get(name);
+        if(!world.isRemote&&!c.loop)c.audio.forEach((cue,times)->{
+            for(int tick:times)if(tick==0)species().sound(this,cue);
+        });
+    }
     public void notifyDataManagerChange(DataParameter<?> key) {
         super.notifyDataManagerChange(key);
         if(key.equals(TYPE))setSize(species().body[0],species().body[1]);
@@ -174,7 +180,7 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
             deathRecorded=true;
             play("death");
             if(owner!=null&&dimension==0)HollowManager.get((WorldServer)world).population.release(this,!"outOfWorld".equals(source.damageType));
-            species().sound(this,"death");
+
         }
     }
     protected void onDeathUpdate(){
@@ -186,9 +192,11 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
     boolean impact(EntityLivingBase target,double reach,boolean special){
         if(target==null || !target.isEntityAlive() || !canEntityBeSeen(target) || getDistance(target)>reach+target.width*.5)return false;
         int[] hits=species().clips.get(action).impact_ticks;
+        int immunity=target.hurtResistantTime;
         if(hits.length>1&&ticksExisted-start>hits[0]&&target.getRevengeTarget()==this)target.hurtResistantTime=0;
         boolean landed=target.attackEntityFrom(DamageSource.causeMobDamage(this),action.equals("radiance")?HollowConfig.radianceDamage:
             value(special?HollowConfig.specialDamage:HollowConfig.basicDamage));
+        if(!landed)target.hurtResistantTime=immunity;
         if(landed&&special&&hits.length<=1)target.knockBack(this,.8f,posX-target.posX,posZ-target.posZ);
         return landed;
     }
@@ -248,6 +256,7 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
             }
         }
         if(Signature.rush(action)&&type()>=15&&clip.impact_ticks.length>0&&age<=clip.impact_ticks[0]&&d>2)desired=1;
+        if(t!=null&&action.endsWith("pounce")&&age==2&&onGround)motionY=.42;
         if(action.equals("teleport_attack")){
             if(age==clip.hide_ticks[0]&&d<=HollowConfig.signatureRange)Blink.behind(this,t);
             if(age>clip.hide_ticks[1]&&age<clip.impact_ticks[0]&&d>2)desired=.7;
@@ -317,6 +326,10 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
             motionX=-Math.sin(angle)*step;motionZ=Math.cos(angle)*step;
             if(hasNoGravity()){
                 double dy=t==null?-.16:t.posY+t.height*.7-posY+(action.equals("takeoff")?2:0);
+                if(action.endsWith("dive")&&t!=null){
+                    int hit=species().clips.get(action).impact_ticks[0];
+                    dy=ticksExisted-start<hit/2?2:t.posY-posY;
+                }
                 motionY=MathHelper.clamp(dy*.22,-.22,.22);
                 if(collidedHorizontally && t!=null)motionY=.16;
             }else if(collidedHorizontally && onGround && step>0 && !action.equals("charge"))jump();
@@ -338,7 +351,7 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
         boolean slam=action.equals("slam")||Signature.area(action);
         if(!isEntityAlive()||(!slam&&(!(t instanceof EntityPlayer)||!canEntityBeSeen(t))))return 0;
         int age=ticksExisted-start;
-        int left=countdown(age,species().clips.get(action).impact_ticks);
+        int left=species().clips.get(action).warning(age);
         if(action.equals("radiance"))left=countdown(age,new int[]{21});
         if(role()==3&&action.equals("charge")){
             double closing=(t.posX-posX)*-Math.sin(Math.toRadians(rotationYaw))

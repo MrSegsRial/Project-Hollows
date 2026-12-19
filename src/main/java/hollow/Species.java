@@ -17,6 +17,16 @@ final class Species {
         boolean loop;
         int[] impact_ticks;
         int[] hide_ticks;
+        static class Markers {int[] warning,blue_cue;}
+        Markers markers;
+        int warning(int age){
+            int left=Ethereal.countdown(age,impact_ticks);
+            if(left==0||markers==null)return left;
+            int[] cues=markers.warning!=null?markers.warning:markers.blue_cue;
+            if(cues!=null)for(int i=0;i<impact_ticks.length&&i<cues.length;i++)
+                if(impact_ticks[i]==age+left&&age<cues[i])return 0;
+            return left;
+        }
         Map<String,int[]> audio;
     }
     void sound(Ethereal mob,String cue){
@@ -28,6 +38,7 @@ final class Species {
     void sounds(Ethereal mob,int age,float from,float to){
         Clip c=clips.get(mob.action);
         boolean gait=Gait.reference(mob.type(),mob.action)>0;
+        if(!gait&&age==0&&!c.loop)return; // play() emits entry cues even between updates
         int t=c.loop?age%c.duration_ticks:age;
         for(Map.Entry<String,int[]> e:c.audio.entrySet()){
             String key=e.getKey();

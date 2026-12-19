@@ -33,6 +33,9 @@ public abstract class HighEthereal extends EntityMob implements Parry.Reaction {
             if(s.length==3){plan.phase=Integer.parseInt(s[0]);plan.age=Integer.parseInt(s[1]);plan.action=s[2];}
         }
     }
+    public final String currentAction(){return plan.action;}
+    public final int localTick(){return plan.age;}
+    public final Phase currentPhase(){return plan.current();}
     protected abstract String choose(EntityLivingBase target,Phase phase);
     protected abstract Vec3d attachment(String socket,int age);
     protected abstract void frame(Strike move,int age,EntityLivingBase target);
@@ -81,6 +84,11 @@ public abstract class HighEthereal extends EntityMob implements Parry.Reaction {
             setAttackTarget(best);
         }
     }
+    protected String followUp(Strike a,EntityLivingBase target){
+        if(plan.current().tempo>1&&target!=null&&eligible(target))return choose(target,plan.current());
+        return "";
+    }
+    protected boolean accelerate(Strike a){return true;}
     protected void strike(Strike a,EntityLivingBase t){
         if(t==null||!eligible(t)||!canEntityBeSeen(t))return;
         Vec3d delta=t.getPositionVector().subtract(getPositionVector());
@@ -102,7 +110,7 @@ public abstract class HighEthereal extends EntityMob implements Parry.Reaction {
         if(plan.transition(getHealth()/getMaxHealth()))onPhase(plan.current());
         EntityLivingBase t=getAttackTarget();
         if(t!=null&&!eligible(t))setAttackTarget(null);
-        if(ticksExisted%HollowConfig.huntInterval==0&&plan.action.isEmpty())acquire();
+        if(ticksExisted%Math.max(1,(int)(HollowConfig.huntInterval/plan.current().tempo))==0&&plan.action.isEmpty())acquire();
         t=getAttackTarget();
         Phase phase=plan.current();
         if(plan.recovery>0)plan.recovery--;
@@ -113,11 +121,17 @@ public abstract class HighEthereal extends EntityMob implements Parry.Reaction {
         }
         Strike a=plan.attacks.get(plan.action);
         if(a!=null){
-            int steps=phase.tempo>1&&ticksExisted%2==0&&a.hits.length>0&&plan.age+2<a.hits[0]?2:1;
+            int steps=accelerate(a)&&phase.tempo>1&&ticksExisted%2==0&&a.hits.length>0&&plan.age+2<a.hits[0]?2:1;
             while(steps-->0&&plan.action.equals(a.id)){
                 frame(a,++plan.age,t);
                 if(plan.action.equals(a.id)&&a.connects(plan.age))strike(a,t);
-                if(plan.action.equals(a.id)&&plan.age>=a.duration)plan.stop(plan.chain.isEmpty()?(int)(10/phase.tempo):0);
+                if(plan.action.equals(a.id)&&plan.age>=a.duration){
+                    if(plan.chain.isEmpty()){
+                        String next=followUp(a,t);
+                        if(plan.attacks.containsKey(next))plan.chain=next;
+                    }
+                    plan.stop(plan.chain.isEmpty()?(int)(10/phase.tempo):0);
+                }
             }
         }
         dataManager.set(STATE,plan.phase+":"+plan.age+":"+plan.action);

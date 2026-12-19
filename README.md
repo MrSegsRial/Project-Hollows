@@ -1,32 +1,48 @@
-# Project Hollow 0.0.4.3 — Dash and Time Dilation
+# Project Hollow 0.0.5 — Ascension
 
 Minecraft 1.12.2 · Forge 14.23.5.2860 · Java 8 · Overworld
 
-[Mod JAR](downloads/projecthollow-0.0.4.3.jar) · [Source ZIP](downloads/projecthollow-0.0.4.3-source.zip) · [Configuration](CONFIG.md) · [Test results and limitations](TESTS.md) · [Heavy movement recording](docs/ethereals/heavy41.mp4) · [Original 0.0.4 combat recording](docs/ethereals/combat.mp4)
+[Mod JAR](downloads/projecthollow-0.0.5.jar) · [Source ZIP](downloads/projecthollow-0.0.5-source.zip) · [Configuration](CONFIG.md) · [Test results and limitations](TESTS.md) · [Heavy movement recording](docs/ethereals/heavy41.mp4) · [Original 0.0.4 combat recording](docs/ethereals/combat.mp4)
 
 ## Evasive maneuvers
 
-Watch the thin outer circle close on the blue ring over an attacking Ethereal. Press Dash when the rings meet and glow bright blue during the last three attack ticks. Heavy charge timing is an estimate. Network latency can shift the cue.
+The thin ring contracts before each impact. Act when it meets the bright inner ring. Individual hits in combinations get their own countdowns. Heavy charge timing is an estimate. Network latency can shift the cue.
+
+| Tell | Response |
+|---|---|
+| Blue ring | Dodge a ranged attack |
+| Gold double ring | Parry a direct strike or dodge |
+| Red ring with a cross | Evade a slam, area attack or Heavy charge |
+
+Hold a sword in your main hand, face the attacker and tap **R**. If R is taken, assign **Parry** in Controls. A clang and sparks confirm a successful parry. You have half a second for a stronger return strike. A Hunter can follow up even after a successful deflection. Tap again for the next contact.
 
 [Watch the earlier 0.0.4.2 demonstration](docs/ethereals/dodge42.mp4)
 
-Press **Left Alt** to dash. Rebind **Dash** under **Controls → Project Hollow**. Hold one or two movement keys for a camera-relative dodge. With no movement keys, you dash forward. The default travels 3.5 blocks over four ticks. You can dash again after 14 ticks.
+Press **Left Alt** to dash. Rebind **Dash** under **Controls → Project Hollow**. Hold one or two movement keys for a camera-relative dodge. With no movement keys, you dash forward. The default travels 4 blocks over four ticks. You can dash again after 10 ticks.
 
-Time the first three moving ticks to intercept a hostile strike or projectile. A high chime and pale sparks signal a perfect dodge. A faint gray wash fades as nearby mobs and projectiles return to normal speed. A lower chime marks the end. You and other players stay at full speed. The field follows you for two seconds and has an eight-second cooldown. Ordinary dodges still work during that cooldown.
+Time the first four moving ticks to intercept a hostile strike or projectile. A high chime and pale sparks signal a perfect dodge. A faint gray wash fades as nearby mobs and projectiles return to normal speed. A lower chime marks the end. You and other players stay at full speed. The field follows you for two seconds and has a four-second cooldown from activation. Ordinary dodges still work during that cooldown.
 
 Environmental damage, starvation and Ether corruption remain dangerous. A clean sidestep that avoids contact entirely does not trigger the field. The server must receive an eligible hit in the protection window. Close menus before dashing. Riding, sleeping, spectator mode and elytra flight disable dashing.
 
 ## Heavy movement
 
-Both Heavies now wander at 1.5 blocks per second. A Petra Heavy pursues at 2.8, sprints at 7 and charges at 9. An Irradiant Heavy pursues at 3, sprints at 6.5 and charges at 8. See [the measured distances](verification/movement.txt) and [speed settings](CONFIG.md).
+All six Heavies now wander at 1.5 blocks per second. A Petra Heavy pursues at 2.8, sprints at 7 and charges at 9. An Irradiant Heavy pursues at 3, sprints at 6.5 and charges at 8. See [the measured distances](verification/movement.txt) and [speed settings](CONFIG.md).
 
 A Heavy needs a sustained clear approach starting at least 17 blocks away. Listen for its aggression call as it builds up to a sprint. It accelerates over 24 ticks and leans into a charge with limited steering. A sidestep late in the approach can leave it facing the wrong way. After braking, it pauses for 24 ticks and must spend another 120 ticks out of sprint before building up again.
 
-All ten Ethereals now have separate wandering speeds. Walking, Heavy sprint and Heavy charge playback and footstep timing follow horizontal travel. Existing world and entity IDs are unchanged. Update both sides together for the new animation data.
+All thirty Ethereals now have separate wandering speeds. Walking, Heavy sprint and Heavy charge playback and footstep timing follow horizontal travel. Existing world and entity IDs are unchanged. Update both sides together for the new animation data.
 
 ## Meet the Ethereals
 
-Petra and Irradiant Hollows can now establish hostile populations. An exposed animal can transform even when the Hollow is between natural spawn cycles. A barren Hollow can produce its own inhabitants. The other five variants have no Ethereal roster yet.
+Six Hollow variants can seed populations or transform exposed creatures. Each has a Humanoid, Quadruped, Hunter, Heavy and Avian. Black Death has no normal population. [Boss integration guide](BOSSES.md)
+
+The four new lineups below come from the [asset library](https://github.com/MrSegsRial/Project-Hollows/tree/afbcf8536f89780e5b7acb06d81ae69608390181/ethereal_assets). They are artist previews. For an in-game test, use the matching Hollow or clear unowned terrain and run `/hollow ethereal spawn nilak_hunter ~ ~ ~5`.
+
+| Inverto · Displacement behind the target and reassembly | Cacophony · Sonic volleys, resonance and radial shockwaves |
+|---|---|
+| ![Inverto](docs/ethereals/inverto.png) | ![Cacophony](docs/ethereals/cacophony.png) |
+| **Miasma · Organic buildup, mutated limbs and temporary poison** | **Nilak · Thermal fracture, frost dives and double ground slams** |
+| ![Miasma](docs/ethereals/miasma.png) | ![Nilak](docs/ethereals/nilak.png) |
 
 | Role | Petra | Irradiant |
 |---|---|---|
@@ -40,8 +56,8 @@ These are in-game captures. The runtime models, three texture passes, motion tra
 
 ## Upgrade and play
 
-1. Stop the game and server. Back up the whole world, including region files and `data/projecthollow.dat`, and the existing config. Use the same 0.0.4.3 JAR on server and clients. Remove previous Project Hollow JARs. No additional renderer or sound mod is required.
-2. Review the new exposure settings and block exclusions before loading a valued world. Existing Petra and Irradiant Hollows receive one pending group on first processing. Unloaded members still count. Restoring individual region files independently can invalidate ownership.
+1. Stop the game and server. Back up the whole world, including region files and `data/projecthollow.dat`, and the existing config. Use the same 0.0.5 JAR on server and clients. Remove previous Project Hollow JARs. No additional renderer or sound mod is required.
+2. Review the new exposure settings and block exclusions before loading a valued world. Eligible Hollows without population data receive one pending group on first processing. Unloaded members still count. Restoring individual region files independently can invalidate ownership.
 3. Use a difficulty above Peaceful. Try `/hollow spawn petra 32`, then move 44 blocks forward. Stand on open ground, wait about 20 seconds and inspect `/hollow ethereal population <uuid>`. A safe loaded column is required. Use survival mode for combat.
 4. Watch the chest nucleus during attacks. A direct hit aimed through the animated nucleus deals double damage by default. The rest of the Heavy takes half damage. Killing an owned Ethereal reduces its Hollow's EPC once. Collapse or manual Hollow removal clears loaded creatures in staggered intervals. Unloaded creatures clear when they next tick.
 5. To roll back, restore the entire backup. Older versions do not understand the new entities and contamination records.
@@ -125,7 +141,7 @@ Clients receive changed nearby snapshots at most twice per second. Each formatio
 
 ## First Hollow
 
-Install Forge and put `projecthollow-0.0.4.3.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
+Install Forge and put `projecthollow-0.0.5.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
 
 ## Build
 
