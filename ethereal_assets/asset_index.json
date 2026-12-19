@@ -17,7 +17,8 @@
     },
     {
       "id": "inverto_hunter",
-      "manifest": "inverto/hunter/manifest.json"
+      "manifest": "inverto/hunter/manifest.json",
+      "sounds": "inverto/hunter/sounds/events.json"
     },
     {
       "id": "inverto_quadruped",

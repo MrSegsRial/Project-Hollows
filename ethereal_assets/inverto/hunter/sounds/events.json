@@ -1,0 +1,549 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "inverto/source/sound.py",
+  "events": {
+    "idle": {
+      "description": "Resting breath \u00b7 split spectral scream",
+      "cues_ticks": {
+        "idle": [
+          0
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 0.6922,
+          "peak_dbfs": -8.39,
+          "peak_dbtp_4x": -8.39
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 0.7405,
+          "peak_dbfs": -8.89,
+          "peak_dbtp_4x": -8.88
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 0.7532,
+          "peak_dbfs": -8.17,
+          "peak_dbtp_4x": -8.15
+        }
+      ]
+    },
+    "detect": {
+      "description": "Alert rise \u00b7 split spectral scream",
+      "cues_ticks": {
+        "on_detection": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 0.3764,
+          "peak_dbfs": -9.11,
+          "peak_dbtp_4x": -9.09
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 0.4004,
+          "peak_dbfs": -8.4,
+          "peak_dbtp_4x": -8.4
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Territorial roar \u00b7 split spectral scream",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.69,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 1.1185,
+          "peak_dbfs": -9.82,
+          "peak_dbtp_4x": -9.79
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 1.058,
+          "peak_dbfs": -9.22,
+          "peak_dbtp_4x": -9.22
+        }
+      ]
+    },
+    "attack": {
+      "description": "Strike windup \u00b7 split spectral scream",
+      "cues_ticks": {
+        "attack": [
+          4
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.3544,
+          "peak_dbfs": -9.11,
+          "peak_dbtp_4x": -9.1
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.3566,
+          "peak_dbfs": -9.42,
+          "peak_dbtp_4x": -9.4
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.3318,
+          "peak_dbfs": -8.94,
+          "peak_dbtp_4x": -8.92
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Overhead rush \u00b7 split spectral scream",
+      "cues_ticks": {
+        "heavy_attack": [
+          13
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 0.6255,
+          "peak_dbfs": -8.64,
+          "peak_dbtp_4x": -8.63
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 0.5732,
+          "peak_dbfs": -8.7,
+          "peak_dbtp_4x": -8.69
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 0.6074,
+          "peak_dbfs": -8.13,
+          "peak_dbtp_4x": -8.12
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Fracture yelp \u00b7 split spectral scream",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.3759,
+          "peak_dbfs": -9.28,
+          "peak_dbtp_4x": -9.27
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.3672,
+          "peak_dbfs": -9.31,
+          "peak_dbtp_4x": -9.3
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.3701,
+          "peak_dbfs": -9.15,
+          "peak_dbtp_4x": -9.14
+        }
+      ]
+    },
+    "death": {
+      "description": "Descending voice and shattering overtones \u00b7 split spectral scream",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 1.15,
+          "peak_dbfs": -10.21,
+          "peak_dbtp_4x": -10.15
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 1.15,
+          "peak_dbfs": -9.85,
+          "peak_dbtp_4x": -9.81
+        }
+      ]
+    },
+    "walk": {
+      "description": "Claw contact walk \u00b7 split spectral scream",
+      "cues_ticks": {
+        "walk": [
+          0,
+          8.0
+        ]
+      },
+      "volume": 0.32,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.283,
+          "peak_dbfs": -6.16,
+          "peak_dbtp_4x": -6.15
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.2408,
+          "peak_dbfs": -7.1,
+          "peak_dbtp_4x": -7.06
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.2387,
+          "peak_dbfs": -7.2,
+          "peak_dbtp_4x": -7.17
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.2388,
+          "peak_dbfs": -7.67,
+          "peak_dbtp_4x": -7.66
+        }
+      ]
+    },
+    "run": {
+      "description": "Claw contact run \u00b7 split spectral scream",
+      "cues_ticks": {
+        "run": [
+          0,
+          5.0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.2772,
+          "peak_dbfs": -7.71,
+          "peak_dbtp_4x": -7.7
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.245,
+          "peak_dbfs": -8.17,
+          "peak_dbtp_4x": -8.16
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.2387,
+          "peak_dbfs": -8.22,
+          "peak_dbtp_4x": -8.22
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.2384,
+          "peak_dbfs": -7.55,
+          "peak_dbtp_4x": -7.54
+        }
+      ]
+    },
+    "lunge": {
+      "description": "Long blade rush \u00b7 split spectral scream",
+      "cues_ticks": {
+        "lunge": [
+          7
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/lunge_1.ogg",
+          "seconds": 0.482,
+          "peak_dbfs": -7.68,
+          "peak_dbtp_4x": -7.66
+        },
+        {
+          "file": "sounds/lunge_2.ogg",
+          "seconds": 0.4416,
+          "peak_dbfs": -7.55,
+          "peak_dbtp_4x": -7.54
+        }
+      ]
+    },
+    "rapid": {
+      "description": "Short cutting pass \u00b7 split spectral scream",
+      "cues_ticks": {
+        "rapid": [
+          3,
+          9
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/rapid_1.ogg",
+          "seconds": 0.234,
+          "peak_dbfs": -7.64,
+          "peak_dbtp_4x": -7.63
+        },
+        {
+          "file": "sounds/rapid_2.ogg",
+          "seconds": 0.2386,
+          "peak_dbfs": -8.36,
+          "peak_dbtp_4x": -8.35
+        },
+        {
+          "file": "sounds/rapid_3.ogg",
+          "seconds": 0.2422,
+          "peak_dbfs": -8.7,
+          "peak_dbtp_4x": -8.69
+        }
+      ]
+    },
+    "spawn": {
+      "description": "Opening pressure field \u00b7 split spectral scream",
+      "cues_ticks": {
+        "spawn": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/spawn_1.ogg",
+          "seconds": 1.7,
+          "peak_dbfs": -5.57,
+          "peak_dbtp_4x": -5.56
+        },
+        {
+          "file": "sounds/spawn_2.ogg",
+          "seconds": 1.7,
+          "peak_dbfs": -4.92,
+          "peak_dbtp_4x": -4.91
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        0.965,
+        1.035
+      ]
+    },
+    "fragment": {
+      "description": "Armor scattering outward \u00b7 split spectral scream",
+      "cues_ticks": {
+        "fragment": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/fragment_1.ogg",
+          "seconds": 0.6226,
+          "peak_dbfs": -8.02,
+          "peak_dbtp_4x": -8.0
+        },
+        {
+          "file": "sounds/fragment_2.ogg",
+          "seconds": 0.6226,
+          "peak_dbfs": -8.54,
+          "peak_dbtp_4x": -8.54
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        0.965,
+        1.035
+      ]
+    },
+    "reassemble": {
+      "description": "Converging shards \u00b7 split spectral scream",
+      "cues_ticks": {
+        "reassemble": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/reassemble_1.ogg",
+          "seconds": 0.5971,
+          "peak_dbfs": -8.29,
+          "peak_dbtp_4x": -8.28
+        },
+        {
+          "file": "sounds/reassemble_2.ogg",
+          "seconds": 0.5971,
+          "peak_dbfs": -7.48,
+          "peak_dbtp_4x": -7.45
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        0.965,
+        1.035
+      ]
+    },
+    "disappear": {
+      "description": "Vacuum extraction \u00b7 split spectral scream",
+      "cues_ticks": {
+        "disappear": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/disappear_1.ogg",
+          "seconds": 0.6008,
+          "peak_dbfs": -5.94,
+          "peak_dbtp_4x": -5.94
+        },
+        {
+          "file": "sounds/disappear_2.ogg",
+          "seconds": 0.6226,
+          "peak_dbfs": -6.75,
+          "peak_dbtp_4x": -6.68
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        1,
+        1
+      ]
+    },
+    "reappear": {
+      "description": "Pressure snap and falling whine \u00b7 split spectral scream",
+      "cues_ticks": {
+        "reappear": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/reappear_1.ogg",
+          "seconds": 0.6226,
+          "peak_dbfs": -6.72,
+          "peak_dbtp_4x": -6.68
+        },
+        {
+          "file": "sounds/reappear_2.ogg",
+          "seconds": 0.6226,
+          "peak_dbfs": -6.48,
+          "peak_dbtp_4x": -6.47
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        1,
+        1
+      ]
+    },
+    "teleport_attack": {
+      "description": "Void breach into a cutting impact \u00b7 split spectral scream",
+      "cues_ticks": {
+        "teleport_attack": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/teleport_attack_1.ogg",
+          "seconds": 1.5,
+          "peak_dbfs": -4.83,
+          "peak_dbtp_4x": -4.8
+        },
+        {
+          "file": "sounds/teleport_attack_2.ogg",
+          "seconds": 1.5,
+          "peak_dbfs": -4.98,
+          "peak_dbtp_4x": -4.95
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        1,
+        1
+      ]
+    },
+    "distortion_windup": {
+      "description": "Converging pitch bands \u00b7 split spectral scream",
+      "cues_ticks": {
+        "distortion_windup": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/distortion_windup_1.ogg",
+          "seconds": 0.5971,
+          "peak_dbfs": -8.09,
+          "peak_dbtp_4x": -8.08
+        },
+        {
+          "file": "sounds/distortion_windup_2.ogg",
+          "seconds": 0.5971,
+          "peak_dbfs": -8.04,
+          "peak_dbtp_4x": -8.04
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        0.965,
+        1.035
+      ]
+    }
+  }
+}
