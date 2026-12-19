@@ -17,7 +17,7 @@ public final class CommandHollow extends CommandBase {
         if (s.getEntityWorld().provider.getDimension()!=0) throw new CommandException("Overworld only");
         float yaw=s.getCommandSenderEntity()==null?0:s.getCommandSenderEntity().rotationYaw;
         HollowManager m=HollowManager.get(server.getWorld(0));
-        String reply=run(m,s.getPositionVector(),yaw,args);
+        String reply=args.length>0 && args[0].equals("fissure")?fissure(m,server.getWorld(0),s,args):run(m,s.getPositionVector(),yaw,args);
         s.sendMessage(new TextComponentString(reply));
     }
 
@@ -68,5 +68,47 @@ public final class CommandHollow extends CommandBase {
         return String.format(Locale.ROOT,"%s %s at %.1f %.1f %.1f | radius %.2f | EPC %d/%d | coefficient %.2f | above %d/%d ticks | collapse %d ticks | overlaps %d",
             h.id,h.variant,h.x,h.y,h.z,h.radius,h.epc,h.limit,h.coefficient,h.above,h.required,
             h.remaining,m.anomalies.getOrDefault(h.id,Collections.emptySet()).size());
+    }
+
+    private String fissure(HollowManager m,net.minecraft.world.WorldServer w,ICommandSender s,String[] a)
+            throws CommandException {
+        boolean spawn=a.length==4 && "spawn".equals(a[1]);
+        if(!spawn && !(a.length==3 && ("remove".equals(a[1]) || "list".equals(a[1]))))
+            throw new WrongUsageException("/hollow fissure spawn <hollow_id> <spatial|extraction> | list <hollow_id> | remove <fissure_id>");
+        UUID id;
+        try {
+            id=UUID.fromString(a[2]);
+            if(!id.toString().equalsIgnoreCase(a[2])) throw new IllegalArgumentException();
+        } catch(IllegalArgumentException e) { throw new CommandException("Expected a full UUID"); }
+        Distortion space=m.space;
+        if("remove".equals(a[1])) {
+            if(space.rifts.remove(id)==null) throw new CommandException("Unknown fissure");
+            m.markDirty();
+            return "Removed fissure "+id;
+        }
+        Hollow h=m.all.get(id);
+        if(h==null) throw new CommandException("Unknown Hollow");
+        if(!spawn) {
+            int count=0;
+            for(Fissure f:space.rifts.values()) if(f.owner.equals(id)) {
+                s.sendMessage(new TextComponentString(f.toString()));
+                count++;
+            }
+            return count+" fissures in "+id;
+        }
+        if(h.remaining>0) throw new CommandException("Hollow is collapsing");
+        Fissure.Type type;
+        try { type=Fissure.Type.valueOf(a[3].toUpperCase(Locale.ROOT)); }
+        catch(IllegalArgumentException e) { throw new CommandException("Use spatial or extraction"); }
+        BlockPos base=s.getCommandSenderEntity()==null?new BlockPos(h.x,h.y,h.z):s.getPosition();
+        for(int i=0;i<80;i++) {
+            double angle=i*2.39996323;
+            double d=2+Math.sqrt(i);
+            BlockPos p=Distortion.landing(w,base.getX()+(int)Math.round(d*Math.cos(angle)),
+                base.getZ()+(int)Math.round(d*Math.sin(angle)),base.getY()-12,base.getY()+12,
+                q->Distortion.contains(h,q) && space.clear(q,2));
+            if(p!=null) return "Created "+space.add(h,p,type);
+        }
+        throw new CommandException("No safe nearby site. Stand inside the Hollow on open ground.");
     }
 }

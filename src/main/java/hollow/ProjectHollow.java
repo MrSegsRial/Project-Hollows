@@ -11,23 +11,27 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid="projecthollow",name="Project Hollow",version="0.0.1",acceptedMinecraftVersions="[1.12.2]")
+@Mod(modid="projecthollow",name="Project Hollow",version="0.0.2",acceptableRemoteVersions="[0.0.2]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
     public static class Proxy {
+        public void fractures(long[] positions) {}
         public void receive(double[] geometry) {}
     }
     @SidedProxy(clientSide="hollow.client.HollowRenderer",serverSide="hollow.ProjectHollow$Proxy")
     public static Proxy proxy;
     private static final SimpleNetworkWrapper channel=NetworkRegistry.INSTANCE.newSimpleChannel("projecthollow");
+    private static final Map<EntityPlayerMP,long[]> sent=new WeakHashMap<>();
     private static final Map<EntityPlayerMP,double[]> last=new WeakHashMap<>();
 
     @Mod.EventHandler public void init(FMLPreInitializationEvent event) {
+        channel.registerMessage(PacketFissures.class,PacketFissures.class,1,Side.CLIENT);
         channel.registerMessage(PacketHollowSync.class,PacketHollowSync.class,0,Side.CLIENT);
     }
 
     @Mod.EventHandler public void start(FMLServerStartingEvent event) {
         last.clear();
+        sent.clear();
         event.registerServerCommand(new CommandHollow());
     }
 
@@ -40,10 +44,18 @@ public final class ProjectHollow {
             m.elapsed=0;
             if (!m.all.isEmpty()) m.advance(dt);
         }
+        m.space.update(w);
         if (w.getTotalWorldTime()%10!=0) return;
         last.keySet().removeIf(p->p.world!=w || !w.playerEntities.contains(p));
+        sent.keySet().retainAll(last.keySet());
         for (net.minecraft.entity.player.EntityPlayer player:w.playerEntities) {
             EntityPlayerMP p=(EntityPlayerMP)player;
+            long[] nearby=m.space.rifts.values().stream().filter(f->f.pos.distanceSqToCenter(p.posX,p.posY,p.posZ)<144*144)
+                .mapToLong(f->f.pos.toLong()).toArray();
+            if(!Arrays.equals(sent.get(p),nearby)) {
+                channel.sendTo(new PacketFissures(nearby),p);
+                sent.put(p,nearby);
+            }
             double[] view=HollowManager.visible(m,p.posX,p.posY,p.posZ);
             if (!Arrays.equals(last.get(p),view)) {
                 channel.sendTo(new PacketHollowSync(view),p);

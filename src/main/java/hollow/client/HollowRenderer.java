@@ -13,6 +13,10 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import static org.lwjgl.opengl.GL11.*;
 
 public final class HollowRenderer extends ProjectHollow.Proxy {
+    private long[] cracks=new long[0];
+    @Override public void fractures(long[] data) {
+        Minecraft.getMinecraft().addScheduledTask(()->{ cracks=data; });
+    }
     private double[] view=new double[0];
 
     public HollowRenderer() { MinecraftForge.EVENT_BUS.register(this); }
@@ -22,13 +26,13 @@ public final class HollowRenderer extends ProjectHollow.Proxy {
     }
 
     @SubscribeEvent public void unload(WorldEvent.Unload event) {
-        if (event.getWorld().isRemote) view=new double[0];
+        if (event.getWorld().isRemote) { view=new double[0]; cracks=new long[0]; }
     }
 
     @SubscribeEvent public void draw(RenderWorldLastEvent event) {
         Minecraft mc=Minecraft.getMinecraft();
         Entity e=mc.getRenderViewEntity();
-        if (e==null || e.dimension!=0 || view.length==0) return;
+        if (e==null || e.dimension!=0 || (view.length==0 && cracks.length==0)) return;
         float t=event.getPartialTicks();
         Vec3d camera=ActiveRenderInfo.projectViewFromEntity(e,t);
         double x=e.lastTickPosX+(e.posX-e.lastTickPosX)*t;
@@ -61,6 +65,7 @@ public final class HollowRenderer extends ProjectHollow.Proxy {
                     sphere(r,d,n,phase);
                 } finally { glPopMatrix(); }
             }
+            FractureRenderer.draw(cracks,x,y,z,camera,phase);
         } finally { glPopAttrib(); }
     }
 

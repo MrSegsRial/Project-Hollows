@@ -11,6 +11,7 @@ public final class HollowManager extends WorldSavedData {
     final List<Hollow> sorted=new ArrayList<>();
     final Map<UUID,Set<UUID>> anomalies=new HashMap<>();
     final Random random=new Random();
+    final Distortion space=new Distortion(this);
     int elapsed;
 
     public HollowManager(String name) { super(name); }
@@ -32,6 +33,7 @@ public final class HollowManager extends WorldSavedData {
 
     // Sweep by leftmost X. Only intersecting intervals need a sphere test.
     private void index() {
+        space.prune();
         sorted.clear();
         sorted.addAll(all.values());
         sorted.sort(Comparator.comparingDouble(h->h.x-h.radius));
@@ -89,6 +91,12 @@ public final class HollowManager extends WorldSavedData {
             Hollow h=Hollow.load(list.getCompoundTagAt(i));
             all.put(h.id,h);
         }
+        space.rifts.clear();
+        NBTTagList fissures=tag.getTagList("fissures",10);
+        for(int i=0;i<fissures.tagCount();i++) {
+            Fissure f=Fissure.load(fissures.getCompoundTagAt(i));
+            space.rifts.put(f.id,f);
+        }
         elapsed=tag.getInteger("elapsed");
         index();
     }
@@ -97,6 +105,9 @@ public final class HollowManager extends WorldSavedData {
         NBTTagList list=new NBTTagList();
         for (Hollow h:all.values()) list.appendTag(h.save());
         tag.setTag("hollows",list);
+        NBTTagList fissures=new NBTTagList();
+        for(Fissure f:space.rifts.values()) fissures.appendTag(f.save());
+        tag.setTag("fissures",fissures);
         tag.setInteger("elapsed",elapsed);
         return tag;
     }

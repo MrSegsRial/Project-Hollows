@@ -4,6 +4,11 @@ import net.minecraftforge.common.config.Config;
 
 @Config(modid = "projecthollow")
 public class HollowConfig {
+    @Config.RangeInt(min=1,max=1200) public static int cooldownTicks=100;
+    @Config.RangeInt(min=1,max=512) public static int fissureSpacing=48;
+    @Config.RangeInt(min=0,max=2048) public static int maxFissures=256;
+    @Config.RangeInt(min=1,max=100) public static int generationAttempts=8;
+    @Config.RangeInt(min=8,max=128) public static int fractureDistance=80;
     @Config.RangeInt(min=1,max=200) public static int intervalTicks = 20;
     @Config.RangeInt(min=0) public static int passivePerSecond = 10;
     @Config.RangeInt(min=100) public static int zenlessLimit = 1000000;
