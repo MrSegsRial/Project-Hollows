@@ -1,3 +1,22 @@
+# Dash and time dilation
+
+Edit the generated lists and scalar values in config/projecthollow.cfg while stopped. Gameplay settings are server-side. The key is a local Minecraft control. All tick counts assume 20 TPS.
+
+| Key | Default | Meaning |
+|---|---:|---|
+| dashDistance | 3.5 | Horizontal blocks in open space |
+| dashSpeed | 17.5 | Average blocks per second. Duration rounds 20 × distance / speed to at least one tick. A smooth acceleration curve sets individual steps |
+| dashCooldown | 14 | Ticks from activation. An active dash cannot restart |
+| dashProtection | 3 | First moving ticks with direct attack protection, capped by dash duration |
+| dilationRadius | 100 | Spherical radius in blocks |
+| dilationTicks | 20 | Field lifetime |
+| dilationRate | 0.15 | Fraction of normal entity updates retained. 0.15 gives an 85% reduction |
+| dilationCooldown | 160 | Ticks between perfect dodge activations |
+
+### Controller API
+
+Call `Dilation.activate(source, radius, ticks, rate, mask, Dilation.Stack.STRONGEST)` on the server thread. Combine MOB, ETHEREAL and PROJECTILE flags with bitwise OR. The returned Field supports expire(). STRONGEST takes the lowest rate. FIRST leaves an existing selection unchanged. Players, mounts and passengers are always exempt. A field excludes its own source and ends when its source dies, disconnects or leaves the dimension. Fields and player cooldowns are transient. No cyberware items are included.
+
 # Ethereal Awakening settings
 
 Edit `config/projecthollow.cfg` while stopped. The server owns gameplay. Each client sets camera shake locally. Use the row indices below for ten-entry lists. The two Heavy-only lists use Petra first, then Irradiant. Speed is a cap in blocks per second, converted to travel per tick at 20 TPS. Armor and status effects can modify final damage.
