@@ -30,3 +30,7 @@ def durations(n):
     return dict(resonance_idle=[52,48,32,72,40][j],acoustic_buildup=[22,24,14,36,18][j],
                 chamber_expansion=[18,20,12,30,16][j],acoustic_recovery=[20,22,14,34,18][j],
                 death=[38,40,28,56,32][j])
+
+programs={n:['resonance_idle',*specials[n]] for n in names}
+programs['humanoid'].append('sonic_pulse')
+programs['heavy'].insert(1,'sprint')
