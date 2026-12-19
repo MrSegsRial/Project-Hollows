@@ -132,6 +132,25 @@ for s,L in [(-1,'L'),(1,'R')]:
         use(k)
         slab(a+gap+[0,2*u,0],a+gap+[s*u*(4+2*s),-u*(3+s),-u],w*1.24,0,.72)
 # Additional silhouettes
+if Q or A:
+    for j in range(3):
+        a=use('tail'+str(j))
+        b=at('tail'+str(j+1)) if j<2 else a+[0,3*u,7*u]
+        slab(a+.08*(b-a),a+.85*(b-a),(1.86-.35*j)*u,1,.63,.86)
+        spike(a+[0,u,0],b+[(-1)**j*2*u,2*u,0],u*.6,3)
+if Q:
+    for j in range(5):
+        a=c+V([(-1)**j*.53*u,u*(1+j*.25),0])+(at('tail0')-c)*j/5
+        bone('vertebra'+str(j),'torso',a)
+        slab(a-[0,0,u],a+[0,0,u],u*(4-j*.26),0,.89,.78)
+        s=(-1)**j
+        slab(a+[s*u,2*u,0],a+[s*3*u,(6+j*.44)*u,5*u],1.45*u,1,.14)
+        gem(a+[0,2*u,u],a+[0,2*u,2*u],.42*u,3)
+    use('head')
+    for s in [-1,1]:
+        slab(head+[s*u,0,-2*u],head+[s*1.4*u,-u,-6*u],1.1*u,0,.77)
+        spike(head+[s*1.62*u,0,-5*u],head+[s*u,-4.5*u,-7*u],.81*u,2)
+        spike(head+[s*2*u,u,0],head+[s*(6+s)*u,3*u,4*u],1.19*u,1)
 for b in bones:
     for m in b['parts']:m['vertices']=V(m['vertices']).round(6).tolist()
 (out/'models/rig.json').write_text(json.dumps(bones,separators=(',',':')))

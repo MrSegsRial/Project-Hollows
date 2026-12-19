@@ -68,6 +68,10 @@ for key,clip in clips.items():
         pose=frame['pose']
         pose['orbit']=[0,0,round(122*(1-cos(phase)),5)]
         if key not in ('fragment','reassemble','death','teleport_attack','disappear','reappear'):
+            if idx==1:
+                for segment in range(5):
+                    wave=sin(phase+segment*1.31)
+                    pose["vertebra"+str(segment)]=[0,0,round(7*wave,5),0,round(.066*wave,5),0]
             for j in range(3):
                 wave=sin(phase+j*2.1)
                 pose['rift'+str(j)]=[0,round(12*wave,5),round(15*wave,5),0,round(.119*size*wave,5),0]
