@@ -1,0 +1,1200 @@
+{
+  "id": "miasma_humanoid",
+  "variant": "miasma",
+  "editable": {
+    "format": "Blockbench free 4.10",
+    "path": "models/humanoid.bbmodel"
+  },
+  "runtime": {
+    "model": "models/rig.json",
+    "base": "textures/skin.png",
+    "emissive": "textures/light.png",
+    "core_emissive": "textures/core_emissive.png",
+    "motion": "animations/motion.json"
+  },
+  "model_format": "EtherealMesh indexed triangles JSON v1",
+  "bounds": {
+    "center": [
+      -2.9e-05,
+      1.348188,
+      -0.218178
+    ],
+    "dimensions": [
+      2.293004,
+      2.703874,
+      1.027044
+    ]
+  },
+  "coordinates": {
+    "units": "blocks",
+    "runtime_scale": 1,
+    "editor_units_per_block": 16,
+    "order": "XYZ",
+    "up": "+Y",
+    "forward": "-Z",
+    "origin": "root at ground",
+    "space": "absolute bind pose",
+    "rotation": "XYZ degrees"
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.23857,
+        0.0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "pivot": [
+        0.0,
+        1.23857,
+        0.0
+      ]
+    },
+    "core": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.85057,
+        -0.46264
+      ]
+    },
+    "nucleus": {
+      "parent": "core",
+      "pivot": [
+        0.0,
+        1.85057,
+        -0.46264
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.18571,
+        -0.21857
+      ]
+    },
+    "legL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.21857,
+        1.23857,
+        0.0
+      ]
+    },
+    "legLKnee": {
+      "parent": "legL",
+      "pivot": [
+        -0.306,
+        0.70599,
+        -0.21857
+      ]
+    },
+    "legLFoot": {
+      "parent": "legLKnee",
+      "pivot": [
+        -0.30163,
+        0.14571,
+        0.14571
+      ]
+    },
+    "armL": {
+      "parent": "torso",
+      "pivot": [
+        -0.36429,
+        1.96714,
+        -0.07286
+      ]
+    },
+    "armLJoint": {
+      "parent": "armL",
+      "pivot": [
+        -0.72857,
+        1.38429,
+        0.07286
+      ]
+    },
+    "handL": {
+      "parent": "armLJoint",
+      "pivot": [
+        -0.87429,
+        0.80143,
+        -0.43714
+      ]
+    },
+    "legR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.21857,
+        1.23857,
+        0.0
+      ]
+    },
+    "legRKnee": {
+      "parent": "legR",
+      "pivot": [
+        0.306,
+        0.70599,
+        -0.21857
+      ]
+    },
+    "legRFoot": {
+      "parent": "legRKnee",
+      "pivot": [
+        0.30163,
+        0.14571,
+        0.14571
+      ]
+    },
+    "armR": {
+      "parent": "torso",
+      "pivot": [
+        0.36429,
+        1.96714,
+        -0.07286
+      ]
+    },
+    "armRJoint": {
+      "parent": "armR",
+      "pivot": [
+        0.72857,
+        1.38429,
+        0.07286
+      ]
+    },
+    "handR": {
+      "parent": "armRJoint",
+      "pivot": [
+        0.87429,
+        0.80143,
+        -0.43714
+      ]
+    },
+    "costalL": {
+      "parent": "torso",
+      "pivot": [
+        -0.323901,
+        1.99657,
+        -0.09355039999999999
+      ]
+    },
+    "costalR": {
+      "parent": "torso",
+      "pivot": [
+        0.323901,
+        1.99657,
+        -0.09355039999999999
+      ]
+    },
+    "mandible": {
+      "parent": "head",
+      "pivot": [
+        0.0,
+        2.11271,
+        -0.21857
+      ]
+    },
+    "growthL": {
+      "parent": "torso",
+      "pivot": [
+        -0.28667099999999995,
+        2.00387,
+        -0.2395504
+      ]
+    },
+    "fingerL": {
+      "parent": "handL",
+      "pivot": [
+        -0.87429,
+        0.72843,
+        -0.43714
+      ]
+    },
+    "growthR": {
+      "parent": "torso",
+      "pivot": [
+        0.28667099999999995,
+        2.00387,
+        -0.2395504
+      ]
+    },
+    "fingerR": {
+      "parent": "handR",
+      "pivot": [
+        0.87429,
+        0.72843,
+        -0.43714
+      ]
+    }
+  },
+  "core": {
+    "bone": "core",
+    "center_bone": "nucleus",
+    "pivot": [
+      0.0,
+      1.85057,
+      -0.46264
+    ],
+    "pulse_period_ticks": 32,
+    "center": [
+      0.0,
+      1.843443,
+      -0.468754
+    ],
+    "dimensions": [
+      0.386078,
+      0.42508,
+      0.292548
+    ]
+  },
+  "suggested_body_hitbox": {
+    "center": [
+      0,
+      1.175,
+      0
+    ],
+    "dimensions": [
+      0.95,
+      2.35,
+      0.95
+    ]
+  },
+  "suggested_core_hitbox": {
+    "bone": "nucleus",
+    "center": [
+      -0.002607,
+      1.861082,
+      -0.503231
+    ],
+    "dimensions": [
+      0.221645,
+      0.32377,
+      0.223594
+    ]
+  },
+  "ticks_per_second": 20,
+  "animations": {
+    "idle": {
+      "duration_ticks": 57,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "walk": {
+      "duration_ticks": 22,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "run": {
+      "duration_ticks": 14,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "attack": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": [
+        7
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          2
+        ],
+        "impact": [
+          7
+        ],
+        "recovery": 10
+      }
+    },
+    "heavy_attack": {
+      "duration_ticks": 26,
+      "loop": false,
+      "impact_ticks": [
+        16
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          11
+        ],
+        "impact": [
+          16
+        ],
+        "recovery": 19
+      }
+    },
+    "hurt": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "death": {
+      "duration_ticks": 43,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "spawn": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "growth": {
+      "duration_ticks": 23,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "contraction": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "ether_buildup": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "recovery": {
+      "duration_ticks": 21,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "convulsion": {
+      "duration_ticks": 28,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "discharge": {
+      "duration_ticks": 35,
+      "loop": false,
+      "impact_ticks": [
+        18
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          13
+        ],
+        "impact": [
+          18
+        ],
+        "recovery": 21
+      }
+    },
+    "tendon_snap": {
+      "duration_ticks": 29,
+      "loop": false,
+      "impact_ticks": [
+        13
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          8
+        ],
+        "impact": [
+          13
+        ],
+        "recovery": 16
+      }
+    },
+    "raking_frenzy": {
+      "duration_ticks": 36,
+      "loop": false,
+      "impact_ticks": [
+        15,
+        21
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          10,
+          16
+        ],
+        "impact": [
+          15,
+          21
+        ],
+        "recovery": 24
+      }
+    }
+  },
+  "dependencies": [
+    "Minecraft Forge 1.12.2 client",
+    "Java 8",
+    "LWJGL 2 compatibility OpenGL",
+    "Gson",
+    "shared/runtime/EtherealMesh.java"
+  ],
+  "limitations": [
+    "Offline renders only. Forge and Blockbench unverified.",
+    "Rigid joints may clip. No IK or automatic clip transitions.",
+    "Immediate mode requires profiling. Bloom is preview only."
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:miasma_humanoid.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "miasma/source/sound.py",
+    "events": {
+      "idle": {
+        "description": "Resting call \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.25,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 1.21,
+            "peak_dbfs": -5.71,
+            "peak_dbtp_4x": -5.69,
+            "decoded_seconds": 1.21
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 1.21,
+            "peak_dbfs": -6.43,
+            "peak_dbtp_4x": -6.43,
+            "decoded_seconds": 1.21
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 1.21,
+            "peak_dbfs": -6.32,
+            "peak_dbtp_4x": -6.31,
+            "decoded_seconds": 1.21
+          }
+        ]
+      },
+      "detect": {
+        "description": "Detect \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "on_detect": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.56,
+            "peak_dbfs": -6.14,
+            "peak_dbtp_4x": -6.13,
+            "decoded_seconds": 0.5571
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.56,
+            "peak_dbfs": -6.58,
+            "peak_dbtp_4x": -6.57,
+            "decoded_seconds": 0.5571
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Aggression \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 1.49,
+            "peak_dbfs": -6.09,
+            "peak_dbtp_4x": -6.08,
+            "decoded_seconds": 1.49
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 1.49,
+            "peak_dbfs": -6.29,
+            "peak_dbtp_4x": -6.29,
+            "decoded_seconds": 1.49
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Hurt \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.41,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.48,
+            "peak_dbfs": -7.12,
+            "peak_dbtp_4x": -7.12,
+            "decoded_seconds": 0.4771
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.48,
+            "peak_dbfs": -7.37,
+            "peak_dbtp_4x": -7.36,
+            "decoded_seconds": 0.4771
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.48,
+            "peak_dbfs": -7.84,
+            "peak_dbtp_4x": -7.83,
+            "decoded_seconds": 0.4771
+          }
+        ]
+      },
+      "spawn": {
+        "description": "Spawn \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "spawn": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/spawn_1.ogg",
+            "seconds": 0.91,
+            "peak_dbfs": -5.99,
+            "peak_dbtp_4x": -5.98,
+            "decoded_seconds": 0.9071
+          },
+          {
+            "file": "sounds/spawn_2.ogg",
+            "seconds": 0.91,
+            "peak_dbfs": -6.09,
+            "peak_dbtp_4x": -6.09,
+            "decoded_seconds": 0.9071
+          }
+        ]
+      },
+      "death": {
+        "description": "Unstable collapse \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.49,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 2.15,
+            "peak_dbfs": -6.09,
+            "peak_dbtp_4x": -6.09,
+            "decoded_seconds": 2.15
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 2.15,
+            "peak_dbfs": -5.97,
+            "peak_dbtp_4x": -5.96,
+            "decoded_seconds": 2.15
+          }
+        ]
+      },
+      "walk": {
+        "description": "Walk contact \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "walk": [
+            0,
+            11.0
+          ]
+        },
+        "volume": 0.31,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.33,
+            "peak_dbfs": -6.37,
+            "peak_dbtp_4x": -6.36,
+            "decoded_seconds": 0.3271
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.33,
+            "peak_dbfs": -6.58,
+            "peak_dbtp_4x": -6.57,
+            "decoded_seconds": 0.3271
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.33,
+            "peak_dbfs": -6.45,
+            "peak_dbtp_4x": -6.45,
+            "decoded_seconds": 0.3271
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.33,
+            "peak_dbfs": -6.43,
+            "peak_dbtp_4x": -6.39,
+            "decoded_seconds": 0.3271
+          }
+        ]
+      },
+      "run": {
+        "description": "Run contact \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "run": [
+            0,
+            7.0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.33,
+            "peak_dbfs": -6.28,
+            "peak_dbtp_4x": -6.27,
+            "decoded_seconds": 0.3271
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.33,
+            "peak_dbfs": -6.32,
+            "peak_dbtp_4x": -6.32,
+            "decoded_seconds": 0.3271
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.33,
+            "peak_dbfs": -6.09,
+            "peak_dbtp_4x": -6.05,
+            "decoded_seconds": 0.3271
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.33,
+            "peak_dbfs": -5.93,
+            "peak_dbtp_4x": -5.9,
+            "decoded_seconds": 0.3271
+          }
+        ]
+      },
+      "attack": {
+        "description": "Contact accent \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "attack": [
+            7
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.47,
+            "peak_dbfs": -5.96,
+            "peak_dbtp_4x": -5.95,
+            "decoded_seconds": 0.4671
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.47,
+            "peak_dbfs": -6.07,
+            "peak_dbtp_4x": -6.05,
+            "decoded_seconds": 0.4671
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.47,
+            "peak_dbfs": -6.33,
+            "peak_dbtp_4x": -6.32,
+            "decoded_seconds": 0.4671
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Contact accent \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "heavy_attack": [
+            16
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.71,
+            "peak_dbfs": -6.45,
+            "peak_dbtp_4x": -6.37,
+            "decoded_seconds": 0.7071
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.71,
+            "peak_dbfs": -5.94,
+            "peak_dbtp_4x": -5.93,
+            "decoded_seconds": 0.7071
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 0.71,
+            "peak_dbfs": -6.42,
+            "peak_dbtp_4x": -6.4,
+            "decoded_seconds": 0.7071
+          }
+        ]
+      },
+      "buildup": {
+        "description": "Pressure rise \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "ether_buildup": [
+            0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/buildup_1.ogg",
+            "seconds": 1.2,
+            "peak_dbfs": -8.05,
+            "peak_dbtp_4x": -8.05,
+            "decoded_seconds": 1.2
+          },
+          {
+            "file": "sounds/buildup_2.ogg",
+            "seconds": 1.2,
+            "peak_dbfs": -8.04,
+            "peak_dbtp_4x": -8.03,
+            "decoded_seconds": 1.2
+          }
+        ]
+      },
+      "growth": {
+        "description": "growth shell movement \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "growth": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/growth_1.ogg",
+            "seconds": 1.15,
+            "peak_dbfs": -6.53,
+            "peak_dbtp_4x": -6.5,
+            "decoded_seconds": 1.15
+          },
+          {
+            "file": "sounds/growth_2.ogg",
+            "seconds": 1.15,
+            "peak_dbfs": -6.65,
+            "peak_dbtp_4x": -6.63,
+            "decoded_seconds": 1.15
+          }
+        ]
+      },
+      "contraction": {
+        "description": "contraction shell movement \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "contraction": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/contraction_1.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -5.83,
+            "peak_dbtp_4x": -5.83,
+            "decoded_seconds": 0.7971
+          },
+          {
+            "file": "sounds/contraction_2.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -5.9,
+            "peak_dbtp_4x": -5.83,
+            "decoded_seconds": 0.7971
+          }
+        ]
+      },
+      "convulsion": {
+        "description": "convulsion shell movement \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "convulsion": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/convulsion_1.ogg",
+            "seconds": 1.4,
+            "peak_dbfs": -6.39,
+            "peak_dbtp_4x": -6.37,
+            "decoded_seconds": 1.4
+          },
+          {
+            "file": "sounds/convulsion_2.ogg",
+            "seconds": 1.4,
+            "peak_dbfs": -5.92,
+            "peak_dbtp_4x": -5.87,
+            "decoded_seconds": 1.4
+          }
+        ]
+      },
+      "discharge_wind": {
+        "description": "Inhale before discharge \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "discharge": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/discharge_wind_1.ogg",
+            "seconds": 0.85,
+            "peak_dbfs": -7.91,
+            "peak_dbtp_4x": -7.9,
+            "decoded_seconds": 0.8471
+          },
+          {
+            "file": "sounds/discharge_wind_2.ogg",
+            "seconds": 0.85,
+            "peak_dbfs": -8.01,
+            "peak_dbtp_4x": -8.0,
+            "decoded_seconds": 0.8471
+          }
+        ]
+      },
+      "discharge": {
+        "description": "Organic impact \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "discharge": [
+            18
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/discharge_1.ogg",
+            "seconds": 0.83,
+            "peak_dbfs": -6.06,
+            "peak_dbtp_4x": -6.04,
+            "decoded_seconds": 0.8271
+          },
+          {
+            "file": "sounds/discharge_2.ogg",
+            "seconds": 0.83,
+            "peak_dbfs": -5.79,
+            "peak_dbtp_4x": -5.75,
+            "decoded_seconds": 0.8271
+          }
+        ]
+      },
+      "tendon_snap_wind": {
+        "description": "Inhale before tendon_snap \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "tendon_snap": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/tendon_snap_wind_1.ogg",
+            "seconds": 0.6,
+            "peak_dbfs": -8.65,
+            "peak_dbtp_4x": -8.62,
+            "decoded_seconds": 0.5971
+          },
+          {
+            "file": "sounds/tendon_snap_wind_2.ogg",
+            "seconds": 0.6,
+            "peak_dbfs": -7.87,
+            "peak_dbtp_4x": -7.86,
+            "decoded_seconds": 0.5971
+          }
+        ]
+      },
+      "tendon_snap": {
+        "description": "Organic impact \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "tendon_snap": [
+            13
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/tendon_snap_1.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -6.34,
+            "peak_dbtp_4x": -6.33,
+            "decoded_seconds": 0.82286
+          },
+          {
+            "file": "sounds/tendon_snap_2.ogg",
+            "seconds": 0.8,
+            "peak_dbfs": -6.56,
+            "peak_dbtp_4x": -6.55,
+            "decoded_seconds": 0.82286
+          }
+        ]
+      },
+      "raking_frenzy_wind": {
+        "description": "Inhale before raking_frenzy \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "raking_frenzy": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/raking_frenzy_wind_1.ogg",
+            "seconds": 0.7,
+            "peak_dbfs": -8.26,
+            "peak_dbtp_4x": -8.25,
+            "decoded_seconds": 0.6971
+          },
+          {
+            "file": "sounds/raking_frenzy_wind_2.ogg",
+            "seconds": 0.7,
+            "peak_dbfs": -9.21,
+            "peak_dbtp_4x": -9.2,
+            "decoded_seconds": 0.6971
+          }
+        ]
+      },
+      "raking_frenzy": {
+        "description": "Organic impact \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "raking_frenzy": [
+            15,
+            21
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/raking_frenzy_1.ogg",
+            "seconds": 0.27501,
+            "peak_dbfs": -6.4,
+            "peak_dbtp_4x": -6.38,
+            "decoded_seconds": 0.27211
+          },
+          {
+            "file": "sounds/raking_frenzy_2.ogg",
+            "seconds": 0.27501,
+            "peak_dbfs": -6.49,
+            "peak_dbtp_4x": -6.46,
+            "decoded_seconds": 0.27211
+          },
+          {
+            "file": "sounds/raking_frenzy_3.ogg",
+            "seconds": 0.27501,
+            "peak_dbfs": -6.6,
+            "peak_dbtp_4x": -6.57,
+            "decoded_seconds": 0.27211
+          }
+        ]
+      },
+      "attack_wind": {
+        "description": "Short vocal intake before attack \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_wind_1.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -8.5,
+            "peak_dbtp_4x": -8.49,
+            "decoded_seconds": 0.32073
+          },
+          {
+            "file": "sounds/attack_wind_2.ogg",
+            "seconds": 0.3,
+            "peak_dbfs": -8.87,
+            "peak_dbtp_4x": -8.84,
+            "decoded_seconds": 0.32073
+          }
+        ]
+      },
+      "heavy_attack_wind": {
+        "description": "Short vocal intake before heavy_attack \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "heavy_attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_wind_1.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -7.83,
+            "peak_dbtp_4x": -7.82,
+            "decoded_seconds": 0.7471
+          },
+          {
+            "file": "sounds/heavy_attack_wind_2.ogg",
+            "seconds": 0.75,
+            "peak_dbfs": -8.28,
+            "peak_dbtp_4x": -8.21,
+            "decoded_seconds": 0.7471
+          }
+        ]
+      },
+      "recovery": {
+        "description": "Rasping exhale \u00b7 ragged paired inhalations and skipping heartbeat",
+        "cues_ticks": {
+          "recovery": [
+            0
+          ],
+          "discharge": [
+            21
+          ],
+          "tendon_snap": [
+            16
+          ],
+          "raking_frenzy": [
+            24
+          ],
+          "attack": [
+            10
+          ],
+          "heavy_attack": [
+            19
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/recovery_1.ogg",
+            "seconds": 0.51,
+            "peak_dbfs": -6.97,
+            "peak_dbtp_4x": -6.96,
+            "decoded_seconds": 0.5071
+          },
+          {
+            "file": "sounds/recovery_2.ogg",
+            "seconds": 0.51,
+            "peak_dbfs": -6.68,
+            "peak_dbtp_4x": -6.67,
+            "decoded_seconds": 0.5071
+          }
+        ]
+      }
+    }
+  }
+}

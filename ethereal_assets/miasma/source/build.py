@@ -151,6 +151,7 @@ for s,L in [(-1,'L'),(1,'R')]:
     use('hand'+L)
     gem(d+[0,u,0],d-[0,2.4*u,u],rad*.89,0,.92)
     if H:
+        bone("finger"+L,"hand"+L,d-[0,u,0])
         for j in range(4):
             a=d+[(j-1.5)*u,-u,0]
             tube(a,a+[s*2*u+(j-1.5)*u,-8*u,0],a+[-s*u+(j-1.5)*.64*u,-(8.8+j%2)*u,-4*u],u*.68,2,.08)

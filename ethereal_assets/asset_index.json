@@ -77,6 +77,11 @@
       "sounds": "irradiant/quadruped/sounds/events.json"
     },
     {
+      "id": "miasma_humanoid",
+      "manifest": "miasma/humanoid/manifest.json",
+      "sounds": "miasma/humanoid/sounds/events.json"
+    },
+    {
       "id": "petra_avian",
       "manifest": "petra/avian/manifest.json",
       "sounds": "petra/avian/sounds/events.json"
