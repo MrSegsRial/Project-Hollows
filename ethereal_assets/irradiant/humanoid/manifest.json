@@ -298,5 +298,360 @@
     "Offline renders only. Forge and Blockbench unverified.",
     "Rigid joints may clip. No IK or automatic clip transitions.",
     "Immediate mode requires profiling. Bloom is preview only."
-  ]
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:irradiant_humanoid.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "shared/audio/irradiant.py",
+    "events": {
+      "idle": {
+        "description": "Resting breath \u00b7 Harmonic snarl and paired crystal bells",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 1.027,
+            "peak_dbfs": -7.57,
+            "peak_dbtp_4x": -7.56
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 1.0789,
+            "peak_dbfs": -8.26,
+            "peak_dbtp_4x": -8.25
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 1.0403,
+            "peak_dbfs": -8.89,
+            "peak_dbtp_4x": -8.88
+          }
+        ]
+      },
+      "detect": {
+        "description": "Alert rise \u00b7 Harmonic snarl and paired crystal bells",
+        "cues_ticks": {
+          "on_detection": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.5653,
+            "peak_dbfs": -8.43,
+            "peak_dbtp_4x": -8.42
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.5761,
+            "peak_dbfs": -8.95,
+            "peak_dbtp_4x": -8.94
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Territorial roar \u00b7 Harmonic snarl and paired crystal bells",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.69,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 1.5498,
+            "peak_dbfs": -7.65,
+            "peak_dbtp_4x": -7.65
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 1.5219,
+            "peak_dbfs": -8.0,
+            "peak_dbtp_4x": -7.99
+          }
+        ]
+      },
+      "attack": {
+        "description": "Strike windup \u00b7 Harmonic snarl and paired crystal bells",
+        "cues_ticks": {
+          "attack": [
+            4
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.5123,
+            "peak_dbfs": -8.05,
+            "peak_dbtp_4x": -8.04
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.5029,
+            "peak_dbfs": -8.24,
+            "peak_dbtp_4x": -8.23
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.4783,
+            "peak_dbfs": -8.49,
+            "peak_dbtp_4x": -8.47
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Overhead rush \u00b7 Harmonic snarl and paired crystal bells",
+        "cues_ticks": {
+          "heavy_attack": [
+            13
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.8343,
+            "peak_dbfs": -7.79,
+            "peak_dbtp_4x": -7.78
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.8612,
+            "peak_dbfs": -7.53,
+            "peak_dbtp_4x": -7.52
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 0.8375,
+            "peak_dbfs": -8.19,
+            "peak_dbtp_4x": -8.18
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Fracture yelp \u00b7 Harmonic snarl and paired crystal bells",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.5212,
+            "peak_dbfs": -8.12,
+            "peak_dbtp_4x": -8.11
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.4825,
+            "peak_dbfs": -9.26,
+            "peak_dbtp_4x": -9.24
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.5059,
+            "peak_dbfs": -9.17,
+            "peak_dbtp_4x": -9.16
+          }
+        ]
+      },
+      "death": {
+        "description": "Descending voice and shattering overtones \u00b7 Harmonic snarl and paired crystal bells",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 1.7402,
+            "peak_dbfs": -8.77,
+            "peak_dbtp_4x": -8.77
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 1.7461,
+            "peak_dbfs": -8.02,
+            "peak_dbtp_4x": -8.01
+          }
+        ]
+      },
+      "walk": {
+        "description": "Claw contact walk \u00b7 Harmonic snarl and paired crystal bells",
+        "cues_ticks": {
+          "walk": [
+            0,
+            11.0
+          ]
+        },
+        "volume": 0.32,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.3727,
+            "peak_dbfs": -5.24,
+            "peak_dbtp_4x": -5.22
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.3379,
+            "peak_dbfs": -5.75,
+            "peak_dbtp_4x": -5.7
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.3573,
+            "peak_dbfs": -5.24,
+            "peak_dbtp_4x": -5.19
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.3539,
+            "peak_dbfs": -5.25,
+            "peak_dbtp_4x": -5.2
+          }
+        ]
+      },
+      "run": {
+        "description": "Claw contact run \u00b7 Harmonic snarl and paired crystal bells",
+        "cues_ticks": {
+          "run": [
+            0,
+            7.0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.3596,
+            "peak_dbfs": -5.81,
+            "peak_dbtp_4x": -5.8
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.358,
+            "peak_dbfs": -5.75,
+            "peak_dbtp_4x": -5.75
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.371,
+            "peak_dbfs": -5.95,
+            "peak_dbtp_4x": -5.86
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.3518,
+            "peak_dbfs": -5.76,
+            "peak_dbtp_4x": -5.7
+          }
+        ]
+      },
+      "radiance": {
+        "cues_ticks": {
+          "radiance": [
+            0
+          ]
+        },
+        "description": "Halo gathers and blooms on tick 21 \u00b7 Harmonic snarl and paired crystal bells",
+        "volume": 0.44,
+        "takes": [
+          {
+            "file": "sounds/radiance_1.ogg",
+            "seconds": 1.8,
+            "peak_dbfs": -5.91,
+            "peak_dbtp_4x": -5.9
+          },
+          {
+            "file": "sounds/radiance_2.ogg",
+            "seconds": 1.8,
+            "peak_dbfs": -5.9,
+            "peak_dbtp_4x": -5.88
+          }
+        ],
+        "pitch": [
+          0.96,
+          1.04
+        ]
+      },
+      "spawn": {
+        "cues_ticks": {
+          "spawn": [
+            4
+          ]
+        },
+        "description": "Ascending emergence chord \u00b7 Harmonic snarl and paired crystal bells",
+        "volume": 0.42,
+        "takes": [
+          {
+            "file": "sounds/spawn_1.ogg",
+            "seconds": 1.75,
+            "peak_dbfs": -5.92,
+            "peak_dbtp_4x": -5.91
+          },
+          {
+            "file": "sounds/spawn_2.ogg",
+            "seconds": 1.75,
+            "peak_dbfs": -5.95,
+            "peak_dbtp_4x": -5.94
+          }
+        ],
+        "pitch": [
+          0.96,
+          1.04
+        ]
+      }
+    }
+  }
 }

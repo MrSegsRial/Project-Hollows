@@ -12,7 +12,8 @@
     },
     {
       "id": "irradiant_humanoid",
-      "manifest": "irradiant/humanoid/manifest.json"
+      "manifest": "irradiant/humanoid/manifest.json",
+      "sounds": "irradiant/humanoid/sounds/events.json"
     },
     {
       "id": "irradiant_hunter",
