@@ -144,6 +144,42 @@ for s,L in [(-1,'L'),(1,'R')]:
     gem(d+[0,u,0],d-[0,2*u,u],w*.79,0,.91)
     for i in [-1,0,1]:
         blade(d+[i*w*.46,0,0],d+[i*w*.83,-3*u,-(6-abs(i))*u],w*.33,2,.68)
+if Q or A:
+    use('torso')
+    rear=V(rig['tail0']['pivot'])
+    gem(chest,rear,width,0,.83)
+    gem(head,chest,2.9*u,0,1)
+    for j in range(3):
+        loc=use('tail'+str(j))
+        tip=V(rig['tail'+str(j+1)]['pivot']) if j<2 else loc+[0,u,8*u]
+        ray(loc,tip,u*.76)
+        for s in [-1,1]:
+            blade(loc,tip+[s*(2+j)*u,2*u,3*u],1.46*u,1,.64)
+if Q:
+    use('torso')
+    for j in range(6):
+        p=chest+(rear-chest)*j/6
+        for s in [-1,1]:
+            pair(p+[0,3*u,0],p+[s*5.9*u,-u,5*u],1.73*u)
+        blade(p+[0,2*u,0],p+[0,(6+j*.52)*u,7*u],1.24*u,3)
+    use('head')
+    for s in [-1,1]:
+        blade(face+[s*u,0,-u],face+[s*2*u,-5.3*u,-5*u],u,1,.7)
+        pair(face+[s*u,u,0],face+[s*8*u,3*u,6*u],1.6*u)
+    crown(chest+[0,4*u,2*u],6.7*u,10)
+
+if Q:
+    use('head')
+    gem(face,face+[0,-u,-5*u],1.86*u,0,.77)
+    for s,L in [(-1,'L'),(1,'R')]:
+        pair(face+[s*1.4*u,u,-u],face+[s*.7*u,-u,-6*u],1.02*u)
+    for l in ['legL','legR','frontL','frontR']:
+        a=use(l);s=np.sign(a[0])
+        b=V(rig[l+'Knee']['pivot'])
+        blade(a+[s*u,3*u,0],b+[s*u,-u,0],2.4*u,1,.95)
+        use(l+'Knee')
+        blade(b+[s*u,u,0],V(rig[l+'Foot']['pivot'])+[s*u,0,0],1.7*u,2,1)
+
 for b in bones:
     for m in b['parts']:m['vertices']=V(m['vertices']).round(6).tolist()
 (out/'models/rig.json').write_text(json.dumps(bones,separators=(',',':')))

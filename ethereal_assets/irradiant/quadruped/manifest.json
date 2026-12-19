@@ -1,0 +1,333 @@
+{
+  "id": "irradiant_quadruped",
+  "variant": "irradiant",
+  "editable": {
+    "format": "Blockbench free 4.10",
+    "path": "models/quadruped.bbmodel"
+  },
+  "runtime": {
+    "model": "models/rig.json",
+    "base": "textures/skin.png",
+    "emissive": "textures/light.png",
+    "core_emissive": "textures/core_emissive.png",
+    "motion": "animations/motion.json"
+  },
+  "model_format": "EtherealMesh indexed triangles JSON v1",
+  "bounds": {
+    "center": [
+      0.0,
+      1.040606,
+      0.184739
+    ],
+    "dimensions": [
+      1.48826,
+      2.081212,
+      3.725382
+    ]
+  },
+  "coordinates": {
+    "units": "blocks",
+    "runtime_scale": 1,
+    "editor_units_per_block": 16,
+    "order": "XYZ",
+    "up": "+Y",
+    "forward": "-Z",
+    "origin": "root at ground",
+    "space": "absolute bind pose",
+    "rotation": "XYZ degrees"
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.23333,
+        0.0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "pivot": [
+        0.0,
+        1.23333,
+        0.0
+      ]
+    },
+    "core": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.1056,
+        -1.25976
+      ]
+    },
+    "nucleus": {
+      "parent": "core",
+      "pivot": [
+        0.0,
+        1.1056,
+        -1.25976
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.40952,
+        -1.14524
+      ]
+    },
+    "tail0": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.23333,
+        0.61667
+      ]
+    },
+    "tail1": {
+      "parent": "tail0",
+      "pivot": [
+        0.0,
+        1.32143,
+        0.96905
+      ]
+    },
+    "tail2": {
+      "parent": "tail1",
+      "pivot": [
+        0.0,
+        1.40952,
+        1.32143
+      ]
+    },
+    "legL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.35238,
+        1.23333,
+        0.61667
+      ]
+    },
+    "legLKnee": {
+      "parent": "legL",
+      "pivot": [
+        -0.49333,
+        0.703,
+        0.35238
+      ]
+    },
+    "legLFoot": {
+      "parent": "legLKnee",
+      "pivot": [
+        -0.48629,
+        0.17619,
+        0.79286
+      ]
+    },
+    "frontL": {
+      "parent": "torso",
+      "pivot": [
+        -0.35238,
+        1.23333,
+        -0.61667
+      ]
+    },
+    "frontLKnee": {
+      "parent": "frontL",
+      "pivot": [
+        -0.49333,
+        0.703,
+        -0.44048
+      ]
+    },
+    "frontLFoot": {
+      "parent": "frontLKnee",
+      "pivot": [
+        -0.48629,
+        0.17619,
+        -0.70476
+      ]
+    },
+    "legR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.35238,
+        1.23333,
+        0.61667
+      ]
+    },
+    "legRKnee": {
+      "parent": "legR",
+      "pivot": [
+        0.49333,
+        0.703,
+        0.35238
+      ]
+    },
+    "legRFoot": {
+      "parent": "legRKnee",
+      "pivot": [
+        0.48629,
+        0.17619,
+        0.79286
+      ]
+    },
+    "frontR": {
+      "parent": "torso",
+      "pivot": [
+        0.35238,
+        1.23333,
+        -0.61667
+      ]
+    },
+    "frontRKnee": {
+      "parent": "frontR",
+      "pivot": [
+        0.49333,
+        0.703,
+        -0.44048
+      ]
+    },
+    "frontRFoot": {
+      "parent": "frontRKnee",
+      "pivot": [
+        0.48629,
+        0.17619,
+        -0.70476
+      ]
+    },
+    "aureole": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        1.4356,
+        -0.2837208
+      ]
+    }
+  },
+  "core": {
+    "bone": "core",
+    "center_bone": "nucleus",
+    "pivot": [
+      0.0,
+      1.1056,
+      -1.25976
+    ],
+    "pulse_period_ticks": 32,
+    "center": [
+      0.0,
+      1.1056,
+      -1.211498
+    ],
+    "dimensions": [
+      0.34223,
+      0.34223,
+      0.315315
+    ]
+  },
+  "suggested_body_hitbox": {
+    "center": [
+      0,
+      0.7,
+      0
+    ],
+    "dimensions": [
+      1.25,
+      1.4,
+      1.25
+    ]
+  },
+  "suggested_core_hitbox": {
+    "bone": "nucleus",
+    "center": [
+      -0.005361,
+      1.1056,
+      -1.289535
+    ],
+    "dimensions": [
+      0.135579,
+      0.20592,
+      0.15924
+    ]
+  },
+  "ticks_per_second": 20,
+  "animations": {
+    "idle": {
+      "duration_ticks": 44,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "walk": {
+      "duration_ticks": 22,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "run": {
+      "duration_ticks": 14,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "attack": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": [
+        7
+      ]
+    },
+    "heavy_attack": {
+      "duration_ticks": 26,
+      "loop": false,
+      "impact_ticks": [
+        16
+      ]
+    },
+    "charge": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": [
+        14
+      ]
+    },
+    "hurt": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "death": {
+      "duration_ticks": 24,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "spawn": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "radiance": {
+      "duration_ticks": 36,
+      "loop": false,
+      "impact_ticks": []
+    }
+  },
+  "dependencies": [
+    "Minecraft Forge 1.12.2 client",
+    "Java 8",
+    "LWJGL 2 compatibility OpenGL",
+    "Gson",
+    "shared/runtime/EtherealMesh.java"
+  ],
+  "limitations": [
+    "Offline renders only. Forge and Blockbench unverified.",
+    "Rigid joints may clip. No IK or automatic clip transitions.",
+    "Immediate mode requires profiling. Bloom is preview only."
+  ]
+}
