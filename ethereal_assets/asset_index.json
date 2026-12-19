@@ -2,6 +2,11 @@
   "schema_version": 1,
   "species": [
     {
+      "id": "cacophony_heavy",
+      "manifest": "cacophony/heavy/manifest.json",
+      "sounds": "cacophony/heavy/sounds/events.json"
+    },
+    {
       "id": "cacophony_humanoid",
       "manifest": "cacophony/humanoid/manifest.json",
       "sounds": "cacophony/humanoid/sounds/events.json"

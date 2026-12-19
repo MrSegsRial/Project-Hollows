@@ -159,6 +159,30 @@ for s,L in [(-1,'L'),(1,'R')]:
         for j in [-1,0,1]:
             arch(d+[j*u,-3*u,-u],d+[j*2*u,-8*u,-u],d+[j*1.6*u,-9*u,-5*u],.64*u)
 # Special anatomy
+if B:
+    use('torso')
+    gem(c+[0,2*u,0],pel,7.41*u,0,.77)
+    for s,L in [(-1,'L'),(1,'R')]:
+        a=use('arm'+L)
+        gem(a+[0,4*u,0],a+[s*4*u,-5*u,0],5.28*u,0,.78,1)
+        bone('bellow'+L,'arm'+L,a)
+        mouth=a+[s*5*u,(4+s)*u,-4.5*u]
+        flute(a-[0,u,0],mouth,4.96*u,.9)
+        for j in range(3):
+            b=a+[s*(j-1)*3*u,0,2*u]
+            flute(b,b+[s*(j+2)*u,(12-2*j+s)*u,(j-1)*u],(2.76-j*.31)*u,.81)
+        for j in range(3):
+            b=a+[s*u,(-j+2)*u,-2*u]
+            arch(b,b+[s*11*u,-2*u,0],b+[s*7*u,-4*u,3*u],1.06*u)
+        d=use('hand'+L)
+        gem(d+[0,4*u,0],d-[0,5*u,u],5.16*u,0,.92,1,8)
+        for j in [-1,0,1]:
+            b=d+[j*2.7*u,2.25*u,-4*u]
+            gem(b,b-[0,6*u,1.36*u],1.93*u,1,.78,.86,6)
+            for l in range(2):
+                pos=b+[0,-(1.66+1.45*l)*u,-(1.83+l*.32)*u]
+                gem(pos-[u,0,0],pos+[u,0,0],.27*u,3,.87)
+        spike(d+[s*3*u,u,0],d+[s*6*u,-3*u,0],1.91*u,2)
 if R:
     for s,L in [(-1,'L'),(1,'R')]:
         a=use('arm'+L)
