@@ -81,14 +81,35 @@ for s in [-1,1]:
     for j in range(3):
         plate([s*(.211+j*.02),2.813-.081*j,-.053],.107,.117,1,s*.041,-.009,-s*.024,.178)
     # Broken crescent maedate with a scar along its inside bevel.
-    chain=[(0,2.838),(.149,2.878),(.302,2.991),(.395,3.123),(.431,3.222)]
-    if s==1:chain=chain[:3]+[(.354,3.046)]
+    chain=[(0,2.838),(.149,2.858),(.284,2.904),(.349,2.916),(.385,2.94)]
+    if s==1:chain=chain[:3]+[(.314,2.907)]
     for i,((x,y),(xx,yy)) in enumerate(zip(chain,chain[1:])):
         rod([s*x,y,-.371],[s*xx,yy,-.361],.057-i*.012,2,.12 if i==3 else .77,.52,5)
         rod([s*x,y-.026,-.399],[s*xx,yy-.018,-.384],.012,3,.41)
     for j in range(3):
         plate([s*.126,2.834-.095*j,.157],.27,.137,1,s*.031,-.049,s*.025)
-rod([0,2.773,-.39],[0,2.969,-.364],.039,1,.14)
+rod([0,2.773,-.39],[0,2.898,-.364],.039,1,.14)
+# Low woven kasa over the broken kabuto. Dyed underside, interrupted straw hems.
+bone('kasa','helmet',[0,2.96,-.064])
+def hat(r,a,offset=0):
+    return V([r*math.cos(a),3.214-.614*r+.078*r*r+.15*r*math.sin(a)+offset,-.063+r*math.sin(a)])
+N=48
+for j in range(N):
+    a,b=j*math.tau/N,(j+1)*math.tau/N
+    length=.684 if j not in (28,29,40) else .642
+    for t,dy in [(0,0),(3,-.019)]:
+        pts=[hat(r,q,dy) for r in [.025,length] for q in (a,b)]
+        mesh(t,pts,[[0,1,2],[2,1,3]] if t==0 else [[0,2,1],[2,3,1]])
+    rod(hat(.035,a),hat(length,a),.0051,1,.86,k=4)
+    for r,t,radius in [(.159,1,.006),(.341,1,.005),(.542,1,.005),(.608,3,.006),(length,0,.016)]:
+        rod(hat(r,a),hat(r,b),radius,t,1,k=4)
+    rod(hat(length,a,-.016),hat(length,b,-.016),.006,3,1,k=4)
+band(3.178,.073,.98,1,.031,-.063)
+band(3.201,.051,1,3,.013,-.063)
+for s in [-1,1]:
+    line([(s*.386,2.96,-.148),(s*.321,2.69,-.171),(s*.305,2.531,-.102)],.009,3)
+    for j in range(3):rod([s*.305,2.54,-.102],[s*(.314+.012*j),2.399+.03*j,-.032],.009,3,.39)
+
 # Rear split sash
 for s,L in [(-1,'L'),(1,'R')]:
     bone('sash'+L,'pelvis',[s*.112,1.52,.181])
