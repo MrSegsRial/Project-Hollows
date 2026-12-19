@@ -284,8 +284,11 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          0
+        ],
         "blue_cue": [
-          1
+          4
         ],
         "impact": [
           7
@@ -301,8 +304,11 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          8
+        ],
         "blue_cue": [
-          10
+          13
         ],
         "impact": [
           16
@@ -358,8 +364,11 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          11
+        ],
         "blue_cue": [
-          13
+          16
         ],
         "impact": [
           19
@@ -375,8 +384,11 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          8
+        ],
         "blue_cue": [
-          10
+          13
         ],
         "impact": [
           16
@@ -393,9 +405,13 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          10,
+          18
+        ],
         "blue_cue": [
-          12,
-          19
+          15,
+          21
         ],
         "impact": [
           18,

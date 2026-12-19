@@ -300,8 +300,11 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          0
+        ],
         "blue_cue": [
-          3
+          4
         ],
         "impact": [
           7
@@ -317,8 +320,11 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          8
+        ],
         "blue_cue": [
-          12
+          13
         ],
         "impact": [
           16
@@ -334,8 +340,11 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          2
+        ],
         "blue_cue": [
-          6
+          7
         ],
         "impact": [
           10
@@ -352,9 +361,13 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          0,
+          5
+        ],
         "blue_cue": [
-          1,
-          7
+          2,
+          8
         ],
         "impact": [
           5,
@@ -411,8 +424,11 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          5
+        ],
         "blue_cue": [
-          9
+          10
         ],
         "impact": [
           13
@@ -430,10 +446,15 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          2,
+          10,
+          15
+        ],
         "blue_cue": [
-          6,
-          11,
-          16
+          7,
+          12,
+          17
         ],
         "impact": [
           10,
@@ -451,8 +472,11 @@
       ],
       "markers": {
         "anticipation": 0,
+        "warning": [
+          2
+        ],
         "blue_cue": [
-          6
+          7
         ],
         "impact": [
           10

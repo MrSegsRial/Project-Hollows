@@ -24,8 +24,8 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | idle | 52 | yes | — | — | — | idle @ 0 |
 | walk | 16 | yes | — | — | — | walk @ 0, walk @ 8.0 |
 | run | 10 | yes | — | — | — | run @ 0, run @ 5.0 |
-| attack | 14 | no | 2 | 7 | 10 | attack_wind @ 0, attack @ 7, recovery @ 10 |
-| heavy_attack | 26 | no | 11 | 16 | 19 | heavy_attack_wind @ 0, heavy_attack @ 16, recovery @ 19 |
+| attack | 14 | no | 4 | 7 | 10 | attack_wind @ 0, attack @ 7, recovery @ 10 |
+| heavy_attack | 26 | no | 13 | 16 | 19 | heavy_attack_wind @ 0, heavy_attack @ 16, recovery @ 19 |
 | hurt | 12 | no | — | — | — | hurt @ 0 |
 | death | 43 | no | — | — | — | death @ 0 |
 | spawn | 34 | no | — | — | — | spawn @ 0 |
@@ -37,8 +37,8 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | frost_buildup | 21 | no | — | — | — | buildup @ 0 |
 | recovery | 20 | no | — | — | — | recovery @ 0 |
 | thermal_fracture | 20 | no | — | — | — | thermal_fracture @ 0 |
-| glacial_discharge | 33 | no | 12 | 17 | 20 | glacial_discharge_wind @ 0, glacial_discharge @ 17, recovery @ 20 |
-| frost_dive | 36 | no | 17 | 22 | 25 | frost_dive_wind @ 0, frost_dive @ 22, recovery @ 25 |
-| wing_cut | 30 | no | 8, 15 | 13, 20 | 23 | wing_cut_wind @ 0, wing_cut @ 13, wing_cut @ 20, recovery @ 23 |
+| glacial_discharge | 33 | no | 14 | 17 | 20 | glacial_discharge_wind @ 0, glacial_discharge @ 17, recovery @ 20 |
+| frost_dive | 36 | no | 19 | 22 | 25 | frost_dive_wind @ 0, frost_dive @ 22, recovery @ 25 |
+| wing_cut | 30 | no | 10, 17 | 13, 20 | 23 | wing_cut_wind @ 0, wing_cut @ 13, wing_cut @ 20, recovery @ 23 |
 
 Detection and aggression are separate state-entry cues. All gains, pitch ranges, lengths and decoded peaks appear in the sound definitions.

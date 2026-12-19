@@ -37,6 +37,10 @@ for n in names:
         marks=c['markers']
         assert marks==m['animations'][k]['markers']
         assert all(0<=a<b for a,b in zip(marks['blue_cue'],c['impact']))
+        for tick in range(c['ticks']):
+            left=next((h-tick for h in c['impact'] if 0<h-tick<=8),0)
+            for tag,limit in [('warning',8),('blue_cue',3)]:
+                assert any(start<=tick<h for start,h in zip(marks[tag],c['impact']))==(0<left<=limit)
         assert marks['recovery']>c['impact'][-1]
         assert bank['recovery']['cues_ticks'][k]==[marks['recovery']]
         impact='charge_hit' if k=='charge' else k

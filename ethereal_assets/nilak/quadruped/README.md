@@ -24,9 +24,9 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | idle | 54 | yes | — | — | — | idle @ 0 |
 | walk | 22 | yes | — | — | — | walk @ 0, walk @ 11.0 |
 | run | 14 | yes | — | — | — | run @ 0, run @ 7.0 |
-| attack | 14 | no | 2 | 7 | 10 | attack_wind @ 0, attack @ 7, recovery @ 10 |
-| heavy_attack | 26 | no | 11 | 16 | 19 | heavy_attack_wind @ 0, heavy_attack @ 16, recovery @ 19 |
-| charge | 24 | no | 9 | 14 | 17 | charge @ 0, charge_hit @ 14, recovery @ 17 |
+| attack | 14 | no | 4 | 7 | 10 | attack_wind @ 0, attack @ 7, recovery @ 10 |
+| heavy_attack | 26 | no | 13 | 16 | 19 | heavy_attack_wind @ 0, heavy_attack @ 16, recovery @ 19 |
+| charge | 24 | no | 11 | 14 | 17 | charge @ 0, charge_hit @ 14, recovery @ 17 |
 | hurt | 12 | no | — | — | — | hurt @ 0 |
 | death | 42 | no | — | — | — | death @ 0 |
 | spawn | 34 | no | — | — | — | spawn @ 0 |
@@ -35,8 +35,8 @@ Use 20 ticks per second at normal speed. An em dash means no marker. Cue names m
 | frost_buildup | 24 | no | — | — | — | buildup @ 0 |
 | recovery | 18 | no | — | — | — | recovery @ 0 |
 | thermal_fracture | 23 | no | — | — | — | thermal_fracture @ 0 |
-| glacial_discharge | 32 | no | 11 | 16 | 19 | glacial_discharge_wind @ 0, glacial_discharge @ 16, recovery @ 19 |
-| ice_pounce | 32 | no | 13 | 18 | 21 | ice_pounce_wind @ 0, ice_pounce @ 18, recovery @ 21 |
-| fang_lunge | 24 | no | 7 | 12 | 15 | fang_lunge_wind @ 0, fang_lunge @ 12, recovery @ 15 |
+| glacial_discharge | 32 | no | 13 | 16 | 19 | glacial_discharge_wind @ 0, glacial_discharge @ 16, recovery @ 19 |
+| ice_pounce | 32 | no | 15 | 18 | 21 | ice_pounce_wind @ 0, ice_pounce @ 18, recovery @ 21 |
+| fang_lunge | 24 | no | 9 | 12 | 15 | fang_lunge_wind @ 0, fang_lunge @ 12, recovery @ 15 |
 
 Detection and aggression are separate state-entry cues. All gains, pitch ranges, lengths and decoded peaks appear in the sound definitions.
