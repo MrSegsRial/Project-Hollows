@@ -165,6 +165,7 @@ public final class Matter {
 
     static Kind source(IBlockState state) {
         Block b=state.getBlock();
+        if(b.getRegistryName()==null||!"minecraft".equals(b.getRegistryName().getNamespace()))return null;
         int m=b.getMetaFromState(state);
         if(b==Blocks.STONE) return m==0?Kind.STONE:TYPES[Kind.GRANITE.ordinal()+m-1];
         if(b==Blocks.DIRT) return m==1?Kind.COARSE_DIRT:m==2?Kind.PODZOL:Kind.DIRT;

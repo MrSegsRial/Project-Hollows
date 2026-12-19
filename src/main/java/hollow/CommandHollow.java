@@ -17,6 +17,7 @@ public final class CommandHollow extends CommandBase {
         if (s.getEntityWorld().provider.getDimension()!=0) throw new CommandException("Overworld only");
         float yaw=s.getCommandSenderEntity()==null?0:s.getCommandSenderEntity().rotationYaw;
         HollowManager m=HollowManager.get(server.getWorld(0));
+        if(args.length>0 && args[0].equals("ethereal")){s.sendMessage(new TextComponentString(debug(server,m,s,args)));return;}
         if(args.length>0 && args[0].equals("corruption")) {
             s.sendMessage(new TextComponentString(report(m,s,args)));
             return;
@@ -124,7 +125,7 @@ public final class CommandHollow extends CommandBase {
             net.minecraft.world.chunk.Chunk c=m.world.getChunk(s.getPosition());
             Residue r=Residue.at(c);
             r.audit(c);
-            return "Chunk "+c.x+","+c.z+" | "+r.cells.size()+" contaminated | "+r.rate()+
+            return "Sidecar "+Stains.rate(c)+" mEPC/s | Chunk "+c.x+","+c.z+" | "+r.cells.size()+" contaminated | "+r.rate()+
                 " mEPC/s | "+materials(r);
         }
         if(args.length==3 && Arrays.asList("info","step","epc").contains(args[1])) {
@@ -212,5 +213,55 @@ public final class CommandHollow extends CommandBase {
         return f.id+" "+(f.test?"test ":"")+f.face+" at "+p.getX()+" "+p.getY()+" "+p.getZ()+
             " stage "+f.stage+"/"+f.limit+" | "+f.cells.size()+" cells | "+f.rate()+" mEPC/s | growth "+
             f.progress+" | "+f.speed+"% | cap "+f.width+" wide × "+f.height+" long";
+    }
+    private String debug(MinecraftServer server,HollowManager m,ICommandSender sender,String[] a)throws CommandException {
+        if(a.length==3 && a[1].equals("population")){
+            Hollow h;
+            try{h=m.all.get(UUID.fromString(a[2]));}catch(IllegalArgumentException ex){throw new CommandException("Invalid Hollow ID");}
+            if(h==null||Population.offset(h)<0)throw new CommandException("Unknown Hollow or unsupported roster");
+            Population.Group g=m.population.group(h);
+            return g.live.size()+"/"+g.capacity(h)+" owned including unloaded | initial pending "+g.pending+
+                " | age "+g.age+" s | due in "+Math.max(0,g.next-g.age)+" s";
+        }
+        if(a.length==5 && a[1].equals("mark")){
+            BlockPos p=parseBlockPos(sender,a,2,false);
+            if(!m.world.isBlockLoaded(p))throw new CommandException("Unloaded target");
+            boolean changed=Stains.mark(m.world,p,Corruption.owner(m.sorted,p),null);
+            return (changed?"Marked":"No change")+" | chunk sidecar "+Stains.rate(m.world.getChunk(p))+" mEPC/s";
+        }
+        if(a.length==6 && a[1].equals("spawn")){
+            int i=Arrays.asList(Ethereal.IDS).indexOf(a[2]);
+            if(i<0)throw new CommandException(Arrays.toString(Ethereal.IDS));
+            BlockPos p=parseBlockPos(sender,a,3,false);
+            Hollow h=Corruption.owner(m.sorted,p);
+            Ethereal mob=m.population.spawn(h,i,p,null);
+            if(mob==null)throw new CommandException("Check variant, population, difficulty and loaded clear space");
+            return mob.id()+" "+mob.getUniqueID()+" owner "+mob.owner;
+        }
+        if(a.length>=3&&Arrays.asList("bio","set","info","animation","sound").contains(a[1])){
+            net.minecraft.entity.EntityLivingBase e=getEntity(server,sender,a[2],net.minecraft.entity.EntityLivingBase.class);
+            if(e.world!=m.world)throw new CommandException("Overworld only");
+            if(a[1].equals("bio")||a[1].equals("set")){
+                if(!(e instanceof net.minecraft.entity.player.EntityPlayer)&&Exposure.role(e)<0)throw new CommandException("Protected or unmapped");
+                net.minecraft.nbt.NBTTagCompound b=Exposure.data(e);
+                if(a[1].equals("set")){
+                    if(a.length!=4)throw new WrongUsageException("set <entity> <dose>");
+                    b.setDouble("dose",parseDouble(a[3],0,b.getInteger("tolerance")));
+                }
+                return e.getUniqueID()+" dose "+b.getDouble("dose")+" tolerance "+b.getInteger("tolerance");
+            }
+            if(!(e instanceof Ethereal))throw new CommandException("Select an Ethereal");
+            Ethereal mob=(Ethereal)e;
+            if(a[1].equals("info"))return mob.id()+" "+mob.getUniqueID()+" owner "+mob.owner+" clip "+mob.action;
+            if(a.length==4&&a[1].equals("animation")&&mob.species().clips.containsKey(a[3])){
+                mob.play(a[3]);mob.debugUntil=mob.ticksExisted+mob.species().clips.get(a[3]).duration_ticks;
+                return "Playing "+a[3];
+            }
+            if(a.length==4&&a[1].equals("sound")&&mob.species().levels.containsKey(a[3])){
+                mob.species().sound(mob,a[3]);return "Playing "+a[3];
+            }
+            throw new CommandException("Clips "+mob.species().clips.keySet()+" | sounds "+mob.species().levels.keySet());
+        }
+        throw new WrongUsageException("/hollow ethereal spawn <species> x y z | population <uuid> | bio|info <entity> | set|animation|sound <entity> <value> | mark x y z");
     }
 }
