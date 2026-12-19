@@ -313,5 +313,421 @@
     "Offline renders only. Forge and Blockbench unverified.",
     "Rigid joints may clip. No IK or automatic clip transitions.",
     "Immediate mode requires profiling. Bloom is preview only."
-  ]
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:irradiant_hunter.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "shared/audio/irradiant.py",
+    "events": {
+      "idle": {
+        "description": "Resting breath \u00b7 Split shriek, hiss and singing blades",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 0.6933,
+            "peak_dbfs": -9.68,
+            "peak_dbtp_4x": -9.63
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 0.7702,
+            "peak_dbfs": -9.27,
+            "peak_dbtp_4x": -9.27
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 0.8083,
+            "peak_dbfs": -9.37,
+            "peak_dbtp_4x": -9.36
+          }
+        ]
+      },
+      "detect": {
+        "description": "Alert rise \u00b7 Split shriek, hiss and singing blades",
+        "cues_ticks": {
+          "on_detection": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.3916,
+            "peak_dbfs": -9.77,
+            "peak_dbtp_4x": -9.68
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.4165,
+            "peak_dbfs": -9.55,
+            "peak_dbtp_4x": -9.52
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Territorial roar \u00b7 Split shriek, hiss and singing blades",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.69,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 1.1632,
+            "peak_dbfs": -9.08,
+            "peak_dbtp_4x": -9.06
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 1.1003,
+            "peak_dbfs": -9.21,
+            "peak_dbtp_4x": -9.19
+          }
+        ]
+      },
+      "attack": {
+        "description": "Strike windup \u00b7 Split shriek, hiss and singing blades",
+        "cues_ticks": {
+          "attack": [
+            4
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.3687,
+            "peak_dbfs": -9.25,
+            "peak_dbtp_4x": -9.21
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.3962,
+            "peak_dbfs": -9.6,
+            "peak_dbtp_4x": -9.5
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.3701,
+            "peak_dbfs": -8.95,
+            "peak_dbtp_4x": -8.94
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Overhead rush \u00b7 Split shriek, hiss and singing blades",
+        "cues_ticks": {
+          "heavy_attack": [
+            13
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.6748,
+            "peak_dbfs": -9.32,
+            "peak_dbtp_4x": -9.3
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.5962,
+            "peak_dbfs": -9.26,
+            "peak_dbtp_4x": -9.25
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 0.6318,
+            "peak_dbfs": -9.22,
+            "peak_dbtp_4x": -9.21
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Fracture yelp \u00b7 Split shriek, hiss and singing blades",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.391,
+            "peak_dbfs": -9.24,
+            "peak_dbtp_4x": -9.24
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.382,
+            "peak_dbfs": -9.72,
+            "peak_dbtp_4x": -9.65
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.3601,
+            "peak_dbfs": -9.56,
+            "peak_dbtp_4x": -9.55
+          }
+        ]
+      },
+      "death": {
+        "description": "Descending voice and shattering overtones \u00b7 Split shriek, hiss and singing blades",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 1.3369,
+            "peak_dbfs": -9.26,
+            "peak_dbtp_4x": -9.25
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 1.2279,
+            "peak_dbfs": -9.74,
+            "peak_dbtp_4x": -9.68
+          }
+        ]
+      },
+      "walk": {
+        "description": "Claw contact walk \u00b7 Split shriek, hiss and singing blades",
+        "cues_ticks": {
+          "walk": [
+            0,
+            8.0
+          ]
+        },
+        "volume": 0.32,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.2944,
+            "peak_dbfs": -5.74,
+            "peak_dbtp_4x": -5.67
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.2743,
+            "peak_dbfs": -5.27,
+            "peak_dbtp_4x": -5.25
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.2484,
+            "peak_dbfs": -5.91,
+            "peak_dbtp_4x": -5.9
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.2743,
+            "peak_dbfs": -5.81,
+            "peak_dbtp_4x": -5.81
+          }
+        ]
+      },
+      "run": {
+        "description": "Claw contact run \u00b7 Split shriek, hiss and singing blades",
+        "cues_ticks": {
+          "run": [
+            0,
+            5.0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.2884,
+            "peak_dbfs": -5.27,
+            "peak_dbtp_4x": -5.26
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.2549,
+            "peak_dbfs": -5.81,
+            "peak_dbtp_4x": -5.8
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.2484,
+            "peak_dbfs": -5.72,
+            "peak_dbtp_4x": -5.69
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.248,
+            "peak_dbfs": -5.51,
+            "peak_dbtp_4x": -5.5
+          }
+        ]
+      },
+      "lunge": {
+        "description": "Long blade rush \u00b7 Split shriek, hiss and singing blades",
+        "cues_ticks": {
+          "lunge": [
+            7
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/lunge_1.ogg",
+            "seconds": 0.5014,
+            "peak_dbfs": -7.03,
+            "peak_dbtp_4x": -6.99
+          },
+          {
+            "file": "sounds/lunge_2.ogg",
+            "seconds": 0.4594,
+            "peak_dbfs": -7.5,
+            "peak_dbtp_4x": -7.43
+          }
+        ]
+      },
+      "rapid": {
+        "description": "Short cutting pass \u00b7 Split shriek, hiss and singing blades",
+        "cues_ticks": {
+          "rapid": [
+            3,
+            9
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.96,
+          1.04
+        ],
+        "takes": [
+          {
+            "file": "sounds/rapid_1.ogg",
+            "seconds": 0.2435,
+            "peak_dbfs": -8.29,
+            "peak_dbtp_4x": -8.28
+          },
+          {
+            "file": "sounds/rapid_2.ogg",
+            "seconds": 0.2743,
+            "peak_dbfs": -6.62,
+            "peak_dbtp_4x": -6.62
+          },
+          {
+            "file": "sounds/rapid_3.ogg",
+            "seconds": 0.252,
+            "peak_dbfs": -7.84,
+            "peak_dbtp_4x": -7.83
+          }
+        ]
+      },
+      "radiance": {
+        "cues_ticks": {
+          "radiance": [
+            0
+          ]
+        },
+        "description": "Halo gathers and blooms on tick 21 \u00b7 Split shriek, hiss and singing blades",
+        "volume": 0.44,
+        "takes": [
+          {
+            "file": "sounds/radiance_1.ogg",
+            "seconds": 1.8,
+            "peak_dbfs": -5.68,
+            "peak_dbtp_4x": -5.68
+          },
+          {
+            "file": "sounds/radiance_2.ogg",
+            "seconds": 1.8,
+            "peak_dbfs": -6.31,
+            "peak_dbtp_4x": -6.3
+          }
+        ],
+        "pitch": [
+          0.96,
+          1.04
+        ]
+      },
+      "spawn": {
+        "cues_ticks": {
+          "spawn": [
+            4
+          ]
+        },
+        "description": "Ascending emergence chord \u00b7 Split shriek, hiss and singing blades",
+        "volume": 0.42,
+        "takes": [
+          {
+            "file": "sounds/spawn_1.ogg",
+            "seconds": 1.75,
+            "peak_dbfs": -6.29,
+            "peak_dbtp_4x": -6.28
+          },
+          {
+            "file": "sounds/spawn_2.ogg",
+            "seconds": 1.75,
+            "peak_dbfs": -6.94,
+            "peak_dbtp_4x": -6.92
+          }
+        ],
+        "pitch": [
+          0.96,
+          1.04
+        ]
+      }
+    }
+  }
 }

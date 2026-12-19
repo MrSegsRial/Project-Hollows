@@ -17,7 +17,8 @@
     },
     {
       "id": "irradiant_hunter",
-      "manifest": "irradiant/hunter/manifest.json"
+      "manifest": "irradiant/hunter/manifest.json",
+      "sounds": "irradiant/hunter/sounds/events.json"
     },
     {
       "id": "irradiant_quadruped",
