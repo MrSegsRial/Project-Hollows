@@ -163,6 +163,29 @@ for s,L in [(-1,'L'),(1,'R')]:
                 thorn(start,[(2+j*2)*u,(8-j*1.6)*u,3*u],u*1.46)
         else:tube(at(k),at(k)+[-5*u,5*u,u],at(k)+[-6*u,-6*u,3*u],u,1,.17)
 # Specialized anatomy
+if B:
+    use('torso')
+    gem(c+[0,7*u,4*u],pel-[0,u,0],9.61*u,0,.59,.87,9)
+    for s,L in [(-1,'L'),(1,'R')]:
+        a=at('arm'+L)
+        bone('shield'+L,'arm'+L,a)
+        gem(a+[0,6*u,u],a+[s*5*u,-6*u,0],5.82*u,1,.73,1,9)
+        for j in range(4):
+            start=a+[s*(1+j*.68)*u,(4-j)*u,j*u]
+            thorn(start,[s*(3+j)*u,(8-j+s)*u,(j+2)*u],1.91*u)
+        for j in range(3):
+            tube(a+[0,(3-j*2)*u,-u],a+[s*9*u,(6-j*2)*u,-8*u],a+[s*5*u,-(1+j*2)*u,-2*u],u*1.35,2,.13)
+        bone('mantle'+L,'shield'+L,a)
+        sac(a+[s*u,(6+s)*u,-1.75*u],(2.81+.56*s)*u)
+        sac(a+[s*4*u,4*u,-u],1.83*u)
+        d=use('hand'+L)
+        gem(d+[0,4*u,0],d-[0,5*u,u],5.41*u,0,.87,1,8)
+        for j in [-1,0,1]:
+            start=d+[j*2.78*u,2*u,-2*u]
+            tube(start,start+[0,u,-5*u],start+[0,-6*u,-2*u],1.91*u,1,.54)
+            thorn(start-[0,1.33*u,2.36*u],[0,-3*u,-2.16*u],1.26*u)
+            gem(start-[0,0,3*u],start-[0,u,3.6*u],.54*u,3)
+        tube(d+[s*3*u,0,0],d+[s*7*u,0,-u],d+[s*5*u,-4*u,-3*u],1.82*u,2,.3)
 if R:
     use('torso')
     for s,L in [(-1,'L'),(1,'R')]:

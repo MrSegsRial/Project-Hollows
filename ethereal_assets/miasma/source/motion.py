@@ -27,6 +27,7 @@ def tissue(t,a,jaw=0):
         pose['growth'+L]=[12*a,7*s*a,-s*18*a,s*.071*size*a,.143*size*pulse,-.043*size*a]
         pose['costal'+L]=[0,-s*24*a,s*9*pulse]
         if B:pose['shield'+L]=[6*a,0,s*15*a,s*.075*a,.17*pulse,0]
+        if B:pose['mantle'+L]=[0,0,4*pulse,s*.054*a,.147*pulse,0]
         if H:pose['finger'+L]=[-28*a,0,11*s*pulse]
         if R:pose['sickle'+L]=[23*max(0,a)+4*sin(t*1.67)*a,0,13*s*a]
         if A:
