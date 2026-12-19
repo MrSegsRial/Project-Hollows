@@ -20,4 +20,12 @@ public class DashTest {
     d.moved=true;
     for(int i=0;i<=5;i++){d.age=i;assertEquals(i>=1&&i<=3,d.protectedNow());}
  }
+ @Test public void warningWindow(){
+    int[] hits={14,24};
+    assertEquals(0,Ethereal.countdown(5,hits));
+    assertEquals(8,Ethereal.countdown(6,hits));
+    assertEquals(3,Ethereal.countdown(11,hits));
+    assertEquals(0,Ethereal.countdown(14,hits));
+    assertEquals(1,Ethereal.countdown(23,hits));
+ }
 }

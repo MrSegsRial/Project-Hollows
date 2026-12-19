@@ -17,6 +17,7 @@ public class Ethereal extends EntityMob {
     static final DataParameter<Integer> TYPE=EntityDataManager.createKey(Ethereal.class,DataSerializers.VARINT);
     static final DataParameter<Float> GAIT=EntityDataManager.createKey(Ethereal.class,DataSerializers.FLOAT);
     static final DataParameter<String> ACTION=EntityDataManager.createKey(Ethereal.class,DataSerializers.STRING);
+    static final DataParameter<Integer> CUE=EntityDataManager.createKey(Ethereal.class,DataSerializers.VARINT);
     public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian"};
     final HeavyMotion heavy=new HeavyMotion();
     int nextIdle,fading;
@@ -32,6 +33,7 @@ public class Ethereal extends EntityMob {
     public void onUpdate(){
         double x=posX,z=posZ;
         super.onUpdate();
+        if(!world.isRemote)dataManager.set(CUE,warning());
         double reference=Gait.reference(type(),action);
         if(reference>0){
             lastPhase=phase;
@@ -68,6 +70,7 @@ public class Ethereal extends EntityMob {
         dataManager.register(TYPE,0);
         dataManager.register(GAIT,0f);
         dataManager.register(ACTION,"idle:0");
+        dataManager.register(CUE,0);
     }
     public int type(){return dataManager.get(TYPE);}
     public String id(){return IDS[type()];}
@@ -285,5 +288,31 @@ public class Ethereal extends EntityMob {
             }
             super.travel(0,0,0);
         }else super.travel(side,vertical,forward);
+    }
+    static int countdown(int age,int[] hits){
+        for(int hit:hits)if(hit>age&&hit-age<=8)return hit-age;
+        return 0;
+    }
+    private int warning(){
+        EntityLivingBase t=getAttackTarget();
+        boolean slam=action.equals("slam");
+        if(!isEntityAlive()||(!slam&&(!(t instanceof EntityPlayer)||!canEntityBeSeen(t))))return 0;
+        int age=ticksExisted-start;
+        int left=countdown(age,species().clips.get(action).impact_ticks);
+        if(action.equals("radiance"))left=countdown(age,new int[]{21});
+        if(role()==3&&action.equals("charge")){
+            double closing=(t.posX-posX)*-Math.sin(Math.toRadians(rotationYaw))
+                +(t.posZ-posZ)*Math.cos(Math.toRadians(rotationYaw));
+            if(closing<=0)return 0;
+            left=1+(int)Math.ceil(Math.max(0,getDistance(t)-3)*20/speed());
+            if(left+age>28)return 0;
+        }
+        if(left<1||left>8)return 0;
+        return slam?-left:(t.getEntityId()<<4)|left;
+    }
+    public int dodgeCue(EntityPlayer viewer){
+        int code=dataManager.get(CUE);
+        if(code>=-8&&code<0)return getDistance(viewer)<=5.7?-code:0;
+        return (code>>4)==viewer.getEntityId()?code&15:0;
     }
 }

@@ -9,7 +9,7 @@ Edit the generated lists and scalar values in config/projecthollow.cfg while sto
 | dashCooldown | 14 | Ticks from activation. An active dash cannot restart |
 | dashProtection | 3 | First moving ticks with direct attack protection, capped by dash duration |
 | dilationRadius | 100 | Spherical radius in blocks |
-| dilationTicks | 20 | Field lifetime |
+| dilationTicks | 40 | Field lifetime |
 | dilationRate | 0.15 | Fraction of normal entity updates retained. 0.15 gives an 85% reduction |
 | dilationCooldown | 160 | Ticks between perfect dodge activations |
 

@@ -1,3 +1,7 @@
+# 0.0.4.3 dodge cue
+
+27 tests passed including attack countdown boundaries and follow-up hits. Dedicated Forge loaded and saved a copied 0.0.4.2 world. The one-time migration changed the old 20-tick value to 40. Client rendering and multiplayer timing remain unverified.
+
 # Dash and Time Dilation · 0.0.4.2
 
 Forge 14.23.5.2860 on Minecraft 1.12.2, Java 8u442, Gradle 4.9. [Previous verification and limitations](https://github.com/MrSegsRial/Project-Hollows/blob/58d6ce680ebefa347eb3177bf9ca6e09d01758de/TESTS.md)

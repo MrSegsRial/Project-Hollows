@@ -74,5 +74,40 @@ final class EtherealRender extends Render<Ethereal> {
             glPopMatrix();
             glPopAttrib();
         }
+        net.minecraft.entity.player.EntityPlayer viewer=Minecraft.getMinecraft().player;
+        if(viewer==null||viewer.isSpectator()||viewer.capabilities.disableDamage)return;
+        int left=e.dodgeCue(viewer);
+        if(left==0||!viewer.canEntityBeSeen(e))return;
+        glPushAttrib(GL_ALL_ATTRIB_BITS);
+        glPushMatrix();
+        try{
+            glTranslated(x,y+Math.min(1.7,e.height*.78),z);
+            glRotatef(-renderManager.playerViewY,0,1,0);
+            glRotatef(renderManager.playerViewX,1,0,0);
+            glDisable(GL_TEXTURE_2D);glDisable(GL_LIGHTING);glDisable(GL_DEPTH_TEST);
+            glDisable(GL_CULL_FACE);glDisable(GL_ALPHA_TEST);glDepthMask(false);
+            glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
+            boolean now=left<=3;
+            float r=.39f;
+            glColor4f(.01f,.06f,.22f,.72f);
+            ring(r,.042f);
+            for(int i=6;i>=1;i--){
+                glColor4f(.01f,.37f,1,now?.19f:.08f);
+                ring(r,.018f+i*.018f);
+            }
+            glColor4f(.08f,.66f,1,1);
+            ring(r,now?.038f:.012f);
+            glColor4f(.75f,.98f,1,now?1:.78f);
+            ring(r+Math.max(0,left-3-partial)*.061f,now?.016f:.009f);
+        }finally{glPopMatrix();glPopAttrib();}
+    }
+    private static void ring(float r,float width){
+        glBegin(GL_TRIANGLE_STRIP);
+        for(int i=0;i<=64;i++){
+            double a=i*Math.PI/32,c=Math.cos(a),s=Math.sin(a);
+            glVertex2d(c*(r-width),s*(r-width));
+            glVertex2d(c*(r+width),s*(r+width));
+        }
+        glEnd();
     }
 }

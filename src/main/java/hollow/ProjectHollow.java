@@ -11,7 +11,7 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid="projecthollow",name="Project Hollow",version="0.0.4.2",acceptableRemoteVersions="[0.0.4.2]",acceptedMinecraftVersions="[1.12.2]")
+@Mod(modid="projecthollow",name="Project Hollow",version="0.0.4.3",acceptableRemoteVersions="[0.0.4.3]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
     public static class Proxy {
@@ -33,6 +33,15 @@ public final class ProjectHollow {
     private static final Map<EntityPlayerMP,double[]> last=new WeakHashMap<>();
 
     @Mod.EventHandler public void init(FMLPreInitializationEvent event) {
+        net.minecraftforge.common.config.Configuration cfg=new net.minecraftforge.common.config.Configuration(event.getSuggestedConfigurationFile());
+        if(!cfg.hasKey("migration","longDodge")){
+            if(HollowConfig.dilationTicks==20){
+                HollowConfig.dilationTicks=40;
+                cfg.get("general","dilationTicks",40).set(40);
+            }
+            cfg.get("migration","longDodge",true);
+            cfg.save();
+        }
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","ethereal"),Ethereal.class,"projecthollow.ethereal",1,this,96,2,true);
         proxy.models();
         channel.registerMessage(Dilation.class,Dilation.class,6,Side.CLIENT);

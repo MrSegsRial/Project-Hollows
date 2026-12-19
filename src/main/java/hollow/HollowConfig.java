@@ -4,7 +4,7 @@ import net.minecraftforge.common.config.Config;
 
 @Config(modid = "projecthollow")
 public class HollowConfig {
-    @Config.RangeInt(min=1,max=12000) public static int dilationCooldown=160,dilationTicks=20;
+    @Config.RangeInt(min=1,max=12000) public static int dilationCooldown=160,dilationTicks=40;
     @Config.RangeDouble(min=1,max=256) public static double dilationRadius=100;
     @Config.RangeDouble(min=.01,max=1) public static double dilationRate=.15;
     @Config.RangeDouble(min=.1,max=12) public static double dashDistance=3.5;
