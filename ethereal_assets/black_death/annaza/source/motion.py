@@ -197,4 +197,19 @@ attack('final_verdict',fv,beats,[[0,0,0],[5,0,-.47],[19,0,-5.93],[24,0,-6.36],[6
        phase=[2],hide_ticks=[104,113],markers=dict(sweep=[83,98],wind=99,disappear=104,reappear=114,reanchor=114,cross=137,backward_step=142,lunge=153),
        sections={key:[a,b] for key,a,b in zip(['pursuit','left_high','right_high','left_low','right_level','rotation','execution','twin_crimson','recover'],[0,27,38,49,60,72,98,129,166],[27,38,49,60,72,98,129,166,179])})
 score['final_verdict']['allowed_next']=['phase_two_idle','phase_two_advance']
+def shiver(p,t):
+    amp=math.sin(math.pi*max(0,min(1,(t-15)/31)))**2
+    p['chest'][2]+=round(3.2*amp*math.sin(t*2.1),4)
+    p['head'][0]+=round(4.1*amp*math.cos(t*1.74),4)
+    for s,L in [(-1,'L'),(1,'R')]:
+        p['shoulder'+L][2]+=round(s*5*amp*math.sin(t*1.66),4)
+seq('judgement_of_the_death_judge',(0,combat),(13,still),(21,pose(low,low,-4,0,.116,nod=-18)),(34,pose(low,low,-13,0,.22,nod=-21)),(42,pose(wide,wide,11,0,.124,nod=18)),(49,pred),(55,pred),
+    edit=shiver,phase=[1],markers=dict(lower=13,tremble=16,flare=34,permanent_glow=42,resume=55),allowed_next=['phase_two_idle','phase_two_advance','final_verdict'])
+seq('phase_two_idle',(0,pred),(13,pose(trail,lead,-21,-28,.207,.07,.314,nod=9)),(31,pred),loop=True,phase=[2])
+gait('phase_two_advance',16,5.85,-23,.43,.216,phase=2)
+gait('phase_two_sprint',12,9.9,-32,.513,.304,phase=2)
+seq('phase_two_entry',(0,pred),(4,pose(trail,high,-16,-32,.184)),(9,loadR),phase=[2],allowed_next=['right_draw@9','alternating_pair@15'])
+seq('phase_two_reset',(0,endL),(5,pose(guard,trail,-19,19,.219)),(12,pred),phase=[2])
+attack('phase_two_rend',[(0,pred),(5,behind),(9,decap),(12,pose(high,follow,-12,29,.175)),(17,slashL),(20,endL),(26,pred)],
+       [hit(9,'R','cut',0),hit(17,'L','cut',10)],phase=[2])
 export()
