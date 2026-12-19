@@ -22,11 +22,6 @@ public class Ethereal extends EntityMob {
     private float heading;
     Species species(){return Species.roster.get(id());}
     public void select(int i){dataManager.set(TYPE,i); stats();setHealth(getMaxHealth());}
-    @Override public void setDead(){
-        if(owner!=null && world instanceof WorldServer && dimension==0)
-            HollowManager.get((WorldServer)world).population.release(this,false);
-        super.setDead();
-    }
     public void onUpdate(){
         super.onUpdate();
         if(!world.isRemote && owner!=null && dimension==0){

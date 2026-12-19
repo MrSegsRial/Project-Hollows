@@ -1,3 +1,49 @@
+# Ethereal Awakening settings
+
+Edit `config/projecthollow.cfg` while stopped. The server owns gameplay. Each client sets camera shake locally. Use the rows in order for the ten combat lists. Keep all ten numbers in each list. Speed is a cap in blocks per second, converted to travel per tick at 20 TPS. Armor and status effects can modify final damage.
+
+| Index and species | health | basicDamage | specialDamage | speed |
+|---|---:|---:|---:|---:|
+| 0 petra_humanoid |40|6|10|4.5|
+| 1 petra_quadruped |50|7|12|7|
+| 2 petra_hunter |35|8|14|8|
+| 3 petra_heavy |160|14|24|9|
+| 4 petra_avian |25|5|8|9|
+| 5 irradiant_humanoid |35|6|12|5|
+| 6 irradiant_quadruped |45|7|14|7.5|
+| 7 irradiant_hunter |30|9|16|9|
+| 8 irradiant_heavy |130|12|26|8|
+| 9 irradiant_avian |25|5|10|10|
+
+| Setting | Default | Meaning |
+|---|---|---|
+| armorScale, bodyScale, coreScale | 0.5, 1, 2 | Alternative direct damage multipliers for Heavy exterior, ordinary body or animated nucleus. These never stack |
+| radianceDamage, radianceRange, radianceCooldown | 9, 16, 160 | Irradiant cast damage, range in blocks and cooldown in ticks. Impact at tick 21 of 36. Cooldown minimum 40 |
+| cameraShake | 0.32 | Local peak camera roll in degrees at a Heavy impact, attenuated over 18 blocks. Zero disables |
+| toleranceMin, toleranceMax | 90, 220 | Inclusive innate range sampled once, bounded between 1 and 1,000,000 |
+| exposure | 1 | Dose factor per game second. Zero stops accumulation |
+| playerThreshold, effectTicks | 0.65, 60 | Fraction triggering weakness and potion duration in ticks. Slowness starts at saturation. Zero duration disables both |
+| populationLimit | 96 | Maximum members per Hollow, including unloaded ones |
+| spawnBudget | 12 | Global column attempts per second, up to 128. Zero pauses natural spawning |
+| firstDelay, spawnSeconds | 20, 75 | Initial delay and recurring delay after successful natural allocation, in game seconds |
+| deathLoss | 250, 300, 400, 1200, 180 | EPC lost for Humanoid, Quadruped, Hunter, Heavy and Avian respectively, across both variants |
+| universalChance, universalReward, universalRate | 15, 4, 3 | Conversion success percent, one-time EPC and continuous mEPC/s per additional marked block |
+| blockedMods | projecthollow | Namespace blacklist for additional markers. Use exclusions below for specific source IDs |
+
+The capacity formula starts at six and adds one per twelve blocks of radius, one per 100,000 EPC up to twenty, and one per five minutes of processed age up to sixteen, before the configured cap. Biological conversion uses free slots but never consumes the outstanding initial allocation. An unavailable position or a full population leaves the allocation pending. Existing supported Hollows start their age at upgrade.
+
+Dose per second equals exposure × (0.5 + min(2, EPC / limit) + min(1, local Hollow mEPC/s / 100000)) × 120 / tolerance. In overlaps, the existing deterministic owner controls dose and species. Unsupported variants can saturate dose without producing placeholders. No automatic player conversion or equipment modifiers are installed.
+
+Each `mappings` entry is one namespaced entity ID followed by an equals sign and a role index from 0 through 4. Example `examplemod:heron=4`. Unlisted species are protected. Named, mounted, ridden and tamed mobs, bosses and Ethereals are excluded. The additional `protectedEntities` list defaults to minecraft:armor_stand, minecraft:ender_dragon and minecraft:wither. Protect modded entities with inventories unless their removal behavior is known.
+
+| Role | Default Minecraft IDs without namespace |
+|---|---|
+| 0 | villager, zombie, husk, skeleton |
+| 1 | cow, pig, sheep, mooshroom, donkey |
+| 2 | wolf, ocelot, rabbit, horse |
+| 3 | polar_bear, villager_golem |
+| 4 | chicken, parrot |
+
 # Crystalline Expansion settings
 
 Stop Minecraft or the dedicated server before editing `config/projecthollow.cfg`. Start once to generate defaults. Gameplay values are server-side. Each client chooses its own visuals. Values are provisional. An old futureCorruptionBudget entry is ignored.
@@ -14,7 +60,7 @@ Stop Minecraft or the dedicated server before editing `config/projecthollow.cfg`
 | atmosphere | 55 | Local fog strength (0–100) |
 | particles | 3 | Local floating mote density (0–100). Zero disables particles |
 
-At 20 ticks per second the defaults allow up to 32 distributed samples per Hollow per second and 192 globally. A sample can fail or grow an extra crystal. Each manual step is an additional batch. Set both globalAttempts and localBudget to zero to stop conversion. Set growthBudget to zero to pause existing crystals as well. Ordinary fluid movement continues. Only listed vanilla materials are candidates. Air, tile entities and modded blocks are excluded. Growth replaces only air and its own former cells.
+At 20 ticks per second the defaults allow up to 32 distributed samples per Hollow per second and 192 globally. A sample can fail or grow an extra crystal. Each manual step is an additional batch. Set both globalAttempts and localBudget to zero to stop conversion. Set growthBudget to zero to pause existing crystals as well. Ordinary fluid movement continues. The replacement roster excludes air, tile entities and modded blocks. Other eligible blocks can receive independent markers. Growth replaces only air and its own former cells.
 
 ## Local spread and crystals
 

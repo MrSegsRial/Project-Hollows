@@ -1,19 +1,52 @@
-# Project Hollow 0.0.3.1 — Crystalline Expansion
+# Project Hollow 0.0.4 — Ethereal Awakening
 
-Independent Overworld anomaly mod for Minecraft 1.12.2, Forge 14.23.5.2860 and Java 8. Mod ID `projecthollow`.
+Minecraft 1.12.2 · Forge 14.23.5.2860 · Java 8 · Overworld
 
-![Large underground formations](docs/cavern.png)
+[Mod JAR](downloads/projecthollow-0.0.4.jar) · [Source ZIP](downloads/projecthollow-0.0.4-source.zip) · [Configuration](CONFIG.md) · [Test results and limitations](TESTS.md) · [Combat recording](docs/ethereals/combat.mp4)
 
-A Hollow can now grow a permanent crystal field. Corruption spreads through soil, masonry, forests, ore veins and water. Seeds attach to any exposed face of solid corrupted material. Some never get larger. Others develop into clusters of up to 26 faceted shards that reach almost 15 blocks from the supporting surface. Collapse clears the atmosphere and stops growth. The terrain, the crystals and their stored progress remain.
+## Meet the Ethereals
 
-**[Download the mod](downloads/projecthollow-0.0.3.1.jar)** · [Source project](downloads/projecthollow-0.0.3.1-source.zip) · [Settings](CONFIG.md) · [Verification and limits](TESTS.md)
+Petra and Irradiant Hollows can now establish hostile populations. An exposed animal can transform even when the Hollow is between natural spawn cycles. A barren Hollow can produce its own inhabitants. The other five variants have no Ethereal roster yet.
 
-## Upgrading from 0.0.3
+| Role | Petra | Irradiant |
+|---|---|---|
+| Humanoid · melee and overhead attacks | ![Petra Humanoid](docs/ethereals/petra_humanoid.png) | ![Irradiant Humanoid](docs/ethereals/irradiant_humanoid.png) |
+| Quadruped · rapid pursuit and charges | ![Petra Quadruped](docs/ethereals/petra_quadruped.png) | ![Irradiant Quadruped](docs/ethereals/irradiant_quadruped.png) |
+| Hunter · reach, lunges and double strikes | ![Petra Hunter](docs/ethereals/petra_hunter.png) | ![Irradiant Hunter](docs/ethereals/irradiant_hunter.png) |
+| Heavy · armored charges, punches and slams | ![Petra Heavy](docs/ethereals/petra_heavy.png) | ![Irradiant Heavy](docs/ethereals/irradiant_heavy.png) |
+| Avian · takeoff, flight and aerial combat | ![Petra Avian](docs/ethereals/petra_avian.png) | ![Irradiant Avian](docs/ethereals/irradiant_avian.png) |
 
-1. Back up the entire save and configuration. Existing Hollows can now convert more buildings, vegetation, minerals and water. Add protected vanilla block IDs to `exclusions` before playing on an established server.
-2. Stop the server and clients. Replace the previous mod with a single copy of the new JAR on every installation. Keep your world and configuration. Forge adds new settings with their defaults.
-3. Check `/hollow list` and `/hollow corruption chunk` in a familiar area. Old formations retain their single-block identity, drops and emission rate with a new faceted model. They stay static. New seeds use the persistent multiblock system.
-4. Keep the world data and chunk files together. For rollback, restore the complete backup. Downgrading a modified save risks losing new blocks.
+These are in-game captures. The runtime models, three texture passes, motion tracks and mono audio come from the [independent asset library at 7355a3b](https://github.com/MrSegsRial/Project-Hollows/tree/7355a3bdaebfa2c85beaaf92640d187247ca8e46/ethereal_assets). The game uses one registered entity type, `projecthollow:ethereal`, with a synchronized species index. The shared skeleton samples the same authored clips on both sides. The client blends poses over four ticks and draws separate body and pulsing nucleus emission. Each attack uses server timing. Heavy charges limit steering and brake before the next attack. Irradiant species also cast Radiance at range.
+
+## Upgrade and play
+
+1. Stop the game and server. Back up the whole world, including region files and `data/projecthollow.dat`, and the existing config. Use the same 0.0.4 JAR on server and clients. Remove previous Project Hollow JARs. No additional renderer or sound mod is required.
+2. Review the new exposure settings and block exclusions before loading a valued world. Existing Petra and Irradiant Hollows receive one pending group on first processing. Unloaded members still count. Restoring individual region files independently can invalidate ownership.
+3. Use a difficulty above Peaceful. Try `/hollow spawn petra 32`, then move 44 blocks forward. Stand on open ground, wait about 20 seconds and inspect `/hollow ethereal population <uuid>`. A safe loaded column is required. Use survival mode for combat.
+4. Watch the chest nucleus during attacks. A direct hit aimed through the animated nucleus deals double damage by default. The rest of the Heavy takes half damage. Killing an owned Ethereal reduces its Hollow's EPC once. Collapse or manual Hollow removal clears loaded creatures in staggered intervals. Unloaded creatures clear when they next tick.
+5. To roll back, restore the entire backup. Older versions do not understand the new entities and contamination records.
+
+Players acquire a saved dose and tolerance. Weakness begins at the configured fraction and slowness at saturation. Leaving active coverage stops accumulation and effect refresh. The dose remains, including across player deaths. Terminal player transformation and a cure are unresolved. No player becomes an Ethereal or occupies a population slot.
+
+The original material system still handles its existing roster. Other eligible blocks keep their own registry ID, metadata, inventory and tile entity. The chunk stores an independent contamination marker. Visible baked models receive a translucent violet surface pass. Custom or tile-only renderers may retain their original appearance. Clearing the Hollow preserves markers. A different block ID clears a marker on the next audit. Configure exclusions before opening worlds with valuable machines.
+
+## Operator tools
+
+Use permission level 2. Replace `<entity>` with one entity UUID, player name or single-target selector. Use `@s` for yourself and `@e[type=projecthollow:ethereal,c=1]` for the nearest Ethereal. The server console omits the leading slash.
+
+| Command | Result |
+|---|---|
+| `/hollow ethereal spawn petra_heavy ~5 ~ ~` | Spawn at a clear loaded position. Within a Hollow the species must match its owner and have a slot. Outside, it is an unowned test mob |
+| `/hollow ethereal info <entity>` | Species, UUID, owner and current clip |
+| `/hollow ethereal population <hollow_id>` | Saved count, capacity, initial allocation, age and next attempt |
+| `/hollow ethereal bio <entity>` | Dose and innate tolerance |
+| `/hollow ethereal set <entity> <dose>` | Set absolute dose from zero to tolerance |
+| `/hollow ethereal animation <entity> sprint` | Preview a supported clip on a Heavy. Try flight on an Avian or radiance on an Irradiant |
+| `/hollow ethereal sound <entity> aggression` | Play a positional cue. An unknown key lists available clips and events |
+| `/hollow ethereal mark <x> <y> <z>` | Force the probability roll for an eligible additional block inside active coverage |
+| `/hollow corruption chunk` | Includes the additional block emission potential separately from registered materials |
+
+Use the species identifiers in [CONFIG.md](CONFIG.md). The staged runtime is self-contained. When updating assets, run the library staging tool in a fresh directory and merge resources. Keep the common skeleton separate from GL rendering. Refresh `ethereal.json` from manifest body, core, clip and cue metadata and keep the roster order stable for existing saves.
 
 ## Crystalline Expansion
 
@@ -72,7 +105,7 @@ Clients receive changed nearby snapshots at most twice per second. Each formatio
 
 ## First Hollow
 
-Install Forge and put `projecthollow-0.0.3.1.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
+Install Forge and put `projecthollow-0.0.4.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
 
 ## Build
 

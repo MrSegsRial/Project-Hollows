@@ -18,7 +18,7 @@ public final class ProjectHollow {
         public void models() {}
         public void shake(Ethereal mob) {}
         public Crystal at(net.minecraft.util.math.BlockPos p) { return null; }
-        public void stains(long[] data) {} 
+        public void stains(long[] data) {}
         public void crystals(long[] data) {}
         public void fractures(long[] positions) {}
         public void air(int state) {}
