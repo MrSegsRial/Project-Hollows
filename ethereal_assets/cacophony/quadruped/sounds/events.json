@@ -1,0 +1,737 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "cacophony/source/sound.py",
+  "events": {
+    "idle": {
+      "description": "Resting call \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "idle": [
+          0
+        ],
+        "resonance_idle": [
+          0
+        ]
+      },
+      "volume": 0.25,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 1.4278,
+          "peak_dbfs": -7.75,
+          "peak_dbtp_4x": -7.75
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 1.4278,
+          "peak_dbfs": -8.03,
+          "peak_dbtp_4x": -8.02
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 1.4278,
+          "peak_dbfs": -8.52,
+          "peak_dbtp_4x": -8.52
+        }
+      ]
+    },
+    "detect": {
+      "description": "Detect \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "on_detect": [
+          0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 0.65789,
+          "peak_dbfs": -9.25,
+          "peak_dbtp_4x": -9.25
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 0.65789,
+          "peak_dbfs": -8.93,
+          "peak_dbtp_4x": -8.92
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Aggression \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 1.75821,
+          "peak_dbfs": -8.87,
+          "peak_dbtp_4x": -8.87
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 1.75821,
+          "peak_dbfs": -8.62,
+          "peak_dbtp_4x": -8.62
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Hurt \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.41,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.56349,
+          "peak_dbfs": -9.32,
+          "peak_dbtp_4x": -9.31
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.56349,
+          "peak_dbfs": -9.15,
+          "peak_dbtp_4x": -9.15
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.56349,
+          "peak_dbfs": -8.97,
+          "peak_dbtp_4x": -8.96
+        }
+      ]
+    },
+    "spawn": {
+      "description": "Spawn \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "spawn": [
+          0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/spawn_1.ogg",
+          "seconds": 1.07381,
+          "peak_dbfs": -8.64,
+          "peak_dbtp_4x": -8.63
+        },
+        {
+          "file": "sounds/spawn_2.ogg",
+          "seconds": 1.07381,
+          "peak_dbfs": -7.93,
+          "peak_dbtp_4x": -7.92
+        }
+      ]
+    },
+    "death": {
+      "description": "Unstable collapse \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.49,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 2.0,
+          "peak_dbfs": -6.69,
+          "peak_dbtp_4x": -6.69
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 2.0,
+          "peak_dbfs": -7.0,
+          "peak_dbtp_4x": -6.99
+        }
+      ]
+    },
+    "walk": {
+      "description": "Walk contact \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "walk": [
+          0,
+          11.0
+        ]
+      },
+      "volume": 0.31,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.38651,
+          "peak_dbfs": -6.73,
+          "peak_dbtp_4x": -6.71
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.38651,
+          "peak_dbfs": -6.38,
+          "peak_dbtp_4x": -6.37
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.38651,
+          "peak_dbfs": -6.55,
+          "peak_dbtp_4x": -6.54
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.38651,
+          "peak_dbfs": -6.22,
+          "peak_dbtp_4x": -6.22
+        }
+      ]
+    },
+    "run": {
+      "description": "Run contact \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "run": [
+          0,
+          7.0
+        ]
+      },
+      "volume": 0.39,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.38651,
+          "peak_dbfs": -6.56,
+          "peak_dbtp_4x": -6.56
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.38651,
+          "peak_dbfs": -6.46,
+          "peak_dbtp_4x": -6.46
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.38651,
+          "peak_dbfs": -6.4,
+          "peak_dbtp_4x": -6.39
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.38651,
+          "peak_dbfs": -6.55,
+          "peak_dbtp_4x": -6.53
+        }
+      ]
+    },
+    "attack": {
+      "description": "Contact accent \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "attack": [
+          7
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.57615,
+          "peak_dbfs": -7.55,
+          "peak_dbtp_4x": -7.55
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.5517,
+          "peak_dbfs": -7.95,
+          "peak_dbtp_4x": -7.94
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.5517,
+          "peak_dbfs": -8.12,
+          "peak_dbtp_4x": -8.11
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Contact accent \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "heavy_attack": [
+          16
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 0.8349,
+          "peak_dbfs": -6.36,
+          "peak_dbtp_4x": -6.35
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 0.8349,
+          "peak_dbfs": -7.3,
+          "peak_dbtp_4x": -7.29
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 0.8349,
+          "peak_dbfs": -6.39,
+          "peak_dbtp_4x": -6.39
+        }
+      ]
+    },
+    "charge": {
+      "description": "Charge entry \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "charge": [
+          0
+        ]
+      },
+      "volume": 0.53,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/charge_1.ogg",
+          "seconds": 1.53399,
+          "peak_dbfs": -8.62,
+          "peak_dbtp_4x": -8.62
+        },
+        {
+          "file": "sounds/charge_2.ogg",
+          "seconds": 1.53399,
+          "peak_dbfs": -9.29,
+          "peak_dbtp_4x": -9.28
+        }
+      ]
+    },
+    "buildup": {
+      "description": "Pressure rise \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "acoustic_buildup": [
+          0
+        ]
+      },
+      "volume": 0.39,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/buildup_1.ogg",
+          "seconds": 1.2,
+          "peak_dbfs": -9.15,
+          "peak_dbtp_4x": -9.14
+        },
+        {
+          "file": "sounds/buildup_2.ogg",
+          "seconds": 1.2,
+          "peak_dbfs": -9.58,
+          "peak_dbtp_4x": -9.57
+        }
+      ]
+    },
+    "expand": {
+      "description": "Chamber opening \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "chamber_expansion": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/expand_1.ogg",
+          "seconds": 0.9971,
+          "peak_dbfs": -6.75,
+          "peak_dbtp_4x": -6.73
+        },
+        {
+          "file": "sounds/expand_2.ogg",
+          "seconds": 0.9971,
+          "peak_dbfs": -7.14,
+          "peak_dbtp_4x": -7.14
+        }
+      ]
+    },
+    "sonic_pulse_wind": {
+      "description": "Inhale before sonic_pulse \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "sonic_pulse": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/sonic_pulse_wind_1.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -9.19,
+          "peak_dbtp_4x": -9.19
+        },
+        {
+          "file": "sounds/sonic_pulse_wind_2.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -9.48,
+          "peak_dbtp_4x": -9.48
+        }
+      ]
+    },
+    "sonic_pulse": {
+      "description": "Resonant discharge \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "sonic_pulse": [
+          17
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/sonic_pulse_1.ogg",
+          "seconds": 0.7471,
+          "peak_dbfs": -7.78,
+          "peak_dbtp_4x": -7.77
+        },
+        {
+          "file": "sounds/sonic_pulse_2.ogg",
+          "seconds": 0.7471,
+          "peak_dbfs": -7.06,
+          "peak_dbtp_4x": -7.05
+        }
+      ]
+    },
+    "sustained_wind": {
+      "description": "Inhale before sustained \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "sustained": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/sustained_wind_1.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -8.81,
+          "peak_dbtp_4x": -8.8
+        },
+        {
+          "file": "sounds/sustained_wind_2.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -8.92,
+          "peak_dbtp_4x": -8.91
+        }
+      ]
+    },
+    "sustained": {
+      "description": "Resonant discharge \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "sustained": [
+          17,
+          25,
+          33
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/sustained_1.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -9.05,
+          "peak_dbtp_4x": -9.04
+        },
+        {
+          "file": "sounds/sustained_2.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -9.02,
+          "peak_dbtp_4x": -9.01
+        },
+        {
+          "file": "sounds/sustained_3.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -8.96,
+          "peak_dbtp_4x": -8.96
+        }
+      ]
+    },
+    "resonance_overload_wind": {
+      "description": "Inhale before resonance_overload \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "resonance_overload": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/resonance_overload_wind_1.ogg",
+          "seconds": 1.25,
+          "peak_dbfs": -9.8,
+          "peak_dbtp_4x": -9.79
+        },
+        {
+          "file": "sounds/resonance_overload_wind_2.ogg",
+          "seconds": 1.25,
+          "peak_dbfs": -9.18,
+          "peak_dbtp_4x": -9.18
+        }
+      ]
+    },
+    "resonance_overload": {
+      "description": "Resonant discharge \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "resonance_overload": [
+          26
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/resonance_overload_1.ogg",
+          "seconds": 0.97651,
+          "peak_dbfs": -7.77,
+          "peak_dbtp_4x": -7.77
+        },
+        {
+          "file": "sounds/resonance_overload_2.ogg",
+          "seconds": 0.97651,
+          "peak_dbfs": -6.45,
+          "peak_dbtp_4x": -6.44
+        }
+      ]
+    },
+    "howl_wind": {
+      "description": "Inhale before howl \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "howl": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/howl_wind_1.ogg",
+          "seconds": 0.9471,
+          "peak_dbfs": -9.0,
+          "peak_dbtp_4x": -8.99
+        },
+        {
+          "file": "sounds/howl_wind_2.ogg",
+          "seconds": 0.9471,
+          "peak_dbfs": -9.83,
+          "peak_dbtp_4x": -9.82
+        }
+      ]
+    },
+    "howl": {
+      "description": "Resonant discharge \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "howl": [
+          20,
+          28
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/howl_1.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -8.12,
+          "peak_dbtp_4x": -8.12
+        },
+        {
+          "file": "sounds/howl_2.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -8.48,
+          "peak_dbtp_4x": -8.47
+        },
+        {
+          "file": "sounds/howl_3.ogg",
+          "seconds": 0.37211,
+          "peak_dbfs": -7.55,
+          "peak_dbtp_4x": -7.54
+        }
+      ]
+    },
+    "pounce_wind": {
+      "description": "Inhale before pounce \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "pounce": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/pounce_wind_1.ogg",
+          "seconds": 0.6471,
+          "peak_dbfs": -10.2,
+          "peak_dbtp_4x": -10.19
+        },
+        {
+          "file": "sounds/pounce_wind_2.ogg",
+          "seconds": 0.6471,
+          "peak_dbfs": -9.5,
+          "peak_dbtp_4x": -9.49
+        }
+      ]
+    },
+    "pounce": {
+      "description": "Resonant discharge \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "pounce": [
+          14
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/pounce_1.ogg",
+          "seconds": 0.5971,
+          "peak_dbfs": -7.84,
+          "peak_dbtp_4x": -7.84
+        },
+        {
+          "file": "sounds/pounce_2.ogg",
+          "seconds": 0.5971,
+          "peak_dbfs": -7.16,
+          "peak_dbtp_4x": -7.15
+        }
+      ]
+    },
+    "recovery": {
+      "description": "Vented breath \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "acoustic_recovery": [
+          0
+        ],
+        "sonic_pulse": [
+          20
+        ],
+        "sustained": [
+          36
+        ],
+        "resonance_overload": [
+          29
+        ],
+        "howl": [
+          31
+        ],
+        "pounce": [
+          17
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/recovery_1.ogg",
+          "seconds": 0.62259,
+          "peak_dbfs": -6.77,
+          "peak_dbtp_4x": -6.76
+        },
+        {
+          "file": "sounds/recovery_2.ogg",
+          "seconds": 0.59889,
+          "peak_dbfs": -7.63,
+          "peak_dbtp_4x": -7.62
+        }
+      ]
+    }
+  }
+}
