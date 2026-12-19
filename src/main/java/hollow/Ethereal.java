@@ -172,9 +172,9 @@ public class Ethereal extends EntityMob {
     void impact(EntityLivingBase target,double reach,boolean special){
         if(target==null || !target.isEntityAlive() || !canEntityBeSeen(target) || getDistance(target)>reach+target.width*.5)return;
         if(action.equals("rapid") && ticksExisted-start==11)target.hurtResistantTime=0;
-        target.attackEntityFrom(DamageSource.causeMobDamage(this),action.equals("radiance")?HollowConfig.radianceDamage:
+        boolean landed=target.attackEntityFrom(DamageSource.causeMobDamage(this),action.equals("radiance")?HollowConfig.radianceDamage:
             value(special?HollowConfig.specialDamage:HollowConfig.basicDamage));
-        if(special)target.knockBack(this,.8f,posX-target.posX,posZ-target.posZ);
+        if(landed&&special)target.knockBack(this,.8f,posX-target.posX,posZ-target.posZ);
     }
     void effects(){
         ((WorldServer)world).spawnParticle(EnumParticleTypes.CLOUD,posX,posY+.05,posZ,18,1,.12,1,.04);

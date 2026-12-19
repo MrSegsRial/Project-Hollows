@@ -61,6 +61,7 @@ public class Dash implements IMessage,IMessageHandler<Dash,IMessage> {
         Dash d=states.get(p);
         if(d==null)return;
         if(d.cooldown>0)d.cooldown--;
+        if(d.lock>0)d.lock--;
         if(!d.active)return;
         if(!valid(p)||p.dimension!=d.dimension||d.age>=d.duration){d.active=false;return;}
         double fraction=progress(d.age+1,d.duration)-progress(d.age,d.duration);
@@ -77,5 +78,35 @@ public class Dash implements IMessage,IMessageHandler<Dash,IMessage> {
         d.moved=true;
         p.connection.setPlayerLocation(p.posX,p.posY,p.posZ,p.rotationYaw,p.rotationPitch);
         w.spawnParticle(EnumParticleTypes.CLOUD,x,p.posY+.45,z,6,.18,.25,.18,.015);
+    }
+    int lock;
+    boolean protectedNow(){
+        return active&&moved&&age>0&&age<=HollowConfig.dashProtection;
+    }
+    @SubscribeEvent(priority=net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST)
+    public static void attack(net.minecraftforge.event.entity.living.LivingAttackEvent e){
+        if(!(e.getEntityLiving() instanceof EntityPlayerMP)||e.getAmount()<=0)return;
+        EntityPlayerMP p=(EntityPlayerMP)e.getEntityLiving();
+        Dash d=states.get(p);
+        if(d==null||!d.protectedNow()||!valid(p)||d.dimension!=p.dimension||p.capabilities.disableDamage)return;
+        DamageSource src=e.getSource();
+        Entity attacker=src.getTrueSource(),direct=src.getImmediateSource();
+        if(!(attacker instanceof EntityLivingBase)||attacker==p||direct==null||src.isExplosion()
+                ||src.isFireDamage()||src.isMagicDamage()||src.isUnblockable())return;
+        boolean projectile=src.isProjectile()&&direct!=attacker;
+        if(!projectile&&(attacker!=direct||!("mob".equals(src.getDamageType())||"player".equals(src.getDamageType()))))return;
+        e.setCanceled(true);
+        boolean hostile=attacker instanceof net.minecraft.entity.monster.IMob
+            ||attacker instanceof EntityLiving&&((EntityLiving)attacker).getAttackTarget()==p;
+        if(!hostile||d.perfect||d.lock>0||p.hurtResistantTime>p.maxHurtResistantTime/2)return;
+        if(projectile){
+            if(direct.motionX*direct.motionX+direct.motionY*direct.motionY+direct.motionZ*direct.motionZ<.0001
+                ||direct.getEntityData().getBoolean("projecthollowDodged"))return;
+            direct.getEntityData().setBoolean("projecthollowDodged",true);
+        }
+        d.perfect=true;
+        d.lock=HollowConfig.dilationCooldown;
+        p.getServerWorld().spawnParticle(EnumParticleTypes.END_ROD,p.posX,p.posY+1,p.posZ,18,.45,.5,.45,.08);
+        p.world.playSound(null,p.posX,p.posY,p.posZ,net.minecraft.init.SoundEvents.BLOCK_NOTE_CHIME,SoundCategory.PLAYERS,.65f,1.6f);
     }
 }
