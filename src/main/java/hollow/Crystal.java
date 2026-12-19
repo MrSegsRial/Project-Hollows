@@ -14,7 +14,7 @@ public final class Crystal {
     public final int stage,limit,width,height;
     final int speed;
     final boolean test;
-    long progress;
+    long progress,born=-1;
     public final List<Shard> shards=new ArrayList<>();
     public final Map<BlockPos,List<AxisAlignedBB>> cells=new LinkedHashMap<>();
     public AxisAlignedBB bounds;
@@ -42,7 +42,7 @@ public final class Crystal {
         build();
     }
 
-    Crystal next() { return new Crystal(id,anchor,face,seed,stage+1,limit,speed,test,width,height); }
+    Crystal next() { Crystal result=new Crystal(id,anchor,face,seed,stage+1,limit,speed,test,width,height); result.born=born;return result; }
     public long descriptor() { return face.ordinal() | stage<<3 | width<<6 | height<<10; }
     public static Crystal visual(long pos,long seed,long data) {
         return new Crystal(new UUID(0,0),BlockPos.fromLong(pos),EnumFacing.values()[(int)data&7],seed,
@@ -100,7 +100,7 @@ public final class Crystal {
         n.setLong("geometry",descriptor());
         n.setInteger("limit",limit);
         n.setInteger("speed",speed);
-        n.setLong("progress",progress);
+        n.setLong("progress",progress);n.setLong("born",born);
         n.setBoolean("test",test);
         // Position deltas stay within +/- 15 blocks in every orientation.
         int[] offsets=new int[cells.size()];
@@ -117,7 +117,7 @@ public final class Crystal {
         Crystal f=new Crystal(n.getUniqueId("id"),BlockPos.fromLong(n.getLong("anchor")),
             EnumFacing.values()[data&7],n.getLong("seed"),(data>>3)&7,n.getInteger("limit"),n.getInteger("speed"),
             n.getBoolean("test"),(data>>6)&15,(data>>10)&15);
-        f.progress=n.getLong("progress");
+        f.progress=n.getLong("progress");f.born=n.hasKey("born")?n.getLong("born"):-1;
         return f;
     }
 }

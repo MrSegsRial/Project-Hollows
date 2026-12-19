@@ -102,16 +102,33 @@ final class Corruption {
             for(int i=0;i<count;i++) {
                 turn%=active.size();
                 Hollow h=active.get(turn++);
-                attempt(w,h,pool.get(h));
+                List<Chunk> eligible=pool.get(h);
+                Chunk c=eligible.get(manager.random.nextInt(eligible.size()));
+                int x=c.x,z=c.z;
+                queue.add(()->{
+                    Chunk loaded=w.getChunkProvider().getLoadedChunk(x,z);
+                    if(loaded!=null&&manager.all.get(h.id)==h&&h.remaining==0)attempt(w,h,loaded);
+                });
             }
         }
         manager.markDirty();
     }
 
-    void attempt(WorldServer w,Hollow h,List<Chunk> chunks) {
+    final Queue<Runnable> queue=new ArrayDeque<>();
+    long ticks,total,peak;
+    void measure(long nanos){ticks++;total+=nanos;peak=Math.max(peak,nanos);}
+    String profile(){
+        return "World work "+ticks+" ticks | mean "+total/Math.max(1,ticks)/1000+" us | peak "+peak/1000+
+            " us | queued "+queue.size()+" | local attempts "+localAttempts+" | local changes "+localChanges;
+    }
+    void drain(WorldServer w){
+        int budget=Math.max(1,(HollowConfig.globalAttempts+HollowConfig.corruptionInterval-1)/HollowConfig.corruptionInterval);
+        while(budget-->0&&!queue.isEmpty())queue.remove().run();
+    }
+    void attempt(WorldServer w,Hollow h,Chunk c) {
         h.attempts=sum(h.attempts,1);
         Random rng=manager.random;
-        Chunk c=chunks.get(rng.nextInt(chunks.size()));
+
         int x=c.x*16+rng.nextInt(16),z=c.z*16+rng.nextInt(16);
         double dx=x+.5-h.x,dz=z+.5-h.z,r2=h.radius*h.radius-dx*dx-dz*dz;
         if(r2<=0) return;

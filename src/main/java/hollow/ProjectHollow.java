@@ -11,7 +11,7 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid="projecthollow",name="Project Hollow",version="0.0.5",acceptableRemoteVersions="[0.0.5]",acceptedMinecraftVersions="[1.12.2]")
+@Mod(modid="projecthollow",name="Project Hollow",version="0.0.6",acceptableRemoteVersions="[0.0.6]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
     public static class Proxy {
@@ -34,6 +34,12 @@ public final class ProjectHollow {
 
     @Mod.EventHandler public void init(FMLPreInitializationEvent event) {
         net.minecraftforge.common.config.Configuration cfg=new net.minecraftforge.common.config.Configuration(event.getSuggestedConfigurationFile());
+        if(!cfg.hasKey("migration","judge")){
+            if(HollowConfig.corruptionInterval==10)cfg.get("general","corruptionInterval",40).set(HollowConfig.corruptionInterval=40);
+            if(HollowConfig.globalAttempts==96)cfg.get("general","globalAttempts",32).set(HollowConfig.globalAttempts=32);
+            if(HollowConfig.hollowAttempts==16)cfg.get("general","hollowAttempts",4).set(HollowConfig.hollowAttempts=4);
+            cfg.get("migration","judge",true);cfg.save();
+        }
         if(!cfg.hasKey("migration","ascension")){
             if(HollowConfig.dashCooldown==14)cfg.get("general","dashCooldown",10).set(HollowConfig.dashCooldown=10);
             if(HollowConfig.dashDistance==3.5)cfg.get("general","dashDistance",4.0).set(HollowConfig.dashDistance=4.0);
@@ -73,12 +79,15 @@ public final class ProjectHollow {
             if (!m.all.isEmpty()) m.advance(dt);
         }
         long now=w.getTotalWorldTime();
+        long before=System.nanoTime();
         if(now%20==0) m.crystals.reconcile();
         if(now%20==0)m.population.tick();
-        if(now%HollowConfig.localInterval==0) m.corruption.local(w);
-        if(now%20==0) m.crystals.step();
+        if((now+1)%HollowConfig.localInterval==0) m.corruption.local(w);
+        if(now%20==7) m.crystals.step();
         if(now%20==0 || now%HollowConfig.corruptionInterval==0)
             m.corruption.process(w,now%20==0,now%HollowConfig.corruptionInterval==0);
+        m.corruption.drain(w);
+        m.corruption.measure(System.nanoTime()-before);
         m.space.update(w);
         if (w.getTotalWorldTime()%10!=0) return;
         last.keySet().removeIf(p->p.world!=w || !w.playerEntities.contains(p));

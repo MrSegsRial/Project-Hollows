@@ -17,6 +17,7 @@ public final class CommandHollow extends CommandBase {
         if (s.getEntityWorld().provider.getDimension()!=0) throw new CommandException("Overworld only");
         float yaw=s.getCommandSenderEntity()==null?0:s.getCommandSenderEntity().rotationYaw;
         HollowManager m=HollowManager.get(server.getWorld(0));
+        if(args.length==1&&args[0].equals("profile")){s.sendMessage(new TextComponentString(m.corruption.profile()));return;}
         if(args.length>0 && args[0].equals("ethereal")){s.sendMessage(new TextComponentString(debug(server,m,s,args)));return;}
         if(args.length>0 && args[0].equals("corruption")) {
             s.sendMessage(new TextComponentString(report(m,s,args)));
@@ -142,7 +143,7 @@ public final class CommandHollow extends CommandBase {
                 if(pool.isEmpty()) throw new CommandException("No loaded chunks intersect this Hollow");
                 int n=Math.min(HollowConfig.globalAttempts,HollowConfig.hollowAttempts);
                 long before=h.transformed;
-                for(int i=0;i<n;i++) m.corruption.attempt(m.world,h,pool);
+                for(int i=0;i<n;i++) m.corruption.attempt(m.world,h,pool.get(m.random.nextInt(pool.size())));
                 m.markDirty();
                 return n+" attempts, "+(h.transformed-before)+" new blocks";
             }

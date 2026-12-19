@@ -15,9 +15,9 @@ public class HollowConfig {
     @Config.RangeDouble(min=.1,max=12) public static double dashDistance=4;
     @Config.RangeDouble(min=1,max=60) public static double dashSpeed=20;
     @Config.RangeInt(min=1,max=1200) public static int dashCooldown=10,dashProtection=4;
-    @Config.RangeInt(min=1,max=1200) public static int corruptionInterval=10;
-    @Config.RangeInt(min=0,max=4096) public static int globalAttempts=96;
-    @Config.RangeInt(min=1,max=512) public static int hollowAttempts=16;
+    @Config.RangeInt(min=1,max=1200) public static int corruptionInterval=40;
+    @Config.RangeInt(min=0,max=4096) public static int globalAttempts=32;
+    @Config.RangeInt(min=1,max=512) public static int hollowAttempts=4;
     @Config.RangeInt(min=0,max=1000) public static int orePermille=35, formationPermille=18;
     @Config.RangeInt(min=0,max=100) public static int depthMin=15, depthMax=20, atmosphere=55, particles=3;
     public static String[] exclusions={"minecraft:bedrock","minecraft:command_block","minecraft:barrier"};
@@ -51,6 +51,7 @@ public class HollowConfig {
     @Config.RangeInt(min=1,max=6) public static int maxWidth=6;
     @Config.RangeInt(min=16,max=192) public static int crystalDistance=112;
     @Config.RangeInt(min=1,max=3) public static int crystalDetail=3;
+    public static int[] crystalMinSeconds={0,300,1200,3600,10800};
     public static int[] growthSeconds={45,115,260,550};
     public static int[] potentialWeights={15,40,28,13,4};
     public static int[] stageReward={8,15,40,95,210};

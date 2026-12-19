@@ -134,6 +134,7 @@ final class Crystals {
         if(!test && anchors.getOrDefault(key(p),Collections.emptySet()).size()>=HollowConfig.anchorsPerChunk) return null;
         Crystal f=new Crystal(UUID.randomUUID(),p,face,rng.nextLong(),stage,test?5:potential(rng),
             75+rng.nextInt(51),test,HollowConfig.maxWidth,HollowConfig.maxHeight);
+        f.born=manager.world.getTotalWorldTime();
         return install(null,f)?f:null;
     }
 
@@ -198,11 +199,12 @@ final class Crystals {
         if(f.stage>=f.limit || all.get(f.id)!=f) return false;
         for(BlockPos p:f.cells.keySet())
             if(!w.isBlockLoaded(p) || Corruption.owner(manager.sorted,p)==null) return false;
+        if(f.born<0)f.born=w.getTotalWorldTime();
         Residue region=Residue.at(w.getChunk(f.anchor));
         long threshold=needed(f);
         f.progress=Math.min(threshold,f.progress+f.speed*(100+Math.min(100,region.cells.size()/3))/100);
         manager.markDirty();
-        if(f.progress<threshold) return false;
+        if(f.progress<threshold||w.getTotalWorldTime()-f.born<20L*Matter.Kind.setting(HollowConfig.crystalMinSeconds,f.stage)) return false;
         return install(f,f.next());
     }
 
