@@ -1,0 +1,25 @@
+"""Copy a runtime-only selection to a fresh staging directory."""
+import json,sys,shutil
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+catalog={entry['id']:root/entry['manifest'] for entry in json.loads((root/'asset_index.json').read_text())['species']}
+if len(sys.argv)<2:
+    raise SystemExit('Usage: python shared/stage.py NEW_DIRECTORY [species_id ...]')
+dest=Path(sys.argv[1])
+ids=sys.argv[2:] or list(catalog)
+if not set(ids)<=catalog.keys():
+    raise SystemExit('Unknown ID. Available: '+', '.join(catalog))
+dest.mkdir(parents=True,exist_ok=False)
+def copy(src,dst):
+    dst.parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(src,dst)
+copy(root/'shared/runtime/EtherealMesh.java',dest/'src/main/java/projecthollow/client/ethereal/EtherealMesh.java')
+for key in ids:
+    path=catalog[key]
+    meta=json.loads(path.read_text())
+    assert key==meta['id'] and key==meta['variant']+'_'+path.parent.name
+    allowed={'models/rig.json','textures/skin.png','textures/light.png','textures/core_emissive.png','animations/motion.json'}
+    assert set(meta['runtime'].values())==allowed
+    for rel in sorted(allowed):
+        copy(path.parent/rel,dest/'src/main/resources/assets/projecthollow/ethereal_assets'/path.parent.relative_to(root)/rel)
+    print(key)
