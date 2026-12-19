@@ -757,6 +757,60 @@
         }
       ]
     },
+    "attack_wind": {
+      "description": "Short vocal intake before attack \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_wind_1.ogg",
+          "seconds": 0.32073,
+          "peak_dbfs": -9.72,
+          "peak_dbtp_4x": -9.71
+        },
+        {
+          "file": "sounds/attack_wind_2.ogg",
+          "seconds": 0.32073,
+          "peak_dbfs": -9.61,
+          "peak_dbtp_4x": -9.61
+        }
+      ]
+    },
+    "heavy_attack_wind": {
+      "description": "Short vocal intake before heavy_attack \u00b7 swept vowel and feather harmonics",
+      "cues_ticks": {
+        "heavy_attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_wind_1.ogg",
+          "seconds": 0.7471,
+          "peak_dbfs": -9.36,
+          "peak_dbtp_4x": -9.35
+        },
+        {
+          "file": "sounds/heavy_attack_wind_2.ogg",
+          "seconds": 0.7471,
+          "peak_dbfs": -9.58,
+          "peak_dbtp_4x": -9.58
+        }
+      ]
+    },
     "recovery": {
       "description": "Vented breath \u00b7 swept vowel and feather harmonics",
       "cues_ticks": {
@@ -777,6 +831,12 @@
         ],
         "aerial_dive": [
           22
+        ],
+        "attack": [
+          10
+        ],
+        "heavy_attack": [
+          19
         ]
       },
       "volume": 0.28,
