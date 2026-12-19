@@ -691,6 +691,87 @@
         }
       ]
     },
+    "attack_wind": {
+      "description": "Short vocal intake before attack \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_wind_1.ogg",
+          "seconds": 0.2971,
+          "peak_dbfs": -9.58,
+          "peak_dbtp_4x": -9.58
+        },
+        {
+          "file": "sounds/attack_wind_2.ogg",
+          "seconds": 0.2971,
+          "peak_dbfs": -9.88,
+          "peak_dbtp_4x": -9.88
+        }
+      ]
+    },
+    "heavy_attack_wind": {
+      "description": "Short vocal intake before heavy_attack \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "heavy_attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_wind_1.ogg",
+          "seconds": 0.7471,
+          "peak_dbfs": -9.26,
+          "peak_dbtp_4x": -9.25
+        },
+        {
+          "file": "sounds/heavy_attack_wind_2.ogg",
+          "seconds": 0.7471,
+          "peak_dbfs": -8.57,
+          "peak_dbtp_4x": -8.57
+        }
+      ]
+    },
+    "charge_hit": {
+      "description": "Jaw and chest contact \u00b7 guttural rasp rising into a nasal howl",
+      "cues_ticks": {
+        "charge": [
+          14
+        ]
+      },
+      "volume": 0.46,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/charge_hit_1.ogg",
+          "seconds": 0.4171,
+          "peak_dbfs": -9.25,
+          "peak_dbtp_4x": -9.24
+        },
+        {
+          "file": "sounds/charge_hit_2.ogg",
+          "seconds": 0.4171,
+          "peak_dbfs": -8.41,
+          "peak_dbtp_4x": -8.4
+        }
+      ]
+    },
     "recovery": {
       "description": "Vented breath \u00b7 guttural rasp rising into a nasal howl",
       "cues_ticks": {
@@ -710,6 +791,15 @@
           31
         ],
         "pounce": [
+          17
+        ],
+        "attack": [
+          10
+        ],
+        "heavy_attack": [
+          19
+        ],
+        "charge": [
           17
         ]
       },
