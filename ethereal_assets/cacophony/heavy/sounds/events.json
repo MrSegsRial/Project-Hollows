@@ -22,19 +22,22 @@
           "file": "sounds/idle_1.ogg",
           "seconds": 2.22639,
           "peak_dbfs": -6.89,
-          "peak_dbtp_4x": -6.88
+          "peak_dbtp_4x": -6.88,
+          "decoded_seconds": 2.22639
         },
         {
           "file": "sounds/idle_2.ogg",
           "seconds": 2.22639,
           "peak_dbfs": -7.84,
-          "peak_dbtp_4x": -7.84
+          "peak_dbtp_4x": -7.84,
+          "decoded_seconds": 2.22639
         },
         {
           "file": "sounds/idle_3.ogg",
           "seconds": 2.22639,
           "peak_dbfs": -7.25,
-          "peak_dbtp_4x": -7.24
+          "peak_dbtp_4x": -7.24,
+          "decoded_seconds": 2.22639
         }
       ]
     },
@@ -55,13 +58,15 @@
           "file": "sounds/detect_1.ogg",
           "seconds": 1.03041,
           "peak_dbfs": -8.33,
-          "peak_dbtp_4x": -8.32
+          "peak_dbtp_4x": -8.32,
+          "decoded_seconds": 1.03041
         },
         {
           "file": "sounds/detect_2.ogg",
           "seconds": 1.03041,
           "peak_dbfs": -8.38,
-          "peak_dbtp_4x": -8.38
+          "peak_dbtp_4x": -8.38,
+          "decoded_seconds": 1.03041
         }
       ]
     },
@@ -82,13 +87,15 @@
           "file": "sounds/aggression_1.ogg",
           "seconds": 2.74161,
           "peak_dbfs": -7.5,
-          "peak_dbtp_4x": -7.49
+          "peak_dbtp_4x": -7.49,
+          "decoded_seconds": 2.74161
         },
         {
           "file": "sounds/aggression_2.ogg",
           "seconds": 2.74161,
           "peak_dbfs": -8.15,
-          "peak_dbtp_4x": -8.14
+          "peak_dbtp_4x": -8.14,
+          "decoded_seconds": 2.74161
         }
       ]
     },
@@ -107,21 +114,24 @@
       "takes": [
         {
           "file": "sounds/hurt_1.ogg",
-          "seconds": 0.88029,
+          "seconds": 0.8832,
           "peak_dbfs": -8.18,
-          "peak_dbtp_4x": -8.17
+          "peak_dbtp_4x": -8.17,
+          "decoded_seconds": 0.88029
         },
         {
           "file": "sounds/hurt_2.ogg",
-          "seconds": 0.88029,
+          "seconds": 0.8832,
           "peak_dbfs": -8.77,
-          "peak_dbtp_4x": -8.76
+          "peak_dbtp_4x": -8.76,
+          "decoded_seconds": 0.88029
         },
         {
           "file": "sounds/hurt_3.ogg",
-          "seconds": 0.88029,
+          "seconds": 0.8832,
           "peak_dbfs": -7.97,
-          "peak_dbtp_4x": -7.97
+          "peak_dbtp_4x": -7.97,
+          "decoded_seconds": 0.88029
         }
       ]
     },
@@ -142,13 +152,15 @@
           "file": "sounds/spawn_1.ogg",
           "seconds": 1.6744,
           "peak_dbfs": -7.6,
-          "peak_dbtp_4x": -7.59
+          "peak_dbtp_4x": -7.59,
+          "decoded_seconds": 1.6744
         },
         {
           "file": "sounds/spawn_2.ogg",
           "seconds": 1.6744,
           "peak_dbfs": -7.89,
-          "peak_dbtp_4x": -7.88
+          "peak_dbtp_4x": -7.88,
+          "decoded_seconds": 1.6744
         }
       ]
     },
@@ -169,13 +181,15 @@
           "file": "sounds/death_1.ogg",
           "seconds": 2.8,
           "peak_dbfs": -6.51,
-          "peak_dbtp_4x": -6.5
+          "peak_dbtp_4x": -6.5,
+          "decoded_seconds": 2.8
         },
         {
           "file": "sounds/death_2.ogg",
           "seconds": 2.8,
           "peak_dbfs": -6.36,
-          "peak_dbtp_4x": -6.35
+          "peak_dbtp_4x": -6.35,
+          "decoded_seconds": 2.8
         }
       ]
     },
@@ -195,27 +209,31 @@
       "takes": [
         {
           "file": "sounds/walk_1.ogg",
-          "seconds": 0.60431,
+          "seconds": 0.60721,
           "peak_dbfs": -6.64,
-          "peak_dbtp_4x": -6.63
+          "peak_dbtp_4x": -6.63,
+          "decoded_seconds": 0.60431
         },
         {
           "file": "sounds/walk_2.ogg",
-          "seconds": 0.60431,
+          "seconds": 0.60721,
           "peak_dbfs": -6.11,
-          "peak_dbtp_4x": -6.1
+          "peak_dbtp_4x": -6.1,
+          "decoded_seconds": 0.60431
         },
         {
           "file": "sounds/walk_3.ogg",
-          "seconds": 0.60431,
+          "seconds": 0.60721,
           "peak_dbfs": -6.31,
-          "peak_dbtp_4x": -6.3
+          "peak_dbtp_4x": -6.3,
+          "decoded_seconds": 0.60431
         },
         {
           "file": "sounds/walk_4.ogg",
-          "seconds": 0.60431,
+          "seconds": 0.60721,
           "peak_dbfs": -6.09,
-          "peak_dbtp_4x": -6.08
+          "peak_dbtp_4x": -6.08,
+          "decoded_seconds": 0.60431
         }
       ]
     },
@@ -239,27 +257,31 @@
       "takes": [
         {
           "file": "sounds/run_1.ogg",
-          "seconds": 0.60431,
+          "seconds": 0.60721,
           "peak_dbfs": -6.26,
-          "peak_dbtp_4x": -6.25
+          "peak_dbtp_4x": -6.25,
+          "decoded_seconds": 0.60431
         },
         {
           "file": "sounds/run_2.ogg",
-          "seconds": 0.60431,
+          "seconds": 0.60721,
           "peak_dbfs": -6.31,
-          "peak_dbtp_4x": -6.31
+          "peak_dbtp_4x": -6.31,
+          "decoded_seconds": 0.60431
         },
         {
           "file": "sounds/run_3.ogg",
-          "seconds": 0.60431,
+          "seconds": 0.60721,
           "peak_dbfs": -6.35,
-          "peak_dbtp_4x": -6.35
+          "peak_dbtp_4x": -6.35,
+          "decoded_seconds": 0.60431
         },
         {
           "file": "sounds/run_4.ogg",
-          "seconds": 0.60431,
+          "seconds": 0.60721,
           "peak_dbfs": -6.52,
-          "peak_dbtp_4x": -6.52
+          "peak_dbtp_4x": -6.52,
+          "decoded_seconds": 0.60431
         }
       ]
     },
@@ -278,21 +300,24 @@
       "takes": [
         {
           "file": "sounds/attack_1.ogg",
-          "seconds": 0.8619,
+          "seconds": 0.86481,
           "peak_dbfs": -7.14,
-          "peak_dbtp_4x": -7.14
+          "peak_dbtp_4x": -7.14,
+          "decoded_seconds": 0.8619
         },
         {
           "file": "sounds/attack_2.ogg",
-          "seconds": 0.8619,
+          "seconds": 0.86481,
           "peak_dbfs": -6.56,
-          "peak_dbtp_4x": -6.56
+          "peak_dbtp_4x": -6.56,
+          "decoded_seconds": 0.8619
         },
         {
           "file": "sounds/attack_3.ogg",
-          "seconds": 0.8619,
+          "seconds": 0.86481,
           "peak_dbfs": -6.51,
-          "peak_dbtp_4x": -6.5
+          "peak_dbtp_4x": -6.5,
+          "decoded_seconds": 0.8619
         }
       ]
     },
@@ -313,19 +338,22 @@
           "file": "sounds/heavy_attack_1.ogg",
           "seconds": 1.30639,
           "peak_dbfs": -6.48,
-          "peak_dbtp_4x": -6.48
+          "peak_dbtp_4x": -6.48,
+          "decoded_seconds": 1.30639
         },
         {
           "file": "sounds/heavy_attack_2.ogg",
           "seconds": 1.30639,
           "peak_dbfs": -6.63,
-          "peak_dbtp_4x": -6.62
+          "peak_dbtp_4x": -6.62,
+          "decoded_seconds": 1.30639
         },
         {
           "file": "sounds/heavy_attack_3.ogg",
           "seconds": 1.30639,
           "peak_dbfs": -6.65,
-          "peak_dbtp_4x": -6.65
+          "peak_dbtp_4x": -6.65,
+          "decoded_seconds": 1.30639
         }
       ]
     },
@@ -346,19 +374,22 @@
           "file": "sounds/slam_1.ogg",
           "seconds": 1.6,
           "peak_dbfs": -6.46,
-          "peak_dbtp_4x": -6.46
+          "peak_dbtp_4x": -6.46,
+          "decoded_seconds": 1.6
         },
         {
           "file": "sounds/slam_2.ogg",
           "seconds": 1.6,
           "peak_dbfs": -6.45,
-          "peak_dbtp_4x": -6.45
+          "peak_dbtp_4x": -6.45,
+          "decoded_seconds": 1.6
         },
         {
           "file": "sounds/slam_3.ogg",
           "seconds": 1.6,
           "peak_dbfs": -6.47,
-          "peak_dbtp_4x": -6.47
+          "peak_dbtp_4x": -6.47,
+          "decoded_seconds": 1.6
         }
       ]
     },
@@ -379,13 +410,15 @@
           "file": "sounds/charge_1.ogg",
           "seconds": 2.392,
           "peak_dbfs": -8.1,
-          "peak_dbtp_4x": -8.1
+          "peak_dbtp_4x": -8.1,
+          "decoded_seconds": 2.392
         },
         {
           "file": "sounds/charge_2.ogg",
           "seconds": 2.392,
           "peak_dbfs": -7.3,
-          "peak_dbtp_4x": -7.3
+          "peak_dbtp_4x": -7.3,
+          "decoded_seconds": 2.392
         }
       ]
     },
@@ -422,27 +455,31 @@
       "takes": [
         {
           "file": "sounds/sprint_1.ogg",
-          "seconds": 0.6771,
+          "seconds": 0.68,
           "peak_dbfs": -6.51,
-          "peak_dbtp_4x": -6.5
+          "peak_dbtp_4x": -6.5,
+          "decoded_seconds": 0.6771
         },
         {
           "file": "sounds/sprint_2.ogg",
-          "seconds": 0.6771,
+          "seconds": 0.68,
           "peak_dbfs": -6.45,
-          "peak_dbtp_4x": -6.44
+          "peak_dbtp_4x": -6.44,
+          "decoded_seconds": 0.6771
         },
         {
           "file": "sounds/sprint_3.ogg",
-          "seconds": 0.6771,
+          "seconds": 0.68,
           "peak_dbfs": -6.5,
-          "peak_dbtp_4x": -6.49
+          "peak_dbtp_4x": -6.49,
+          "decoded_seconds": 0.6771
         },
         {
           "file": "sounds/sprint_4.ogg",
-          "seconds": 0.6771,
+          "seconds": 0.68,
           "peak_dbfs": -6.41,
-          "peak_dbtp_4x": -6.4
+          "peak_dbtp_4x": -6.4,
+          "decoded_seconds": 0.6771
         }
       ]
     },
@@ -462,27 +499,31 @@
       "takes": [
         {
           "file": "sounds/charge_step_1.ogg",
-          "seconds": 0.7071,
+          "seconds": 0.71,
           "peak_dbfs": -6.37,
-          "peak_dbtp_4x": -6.37
+          "peak_dbtp_4x": -6.37,
+          "decoded_seconds": 0.7071
         },
         {
           "file": "sounds/charge_step_2.ogg",
-          "seconds": 0.7071,
+          "seconds": 0.71,
           "peak_dbfs": -6.33,
-          "peak_dbtp_4x": -6.32
+          "peak_dbtp_4x": -6.32,
+          "decoded_seconds": 0.7071
         },
         {
           "file": "sounds/charge_step_3.ogg",
-          "seconds": 0.7071,
+          "seconds": 0.71,
           "peak_dbfs": -6.09,
-          "peak_dbtp_4x": -6.08
+          "peak_dbtp_4x": -6.08,
+          "decoded_seconds": 0.7071
         },
         {
           "file": "sounds/charge_step_4.ogg",
-          "seconds": 0.7071,
+          "seconds": 0.71,
           "peak_dbfs": -6.48,
-          "peak_dbtp_4x": -6.47
+          "peak_dbtp_4x": -6.47,
+          "decoded_seconds": 0.7071
         }
       ]
     },
@@ -501,15 +542,17 @@
       "takes": [
         {
           "file": "sounds/brake_1.ogg",
-          "seconds": 0.6771,
+          "seconds": 0.68,
           "peak_dbfs": -7.45,
-          "peak_dbtp_4x": -7.44
+          "peak_dbtp_4x": -7.44,
+          "decoded_seconds": 0.6771
         },
         {
           "file": "sounds/brake_2.ogg",
-          "seconds": 0.6771,
+          "seconds": 0.68,
           "peak_dbfs": -8.42,
-          "peak_dbtp_4x": -8.41
+          "peak_dbtp_4x": -8.41,
+          "decoded_seconds": 0.6771
         }
       ]
     },
@@ -530,13 +573,15 @@
           "file": "sounds/buildup_1.ogg",
           "seconds": 1.8,
           "peak_dbfs": -8.42,
-          "peak_dbtp_4x": -8.42
+          "peak_dbtp_4x": -8.42,
+          "decoded_seconds": 1.8
         },
         {
           "file": "sounds/buildup_2.ogg",
           "seconds": 1.8,
           "peak_dbfs": -8.25,
-          "peak_dbtp_4x": -8.25
+          "peak_dbtp_4x": -8.25,
+          "decoded_seconds": 1.8
         }
       ]
     },
@@ -557,13 +602,15 @@
           "file": "sounds/expand_1.ogg",
           "seconds": 1.5,
           "peak_dbfs": -6.71,
-          "peak_dbtp_4x": -6.7
+          "peak_dbtp_4x": -6.7,
+          "decoded_seconds": 1.5
         },
         {
           "file": "sounds/expand_2.ogg",
           "seconds": 1.5,
           "peak_dbfs": -6.47,
-          "peak_dbtp_4x": -6.46
+          "peak_dbtp_4x": -6.46,
+          "decoded_seconds": 1.5
         }
       ]
     },
@@ -584,13 +631,15 @@
           "file": "sounds/sonic_pulse_wind_1.ogg",
           "seconds": 1.15,
           "peak_dbfs": -8.13,
-          "peak_dbtp_4x": -8.12
+          "peak_dbtp_4x": -8.12,
+          "decoded_seconds": 1.15
         },
         {
           "file": "sounds/sonic_pulse_wind_2.ogg",
           "seconds": 1.15,
           "peak_dbfs": -7.97,
-          "peak_dbtp_4x": -7.96
+          "peak_dbtp_4x": -7.96,
+          "decoded_seconds": 1.15
         }
       ]
     },
@@ -609,15 +658,17 @@
       "takes": [
         {
           "file": "sounds/sonic_pulse_1.ogg",
-          "seconds": 0.7471,
+          "seconds": 0.75,
           "peak_dbfs": -7.98,
-          "peak_dbtp_4x": -7.97
+          "peak_dbtp_4x": -7.97,
+          "decoded_seconds": 0.7471
         },
         {
           "file": "sounds/sonic_pulse_2.ogg",
-          "seconds": 0.7471,
+          "seconds": 0.75,
           "peak_dbfs": -6.87,
-          "peak_dbtp_4x": -6.87
+          "peak_dbtp_4x": -6.87,
+          "decoded_seconds": 0.7471
         }
       ]
     },
@@ -638,13 +689,15 @@
           "file": "sounds/sustained_wind_1.ogg",
           "seconds": 1.15,
           "peak_dbfs": -8.59,
-          "peak_dbtp_4x": -8.58
+          "peak_dbtp_4x": -8.58,
+          "decoded_seconds": 1.15
         },
         {
           "file": "sounds/sustained_wind_2.ogg",
           "seconds": 1.15,
           "peak_dbfs": -8.28,
-          "peak_dbtp_4x": -8.28
+          "peak_dbtp_4x": -8.28,
+          "decoded_seconds": 1.15
         }
       ]
     },
@@ -665,21 +718,24 @@
       "takes": [
         {
           "file": "sounds/sustained_1.ogg",
-          "seconds": 0.37211,
+          "seconds": 0.37501,
           "peak_dbfs": -7.23,
-          "peak_dbtp_4x": -7.22
+          "peak_dbtp_4x": -7.22,
+          "decoded_seconds": 0.37211
         },
         {
           "file": "sounds/sustained_2.ogg",
-          "seconds": 0.37211,
+          "seconds": 0.37501,
           "peak_dbfs": -9.15,
-          "peak_dbtp_4x": -9.14
+          "peak_dbtp_4x": -9.14,
+          "decoded_seconds": 0.37211
         },
         {
           "file": "sounds/sustained_3.ogg",
-          "seconds": 0.37211,
+          "seconds": 0.37501,
           "peak_dbfs": -9.44,
-          "peak_dbtp_4x": -9.43
+          "peak_dbtp_4x": -9.43,
+          "decoded_seconds": 0.37211
         }
       ]
     },
@@ -700,13 +756,15 @@
           "file": "sounds/resonance_overload_wind_1.ogg",
           "seconds": 1.6,
           "peak_dbfs": -9.01,
-          "peak_dbtp_4x": -9.0
+          "peak_dbtp_4x": -9.0,
+          "decoded_seconds": 1.6
         },
         {
           "file": "sounds/resonance_overload_wind_2.ogg",
           "seconds": 1.6,
           "peak_dbfs": -8.1,
-          "peak_dbtp_4x": -8.09
+          "peak_dbtp_4x": -8.09,
+          "decoded_seconds": 1.6
         }
       ]
     },
@@ -727,13 +785,15 @@
           "file": "sounds/resonance_overload_1.ogg",
           "seconds": 1.1,
           "peak_dbfs": -7.38,
-          "peak_dbtp_4x": -7.37
+          "peak_dbtp_4x": -7.37,
+          "decoded_seconds": 1.1
         },
         {
           "file": "sounds/resonance_overload_2.ogg",
           "seconds": 1.1,
           "peak_dbfs": -7.1,
-          "peak_dbtp_4x": -7.1
+          "peak_dbtp_4x": -7.1,
+          "decoded_seconds": 1.1
         }
       ]
     },
@@ -754,13 +814,15 @@
           "file": "sounds/shockwave_wind_1.ogg",
           "seconds": 1.55,
           "peak_dbfs": -8.41,
-          "peak_dbtp_4x": -8.4
+          "peak_dbtp_4x": -8.4,
+          "decoded_seconds": 1.55
         },
         {
           "file": "sounds/shockwave_wind_2.ogg",
           "seconds": 1.55,
           "peak_dbfs": -8.07,
-          "peak_dbtp_4x": -8.07
+          "peak_dbtp_4x": -8.07,
+          "decoded_seconds": 1.55
         }
       ]
     },
@@ -781,13 +843,15 @@
           "file": "sounds/shockwave_1.ogg",
           "seconds": 1.5,
           "peak_dbfs": -6.24,
-          "peak_dbtp_4x": -6.24
+          "peak_dbtp_4x": -6.24,
+          "decoded_seconds": 1.5
         },
         {
           "file": "sounds/shockwave_2.ogg",
           "seconds": 1.5,
           "peak_dbfs": -6.92,
-          "peak_dbtp_4x": -6.92
+          "peak_dbtp_4x": -6.92,
+          "decoded_seconds": 1.5
         }
       ]
     },
@@ -808,13 +872,15 @@
           "file": "sounds/seismic_chord_wind_1.ogg",
           "seconds": 1.75,
           "peak_dbfs": -8.25,
-          "peak_dbtp_4x": -8.24
+          "peak_dbtp_4x": -8.24,
+          "decoded_seconds": 1.75
         },
         {
           "file": "sounds/seismic_chord_wind_2.ogg",
           "seconds": 1.75,
           "peak_dbfs": -8.72,
-          "peak_dbtp_4x": -8.71
+          "peak_dbtp_4x": -8.71,
+          "decoded_seconds": 1.75
         }
       ]
     },
@@ -834,21 +900,24 @@
       "takes": [
         {
           "file": "sounds/seismic_chord_1.ogg",
-          "seconds": 0.67211,
+          "seconds": 0.67501,
           "peak_dbfs": -8.04,
-          "peak_dbtp_4x": -8.03
+          "peak_dbtp_4x": -8.03,
+          "decoded_seconds": 0.67211
         },
         {
           "file": "sounds/seismic_chord_2.ogg",
-          "seconds": 0.67211,
+          "seconds": 0.67501,
           "peak_dbfs": -7.08,
-          "peak_dbtp_4x": -7.07
+          "peak_dbtp_4x": -7.07,
+          "decoded_seconds": 0.67211
         },
         {
           "file": "sounds/seismic_chord_3.ogg",
-          "seconds": 0.67211,
+          "seconds": 0.67501,
           "peak_dbfs": -7.91,
-          "peak_dbtp_4x": -7.9
+          "peak_dbtp_4x": -7.9,
+          "decoded_seconds": 0.67211
         }
       ]
     },
@@ -867,15 +936,17 @@
       "takes": [
         {
           "file": "sounds/attack_wind_1.ogg",
-          "seconds": 0.57034,
+          "seconds": 0.55,
           "peak_dbfs": -8.4,
-          "peak_dbtp_4x": -8.39
+          "peak_dbtp_4x": -8.39,
+          "decoded_seconds": 0.57034
         },
         {
           "file": "sounds/attack_wind_2.ogg",
-          "seconds": 0.5471,
+          "seconds": 0.55,
           "peak_dbfs": -9.3,
-          "peak_dbtp_4x": -9.29
+          "peak_dbtp_4x": -9.29,
+          "decoded_seconds": 0.5471
         }
       ]
     },
@@ -896,13 +967,15 @@
           "file": "sounds/heavy_attack_wind_1.ogg",
           "seconds": 1.05,
           "peak_dbfs": -8.77,
-          "peak_dbtp_4x": -8.76
+          "peak_dbtp_4x": -8.76,
+          "decoded_seconds": 1.05
         },
         {
           "file": "sounds/heavy_attack_wind_2.ogg",
           "seconds": 1.05,
           "peak_dbfs": -8.31,
-          "peak_dbtp_4x": -8.31
+          "peak_dbtp_4x": -8.31,
+          "decoded_seconds": 1.05
         }
       ]
     },
@@ -923,13 +996,15 @@
           "file": "sounds/slam_wind_1.ogg",
           "seconds": 1.35,
           "peak_dbfs": -9.15,
-          "peak_dbtp_4x": -9.14
+          "peak_dbtp_4x": -9.14,
+          "decoded_seconds": 1.35
         },
         {
           "file": "sounds/slam_wind_2.ogg",
           "seconds": 1.35,
           "peak_dbfs": -7.82,
-          "peak_dbtp_4x": -7.81
+          "peak_dbtp_4x": -7.81,
+          "decoded_seconds": 1.35
         }
       ]
     },
@@ -972,15 +1047,17 @@
       "takes": [
         {
           "file": "sounds/recovery_1.ogg",
-          "seconds": 0.93549,
+          "seconds": 0.93839,
           "peak_dbfs": -7.51,
-          "peak_dbtp_4x": -7.5
+          "peak_dbtp_4x": -7.5,
+          "decoded_seconds": 0.93549
         },
         {
           "file": "sounds/recovery_2.ogg",
-          "seconds": 0.93549,
+          "seconds": 0.93839,
           "peak_dbfs": -6.91,
-          "peak_dbtp_4x": -6.9
+          "peak_dbtp_4x": -6.9,
+          "decoded_seconds": 0.93549
         }
       ]
     }

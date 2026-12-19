@@ -168,4 +168,14 @@ for k,c in standard.items():
     release[k]=[mark['recovery']]
 if B:events['run']['cues_ticks']['pursuit']=[0,10]
 cue('recovery','voice',.51*mass,release,'Vented breath',2,.28)
+# End-of-stream granule is the authoritative Vorbis sample count.
+# Decoders may include part of the final transform block after this point.
+for event in events.values():
+    for item in event['takes']:
+        raw=(p.parent/item['file']).read_bytes()
+        pos=raw.rindex(b'OggS')
+        assert raw[pos+5]&4
+        frames=int.from_bytes(raw[pos+6:pos+14],'little')
+        item.setdefault('decoded_seconds',item['seconds'])
+        item['seconds']=round(frames/rate,5)
 (p/'events.json').write_text(json.dumps(dict(format='Vorbis mono 44100 Hz',source='cacophony/source/sound.py',events=events),indent=2)+'\n')

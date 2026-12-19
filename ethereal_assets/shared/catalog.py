@@ -71,6 +71,25 @@ The torso carries core and its child nucleus. Both pivot at {pivot}. The target 
     if variant=='petra' and name=='heavy':
         with (folder/'README.md').open('a') as f:
             f.write("\n[Heavy sprint, charge, transitions and footfall timing](animations/LOCOMOTION.md)\n")
+    if variant=='cacophony':
+        def cell(values):
+            return ', '.join(map(str,values)) or '—'
+        with (folder/'README.md').open('a') as guide:
+            print("""
+[Performance GIF](previews/performance.gif) · [Cacophony handoff](../README.md) · [Sound definitions](sounds/events.json)
+
+## Local animation ticks
+
+Use 20 ticks per second at normal speed. An em dash means no marker. Cue names map to event suffixes. Contact lists include foot cues. Attack anticipation starts at tick zero. Repeated strikes use the blue cue and impact columns in matching order.
+
+| Clip | Duration | Loop | Blue cue | Impact | Recovery | Audio event and tick |
+| --- | ---: | --- | --- | --- | --- | --- |""",file=guide)
+            events=meta.get('audio',{}).get('events',{})
+            for key,c in clips.items():
+                mark=c.get('markers',{})
+                cues=sorted((tick,ev) for ev,spec in events.items() for tick in spec['cues_ticks'].get(key,[]))
+                print('|',key,'|',c['duration_ticks'],'|','yes' if c['loop'] else 'no','|',cell(mark.get('blue_cue',[])),'|',cell(c['impact_ticks']),'|',mark.get('recovery','—'),'|',cell([ev+' @ '+str(t) for t,ev in cues]),'|',file=guide)
+            print('\nDetection and aggression are separate state-entry cues. All gains, pitch ranges, lengths and decoded peaks appear in the sound definitions.',file=guide)
 entries=[]
 for path in sorted(Path('.').glob('*/*/manifest.json')):
     entries.append(dict(id=json.loads(path.read_text())['id'],manifest=path.as_posix()))
