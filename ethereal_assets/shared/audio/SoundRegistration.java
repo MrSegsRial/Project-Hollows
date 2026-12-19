@@ -30,5 +30,12 @@ public final class SoundRegistration {
         add(event, "irradiant_hunter", radiant + " lunge rapid");
         add(event, "irradiant_heavy", radiant + " charge sprint charge_step brake impact slam");
         add(event, "irradiant_avian", radiant + " wing takeoff landing");
+
+        String spatial = common + " spawn fragment reassemble disappear reappear teleport_attack distortion_windup";
+        add(event, "inverto_humanoid", spatial);
+        add(event, "inverto_quadruped", spatial + " charge");
+        add(event, "inverto_hunter", spatial + " lunge rapid");
+        add(event, "inverto_heavy", spatial + " charge sprint charge_step brake impact slam");
+        add(event, "inverto_avian", spatial + " wing takeoff landing");
     }
 }
