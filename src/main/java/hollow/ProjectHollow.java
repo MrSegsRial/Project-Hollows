@@ -34,16 +34,18 @@ public final class ProjectHollow {
 
     @Mod.EventHandler public void init(FMLPreInitializationEvent event) {
         net.minecraftforge.common.config.Configuration cfg=new net.minecraftforge.common.config.Configuration(event.getSuggestedConfigurationFile());
-        if(!cfg.hasKey("migration","longDodge")){
-            if(HollowConfig.dilationTicks==20){
-                HollowConfig.dilationTicks=40;
-                cfg.get("general","dilationTicks",40).set(40);
-            }
-            cfg.get("migration","longDodge",true);
+        if(!cfg.hasKey("migration","ascension")){
+            if(HollowConfig.dashCooldown==14)cfg.get("general","dashCooldown",10).set(HollowConfig.dashCooldown=10);
+            if(HollowConfig.dashDistance==3.5)cfg.get("general","dashDistance",4.0).set(HollowConfig.dashDistance=4.0);
+            if(HollowConfig.dashSpeed==17.5)cfg.get("general","dashSpeed",20.0).set(HollowConfig.dashSpeed=20.0);
+            if(HollowConfig.dashProtection==3)cfg.get("general","dashProtection",4).set(HollowConfig.dashProtection=4);
+            if(HollowConfig.dilationCooldown==160)cfg.get("general","dilationCooldown",80).set(HollowConfig.dilationCooldown=80);
+            cfg.get("migration","ascension",true);
             cfg.save();
         }
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","ethereal"),Ethereal.class,"projecthollow.ethereal",1,this,96,2,true);
         proxy.models();
+        channel.registerMessage(Parry.class,Parry.class,7,Side.SERVER);
         channel.registerMessage(Dilation.class,Dilation.class,6,Side.CLIENT);
         channel.registerMessage(Dash.class,Dash.class,5,Side.SERVER);
         channel.registerMessage(PacketStains.class,PacketStains.class,4,Side.CLIENT);

@@ -1,6 +1,7 @@
 package hollow.client;
 
 import hollow.Ethereal;
+import hollow.Parry;
 import java.util.*;
 import java.io.*;
 import net.minecraft.client.Minecraft;
@@ -90,14 +91,21 @@ final class EtherealRender extends Render<Ethereal> {
             glDisable(GL_CULL_FACE);glDisable(GL_ALPHA_TEST);glDepthMask(false);
             glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
             boolean now=left<=3;
+            boolean gold=e.cue()==Parry.Cue.GOLD,red=e.cue()==Parry.Cue.RED;
             float r=.39f;
             glColor4f(.01f,.06f,.22f,.72f);
             ring(r,.042f);
             for(int i=6;i>=1;i--){
-                glColor4f(.01f,.37f,1,now?.19f:.08f);
+                glColor4f(gold||red?1:.01f,gold?.65f:red?.08f:.37f,gold||red?.05f:1,now?.19f:.08f);
                 ring(r,.018f+i*.018f);
             }
-            glColor4f(.08f,.66f,1,1);
+            glColor4f(gold||red?1:.08f,gold?.8f:red?.12f:.66f,gold||red?.12f:1,1);
+            if(gold)ring(.29f,.014f);
+            if(red){
+                glBegin(GL_LINES);
+                for(int i:new int[]{1,-1}){glVertex2f(-.17f,.17f*i);glVertex2f(.17f,-.17f*i);}
+                glEnd();
+            }
             ring(r,now?.038f:.012f);
             glColor4f(.75f,.98f,1,now?1:.78f);
             ring(r+Math.max(0,left-3-partial)*.061f,now?.016f:.009f);

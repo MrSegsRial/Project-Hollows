@@ -11,14 +11,14 @@ public class DashTest {
     }
  }
  @Test public void profile(){
-    double[] steps={.546875,1.203125,1.203125,.546875};
-    for(int t=0;t<4;t++)assertEquals(steps[t],3.5*(Dash.progress(t+1,4)-Dash.progress(t,4)),1e-6);
+    double[] steps={.625,1.375,1.375,.625};
+    for(int t=0;t<4;t++)assertEquals(steps[t],4*(Dash.progress(t+1,4)-Dash.progress(t,4)),1e-6);
  }
  @Test public void protection(){
     Dash d=new Dash();d.active=true;
     d.age=1;assertFalse(d.protectedNow());
     d.moved=true;
-    for(int i=0;i<=5;i++){d.age=i;assertEquals(i>=1&&i<=3,d.protectedNow());}
+    for(int i=0;i<=5;i++){d.age=i;assertEquals(i>=1&&i<=4,d.protectedNow());}
  }
  @Test public void warningWindow(){
     int[] hits={14,24};

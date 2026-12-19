@@ -22,7 +22,14 @@ public class DodgeClient {
         net.minecraft.client.gui.Gui.drawRect(0,0,w,h,((int)(gray*53)<<24)|0x888c91);
     }
     static final KeyBinding key=new KeyBinding("Dash",org.lwjgl.input.Keyboard.KEY_LMENU,"Project Hollow");
-    static void init(){ClientRegistry.registerKeyBinding(key);}
+    static KeyBinding parry;
+    static boolean held;
+    static void init(){
+        int code=org.lwjgl.input.Keyboard.KEY_R;
+        for(KeyBinding k:Minecraft.getMinecraft().gameSettings.keyBindings)if(k.getKeyCode()==code)code=0;
+        parry=new KeyBinding("Parry",code,"Project Hollow");
+        ClientRegistry.registerKeyBinding(parry);
+        ClientRegistry.registerKeyBinding(key);}
     static int down(KeyBinding k){return k.isKeyDown()?1:0;}
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
         Minecraft mc=Minecraft.getMinecraft();
@@ -32,6 +39,12 @@ public class DodgeClient {
         if(e.phase==TickEvent.Phase.START){
             if(pending!=null){for(int id:pending)gate.hold(mc.world.getEntityByID(id));pending=null;}
             else gray=Math.max(0,gray-.17f);
+        }
+        if(e.phase==TickEvent.Phase.END){
+            boolean pressed=parry.isPressed();
+            if((pressed||parry.isKeyDown())&&!held&&mc.currentScreen==null&&mc.inGameHasFocus&&mc.player!=null)
+                Parry.request();
+            held=parry.isKeyDown();
         }
         if(e.phase==TickEvent.Phase.END)while(key.isPressed()){
             if(mc.currentScreen==null&&mc.inGameHasFocus&&mc.player!=null&&mc.player.isEntityAlive()&&!mc.player.isSpectator())

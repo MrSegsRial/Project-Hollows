@@ -8,12 +8,13 @@ import java.util.*;
 import net.minecraft.entity.*;
 import net.minecraft.entity.ai.*;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.*;
 import net.minecraft.util.math.*;
 import net.minecraft.world.WorldServer;
 import java.io.*;
 
-public class Ethereal extends EntityMob {
+public class Ethereal extends EntityMob implements Parry.Reaction {
     static final DataParameter<Integer> TYPE=EntityDataManager.createKey(Ethereal.class,DataSerializers.VARINT);
     static final DataParameter<Float> GAIT=EntityDataManager.createKey(Ethereal.class,DataSerializers.FLOAT);
     static final DataParameter<String> ACTION=EntityDataManager.createKey(Ethereal.class,DataSerializers.STRING);
@@ -191,6 +192,18 @@ public class Ethereal extends EntityMob {
         if(landed&&special&&hits.length<=1)target.knockBack(this,.8f,posX-target.posX,posZ-target.posZ);
         return landed;
     }
+    public Parry.Cue cue(){
+        if(Signature.area(action)||action.equals("slam")||action.equals("charge")&&role()==3)return Parry.Cue.RED;
+        if(Signature.ranged(action)||action.equals("radiance"))return Parry.Cue.BLUE;
+        return Parry.Cue.GOLD;
+    }
+    int stagger;
+    public void deflected(EntityPlayerMP by){
+        int[] markers=species().clips.get(action).impact_ticks;
+        if(markers.length>1&&ticksExisted-start<markers[markers.length-1])return;
+        stagger=ticksExisted+7;
+        play("hurt");
+    }
     void effects(){
         ((WorldServer)world).spawnParticle(EnumParticleTypes.CLOUD,posX,posY+.05,posZ,18,1,.12,1,.04);
         world.setEntityState(this,(byte)76);
@@ -204,7 +217,7 @@ public class Ethereal extends EntityMob {
         int age=ticksExisted-start,r=role();
         EntityLivingBase t=getAttackTarget();
         desired=0;
-        if(debugUntil>ticksExisted)return;
+        if(debugUntil>ticksExisted||ticksExisted<stagger)return;
         if(t!=null&&!t.isEntityAlive()){setAttackTarget(null);t=null;}
         double d=t==null?100:getDistance(t);
         double reach=r==3?3.6:r==2?3:2.15;

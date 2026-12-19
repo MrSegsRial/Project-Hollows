@@ -47,7 +47,7 @@ public class Dash implements IMessage,IMessageHandler<Dash,IMessage> {
     static void begin(EntityPlayerMP p,int f,int s){
         if(Math.abs(f)>1||Math.abs(s)>1||!valid(p))return;
         Dash d=states.computeIfAbsent(p,k->new Dash());
-        if(d.cooldown>0||d.active)return;
+        if(d.cooldown>0||d.active||Parry.guarding(p))return;
         double a=angle(p.rotationYaw,f,s),dist=HollowConfig.dashDistance;
         d.x=-Math.sin(a)*dist; d.z=Math.cos(a)*dist;
         d.duration=Math.max(1,(int)Math.round(20*dist/HollowConfig.dashSpeed));
