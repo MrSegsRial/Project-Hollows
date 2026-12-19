@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
-import projecthollow.client.ethereal.EtherealMesh;
+import hollow.EtherealMesh;
 import static org.lwjgl.opengl.GL11.*;
 
 final class EtherealRender extends Render<Ethereal> {

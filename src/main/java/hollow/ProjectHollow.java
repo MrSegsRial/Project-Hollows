@@ -16,6 +16,7 @@ import net.minecraftforge.fml.relauncher.Side;
 public final class ProjectHollow {
     public static class Proxy {
         public void models() {}
+        public void shake(Ethereal mob) {}
         public Crystal at(net.minecraft.util.math.BlockPos p) { return null; }
         public void crystals(long[] data) {}
         public void fractures(long[] positions) {}
