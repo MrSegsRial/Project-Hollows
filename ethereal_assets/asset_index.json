@@ -21,7 +21,8 @@
     },
     {
       "id": "inverto_quadruped",
-      "manifest": "inverto/quadruped/manifest.json"
+      "manifest": "inverto/quadruped/manifest.json",
+      "sounds": "inverto/quadruped/sounds/events.json"
     },
     {
       "id": "irradiant_avian",

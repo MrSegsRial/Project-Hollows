@@ -438,5 +438,522 @@
     "Rigid joints may clip. No IK or automatic clip transitions.",
     "Immediate mode requires profiling. Bloom is preview only.",
     "Host renderer must honor hide_ticks for complete disappearance. See inverto/README.md."
-  ]
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:inverto_quadruped.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "inverto/source/sound.py",
+    "events": {
+      "idle": {
+        "description": "Resting breath \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 1.1836,
+            "peak_dbfs": -5.7,
+            "peak_dbtp_4x": -5.7
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 1.1327,
+            "peak_dbfs": -5.9,
+            "peak_dbtp_4x": -5.9
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 1.1199,
+            "peak_dbfs": -5.6,
+            "peak_dbtp_4x": -5.59
+          }
+        ]
+      },
+      "detect": {
+        "description": "Alert rise \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "on_detection": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.6238,
+            "peak_dbfs": -6.86,
+            "peak_dbtp_4x": -6.85
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.6356,
+            "peak_dbfs": -5.97,
+            "peak_dbtp_4x": -5.96
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Territorial roar \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.69,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 1.7732,
+            "peak_dbfs": -6.61,
+            "peak_dbtp_4x": -6.6
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 1.7335,
+            "peak_dbfs": -6.45,
+            "peak_dbtp_4x": -6.45
+          }
+        ]
+      },
+      "attack": {
+        "description": "Strike windup \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "attack": [
+            4
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.5617,
+            "peak_dbfs": -6.01,
+            "peak_dbtp_4x": -6.01
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.5529,
+            "peak_dbfs": -6.44,
+            "peak_dbtp_4x": -6.43
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.5578,
+            "peak_dbfs": -6.29,
+            "peak_dbtp_4x": -6.28
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Overhead rush \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "heavy_attack": [
+            13
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.9509,
+            "peak_dbfs": -5.73,
+            "peak_dbtp_4x": -5.72
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.9799,
+            "peak_dbfs": -6.44,
+            "peak_dbtp_4x": -6.43
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 1.0126,
+            "peak_dbfs": -6.23,
+            "peak_dbtp_4x": -6.22
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Fracture yelp \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.5728,
+            "peak_dbfs": -6.71,
+            "peak_dbtp_4x": -6.71
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.5088,
+            "peak_dbfs": -6.26,
+            "peak_dbtp_4x": -6.26
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.5312,
+            "peak_dbfs": -6.62,
+            "peak_dbtp_4x": -6.61
+          }
+        ]
+      },
+      "death": {
+        "description": "Descending voice and shattering overtones \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 1.45,
+            "peak_dbfs": -7.34,
+            "peak_dbtp_4x": -7.34
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 1.45,
+            "peak_dbfs": -7.63,
+            "peak_dbtp_4x": -7.63
+          }
+        ]
+      },
+      "walk": {
+        "description": "Claw contact walk \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "walk": [
+            0,
+            11.0
+          ]
+        },
+        "volume": 0.32,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.4069,
+            "peak_dbfs": -5.63,
+            "peak_dbtp_4x": -5.62
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.3759,
+            "peak_dbfs": -5.81,
+            "peak_dbtp_4x": -5.8
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.3962,
+            "peak_dbfs": -6.14,
+            "peak_dbtp_4x": -6.13
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.3932,
+            "peak_dbfs": -6.36,
+            "peak_dbtp_4x": -6.34
+          }
+        ]
+      },
+      "run": {
+        "description": "Claw contact run \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "run": [
+            0,
+            7.0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.3975,
+            "peak_dbfs": -6.89,
+            "peak_dbtp_4x": -6.88
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.4397,
+            "peak_dbfs": -5.72,
+            "peak_dbtp_4x": -5.71
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.3837,
+            "peak_dbfs": -6.96,
+            "peak_dbtp_4x": -6.95
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.4078,
+            "peak_dbfs": -5.86,
+            "peak_dbtp_4x": -5.85
+          }
+        ]
+      },
+      "charge": {
+        "description": "Sustained rushing bellow, once on entry \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "charge": [
+            0
+          ]
+        },
+        "volume": 0.66,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/charge_1.ogg",
+            "seconds": 1.5219,
+            "peak_dbfs": -6.76,
+            "peak_dbtp_4x": -6.75
+          },
+          {
+            "file": "sounds/charge_2.ogg",
+            "seconds": 1.5365,
+            "peak_dbfs": -6.96,
+            "peak_dbtp_4x": -6.95
+          }
+        ]
+      },
+      "spawn": {
+        "description": "Opening pressure field \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "spawn": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/spawn_1.ogg",
+            "seconds": 1.7,
+            "peak_dbfs": -5.18,
+            "peak_dbtp_4x": -5.18
+          },
+          {
+            "file": "sounds/spawn_2.ogg",
+            "seconds": 1.7,
+            "peak_dbfs": -5.05,
+            "peak_dbtp_4x": -5.02
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          0.965,
+          1.035
+        ]
+      },
+      "fragment": {
+        "description": "Armor scattering outward \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "fragment": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/fragment_1.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -8.46,
+            "peak_dbtp_4x": -8.43
+          },
+          {
+            "file": "sounds/fragment_2.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -7.63,
+            "peak_dbtp_4x": -7.63
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          0.965,
+          1.035
+        ]
+      },
+      "reassemble": {
+        "description": "Converging shards \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "reassemble": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/reassemble_1.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -8.04,
+            "peak_dbtp_4x": -8.04
+          },
+          {
+            "file": "sounds/reassemble_2.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -7.59,
+            "peak_dbtp_4x": -7.55
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          0.965,
+          1.035
+        ]
+      },
+      "disappear": {
+        "description": "Vacuum extraction \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "disappear": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/disappear_1.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -6.69,
+            "peak_dbtp_4x": -6.65
+          },
+          {
+            "file": "sounds/disappear_2.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -6.1,
+            "peak_dbtp_4x": -6.1
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          1,
+          1
+        ]
+      },
+      "reappear": {
+        "description": "Pressure snap and falling whine \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "reappear": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/reappear_1.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -7.24,
+            "peak_dbtp_4x": -7.19
+          },
+          {
+            "file": "sounds/reappear_2.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -7.44,
+            "peak_dbtp_4x": -7.42
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          1,
+          1
+        ]
+      },
+      "teleport_attack": {
+        "description": "Void breach into a cutting impact \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "teleport_attack": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/teleport_attack_1.ogg",
+            "seconds": 1.8,
+            "peak_dbfs": -4.81,
+            "peak_dbtp_4x": -4.8
+          },
+          {
+            "file": "sounds/teleport_attack_2.ogg",
+            "seconds": 1.8,
+            "peak_dbfs": -5.55,
+            "peak_dbtp_4x": -5.53
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          1,
+          1
+        ]
+      },
+      "distortion_windup": {
+        "description": "Converging pitch bands \u00b7 stuttering predator throat",
+        "cues_ticks": {
+          "distortion_windup": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/distortion_windup_1.ogg",
+            "seconds": 0.7706,
+            "peak_dbfs": -8.44,
+            "peak_dbtp_4x": -8.43
+          },
+          {
+            "file": "sounds/distortion_windup_2.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -8.43,
+            "peak_dbtp_4x": -8.43
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          0.965,
+          1.035
+        ]
+      }
+    }
+  }
 }
