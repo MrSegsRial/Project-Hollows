@@ -167,7 +167,7 @@ for b in bones:
 (out/'models/rig.json').write_text(json.dumps(bones,separators=(',',':')))
 atlas=Image.new('RGBA',(192,128));glow=atlas.copy()
 rng=np.random.default_rng(index+817)
-for tile,color in enumerate([(24,23,19),(70,77,37),(175,161,119),(95,220,17),(142,255,24),(235,255,143)]):
+for tile,color in enumerate([(13,16,14),(31,40,33),(77,92,74),(26,229,9),(67,255,6),(179,255,89)]):
     cells=rng.normal(0,.065,(8,8))
     for x in range(32):
         for y in range(32):
@@ -175,12 +175,13 @@ for tile,color in enumerate([(24,23,19),(70,77,37),(175,161,119),(95,220,17),(14
             k=1.16-y*.013+grain+rng.uniform(-.063,.063)
             rgb=V(color)*k
             if tile in (0,1) and (x+int(2.6*np.sin(y*.41))+index)%17==2:rgb*=1.54
-            if tile==3 and (x+2*y)%19<2:rgb*=.59
+            if tile==3 and (x+2*y)%19<2:rgb*=.65
+            if tile==2 and y<15 and (x+int(2*np.sin(y*.31)))%29==5:rgb=V([38,169,16])
             a=tile%3*64+x*2;b=tile//3*64+y*2
             rgb=tuple(np.clip(rgb,0,255).astype(int))
             box=(a,b,a+1,b+1)
             ImageDraw.Draw(atlas).rectangle(box,rgb)
-            if tile>=3:ImageDraw.Draw(glow).rectangle(box,rgb)
+            if tile>=3 or rgb==(38,169,16):ImageDraw.Draw(glow).rectangle(box,rgb)
 pulse=Image.new('RGBA',atlas.size)
 pulse.paste(glow.crop((64,64,192,128)),(64,64))
 pulse.save(out/'textures/core_emissive.png')
