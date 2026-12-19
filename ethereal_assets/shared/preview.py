@@ -2,7 +2,7 @@ import json, numpy as np
 from PIL import Image,ImageDraw,ImageFilter,ImageFont
 from scipy.spatial.transform import Rotation
 from pathlib import Path
-def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petra',framing=None):
+def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petra',framing=None,elevation=None):
     p=Path(variant,n)
     tex=np.array(Image.open(p/'textures/skin.png'))[:,:,:3]
     glow=np.array(Image.open(p/'textures/light.png'))[:,:,3]
@@ -10,7 +10,7 @@ def render(n,angle,clip='idle',tick=0,S=720,close=False,track=None,variant='petr
     keys=json.loads((p/'animations/motion.json').read_text())[clip]['keys']
     a,b=next((a,b) for a,b in zip(keys,keys[1:]) if a['time']<=tick<=b['time'])
     t=(tick-a['time'])/(b['time']-a['time']);t=t*t*(3-2*t)
-    cam=Rotation.from_euler('yx',[angle,-13 if n=='avian' else -11],degrees=True).as_matrix()
+    cam=Rotation.from_euler('yx',[angle,elevation if elevation is not None else (-13 if n=='avian' else -11)],degrees=True).as_matrix()
     mats={'':np.eye(4)};tris=[]
     for bone in json.loads((p/'models/rig.json').read_text()):
         k=bone['name'];o=np.array(bone['pivot'])

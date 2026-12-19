@@ -12,7 +12,7 @@ label(44,54,'N I L A K',47,'#def7ff')
 label(2454,54,'PROJECT HOLLOW     /     ETHEREAL STUDIES     ·     06',24,'#96c6df','rm')
 draw.line((44,101,2454,101),'#3f536b',2)
 for i,n in enumerate(names):
-    pic=render(n,[-22,-49,-32,-24,-19][i],variant='nilak',S=800)
+    pic=render(n,[-22,-49,-9,-24,-14][i],variant='nilak',S=800,elevation=19 if n=='avian' else -11)
     paper.paste(pic.resize((500,500),Image.Resampling.LANCZOS),(i*500,111))
     label(i*500+250,652,n.upper(),27,'#cbf2ff','mm')
     draw.line((i*500+216,694,i*500+284,694),'#8bcbe4',3)

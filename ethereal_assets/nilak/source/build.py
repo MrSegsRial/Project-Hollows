@@ -140,9 +140,9 @@ for s,L in [(-1,'L'),(1,'R')]:
         use('torso')
         # Descending lap joints shield the abdomen below the split socket.
         for j in range(3):
-            o=base+v(.13,1.12+j*1.09*h,-w*(.78+.122*j))
-            ice(o,[s*(w*.87+j*.42),1.63*h,.94],1.01*h,1,.66,.57)
-            ice(o+v(.13,.68,-.47),[s*(w*.78+j*.32),1.42*h,.85],.26*h,2,.58,.52)
+            o=base+v(.13,1.12+j*1.09*h,-w*(1.12+.143*j)-(.94 if R else 0))
+            ice(o,[s*(w*.87+j*.42),1.63*h,1.44],1.01*h,1,.66,.57)
+            ice(o+v(.13,.68,-.47),[s*(w*.78+j*.32),1.42*h,1.36],.26*h,2,.58,.52)
         use('leg'+L)
         ice(at('leg'+L)+v(.32,1,-.22),[s*1.36,-4.11,-1.29],r*1.12,1,.73,.51)
         a=use('arm'+L);b=at('arm'+L+'Joint');f=at('hand'+L)
