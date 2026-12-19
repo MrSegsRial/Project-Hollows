@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "species": [
+    {
+      "id": "petra_avian",
+      "manifest": "petra/avian/manifest.json"
+    },
+    {
+      "id": "petra_heavy",
+      "manifest": "petra/heavy/manifest.json"
+    },
+    {
+      "id": "petra_humanoid",
+      "manifest": "petra/humanoid/manifest.json"
+    },
+    {
+      "id": "petra_hunter",
+      "manifest": "petra/hunter/manifest.json"
+    },
+    {
+      "id": "petra_quadruped",
+      "manifest": "petra/quadruped/manifest.json"
+    }
+  ]
+}

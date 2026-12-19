@@ -1,0 +1,62 @@
+"""Refresh Petra metadata from bind vertices, bone pivots and clip data."""
+from pathlib import Path
+import json
+import numpy as np
+
+sizes=dict(humanoid=(.95,2.35),quadruped=(1.25,1.4),hunter=(.84,2.45),
+           heavy=(2.2,3.55),avian=(.65,.95))
+def write(path,data):
+    path.write_text(json.dumps(data,indent=2)+'\n')
+
+def bounds(rig,names=None):
+    v=np.vstack([m['vertices'] for b in rig if not names or b['name'] in names for m in b['parts']])
+    return dict(center=((v.max(0)+v.min(0))/2).round(6).tolist(),
+                dimensions=np.ptp(v,axis=0).round(6).tolist())
+
+for name,(width,height) in sizes.items():
+    folder=Path('petra',name)
+    rig=json.loads((folder/'models/rig.json').read_text())
+    motion=json.loads((folder/'animations/motion.json').read_text())
+    pivot=next(b['pivot'] for b in rig if b['name']=='core')
+    socket=bounds(rig,['core','nucleus'])
+    target=bounds(rig,['nucleus'])
+    clips={k:dict(duration_ticks=v['ticks'],loop=v['loop'],impact_ticks=v['impact'])
+           for k,v in motion.items()}
+    species='petra_'+name
+    meta=dict(id=species,variant='petra',editable=dict(format='Blockbench free 4.10',path=f'models/{name}.bbmodel'),
+        runtime=dict(model='models/rig.json',base='textures/skin.png',emissive='textures/light.png',
+                     core_emissive='textures/core_emissive.png',motion='animations/motion.json'),
+        model_format='EtherealMesh indexed triangles JSON v1',bounds=bounds(rig),
+        coordinates=dict(units='blocks',runtime_scale=1,editor_units_per_block=16,order='XYZ',up='+Y',
+                         forward='-Z',origin='root at ground',space='absolute bind pose',rotation='XYZ degrees'),
+        bones={b['name']:dict(parent=b['parent'] or None,pivot=b['pivot']) for b in rig},
+        core=dict(bone='core',center_bone='nucleus',pivot=pivot,pulse_period_ticks=32,**socket),
+        suggested_body_hitbox=dict(center=[0,height/2,0],dimensions=[width,height,width]),
+        suggested_core_hitbox=dict(bone='nucleus',**target),
+        ticks_per_second=20,animations=clips,
+        dependencies=['Minecraft Forge 1.12.2 client','Java 8','LWJGL 2 compatibility OpenGL','Gson','shared/runtime/EtherealMesh.java'],
+        limitations=['Offline renders only. Forge and Blockbench unverified.',
+                     'Rigid joints may clip. No IK or automatic clip transitions.',
+                     'Immediate mode requires profiling. Bloom is preview only.'])
+    write(folder/'manifest.json',meta)
+    (folder/'README.md').write_text(f"""# {species}
+
+![Bind-style idle view](previews/preview.png)
+![32 tick core pulse](previews/core.gif)
+
+Follow the [Forge import guide](../../README.md) using `{species}`. See [manifest.json](manifest.json) for relative runtime paths, exact hierarchy and timing. Edit the free-format project in models. The runtime uses rig.json and animations/motion.json.
+
+All triples are XYZ in blocks at rest. The model spans {meta['bounds']['dimensions']}. Suggested body width and height are {width} and {height}.
+
+| Part | Center | Dimensions |
+| --- | --- | --- |
+| Complete guarded core | {socket['center']} | {socket['dimensions']} |
+| Suggested nucleus target | {target['center']} | {target['dimensions']} |
+
+The torso carries core and its child nucleus. Both pivot at {pivot}. The target excludes the surrounding guards. Apply the animated bone chain before world placement. These measurements carry no combat behavior.
+""")
+entries=[]
+for path in sorted(Path('.').glob('*/*/manifest.json')):
+    entries.append(dict(id=json.loads(path.read_text())['id'],manifest=path.as_posix()))
+assert len(set(e['id'] for e in entries))==len(entries)
+write(Path('asset_index.json'),dict(schema_version=1,species=entries))
