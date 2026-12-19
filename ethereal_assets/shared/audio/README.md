@@ -1,12 +1,12 @@
 # v0.4 positional audio handoff
 
-The asset branch supplies Petra and Irradiant audio. The gameplay branch owns event dispatch. To import only the five Irradiant sound banks, run from ethereal_assets on ethereal-asset-development using a fresh destination.
+The asset branch supplies Petra, Irradiant and [Inverto audio](../../inverto/README.md). The gameplay branch owns event dispatch. To import only the five Irradiant sound banks, run from ethereal_assets on ethereal-asset-development using a fresh destination.
 
 ```sh
 python3 shared/stage.py --audio-only /tmp/hollow-irradiant irradiant_humanoid irradiant_quadruped irradiant_hunter irradiant_heavy irradiant_avian
 ```
 
-Omit the five IDs to stage both variants. The audio-only export contains sounds.json and OGG files. Copy the staged sounds/ tree into src/main/resources/assets/projecthollow/ and merge the event definitions as described below. Keep both prefixes when importing both variants. Select the matching registration rows in the example, and update existing registration code if Petra is already in the target branch.
+Omit the five IDs to stage all three variants. The audio-only export contains sounds.json and OGG files. Copy the staged sounds/ tree into src/main/resources/assets/projecthollow/ and merge the event definitions as described below. Keep each variant prefix when combining banks. Select the matching registration rows in the example, and update existing registration code if Petra is already in the target branch.
 
 ## Irradiant cues
 
