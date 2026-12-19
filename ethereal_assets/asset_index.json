@@ -3,7 +3,8 @@
   "species": [
     {
       "id": "inverto_avian",
-      "manifest": "inverto/avian/manifest.json"
+      "manifest": "inverto/avian/manifest.json",
+      "sounds": "inverto/avian/sounds/events.json"
     },
     {
       "id": "inverto_heavy",

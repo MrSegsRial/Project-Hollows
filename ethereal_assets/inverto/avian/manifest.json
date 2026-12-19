@@ -502,5 +502,588 @@
     "Rigid joints may clip. No IK or automatic clip transitions.",
     "Immediate mode requires profiling. Bloom is preview only.",
     "Host renderer must honor hide_ticks for complete disappearance. See inverto/README.md."
-  ]
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:inverto_avian.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "inverto/source/sound.py",
+    "events": {
+      "idle": {
+        "description": "Resting breath \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "idle": [
+            0
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 0.5818,
+            "peak_dbfs": -9.65,
+            "peak_dbtp_4x": -9.64
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 0.5678,
+            "peak_dbfs": -9.62,
+            "peak_dbtp_4x": -9.62
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 0.5573,
+            "peak_dbfs": -8.94,
+            "peak_dbtp_4x": -8.93
+          }
+        ]
+      },
+      "detect": {
+        "description": "Alert rise \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "on_detection": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.3028,
+            "peak_dbfs": -10.19,
+            "peak_dbtp_4x": -10.19
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.3005,
+            "peak_dbfs": -10.07,
+            "peak_dbtp_4x": -10.05
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Territorial roar \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.69,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 0.8623,
+            "peak_dbfs": -9.44,
+            "peak_dbtp_4x": -9.44
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 0.8444,
+            "peak_dbfs": -9.66,
+            "peak_dbtp_4x": -9.64
+          }
+        ]
+      },
+      "attack": {
+        "description": "Strike windup \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "attack": [
+            4
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.2826,
+            "peak_dbfs": -9.79,
+            "peak_dbtp_4x": -9.78
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.2677,
+            "peak_dbfs": -9.86,
+            "peak_dbtp_4x": -9.85
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.2708,
+            "peak_dbfs": -9.66,
+            "peak_dbtp_4x": -9.66
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Overhead rush \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "heavy_attack": [
+            13
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.4656,
+            "peak_dbfs": -9.67,
+            "peak_dbtp_4x": -9.66
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.4662,
+            "peak_dbfs": -9.73,
+            "peak_dbtp_4x": -9.71
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 0.4917,
+            "peak_dbfs": -9.16,
+            "peak_dbtp_4x": -9.14
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Fracture yelp \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.2975,
+            "peak_dbfs": -10.19,
+            "peak_dbtp_4x": -10.19
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.2575,
+            "peak_dbfs": -9.98,
+            "peak_dbtp_4x": -9.97
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.288,
+            "peak_dbfs": -9.67,
+            "peak_dbtp_4x": -9.67
+          }
+        ]
+      },
+      "death": {
+        "description": "Descending voice and shattering overtones \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 1.3,
+            "peak_dbfs": -9.38,
+            "peak_dbtp_4x": -9.34
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 1.3,
+            "peak_dbfs": -9.42,
+            "peak_dbtp_4x": -9.42
+          }
+        ]
+      },
+      "walk": {
+        "description": "Claw contact walk \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "walk": [
+            0,
+            8.0
+          ]
+        },
+        "volume": 0.32,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.1859,
+            "peak_dbfs": -7.31,
+            "peak_dbtp_4x": -7.31
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.1901,
+            "peak_dbfs": -7.65,
+            "peak_dbtp_4x": -7.64
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.2249,
+            "peak_dbfs": -7.79,
+            "peak_dbtp_4x": -7.74
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.1922,
+            "peak_dbfs": -8.35,
+            "peak_dbtp_4x": -8.34
+          }
+        ]
+      },
+      "run": {
+        "description": "Claw contact run \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "run": [
+            0,
+            5.0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.2049,
+            "peak_dbfs": -7.96,
+            "peak_dbtp_4x": -7.96
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.2049,
+            "peak_dbfs": -7.73,
+            "peak_dbtp_4x": -7.71
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.2071,
+            "peak_dbfs": -7.83,
+            "peak_dbtp_4x": -7.81
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.1929,
+            "peak_dbfs": -8.15,
+            "peak_dbtp_4x": -8.15
+          }
+        ]
+      },
+      "wing": {
+        "description": "Crystal feather downstroke \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "flight": [
+            0
+          ]
+        },
+        "volume": 0.33,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/wing_1.ogg",
+            "seconds": 0.5268,
+            "peak_dbfs": -7.97,
+            "peak_dbtp_4x": -7.96
+          },
+          {
+            "file": "sounds/wing_2.ogg",
+            "seconds": 0.4825,
+            "peak_dbfs": -7.22,
+            "peak_dbtp_4x": -7.22
+          },
+          {
+            "file": "sounds/wing_3.ogg",
+            "seconds": 0.4677,
+            "peak_dbfs": -7.67,
+            "peak_dbtp_4x": -7.67
+          },
+          {
+            "file": "sounds/wing_4.ogg",
+            "seconds": 0.4637,
+            "peak_dbfs": -7.39,
+            "peak_dbtp_4x": -7.38
+          }
+        ]
+      },
+      "takeoff": {
+        "description": "Three rising wing beats \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "takeoff": [
+            1
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/takeoff_1.ogg",
+            "seconds": 0.907,
+            "peak_dbfs": -7.81,
+            "peak_dbtp_4x": -7.8
+          },
+          {
+            "file": "sounds/takeoff_2.ogg",
+            "seconds": 0.8954,
+            "peak_dbfs": -8.18,
+            "peak_dbtp_4x": -8.15
+          }
+        ]
+      },
+      "landing": {
+        "description": "Talon landing \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "landing": [
+            16
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.965,
+          1.035
+        ],
+        "takes": [
+          {
+            "file": "sounds/landing_1.ogg",
+            "seconds": 0.3811,
+            "peak_dbfs": -5.92,
+            "peak_dbtp_4x": -5.9
+          },
+          {
+            "file": "sounds/landing_2.ogg",
+            "seconds": 0.3878,
+            "peak_dbfs": -6.36,
+            "peak_dbtp_4x": -6.34
+          }
+        ]
+      },
+      "spawn": {
+        "description": "Opening pressure field \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "spawn": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/spawn_1.ogg",
+            "seconds": 1.7,
+            "peak_dbfs": -4.77,
+            "peak_dbtp_4x": -4.76
+          },
+          {
+            "file": "sounds/spawn_2.ogg",
+            "seconds": 1.7,
+            "peak_dbfs": -5.06,
+            "peak_dbtp_4x": -4.93
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          0.965,
+          1.035
+        ]
+      },
+      "fragment": {
+        "description": "Armor scattering outward \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "fragment": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/fragment_1.ogg",
+            "seconds": 0.6471,
+            "peak_dbfs": -7.79,
+            "peak_dbtp_4x": -7.78
+          },
+          {
+            "file": "sounds/fragment_2.ogg",
+            "seconds": 0.6502,
+            "peak_dbfs": -7.99,
+            "peak_dbtp_4x": -7.98
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          0.965,
+          1.035
+        ]
+      },
+      "reassemble": {
+        "description": "Converging shards \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "reassemble": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/reassemble_1.ogg",
+            "seconds": 0.6471,
+            "peak_dbfs": -7.86,
+            "peak_dbtp_4x": -7.78
+          },
+          {
+            "file": "sounds/reassemble_2.ogg",
+            "seconds": 0.6471,
+            "peak_dbfs": -7.67,
+            "peak_dbtp_4x": -7.64
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          0.965,
+          1.035
+        ]
+      },
+      "disappear": {
+        "description": "Vacuum extraction \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "disappear": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/disappear_1.ogg",
+            "seconds": 0.6471,
+            "peak_dbfs": -7.06,
+            "peak_dbtp_4x": -7.06
+          },
+          {
+            "file": "sounds/disappear_2.ogg",
+            "seconds": 0.6502,
+            "peak_dbfs": -7.11,
+            "peak_dbtp_4x": -7.1
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          1,
+          1
+        ]
+      },
+      "reappear": {
+        "description": "Pressure snap and falling whine \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "reappear": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/reappear_1.ogg",
+            "seconds": 0.6471,
+            "peak_dbfs": -7.04,
+            "peak_dbtp_4x": -7.03
+          },
+          {
+            "file": "sounds/reappear_2.ogg",
+            "seconds": 0.6471,
+            "peak_dbfs": -6.17,
+            "peak_dbtp_4x": -6.15
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          1,
+          1
+        ]
+      },
+      "teleport_attack": {
+        "description": "Void breach into a cutting impact \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "teleport_attack": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/teleport_attack_1.ogg",
+            "seconds": 1.6,
+            "peak_dbfs": -5.34,
+            "peak_dbtp_4x": -5.31
+          },
+          {
+            "file": "sounds/teleport_attack_2.ogg",
+            "seconds": 1.6,
+            "peak_dbfs": -4.66,
+            "peak_dbtp_4x": -4.62
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          1,
+          1
+        ]
+      },
+      "distortion_windup": {
+        "description": "Converging pitch bands \u00b7 folding whistle flock",
+        "cues_ticks": {
+          "distortion_windup": [
+            0
+          ]
+        },
+        "takes": [
+          {
+            "file": "sounds/distortion_windup_1.ogg",
+            "seconds": 0.6719,
+            "peak_dbfs": -8.64,
+            "peak_dbtp_4x": -8.63
+          },
+          {
+            "file": "sounds/distortion_windup_2.ogg",
+            "seconds": 0.6471,
+            "peak_dbfs": -8.52,
+            "peak_dbtp_4x": -8.52
+          }
+        ],
+        "volume": 0.52,
+        "pitch": [
+          0.965,
+          1.035
+        ]
+      }
+    }
+  }
 }
