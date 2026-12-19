@@ -114,6 +114,11 @@ def render(kind,key,num,duration):
 def cue(k,kind,seconds,cues,desc,count=2,gain=.47,fixed=False):
     e=events[k]=dict(description=desc+' · '+identity,cues_ticks=cues,volume=gain,
           pitch=[1,1] if fixed else [.966,1.034],takes=[])
+    if '--reuse' in sys.argv and (p/'events.json').exists():
+        cached=json.loads((p/'events.json').read_text())['events'].get(k)
+        if cached and all((p.parent/a['file']).exists() for a in cached['takes']):
+            e['takes']=cached['takes']
+            return
     for i in range(count):
         x=render(kind,k,i,seconds)
         path=p/f'{k}_{i+1}.ogg'
@@ -152,5 +157,15 @@ for k,(length,hits) in timings.items():
     tail=min(.83*mass,(length-hits[-1])/20) if len(hits)==1 else (hits[1]-hits[0]-.5)/20
     cue(k,'hit',tail,{k:hits},'Resonant discharge',3 if len(hits)>1 else 2,.56,True)
     release[k]=[m['recovery']]
+for k,c in standard.items():
+    if not c['impact']:continue
+    hit=c['impact'][0]
+    mark=markers(n,k,c['impact'],c['ticks'])
+    if k=='charge':
+        cue('charge_hit','hit',.42,{'charge':[hit]},'Jaw and chest contact',2,.46,True)
+    else:
+        cue(k+'_wind','wind',(hit-(3 if B else 1))/20,{k:[0]},'Short vocal intake before '+k,2,.36,True)
+    release[k]=[mark['recovery']]
+if B:events['run']['cues_ticks']['pursuit']=[0,10]
 cue('recovery','voice',.51*mass,release,'Vented breath',2,.28)
 (p/'events.json').write_text(json.dumps(dict(format='Vorbis mono 44100 Hz',source='cacophony/source/sound.py',events=events),indent=2)+'\n')

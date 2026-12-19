@@ -859,6 +859,10 @@
           "run": [
             0,
             10.0
+          ],
+          "pursuit": [
+            0,
+            10
           ]
         },
         "volume": 0.39,
@@ -1482,6 +1486,87 @@
           }
         ]
       },
+      "attack_wind": {
+        "description": "Short vocal intake before attack \u00b7 bellows, grinding low reeds and a pressure wave",
+        "cues_ticks": {
+          "attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_wind_1.ogg",
+            "seconds": 0.57034,
+            "peak_dbfs": -8.4,
+            "peak_dbtp_4x": -8.39
+          },
+          {
+            "file": "sounds/attack_wind_2.ogg",
+            "seconds": 0.5471,
+            "peak_dbfs": -9.3,
+            "peak_dbtp_4x": -9.29
+          }
+        ]
+      },
+      "heavy_attack_wind": {
+        "description": "Short vocal intake before heavy_attack \u00b7 bellows, grinding low reeds and a pressure wave",
+        "cues_ticks": {
+          "heavy_attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_wind_1.ogg",
+            "seconds": 1.05,
+            "peak_dbfs": -8.77,
+            "peak_dbtp_4x": -8.76
+          },
+          {
+            "file": "sounds/heavy_attack_wind_2.ogg",
+            "seconds": 1.05,
+            "peak_dbfs": -8.31,
+            "peak_dbtp_4x": -8.31
+          }
+        ]
+      },
+      "slam_wind": {
+        "description": "Short vocal intake before slam \u00b7 bellows, grinding low reeds and a pressure wave",
+        "cues_ticks": {
+          "slam": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/slam_wind_1.ogg",
+            "seconds": 1.35,
+            "peak_dbfs": -9.15,
+            "peak_dbtp_4x": -9.14
+          },
+          {
+            "file": "sounds/slam_wind_2.ogg",
+            "seconds": 1.35,
+            "peak_dbfs": -7.82,
+            "peak_dbtp_4x": -7.81
+          }
+        ]
+      },
       "recovery": {
         "description": "Vented breath \u00b7 bellows, grinding low reeds and a pressure wave",
         "cues_ticks": {
@@ -1502,6 +1587,15 @@
           ],
           "seismic_chord": [
             58
+          ],
+          "attack": [
+            20
+          ],
+          "heavy_attack": [
+            30
+          ],
+          "slam": [
+            36
           ]
         },
         "volume": 0.28,
