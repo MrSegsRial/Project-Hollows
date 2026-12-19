@@ -1,0 +1,855 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "nilak/source/sound.py",
+  "events": {
+    "idle": {
+      "description": "Resting call \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "idle": [
+          0
+        ]
+      },
+      "volume": 0.25,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 0.9559,
+          "peak_dbfs": -7.84,
+          "peak_dbtp_4x": -7.83,
+          "decoded_seconds": 0.95299
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 0.9559,
+          "peak_dbfs": -7.29,
+          "peak_dbtp_4x": -7.28,
+          "decoded_seconds": 0.95299
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 0.9559,
+          "peak_dbfs": -6.45,
+          "peak_dbtp_4x": -6.41,
+          "decoded_seconds": 0.95299
+        }
+      ]
+    },
+    "detect": {
+      "description": "Detect \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "on_detect": [
+          0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 0.4424,
+          "peak_dbfs": -9.96,
+          "peak_dbtp_4x": -9.96,
+          "decoded_seconds": 0.4395
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 0.4424,
+          "peak_dbfs": -9.76,
+          "peak_dbtp_4x": -9.75,
+          "decoded_seconds": 0.4395
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Aggression \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 1.1771,
+          "peak_dbfs": -7.97,
+          "peak_dbtp_4x": -7.96,
+          "decoded_seconds": 1.1771
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 1.1771,
+          "peak_dbfs": -8.63,
+          "peak_dbtp_4x": -8.63,
+          "decoded_seconds": 1.1771
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Hurt \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.41,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.37921,
+          "peak_dbfs": -9.09,
+          "peak_dbtp_4x": -9.09,
+          "decoded_seconds": 0.3763
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.37921,
+          "peak_dbfs": -9.25,
+          "peak_dbtp_4x": -9.25,
+          "decoded_seconds": 0.3763
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.37921,
+          "peak_dbfs": -10.25,
+          "peak_dbtp_4x": -10.24,
+          "decoded_seconds": 0.3763
+        }
+      ]
+    },
+    "spawn": {
+      "description": "Spawn \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "spawn": [
+          0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/spawn_1.ogg",
+          "seconds": 0.71889,
+          "peak_dbfs": -9.9,
+          "peak_dbtp_4x": -9.89,
+          "decoded_seconds": 0.71599
+        },
+        {
+          "file": "sounds/spawn_2.ogg",
+          "seconds": 0.71889,
+          "peak_dbfs": -9.77,
+          "peak_dbtp_4x": -9.76,
+          "decoded_seconds": 0.71599
+        }
+      ]
+    },
+    "death": {
+      "description": "Unstable collapse \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.49,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 2.15,
+          "peak_dbfs": -6.86,
+          "peak_dbtp_4x": -6.85,
+          "decoded_seconds": 2.15
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 2.15,
+          "peak_dbfs": -8.86,
+          "peak_dbtp_4x": -8.86,
+          "decoded_seconds": 2.15
+        }
+      ]
+    },
+    "walk": {
+      "description": "Walk contact \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "walk": [
+          0,
+          8.0
+        ]
+      },
+      "volume": 0.31,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.2607,
+          "peak_dbfs": -6.02,
+          "peak_dbtp_4x": -6.01,
+          "decoded_seconds": 0.2578
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.2607,
+          "peak_dbfs": -6.29,
+          "peak_dbtp_4x": -6.28,
+          "decoded_seconds": 0.2578
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.2607,
+          "peak_dbfs": -6.64,
+          "peak_dbtp_4x": -6.63,
+          "decoded_seconds": 0.2578
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.2607,
+          "peak_dbfs": -6.28,
+          "peak_dbtp_4x": -6.28,
+          "decoded_seconds": 0.2578
+        }
+      ]
+    },
+    "run": {
+      "description": "Run contact \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "run": [
+          0,
+          5.0
+        ]
+      },
+      "volume": 0.39,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.2607,
+          "peak_dbfs": -6.39,
+          "peak_dbtp_4x": -6.38,
+          "decoded_seconds": 0.2578
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.2607,
+          "peak_dbfs": -6.4,
+          "peak_dbtp_4x": -6.4,
+          "decoded_seconds": 0.2578
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.2607,
+          "peak_dbfs": -6.24,
+          "peak_dbtp_4x": -6.24,
+          "decoded_seconds": 0.2578
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.2607,
+          "peak_dbfs": -6.47,
+          "peak_dbtp_4x": -6.44,
+          "decoded_seconds": 0.2578
+        }
+      ]
+    },
+    "attack": {
+      "description": "Contact accent \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "attack": [
+          7
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.37129,
+          "peak_dbfs": -6.32,
+          "peak_dbtp_4x": -6.31,
+          "decoded_seconds": 0.36839
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.37129,
+          "peak_dbfs": -6.05,
+          "peak_dbtp_4x": -6.02,
+          "decoded_seconds": 0.36839
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.37129,
+          "peak_dbfs": -6.5,
+          "peak_dbtp_4x": -6.49,
+          "decoded_seconds": 0.36839
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Contact accent \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "heavy_attack": [
+          16
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 0.56091,
+          "peak_dbfs": -6.07,
+          "peak_dbtp_4x": -6.06,
+          "decoded_seconds": 0.558
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 0.56091,
+          "peak_dbfs": -6.04,
+          "peak_dbtp_4x": -6.03,
+          "decoded_seconds": 0.558
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 0.56091,
+          "peak_dbfs": -6.38,
+          "peak_dbtp_4x": -6.37,
+          "decoded_seconds": 0.558
+        }
+      ]
+    },
+    "wing": {
+      "description": "Flight beat \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "flight": [
+          0
+        ]
+      },
+      "volume": 0.34,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/wing_1.ogg",
+          "seconds": 0.44,
+          "peak_dbfs": -10.11,
+          "peak_dbtp_4x": -10.11,
+          "decoded_seconds": 0.4371
+        },
+        {
+          "file": "sounds/wing_2.ogg",
+          "seconds": 0.44,
+          "peak_dbfs": -10.07,
+          "peak_dbtp_4x": -10.06,
+          "decoded_seconds": 0.4371
+        },
+        {
+          "file": "sounds/wing_3.ogg",
+          "seconds": 0.44,
+          "peak_dbfs": -9.54,
+          "peak_dbtp_4x": -9.54,
+          "decoded_seconds": 0.4371
+        },
+        {
+          "file": "sounds/wing_4.ogg",
+          "seconds": 0.44,
+          "peak_dbfs": -10.35,
+          "peak_dbtp_4x": -10.34,
+          "decoded_seconds": 0.4371
+        }
+      ]
+    },
+    "takeoff": {
+      "description": "Wing flare \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "takeoff": [
+          1
+        ]
+      },
+      "volume": 0.47,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/takeoff_1.ogg",
+          "seconds": 0.84,
+          "peak_dbfs": -10.03,
+          "peak_dbtp_4x": -10.01,
+          "decoded_seconds": 0.8371
+        },
+        {
+          "file": "sounds/takeoff_2.ogg",
+          "seconds": 0.84,
+          "peak_dbfs": -9.99,
+          "peak_dbtp_4x": -9.97,
+          "decoded_seconds": 0.8371
+        }
+      ]
+    },
+    "landing": {
+      "description": "Talon contact \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "landing": [
+          16
+        ]
+      },
+      "volume": 0.47,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/landing_1.ogg",
+          "seconds": 0.38,
+          "peak_dbfs": -6.66,
+          "peak_dbtp_4x": -6.64,
+          "decoded_seconds": 0.3771
+        },
+        {
+          "file": "sounds/landing_2.ogg",
+          "seconds": 0.38,
+          "peak_dbfs": -6.3,
+          "peak_dbtp_4x": -6.29,
+          "decoded_seconds": 0.3771
+        }
+      ]
+    },
+    "buildup": {
+      "description": "Pressure rise \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "frost_buildup": [
+          0
+        ]
+      },
+      "volume": 0.39,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/buildup_1.ogg",
+          "seconds": 1.05,
+          "peak_dbfs": -8.64,
+          "peak_dbtp_4x": -8.63,
+          "decoded_seconds": 1.05
+        },
+        {
+          "file": "sounds/buildup_2.ogg",
+          "seconds": 1.05,
+          "peak_dbfs": -8.45,
+          "peak_dbtp_4x": -8.45,
+          "decoded_seconds": 1.05
+        }
+      ]
+    },
+    "expansion": {
+      "description": "expansion plate movement \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "expansion": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/expansion_1.ogg",
+          "seconds": 0.9,
+          "peak_dbfs": -7.73,
+          "peak_dbtp_4x": -7.72,
+          "decoded_seconds": 0.8971
+        },
+        {
+          "file": "sounds/expansion_2.ogg",
+          "seconds": 0.9,
+          "peak_dbfs": -7.14,
+          "peak_dbtp_4x": -7.13,
+          "decoded_seconds": 0.8971
+        }
+      ]
+    },
+    "compression": {
+      "description": "compression plate movement \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "compression": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/compression_1.ogg",
+          "seconds": 0.8,
+          "peak_dbfs": -7.93,
+          "peak_dbtp_4x": -7.93,
+          "decoded_seconds": 0.7971
+        },
+        {
+          "file": "sounds/compression_2.ogg",
+          "seconds": 0.8,
+          "peak_dbfs": -6.95,
+          "peak_dbtp_4x": -6.93,
+          "decoded_seconds": 0.7971
+        }
+      ]
+    },
+    "thermal_fracture": {
+      "description": "thermal_fracture plate movement \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "thermal_fracture": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/thermal_fracture_1.ogg",
+          "seconds": 1.0,
+          "peak_dbfs": -6.22,
+          "peak_dbtp_4x": -6.21,
+          "decoded_seconds": 0.9971
+        },
+        {
+          "file": "sounds/thermal_fracture_2.ogg",
+          "seconds": 1.0,
+          "peak_dbfs": -5.99,
+          "peak_dbtp_4x": -5.95,
+          "decoded_seconds": 0.9971
+        }
+      ]
+    },
+    "glacial_discharge_wind": {
+      "description": "Inhale before glacial_discharge \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "glacial_discharge": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/glacial_discharge_wind_1.ogg",
+          "seconds": 0.8,
+          "peak_dbfs": -7.98,
+          "peak_dbtp_4x": -7.97,
+          "decoded_seconds": 0.7971
+        },
+        {
+          "file": "sounds/glacial_discharge_wind_2.ogg",
+          "seconds": 0.8,
+          "peak_dbfs": -9.42,
+          "peak_dbtp_4x": -9.41,
+          "decoded_seconds": 0.7971
+        }
+      ]
+    },
+    "glacial_discharge": {
+      "description": "Fracture impact \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "glacial_discharge": [
+          17
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/glacial_discharge_1.ogg",
+          "seconds": 0.65569,
+          "peak_dbfs": -6.62,
+          "peak_dbtp_4x": -6.61,
+          "decoded_seconds": 0.65279
+        },
+        {
+          "file": "sounds/glacial_discharge_2.ogg",
+          "seconds": 0.65569,
+          "peak_dbfs": -7.45,
+          "peak_dbtp_4x": -7.45,
+          "decoded_seconds": 0.65279
+        }
+      ]
+    },
+    "frost_dive_wind": {
+      "description": "Inhale before frost_dive \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "frost_dive": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/frost_dive_wind_1.ogg",
+          "seconds": 1.05,
+          "peak_dbfs": -8.77,
+          "peak_dbtp_4x": -8.75,
+          "decoded_seconds": 1.05
+        },
+        {
+          "file": "sounds/frost_dive_wind_2.ogg",
+          "seconds": 1.05,
+          "peak_dbfs": -9.11,
+          "peak_dbtp_4x": -9.1,
+          "decoded_seconds": 1.05
+        }
+      ]
+    },
+    "frost_dive": {
+      "description": "Fracture impact \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "frost_dive": [
+          22
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/frost_dive_1.ogg",
+          "seconds": 0.65569,
+          "peak_dbfs": -6.28,
+          "peak_dbtp_4x": -6.28,
+          "decoded_seconds": 0.65279
+        },
+        {
+          "file": "sounds/frost_dive_2.ogg",
+          "seconds": 0.65569,
+          "peak_dbfs": -6.29,
+          "peak_dbtp_4x": -6.29,
+          "decoded_seconds": 0.65279
+        }
+      ]
+    },
+    "wing_cut_wind": {
+      "description": "Inhale before wing_cut \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "wing_cut": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/wing_cut_wind_1.ogg",
+          "seconds": 0.6,
+          "peak_dbfs": -9.11,
+          "peak_dbtp_4x": -9.1,
+          "decoded_seconds": 0.5971
+        },
+        {
+          "file": "sounds/wing_cut_wind_2.ogg",
+          "seconds": 0.6,
+          "peak_dbfs": -8.99,
+          "peak_dbtp_4x": -8.98,
+          "decoded_seconds": 0.5971
+        }
+      ]
+    },
+    "wing_cut": {
+      "description": "Fracture impact \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "wing_cut": [
+          13,
+          20
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/wing_cut_1.ogg",
+          "seconds": 0.32499,
+          "peak_dbfs": -5.62,
+          "peak_dbtp_4x": -5.59,
+          "decoded_seconds": 0.32209
+        },
+        {
+          "file": "sounds/wing_cut_2.ogg",
+          "seconds": 0.32499,
+          "peak_dbfs": -5.98,
+          "peak_dbtp_4x": -5.93,
+          "decoded_seconds": 0.32209
+        },
+        {
+          "file": "sounds/wing_cut_3.ogg",
+          "seconds": 0.32499,
+          "peak_dbfs": -6.28,
+          "peak_dbtp_4x": -6.26,
+          "decoded_seconds": 0.32209
+        }
+      ]
+    },
+    "attack_wind": {
+      "description": "Short vocal intake before attack \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_wind_1.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -8.12,
+          "peak_dbtp_4x": -8.11,
+          "decoded_seconds": 0.32073
+        },
+        {
+          "file": "sounds/attack_wind_2.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -9.28,
+          "peak_dbtp_4x": -9.27,
+          "decoded_seconds": 0.32073
+        }
+      ]
+    },
+    "heavy_attack_wind": {
+      "description": "Short vocal intake before heavy_attack \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "heavy_attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_wind_1.ogg",
+          "seconds": 0.75,
+          "peak_dbfs": -8.84,
+          "peak_dbtp_4x": -8.83,
+          "decoded_seconds": 0.7471
+        },
+        {
+          "file": "sounds/heavy_attack_wind_2.ogg",
+          "seconds": 0.75,
+          "peak_dbfs": -9.02,
+          "peak_dbtp_4x": -9.01,
+          "decoded_seconds": 0.7471
+        }
+      ]
+    },
+    "recovery": {
+      "description": "Cold exhale \u00b7 crystal cry and long wind reflections",
+      "cues_ticks": {
+        "recovery": [
+          0
+        ],
+        "glacial_discharge": [
+          20
+        ],
+        "frost_dive": [
+          25
+        ],
+        "wing_cut": [
+          23
+        ],
+        "attack": [
+          10
+        ],
+        "heavy_attack": [
+          19
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/recovery_1.ogg",
+          "seconds": 0.4029,
+          "peak_dbfs": -7.86,
+          "peak_dbtp_4x": -7.85,
+          "decoded_seconds": 0.4
+        },
+        {
+          "file": "sounds/recovery_2.ogg",
+          "seconds": 0.4029,
+          "peak_dbfs": -7.17,
+          "peak_dbtp_4x": -7.15,
+          "decoded_seconds": 0.4
+        }
+      ]
+    }
+  }
+}
