@@ -1,0 +1,39 @@
+package hollow;
+
+import com.google.gson.Gson;
+import java.io.*;
+import java.util.*;
+import net.minecraft.util.*;
+import net.minecraft.util.math.*;
+
+final class Species {
+    static class Index extends HashMap<String,Species> {}
+    static final Index roster=new Gson().fromJson(new InputStreamReader(Species.class.getResourceAsStream("/ethereal.json")),Index.class);
+    float[] body,center,size;
+    Map<String,Clip> clips;
+    Map<String,Float> levels;
+    static final class Clip {
+        int duration_ticks;
+        boolean loop;
+        int[] impact_ticks;
+        Map<String,int[]> audio;
+    }
+    void sound(Ethereal mob,String cue){
+        if(!levels.containsKey(cue)||mob.world.isRemote||mob.isSilent())return;
+        SoundEvent event=SoundEvent.REGISTRY.getObject(new ResourceLocation("projecthollow",mob.id()+"."+cue));
+        if(event!=null)mob.world.playSound(null,mob.posX,mob.posY+mob.height*.55,mob.posZ,event,SoundCategory.HOSTILE,
+            Math.min(.85f,levels.get(cue)*.85f),1);
+    }
+    void sounds(Ethereal mob,int age){
+        Clip c=clips.get(mob.action);
+        int t=c.loop?age%c.duration_ticks:age;
+        for(Map.Entry<String,int[]> e:c.audio.entrySet()){
+            String key=e.getKey();
+            if(key.equals("charge")&&age>0 || key.equals("idle")&&mob.ticksExisted<mob.nextIdle)continue;
+            for(int at:e.getValue())if(at==t){
+                sound(mob,key);
+                if(key.equals("idle"))mob.nextIdle=mob.ticksExisted+130+mob.getRNG().nextInt(110);
+            }
+        }
+    }
+}

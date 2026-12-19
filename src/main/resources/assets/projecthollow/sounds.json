@@ -1,4 +1,731 @@
 {
+  "irradiant_avian.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/idle_1",
+      "projecthollow:ethereals/irradiant_avian/idle_2",
+      "projecthollow:ethereals/irradiant_avian/idle_3"
+    ]
+  },
+  "irradiant_avian.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/detect_1",
+      "projecthollow:ethereals/irradiant_avian/detect_2"
+    ]
+  },
+  "irradiant_avian.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/aggression_1",
+      "projecthollow:ethereals/irradiant_avian/aggression_2"
+    ]
+  },
+  "irradiant_avian.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/attack_1",
+      "projecthollow:ethereals/irradiant_avian/attack_2",
+      "projecthollow:ethereals/irradiant_avian/attack_3"
+    ]
+  },
+  "irradiant_avian.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/heavy_attack_1",
+      "projecthollow:ethereals/irradiant_avian/heavy_attack_2",
+      "projecthollow:ethereals/irradiant_avian/heavy_attack_3"
+    ]
+  },
+  "irradiant_avian.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/hurt_1",
+      "projecthollow:ethereals/irradiant_avian/hurt_2",
+      "projecthollow:ethereals/irradiant_avian/hurt_3"
+    ]
+  },
+  "irradiant_avian.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/death_1",
+      "projecthollow:ethereals/irradiant_avian/death_2"
+    ]
+  },
+  "irradiant_avian.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/walk_1",
+      "projecthollow:ethereals/irradiant_avian/walk_2",
+      "projecthollow:ethereals/irradiant_avian/walk_3",
+      "projecthollow:ethereals/irradiant_avian/walk_4"
+    ]
+  },
+  "irradiant_avian.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/run_1",
+      "projecthollow:ethereals/irradiant_avian/run_2",
+      "projecthollow:ethereals/irradiant_avian/run_3",
+      "projecthollow:ethereals/irradiant_avian/run_4"
+    ]
+  },
+  "irradiant_avian.wing": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/wing_1",
+      "projecthollow:ethereals/irradiant_avian/wing_2",
+      "projecthollow:ethereals/irradiant_avian/wing_3",
+      "projecthollow:ethereals/irradiant_avian/wing_4"
+    ]
+  },
+  "irradiant_avian.takeoff": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/takeoff_1",
+      "projecthollow:ethereals/irradiant_avian/takeoff_2"
+    ]
+  },
+  "irradiant_avian.landing": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/landing_1",
+      "projecthollow:ethereals/irradiant_avian/landing_2"
+    ]
+  },
+  "irradiant_avian.radiance": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/radiance_1",
+      "projecthollow:ethereals/irradiant_avian/radiance_2"
+    ]
+  },
+  "irradiant_avian.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_avian/spawn_1",
+      "projecthollow:ethereals/irradiant_avian/spawn_2"
+    ]
+  },
+  "irradiant_heavy.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/idle_1",
+      "projecthollow:ethereals/irradiant_heavy/idle_2",
+      "projecthollow:ethereals/irradiant_heavy/idle_3"
+    ]
+  },
+  "irradiant_heavy.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/detect_1",
+      "projecthollow:ethereals/irradiant_heavy/detect_2"
+    ]
+  },
+  "irradiant_heavy.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/aggression_1",
+      "projecthollow:ethereals/irradiant_heavy/aggression_2"
+    ]
+  },
+  "irradiant_heavy.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/attack_1",
+      "projecthollow:ethereals/irradiant_heavy/attack_2",
+      "projecthollow:ethereals/irradiant_heavy/attack_3"
+    ]
+  },
+  "irradiant_heavy.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/heavy_attack_1",
+      "projecthollow:ethereals/irradiant_heavy/heavy_attack_2",
+      "projecthollow:ethereals/irradiant_heavy/heavy_attack_3"
+    ]
+  },
+  "irradiant_heavy.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/hurt_1",
+      "projecthollow:ethereals/irradiant_heavy/hurt_2",
+      "projecthollow:ethereals/irradiant_heavy/hurt_3"
+    ]
+  },
+  "irradiant_heavy.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/death_1",
+      "projecthollow:ethereals/irradiant_heavy/death_2"
+    ]
+  },
+  "irradiant_heavy.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/walk_1",
+      "projecthollow:ethereals/irradiant_heavy/walk_2",
+      "projecthollow:ethereals/irradiant_heavy/walk_3",
+      "projecthollow:ethereals/irradiant_heavy/walk_4"
+    ]
+  },
+  "irradiant_heavy.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/run_1",
+      "projecthollow:ethereals/irradiant_heavy/run_2",
+      "projecthollow:ethereals/irradiant_heavy/run_3",
+      "projecthollow:ethereals/irradiant_heavy/run_4"
+    ]
+  },
+  "irradiant_heavy.charge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/charge_1",
+      "projecthollow:ethereals/irradiant_heavy/charge_2"
+    ]
+  },
+  "irradiant_heavy.sprint": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/sprint_1",
+      "projecthollow:ethereals/irradiant_heavy/sprint_2",
+      "projecthollow:ethereals/irradiant_heavy/sprint_3",
+      "projecthollow:ethereals/irradiant_heavy/sprint_4"
+    ]
+  },
+  "irradiant_heavy.charge_step": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/charge_step_1",
+      "projecthollow:ethereals/irradiant_heavy/charge_step_2",
+      "projecthollow:ethereals/irradiant_heavy/charge_step_3",
+      "projecthollow:ethereals/irradiant_heavy/charge_step_4"
+    ]
+  },
+  "irradiant_heavy.brake": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/brake_1",
+      "projecthollow:ethereals/irradiant_heavy/brake_2"
+    ]
+  },
+  "irradiant_heavy.impact": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/impact_1",
+      "projecthollow:ethereals/irradiant_heavy/impact_2"
+    ]
+  },
+  "irradiant_heavy.slam": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/slam_1",
+      "projecthollow:ethereals/irradiant_heavy/slam_2"
+    ]
+  },
+  "irradiant_heavy.radiance": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/radiance_1",
+      "projecthollow:ethereals/irradiant_heavy/radiance_2"
+    ]
+  },
+  "irradiant_heavy.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_heavy/spawn_1",
+      "projecthollow:ethereals/irradiant_heavy/spawn_2"
+    ]
+  },
+  "irradiant_humanoid.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_humanoid/idle_1",
+      "projecthollow:ethereals/irradiant_humanoid/idle_2",
+      "projecthollow:ethereals/irradiant_humanoid/idle_3"
+    ]
+  },
+  "irradiant_humanoid.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_humanoid/detect_1",
+      "projecthollow:ethereals/irradiant_humanoid/detect_2"
+    ]
+  },
+  "irradiant_humanoid.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_humanoid/aggression_1",
+      "projecthollow:ethereals/irradiant_humanoid/aggression_2"
+    ]
+  },
+  "irradiant_humanoid.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_humanoid/attack_1",
+      "projecthollow:ethereals/irradiant_humanoid/attack_2",
+      "projecthollow:ethereals/irradiant_humanoid/attack_3"
+    ]
+  },
+  "irradiant_humanoid.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_humanoid/heavy_attack_1",
+      "projecthollow:ethereals/irradiant_humanoid/heavy_attack_2",
+      "projecthollow:ethereals/irradiant_humanoid/heavy_attack_3"
+    ]
+  },
+  "irradiant_humanoid.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_humanoid/hurt_1",
+      "projecthollow:ethereals/irradiant_humanoid/hurt_2",
+      "projecthollow:ethereals/irradiant_humanoid/hurt_3"
+    ]
+  },
+  "irradiant_humanoid.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_humanoid/death_1",
+      "projecthollow:ethereals/irradiant_humanoid/death_2"
+    ]
+  },
+  "irradiant_humanoid.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_humanoid/walk_1",
+      "projecthollow:ethereals/irradiant_humanoid/walk_2",
+      "projecthollow:ethereals/irradiant_humanoid/walk_3",
+      "projecthollow:ethereals/irradiant_humanoid/walk_4"
+    ]
+  },
+  "irradiant_humanoid.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_humanoid/run_1",
+      "projecthollow:ethereals/irradiant_humanoid/run_2",
+      "projecthollow:ethereals/irradiant_humanoid/run_3",
+      "projecthollow:ethereals/irradiant_humanoid/run_4"
+    ]
+  },
+  "irradiant_humanoid.radiance": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_humanoid/radiance_1",
+      "projecthollow:ethereals/irradiant_humanoid/radiance_2"
+    ]
+  },
+  "irradiant_humanoid.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_humanoid/spawn_1",
+      "projecthollow:ethereals/irradiant_humanoid/spawn_2"
+    ]
+  },
+  "irradiant_hunter.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/idle_1",
+      "projecthollow:ethereals/irradiant_hunter/idle_2",
+      "projecthollow:ethereals/irradiant_hunter/idle_3"
+    ]
+  },
+  "irradiant_hunter.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/detect_1",
+      "projecthollow:ethereals/irradiant_hunter/detect_2"
+    ]
+  },
+  "irradiant_hunter.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/aggression_1",
+      "projecthollow:ethereals/irradiant_hunter/aggression_2"
+    ]
+  },
+  "irradiant_hunter.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/attack_1",
+      "projecthollow:ethereals/irradiant_hunter/attack_2",
+      "projecthollow:ethereals/irradiant_hunter/attack_3"
+    ]
+  },
+  "irradiant_hunter.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/heavy_attack_1",
+      "projecthollow:ethereals/irradiant_hunter/heavy_attack_2",
+      "projecthollow:ethereals/irradiant_hunter/heavy_attack_3"
+    ]
+  },
+  "irradiant_hunter.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/hurt_1",
+      "projecthollow:ethereals/irradiant_hunter/hurt_2",
+      "projecthollow:ethereals/irradiant_hunter/hurt_3"
+    ]
+  },
+  "irradiant_hunter.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/death_1",
+      "projecthollow:ethereals/irradiant_hunter/death_2"
+    ]
+  },
+  "irradiant_hunter.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/walk_1",
+      "projecthollow:ethereals/irradiant_hunter/walk_2",
+      "projecthollow:ethereals/irradiant_hunter/walk_3",
+      "projecthollow:ethereals/irradiant_hunter/walk_4"
+    ]
+  },
+  "irradiant_hunter.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/run_1",
+      "projecthollow:ethereals/irradiant_hunter/run_2",
+      "projecthollow:ethereals/irradiant_hunter/run_3",
+      "projecthollow:ethereals/irradiant_hunter/run_4"
+    ]
+  },
+  "irradiant_hunter.lunge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/lunge_1",
+      "projecthollow:ethereals/irradiant_hunter/lunge_2"
+    ]
+  },
+  "irradiant_hunter.rapid": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/rapid_1",
+      "projecthollow:ethereals/irradiant_hunter/rapid_2",
+      "projecthollow:ethereals/irradiant_hunter/rapid_3"
+    ]
+  },
+  "irradiant_hunter.radiance": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/radiance_1",
+      "projecthollow:ethereals/irradiant_hunter/radiance_2"
+    ]
+  },
+  "irradiant_hunter.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_hunter/spawn_1",
+      "projecthollow:ethereals/irradiant_hunter/spawn_2"
+    ]
+  },
+  "irradiant_quadruped.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/idle_1",
+      "projecthollow:ethereals/irradiant_quadruped/idle_2",
+      "projecthollow:ethereals/irradiant_quadruped/idle_3"
+    ]
+  },
+  "irradiant_quadruped.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/detect_1",
+      "projecthollow:ethereals/irradiant_quadruped/detect_2"
+    ]
+  },
+  "irradiant_quadruped.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/aggression_1",
+      "projecthollow:ethereals/irradiant_quadruped/aggression_2"
+    ]
+  },
+  "irradiant_quadruped.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/attack_1",
+      "projecthollow:ethereals/irradiant_quadruped/attack_2",
+      "projecthollow:ethereals/irradiant_quadruped/attack_3"
+    ]
+  },
+  "irradiant_quadruped.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/heavy_attack_1",
+      "projecthollow:ethereals/irradiant_quadruped/heavy_attack_2",
+      "projecthollow:ethereals/irradiant_quadruped/heavy_attack_3"
+    ]
+  },
+  "irradiant_quadruped.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/hurt_1",
+      "projecthollow:ethereals/irradiant_quadruped/hurt_2",
+      "projecthollow:ethereals/irradiant_quadruped/hurt_3"
+    ]
+  },
+  "irradiant_quadruped.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/death_1",
+      "projecthollow:ethereals/irradiant_quadruped/death_2"
+    ]
+  },
+  "irradiant_quadruped.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/walk_1",
+      "projecthollow:ethereals/irradiant_quadruped/walk_2",
+      "projecthollow:ethereals/irradiant_quadruped/walk_3",
+      "projecthollow:ethereals/irradiant_quadruped/walk_4"
+    ]
+  },
+  "irradiant_quadruped.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/run_1",
+      "projecthollow:ethereals/irradiant_quadruped/run_2",
+      "projecthollow:ethereals/irradiant_quadruped/run_3",
+      "projecthollow:ethereals/irradiant_quadruped/run_4"
+    ]
+  },
+  "irradiant_quadruped.charge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/charge_1",
+      "projecthollow:ethereals/irradiant_quadruped/charge_2"
+    ]
+  },
+  "irradiant_quadruped.radiance": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/radiance_1",
+      "projecthollow:ethereals/irradiant_quadruped/radiance_2"
+    ]
+  },
+  "irradiant_quadruped.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/irradiant_quadruped/spawn_1",
+      "projecthollow:ethereals/irradiant_quadruped/spawn_2"
+    ]
+  },
+  "petra_avian.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/idle_1",
+      "projecthollow:ethereals/petra_avian/idle_2",
+      "projecthollow:ethereals/petra_avian/idle_3"
+    ]
+  },
+  "petra_avian.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/detect_1",
+      "projecthollow:ethereals/petra_avian/detect_2"
+    ]
+  },
+  "petra_avian.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/aggression_1",
+      "projecthollow:ethereals/petra_avian/aggression_2"
+    ]
+  },
+  "petra_avian.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/attack_1",
+      "projecthollow:ethereals/petra_avian/attack_2",
+      "projecthollow:ethereals/petra_avian/attack_3"
+    ]
+  },
+  "petra_avian.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/heavy_attack_1",
+      "projecthollow:ethereals/petra_avian/heavy_attack_2",
+      "projecthollow:ethereals/petra_avian/heavy_attack_3"
+    ]
+  },
+  "petra_avian.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/hurt_1",
+      "projecthollow:ethereals/petra_avian/hurt_2",
+      "projecthollow:ethereals/petra_avian/hurt_3"
+    ]
+  },
+  "petra_avian.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/death_1",
+      "projecthollow:ethereals/petra_avian/death_2"
+    ]
+  },
+  "petra_avian.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/walk_1",
+      "projecthollow:ethereals/petra_avian/walk_2",
+      "projecthollow:ethereals/petra_avian/walk_3",
+      "projecthollow:ethereals/petra_avian/walk_4"
+    ]
+  },
+  "petra_avian.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/run_1",
+      "projecthollow:ethereals/petra_avian/run_2",
+      "projecthollow:ethereals/petra_avian/run_3",
+      "projecthollow:ethereals/petra_avian/run_4"
+    ]
+  },
+  "petra_avian.wing": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/wing_1",
+      "projecthollow:ethereals/petra_avian/wing_2",
+      "projecthollow:ethereals/petra_avian/wing_3",
+      "projecthollow:ethereals/petra_avian/wing_4"
+    ]
+  },
+  "petra_avian.takeoff": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/takeoff_1",
+      "projecthollow:ethereals/petra_avian/takeoff_2"
+    ]
+  },
+  "petra_avian.landing": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_avian/landing_1",
+      "projecthollow:ethereals/petra_avian/landing_2"
+    ]
+  },
+  "petra_heavy.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/idle_1",
+      "projecthollow:ethereals/petra_heavy/idle_2",
+      "projecthollow:ethereals/petra_heavy/idle_3"
+    ]
+  },
+  "petra_heavy.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/detect_1",
+      "projecthollow:ethereals/petra_heavy/detect_2"
+    ]
+  },
+  "petra_heavy.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/aggression_1",
+      "projecthollow:ethereals/petra_heavy/aggression_2"
+    ]
+  },
+  "petra_heavy.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/attack_1",
+      "projecthollow:ethereals/petra_heavy/attack_2",
+      "projecthollow:ethereals/petra_heavy/attack_3"
+    ]
+  },
+  "petra_heavy.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/heavy_attack_1",
+      "projecthollow:ethereals/petra_heavy/heavy_attack_2",
+      "projecthollow:ethereals/petra_heavy/heavy_attack_3"
+    ]
+  },
+  "petra_heavy.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/hurt_1",
+      "projecthollow:ethereals/petra_heavy/hurt_2",
+      "projecthollow:ethereals/petra_heavy/hurt_3"
+    ]
+  },
+  "petra_heavy.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/death_1",
+      "projecthollow:ethereals/petra_heavy/death_2"
+    ]
+  },
+  "petra_heavy.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/walk_1",
+      "projecthollow:ethereals/petra_heavy/walk_2",
+      "projecthollow:ethereals/petra_heavy/walk_3",
+      "projecthollow:ethereals/petra_heavy/walk_4"
+    ]
+  },
+  "petra_heavy.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/run_1",
+      "projecthollow:ethereals/petra_heavy/run_2",
+      "projecthollow:ethereals/petra_heavy/run_3",
+      "projecthollow:ethereals/petra_heavy/run_4"
+    ]
+  },
+  "petra_heavy.charge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/charge_1",
+      "projecthollow:ethereals/petra_heavy/charge_2"
+    ]
+  },
+  "petra_heavy.sprint": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/sprint_1",
+      "projecthollow:ethereals/petra_heavy/sprint_2",
+      "projecthollow:ethereals/petra_heavy/sprint_3",
+      "projecthollow:ethereals/petra_heavy/sprint_4"
+    ]
+  },
+  "petra_heavy.charge_step": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/charge_step_1",
+      "projecthollow:ethereals/petra_heavy/charge_step_2",
+      "projecthollow:ethereals/petra_heavy/charge_step_3",
+      "projecthollow:ethereals/petra_heavy/charge_step_4"
+    ]
+  },
+  "petra_heavy.brake": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/brake_1",
+      "projecthollow:ethereals/petra_heavy/brake_2"
+    ]
+  },
+  "petra_heavy.impact": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/impact_1",
+      "projecthollow:ethereals/petra_heavy/impact_2"
+    ]
+  },
+  "petra_heavy.slam": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_heavy/slam_1",
+      "projecthollow:ethereals/petra_heavy/slam_2"
+    ]
+  },
   "petra_humanoid.idle": {
     "category": "hostile",
     "sounds": [
@@ -68,6 +795,170 @@
       "projecthollow:ethereals/petra_humanoid/run_2",
       "projecthollow:ethereals/petra_humanoid/run_3",
       "projecthollow:ethereals/petra_humanoid/run_4"
+    ]
+  },
+  "petra_hunter.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_hunter/idle_1",
+      "projecthollow:ethereals/petra_hunter/idle_2",
+      "projecthollow:ethereals/petra_hunter/idle_3"
+    ]
+  },
+  "petra_hunter.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_hunter/detect_1",
+      "projecthollow:ethereals/petra_hunter/detect_2"
+    ]
+  },
+  "petra_hunter.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_hunter/aggression_1",
+      "projecthollow:ethereals/petra_hunter/aggression_2"
+    ]
+  },
+  "petra_hunter.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_hunter/attack_1",
+      "projecthollow:ethereals/petra_hunter/attack_2",
+      "projecthollow:ethereals/petra_hunter/attack_3"
+    ]
+  },
+  "petra_hunter.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_hunter/heavy_attack_1",
+      "projecthollow:ethereals/petra_hunter/heavy_attack_2",
+      "projecthollow:ethereals/petra_hunter/heavy_attack_3"
+    ]
+  },
+  "petra_hunter.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_hunter/hurt_1",
+      "projecthollow:ethereals/petra_hunter/hurt_2",
+      "projecthollow:ethereals/petra_hunter/hurt_3"
+    ]
+  },
+  "petra_hunter.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_hunter/death_1",
+      "projecthollow:ethereals/petra_hunter/death_2"
+    ]
+  },
+  "petra_hunter.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_hunter/walk_1",
+      "projecthollow:ethereals/petra_hunter/walk_2",
+      "projecthollow:ethereals/petra_hunter/walk_3",
+      "projecthollow:ethereals/petra_hunter/walk_4"
+    ]
+  },
+  "petra_hunter.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_hunter/run_1",
+      "projecthollow:ethereals/petra_hunter/run_2",
+      "projecthollow:ethereals/petra_hunter/run_3",
+      "projecthollow:ethereals/petra_hunter/run_4"
+    ]
+  },
+  "petra_hunter.lunge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_hunter/lunge_1",
+      "projecthollow:ethereals/petra_hunter/lunge_2"
+    ]
+  },
+  "petra_hunter.rapid": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_hunter/rapid_1",
+      "projecthollow:ethereals/petra_hunter/rapid_2",
+      "projecthollow:ethereals/petra_hunter/rapid_3"
+    ]
+  },
+  "petra_quadruped.idle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_quadruped/idle_1",
+      "projecthollow:ethereals/petra_quadruped/idle_2",
+      "projecthollow:ethereals/petra_quadruped/idle_3"
+    ]
+  },
+  "petra_quadruped.detect": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_quadruped/detect_1",
+      "projecthollow:ethereals/petra_quadruped/detect_2"
+    ]
+  },
+  "petra_quadruped.aggression": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_quadruped/aggression_1",
+      "projecthollow:ethereals/petra_quadruped/aggression_2"
+    ]
+  },
+  "petra_quadruped.attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_quadruped/attack_1",
+      "projecthollow:ethereals/petra_quadruped/attack_2",
+      "projecthollow:ethereals/petra_quadruped/attack_3"
+    ]
+  },
+  "petra_quadruped.heavy_attack": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_quadruped/heavy_attack_1",
+      "projecthollow:ethereals/petra_quadruped/heavy_attack_2",
+      "projecthollow:ethereals/petra_quadruped/heavy_attack_3"
+    ]
+  },
+  "petra_quadruped.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_quadruped/hurt_1",
+      "projecthollow:ethereals/petra_quadruped/hurt_2",
+      "projecthollow:ethereals/petra_quadruped/hurt_3"
+    ]
+  },
+  "petra_quadruped.death": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_quadruped/death_1",
+      "projecthollow:ethereals/petra_quadruped/death_2"
+    ]
+  },
+  "petra_quadruped.walk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_quadruped/walk_1",
+      "projecthollow:ethereals/petra_quadruped/walk_2",
+      "projecthollow:ethereals/petra_quadruped/walk_3",
+      "projecthollow:ethereals/petra_quadruped/walk_4"
+    ]
+  },
+  "petra_quadruped.run": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_quadruped/run_1",
+      "projecthollow:ethereals/petra_quadruped/run_2",
+      "projecthollow:ethereals/petra_quadruped/run_3",
+      "projecthollow:ethereals/petra_quadruped/run_4"
+    ]
+  },
+  "petra_quadruped.charge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/petra_quadruped/charge_1",
+      "projecthollow:ethereals/petra_quadruped/charge_2"
     ]
   }
 }

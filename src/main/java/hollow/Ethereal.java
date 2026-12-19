@@ -9,7 +9,14 @@ import java.util.*;
 public class Ethereal extends EntityMob {
     static final DataParameter<Integer> TYPE=EntityDataManager.createKey(Ethereal.class,DataSerializers.VARINT);
     static final DataParameter<String> ACTION=EntityDataManager.createKey(Ethereal.class,DataSerializers.STRING);
-    public static final String[] IDS={"petra_humanoid"};
+    public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian"};
+    int nextIdle;
+    Species species(){return Species.roster.get(id());}
+    public void select(int i){dataManager.set(TYPE,i);}
+    public void onUpdate(){
+        super.onUpdate();
+        if(!world.isRemote)species().sounds(this,ticksExisted-start);
+    }
     public UUID owner;
     public int start;
     public String action="idle",previous="idle";
@@ -29,6 +36,7 @@ public class Ethereal extends EntityMob {
     public void play(String name){dataManager.set(ACTION,name+":"+ticksExisted);}
     public void notifyDataManagerChange(DataParameter<?> key) {
         super.notifyDataManagerChange(key);
+        if(key.equals(TYPE))setSize(species().body[0],species().body[1]);
         if(key.equals(ACTION)){
             previous=action;
             oldTime=ticksExisted-start;

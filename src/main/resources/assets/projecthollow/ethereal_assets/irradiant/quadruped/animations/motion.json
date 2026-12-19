@@ -1,0 +1,1263 @@
+{
+ "idle": {
+  "ticks": 44,
+  "loop": true,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0.0,
+    "pose": {
+     "head": [
+      -3,
+      4
+     ],
+     "tail0": [
+      1.4
+     ],
+     "torso": [
+      2,
+      0,
+      0,
+      0,
+      0.022
+     ],
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.0
+     ]
+    }
+   },
+   {
+    "time": 22.0,
+    "pose": {
+     "head": [
+      3,
+      -4
+     ],
+     "tail0": [
+      -1.4
+     ],
+     "torso": [
+      -2,
+      0,
+      0,
+      0,
+      -0.022
+     ],
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.116
+     ]
+    }
+   },
+   {
+    "time": 44.0,
+    "pose": {
+     "head": [
+      -3,
+      4
+     ],
+     "tail0": [
+      1.4
+     ],
+     "torso": [
+      2,
+      0,
+      0,
+      0,
+      0.022
+     ],
+     "aureole": [
+      0,
+      0,
+      -0.0,
+      0,
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "walk": {
+  "ticks": 22,
+  "loop": true,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0.0,
+    "pose": {
+     "torso": [
+      0,
+      4.37
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      19
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      -9.5
+     ],
+     "frontL": [
+      -19
+     ],
+     "frontLKnee": [
+      0
+     ],
+     "frontLFoot": [
+      9.5
+     ],
+     "legR": [
+      -19
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      9.5
+     ],
+     "frontR": [
+      19
+     ],
+     "frontRKnee": [
+      0
+     ],
+     "frontRFoot": [
+      -9.5
+     ],
+     "tail0": [
+      5,
+      10.450000000000001
+     ],
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.0
+     ]
+    }
+   },
+   {
+    "time": 5.5,
+    "pose": {
+     "torso": [
+      0,
+      0.0
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      0.045
+     ],
+     "legL": [
+      0
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      0.0
+     ],
+     "frontL": [
+      12
+     ],
+     "frontLKnee": [
+      -35
+     ],
+     "frontLFoot": [
+      18.0
+     ],
+     "legR": [
+      12
+     ],
+     "legRKnee": [
+      -35
+     ],
+     "legRFoot": [
+      18.0
+     ],
+     "frontR": [
+      0
+     ],
+     "frontRKnee": [
+      0
+     ],
+     "frontRFoot": [
+      0.0
+     ],
+     "tail0": [
+      5,
+      0.0
+     ],
+     "aureole": [
+      0,
+      0,
+      10.0,
+      0,
+      0.058
+     ]
+    }
+   },
+   {
+    "time": 11.0,
+    "pose": {
+     "torso": [
+      0,
+      -4.37
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      -19
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      9.5
+     ],
+     "frontL": [
+      19
+     ],
+     "frontLKnee": [
+      0
+     ],
+     "frontLFoot": [
+      -9.5
+     ],
+     "legR": [
+      19
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      -9.5
+     ],
+     "frontR": [
+      -19
+     ],
+     "frontRKnee": [
+      0
+     ],
+     "frontRFoot": [
+      9.5
+     ],
+     "tail0": [
+      5,
+      -10.450000000000001
+     ],
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.116
+     ]
+    }
+   },
+   {
+    "time": 16.5,
+    "pose": {
+     "torso": [
+      0,
+      0.0
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      0.045
+     ],
+     "legL": [
+      12
+     ],
+     "legLKnee": [
+      -35
+     ],
+     "legLFoot": [
+      18.0
+     ],
+     "frontL": [
+      0
+     ],
+     "frontLKnee": [
+      0
+     ],
+     "frontLFoot": [
+      0.0
+     ],
+     "legR": [
+      0
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      0.0
+     ],
+     "frontR": [
+      12
+     ],
+     "frontRKnee": [
+      -35
+     ],
+     "frontRFoot": [
+      18.0
+     ],
+     "tail0": [
+      5,
+      0.0
+     ],
+     "aureole": [
+      0,
+      0,
+      -10.0,
+      0,
+      0.058
+     ]
+    }
+   },
+   {
+    "time": 22.0,
+    "pose": {
+     "torso": [
+      0,
+      4.37
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      19
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      -9.5
+     ],
+     "frontL": [
+      -19
+     ],
+     "frontLKnee": [
+      0
+     ],
+     "frontLFoot": [
+      9.5
+     ],
+     "legR": [
+      -19
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      9.5
+     ],
+     "frontR": [
+      19
+     ],
+     "frontRKnee": [
+      0
+     ],
+     "frontRFoot": [
+      -9.5
+     ],
+     "tail0": [
+      5,
+      10.450000000000001
+     ],
+     "aureole": [
+      0,
+      0,
+      -0.0,
+      0,
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "run": {
+  "ticks": 14,
+  "loop": true,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0.0,
+    "pose": {
+     "torso": [
+      -8,
+      8.280000000000001
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      36
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      -18.0
+     ],
+     "frontL": [
+      -36
+     ],
+     "frontLKnee": [
+      0
+     ],
+     "frontLFoot": [
+      18.0
+     ],
+     "legR": [
+      -36
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      18.0
+     ],
+     "frontR": [
+      36
+     ],
+     "frontRKnee": [
+      0
+     ],
+     "frontRFoot": [
+      -18.0
+     ],
+     "tail0": [
+      5,
+      19.8
+     ],
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.0
+     ]
+    }
+   },
+   {
+    "time": 3.5,
+    "pose": {
+     "torso": [
+      -8,
+      0.0
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      0.045
+     ],
+     "legL": [
+      0
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      0.0
+     ],
+     "frontL": [
+      12
+     ],
+     "frontLKnee": [
+      -47
+     ],
+     "frontLFoot": [
+      18.0
+     ],
+     "legR": [
+      12
+     ],
+     "legRKnee": [
+      -47
+     ],
+     "legRFoot": [
+      18.0
+     ],
+     "frontR": [
+      0
+     ],
+     "frontRKnee": [
+      0
+     ],
+     "frontRFoot": [
+      0.0
+     ],
+     "tail0": [
+      5,
+      0.0
+     ],
+     "aureole": [
+      0,
+      0,
+      10.0,
+      0,
+      0.058
+     ]
+    }
+   },
+   {
+    "time": 7.0,
+    "pose": {
+     "torso": [
+      -8,
+      -8.280000000000001
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      -36
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      18.0
+     ],
+     "frontL": [
+      36
+     ],
+     "frontLKnee": [
+      0
+     ],
+     "frontLFoot": [
+      -18.0
+     ],
+     "legR": [
+      36
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      -18.0
+     ],
+     "frontR": [
+      -36
+     ],
+     "frontRKnee": [
+      0
+     ],
+     "frontRFoot": [
+      18.0
+     ],
+     "tail0": [
+      5,
+      -19.8
+     ],
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.116
+     ]
+    }
+   },
+   {
+    "time": 10.5,
+    "pose": {
+     "torso": [
+      -8,
+      0.0
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      0.045
+     ],
+     "legL": [
+      12
+     ],
+     "legLKnee": [
+      -47
+     ],
+     "legLFoot": [
+      18.0
+     ],
+     "frontL": [
+      0
+     ],
+     "frontLKnee": [
+      0
+     ],
+     "frontLFoot": [
+      0.0
+     ],
+     "legR": [
+      0
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      0.0
+     ],
+     "frontR": [
+      12
+     ],
+     "frontRKnee": [
+      -47
+     ],
+     "frontRFoot": [
+      18.0
+     ],
+     "tail0": [
+      5,
+      0.0
+     ],
+     "aureole": [
+      0,
+      0,
+      -10.0,
+      0,
+      0.058
+     ]
+    }
+   },
+   {
+    "time": 14.0,
+    "pose": {
+     "torso": [
+      -8,
+      8.280000000000001
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.04
+     ],
+     "legL": [
+      36
+     ],
+     "legLKnee": [
+      0
+     ],
+     "legLFoot": [
+      -18.0
+     ],
+     "frontL": [
+      -36
+     ],
+     "frontLKnee": [
+      0
+     ],
+     "frontLFoot": [
+      18.0
+     ],
+     "legR": [
+      -36
+     ],
+     "legRKnee": [
+      0
+     ],
+     "legRFoot": [
+      18.0
+     ],
+     "frontR": [
+      36
+     ],
+     "frontRKnee": [
+      0
+     ],
+     "frontRFoot": [
+      -18.0
+     ],
+     "tail0": [
+      5,
+      19.8
+     ],
+     "aureole": [
+      0,
+      0,
+      -0.0,
+      0,
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "attack": {
+  "ticks": 14,
+  "loop": false,
+  "impact": [
+   7
+  ],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.0
+     ]
+    }
+   },
+   {
+    "time": 3.0,
+    "pose": {
+     "head": [
+      12
+     ],
+     "tail0": [
+      -10.149999999999999
+     ],
+     "torso": [
+      16,
+      23
+     ],
+     "aureole": [
+      0,
+      0,
+      9.7493,
+      0,
+      0.0451
+     ]
+    }
+   },
+   {
+    "time": 7.0,
+    "pose": {
+     "head": [
+      -8
+     ],
+     "tail0": [
+      -25
+     ],
+     "torso": [
+      -13,
+      -6
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.06,
+      -0.1
+     ],
+     "frontL": [
+      47
+     ],
+     "frontR": [
+      47
+     ],
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.116
+     ]
+    }
+   },
+   {
+    "time": 14,
+    "pose": {
+     "aureole": [
+      0,
+      0,
+      -0.0,
+      0,
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "heavy_attack": {
+  "ticks": 26,
+  "loop": false,
+  "impact": [
+   16
+  ],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.0
+     ]
+    }
+   },
+   {
+    "time": 12.0,
+    "pose": {
+     "head": [
+      12
+     ],
+     "tail0": [
+      46.199999999999996
+     ],
+     "torso": [
+      16,
+      23
+     ],
+     "aureole": [
+      0,
+      0,
+      2.3932,
+      0,
+      0.1143
+     ]
+    }
+   },
+   {
+    "time": 16.0,
+    "pose": {
+     "head": [
+      -8
+     ],
+     "tail0": [
+      -25
+     ],
+     "torso": [
+      -13,
+      -6
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.16,
+      -0.1
+     ],
+     "frontL": [
+      47
+     ],
+     "frontR": [
+      47
+     ],
+     "aureole": [
+      0,
+      0,
+      -6.6312,
+      0,
+      0.1014
+     ]
+    }
+   },
+   {
+    "time": 26,
+    "pose": {
+     "aureole": [
+      0,
+      0,
+      -0.0,
+      0,
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "charge": {
+  "ticks": 24,
+  "loop": false,
+  "impact": [
+   14
+  ],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.0
+     ]
+    }
+   },
+   {
+    "time": 10.0,
+    "pose": {
+     "head": [
+      12
+     ],
+     "tail0": [
+      -10.149999999999999
+     ],
+     "torso": [
+      -13
+     ],
+     "legL": [
+      38
+     ],
+     "legR": [
+      38
+     ],
+     "aureole": [
+      0,
+      0,
+      5.0,
+      0,
+      0.1082
+     ]
+    }
+   },
+   {
+    "time": 14.0,
+    "pose": {
+     "head": [
+      -8
+     ],
+     "tail0": [
+      -25
+     ],
+     "torso": [
+      -9,
+      -6
+     ],
+     "pelvis": [
+      0,
+      0,
+      0,
+      0,
+      -0.06,
+      -0.49
+     ],
+     "frontL": [
+      47
+     ],
+     "frontR": [
+      47
+     ],
+     "aureole": [
+      0,
+      0,
+      -5.0,
+      0,
+      0.1082
+     ]
+    }
+   },
+   {
+    "time": 24,
+    "pose": {
+     "aureole": [
+      0,
+      0,
+      -0.0,
+      0,
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "hurt": {
+  "ticks": 12,
+  "loop": false,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.0
+     ]
+    }
+   },
+   {
+    "time": 3.0,
+    "pose": {
+     "head": [
+      22
+     ],
+     "tail0": [
+      -7.0
+     ],
+     "torso": [
+      19,
+      0,
+      9
+     ],
+     "aureole": [
+      0,
+      0,
+      10.0,
+      0,
+      0.058
+     ]
+    }
+   },
+   {
+    "time": 12,
+    "pose": {
+     "aureole": [
+      0,
+      0,
+      -0.0,
+      0,
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "death": {
+  "ticks": 24,
+  "loop": false,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.0
+     ]
+    }
+   },
+   {
+    "time": 7.68,
+    "pose": {
+     "torso": [
+      -27
+     ],
+     "head": [
+      -23
+     ],
+     "aureole": [
+      0,
+      0,
+      9.0483,
+      0,
+      0.0827
+     ]
+    }
+   },
+   {
+    "time": 20.64,
+    "pose": {
+     "head": [
+      -32
+     ],
+     "tail0": [
+      -8.049999999999999
+     ],
+     "root": [
+      0,
+      0,
+      83,
+      0,
+      0.29
+     ],
+     "aureole": [
+      0,
+      0,
+      -7.7051,
+      0,
+      0.021
+     ]
+    }
+   },
+   {
+    "time": 24,
+    "pose": {
+     "head": [
+      -32
+     ],
+     "tail0": [
+      -8.049999999999999
+     ],
+     "root": [
+      0,
+      0,
+      83,
+      0,
+      0.29
+     ],
+     "aureole": [
+      0,
+      0,
+      -0.0,
+      0,
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "spawn": {
+  "ticks": 34,
+  "loop": false,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {
+     "root": [
+      0,
+      0,
+      0,
+      0,
+      -4.4
+     ],
+     "torso": [
+      -36
+     ],
+     "aureole": [
+      0,
+      0,
+      0.0,
+      0,
+      0.0
+     ]
+    }
+   },
+   {
+    "time": 24.48,
+    "pose": {
+     "head": [
+      15
+     ],
+     "tail0": [
+      14.7
+     ],
+     "torso": [
+      12
+     ],
+     "aureole": [
+      0,
+      0,
+      -9.8229,
+      0,
+      0.0689
+     ]
+    }
+   },
+   {
+    "time": 34,
+    "pose": {
+     "aureole": [
+      0,
+      0,
+      -0.0,
+      0,
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "radiance": {
+  "ticks": 36,
+  "loop": false,
+  "impact": [],
+  "keys": [
+   {
+    "time": 0,
+    "pose": {}
+   },
+   {
+    "time": 12,
+    "pose": {
+     "head": [
+      -19
+     ],
+     "torso": [
+      -8
+     ],
+     "aureole": [
+      0,
+      0,
+      -24,
+      0,
+      -0.12
+     ]
+    }
+   },
+   {
+    "time": 21,
+    "pose": {
+     "head": [
+      18
+     ],
+     "torso": [
+      11
+     ],
+     "aureole": [
+      0,
+      0,
+      30,
+      0,
+      0.24
+     ]
+    }
+   },
+   {
+    "time": 36,
+    "pose": {}
+   }
+  ]
+ }
+}
