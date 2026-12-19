@@ -132,6 +132,27 @@ for s,L in [(-1,'L'),(1,'R')]:
         use(k)
         slab(a+gap+[0,2*u,0],a+gap+[s*u*(4+2*s),-u*(3+s),-u],w*1.24,0,.72)
 # Additional silhouettes
+if R:
+    for s,L in [(-1,'L'),(1,'R')]:
+        a=use('arm'+L)
+        if s<0:
+            for j in range(3):
+                slab(a+[s*2*u,0,j*u],a+[-(12-j*3)*u,(6+j*2)*u,7*u],1.28*u,1,.13)
+        else:
+            slab(a+[2*u,u,0],a+[6*u,-2*u,0],2.1*u,0)
+        d=use('hand'+L)+[2*s*u,0,0]
+        gem(d+[0,u,0],d-[0,2*u,0],1.63*u,0)
+        for j in range(2 if s<0 else 1):
+            a=d+V([s*(2+j)*u,-2*u,j*3*u])
+            end=a+V([s*(9-j*3)*u,-(8+j)*u,-(14+6*s-j*3)*u])
+            slab(a,a+.47*(end-a),1.49*u,1,.92)
+            slab(a+.54*(end-a),end,1.38*u,0,.04)
+            spike(a+[0,-1.61*u,0],end+[0,-.4*u,0],.53*u,3)
+    use('head')
+    slab(head+[u,3*u,0],head+[5*u,7*u,7*u],1.28*u,1,.16)
+    use('pelvis')
+    for j in range(2):
+        slab(pel+[u,0,0],pel+[(7-j*3)*u,-(8+j)*u,13*u],1.22*u,1,.28)
 if Q or A:
     for j in range(3):
         a=use('tail'+str(j))

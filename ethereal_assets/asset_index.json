@@ -6,6 +6,10 @@
       "manifest": "inverto/humanoid/manifest.json"
     },
     {
+      "id": "inverto_hunter",
+      "manifest": "inverto/hunter/manifest.json"
+    },
+    {
       "id": "inverto_quadruped",
       "manifest": "inverto/quadruped/manifest.json"
     },
