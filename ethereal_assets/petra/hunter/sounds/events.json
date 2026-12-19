@@ -1,0 +1,329 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "shared/audio/forge_voice.py",
+  "events": {
+    "idle": {
+      "description": "Resting breath \u00b7 rising shriek and pneumatic hiss",
+      "cues_ticks": {
+        "idle": [
+          0
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 0.6694,
+          "peak_dbfs": -6.44
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 0.7434,
+          "peak_dbfs": -7.01
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 0.7561,
+          "peak_dbfs": -6.67
+        }
+      ]
+    },
+    "detect": {
+      "description": "Alert rise \u00b7 rising shriek and pneumatic hiss",
+      "cues_ticks": {
+        "on_detection": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 0.3793,
+          "peak_dbfs": -7.09
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 0.4033,
+          "peak_dbfs": -7.4
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Territorial roar \u00b7 rising shriek and pneumatic hiss",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.69,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 1.1185,
+          "peak_dbfs": -6.5
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 1.058,
+          "peak_dbfs": -7.01
+        }
+      ]
+    },
+    "attack": {
+      "description": "Strike windup \u00b7 rising shriek and pneumatic hiss",
+      "cues_ticks": {
+        "attack": [
+          4
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.3573,
+          "peak_dbfs": -6.76
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.3595,
+          "peak_dbfs": -7.54
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.3347,
+          "peak_dbfs": -7.22
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Overhead rush \u00b7 rising shriek and pneumatic hiss",
+      "cues_ticks": {
+        "heavy_attack": [
+          13
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 0.6284,
+          "peak_dbfs": -6.77
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 0.5761,
+          "peak_dbfs": -6.85
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 0.6103,
+          "peak_dbfs": -6.83
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Fracture yelp \u00b7 rising shriek and pneumatic hiss",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.3788,
+          "peak_dbfs": -6.83
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.3701,
+          "peak_dbfs": -7.05
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.349,
+          "peak_dbfs": -7.07
+        }
+      ]
+    },
+    "death": {
+      "description": "Descending voice and shattering overtones \u00b7 rising shriek and pneumatic hiss",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 1.2855,
+          "peak_dbfs": -7.37
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 1.1807,
+          "peak_dbfs": -7.14
+        }
+      ]
+    },
+    "walk": {
+      "description": "Claw contact walk \u00b7 rising shriek and pneumatic hiss",
+      "cues_ticks": {
+        "walk": [
+          0,
+          8.0
+        ]
+      },
+      "volume": 0.32,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.2859,
+          "peak_dbfs": -4.56
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.2437,
+          "peak_dbfs": -5.05
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.2416,
+          "peak_dbfs": -5.66
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.2417,
+          "peak_dbfs": -4.98
+        }
+      ]
+    },
+    "run": {
+      "description": "Claw contact run \u00b7 rising shriek and pneumatic hiss",
+      "cues_ticks": {
+        "run": [
+          0,
+          5.0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.2801,
+          "peak_dbfs": -5.27
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.2479,
+          "peak_dbfs": -4.76
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.2416,
+          "peak_dbfs": -5.09
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.2413,
+          "peak_dbfs": -5.0
+        }
+      ]
+    },
+    "lunge": {
+      "description": "Long blade rush \u00b7 rising shriek and pneumatic hiss",
+      "cues_ticks": {
+        "lunge": [
+          7
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/lunge_1.ogg",
+          "seconds": 0.4849,
+          "peak_dbfs": -6.07
+        },
+        {
+          "file": "sounds/lunge_2.ogg",
+          "seconds": 0.4445,
+          "peak_dbfs": -6.77
+        }
+      ]
+    },
+    "rapid": {
+      "description": "Short cutting pass \u00b7 rising shriek and pneumatic hiss",
+      "cues_ticks": {
+        "rapid": [
+          3,
+          9
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.94,
+        1.06
+      ],
+      "takes": [
+        {
+          "file": "sounds/rapid_1.ogg",
+          "seconds": 0.2369,
+          "peak_dbfs": -6.37
+        },
+        {
+          "file": "sounds/rapid_2.ogg",
+          "seconds": 0.2415,
+          "peak_dbfs": -7.47
+        },
+        {
+          "file": "sounds/rapid_3.ogg",
+          "seconds": 0.2451,
+          "peak_dbfs": -7.34
+        }
+      ]
+    }
+  }
+}
