@@ -33,6 +33,8 @@ def event(k,length,volume,description,count=2):
         if k in ['step','dash','brake','armor','retreat']:
             x=sum(.38*clink(d) for d in rng.uniform(.002,.123,4))
             if k!='armor':x+=thump(.003)+.42*noise(190,890)*env(.021,.082)
+            if k=='step':
+                x=.64*x+1.19*thump(.017)+.57*noise(66,151)*env(.031,.105)+.32*clink(.142)
             if k=='brake':x+=noise(280,1342)*np.sin(np.pi*u)
             if k=='dash':x+=.55*air(.42,.24)
             if k=='retreat':x+=.81*bell(.048,314,.24)+.56*noise(310,920)*env(.06,.16)
@@ -78,7 +80,7 @@ def event(k,length,volume,description,count=2):
         assert .01<peak<.68
         bank[k]['takes'].append(dict(file='sounds/'+path.name,seconds=length/20,peak_dbfs=round(float(20*np.log10(abs(y).max())),2),peak_dbtp_4x=round(float(20*np.log10(peak)),2)))
 for row in [
-('step',7,.24,'Soft sole and two plate rattles',4),('dash',6,.34,'Rapid armor pass',3),('brake',10,.31,'Dragging foot'),('armor',6,.21,'Loose lamellar ties',4),('retreat',10,.46,'Heel and drawn steel warning',1),
+('step',9,.31,'Weighted heel, sole and settling armor',4),('dash',6,.34,'Rapid armor pass',3),('brake',10,.31,'Dragging foot'),('armor',6,.21,'Loose lamellar ties',4),('retreat',10,.46,'Heel and drawn steel warning',1),
 ('breath',28,.11,'Quiet hollow breath'),('phase_breath',22,.22,'Double pitched exhale'),('hurt',11,.39,'Muffled guttural interruption'),('fall',38,.51,'Sinking armor and a fading blade',1),('awaken',36,.31,'Hollow breath under drawn steel',1),
 ('vanish',5,.49,'Wind vacuum ending at disappearance',1),('appear',5,.32,'Short return gust',1),('rush',15,.41,'Accelerating pressure',1),('swing',4,.38,'Cutting air',4),('snap',3,.34,'Short counter sweep'),('orbit',16,.5,'Two passes of displaced air',1),('feint',7,.37,'Aborted rising whistle',1),
 ('phase',39,.51,'Four detuned bells and a low pulse',1),('charge',11,.38,'Crimson pressure crest',1),('verdict',20,.42,'Three rising resonances',1),

@@ -183,7 +183,7 @@ decap=pose(trail,arm(73,17,14,-21,3,87),-12,9,.172)
 def stalking(t):
     if t>=32:return {s:(-.146*s,0,0) for s in [-1,1]}
     return {s:(s*.254*math.cos(math.tau*t/32),0,.119*max(0,s*math.sin(math.tau*t/32))**2) for s in [-1,1]}
-attack('execution',[(0,combat),(5,still),(14,pose(low,ready,-2,10,.059)),(24,pose(ready,low,-4,-11,.093)),(31,vanish),(37,vanish),(42,behind),(48,behind),(52,decap),(56,endR),(69,combat)],
+attack('execution',[(0,combat),(5,pose(low,low,0,0,.025,0,.017,nod=-4)),(14,pose(low,ready,-2,10,.059)),(24,pose(ready,low,-4,-11,.093)),(31,vanish),(37,vanish),(42,behind),(48,behind),(52,decap),(56,endR),(69,combat)],
        [hit(52,'R','execution',42,'red',6)],[[0,0,0],[31,0,-1.47],[41,0,-1.47],[42,0,0],[52,0,-.57],[69,0,-.57]],
        feet=stalking,hide_ticks=[32,41],markers=dict(wind=27,disappear=32,reappear=42,reanchor=42))
 # Rejection is a held state chain. The host selects which side is struck.

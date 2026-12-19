@@ -3,7 +3,7 @@
   "source": "black_death/annaza/source/audio.py",
   "events": {
     "step": {
-      "description": "Soft sole and two plate rattles",
+      "description": "Weighted heel, sole and settling armor",
       "cues_ticks": {
         "walk": [
           0,
@@ -32,7 +32,7 @@
           4
         ]
       },
-      "volume": 0.24,
+      "volume": 0.31,
       "pitch": [
         0.976,
         1.024
@@ -40,27 +40,27 @@
       "takes": [
         {
           "file": "sounds/step_1.ogg",
-          "seconds": 0.35,
-          "peak_dbfs": -7.26,
-          "peak_dbtp_4x": -7.26
+          "seconds": 0.45,
+          "peak_dbfs": -7.37,
+          "peak_dbtp_4x": -7.36
         },
         {
           "file": "sounds/step_2.ogg",
-          "seconds": 0.35,
-          "peak_dbfs": -6.61,
-          "peak_dbtp_4x": -6.61
+          "seconds": 0.45,
+          "peak_dbfs": -6.4,
+          "peak_dbtp_4x": -6.39
         },
         {
           "file": "sounds/step_3.ogg",
-          "seconds": 0.35,
-          "peak_dbfs": -6.7,
-          "peak_dbtp_4x": -6.69
+          "seconds": 0.45,
+          "peak_dbfs": -7.43,
+          "peak_dbtp_4x": -7.42
         },
         {
           "file": "sounds/step_4.ogg",
-          "seconds": 0.35,
-          "peak_dbfs": -6.82,
-          "peak_dbtp_4x": -6.77
+          "seconds": 0.45,
+          "peak_dbfs": -7.03,
+          "peak_dbtp_4x": -7.03
         }
       ]
     },
