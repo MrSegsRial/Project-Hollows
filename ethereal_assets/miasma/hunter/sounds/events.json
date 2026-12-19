@@ -1,0 +1,891 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "miasma/source/sound.py",
+  "events": {
+    "idle": {
+      "description": "Resting call \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "idle": [
+          0
+        ]
+      },
+      "volume": 0.25,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 0.8954,
+          "peak_dbfs": -5.49,
+          "peak_dbtp_4x": -5.48,
+          "decoded_seconds": 0.89249
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 0.8954,
+          "peak_dbfs": -6.19,
+          "peak_dbtp_4x": -6.16,
+          "decoded_seconds": 0.89249
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 0.8954,
+          "peak_dbfs": -6.63,
+          "peak_dbtp_4x": -6.61,
+          "decoded_seconds": 0.89249
+        }
+      ]
+    },
+    "detect": {
+      "description": "Detect \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "on_detect": [
+          0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 0.4144,
+          "peak_dbfs": -6.59,
+          "peak_dbtp_4x": -6.58,
+          "decoded_seconds": 0.4115
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 0.4144,
+          "peak_dbfs": -6.45,
+          "peak_dbtp_4x": -6.44,
+          "decoded_seconds": 0.43683
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Aggression \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 1.10261,
+          "peak_dbfs": -6.3,
+          "peak_dbtp_4x": -6.3,
+          "decoded_seconds": 1.10261
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 1.10261,
+          "peak_dbfs": -6.33,
+          "peak_dbtp_4x": -6.32,
+          "decoded_seconds": 1.10261
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Hurt \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.41,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.35519,
+          "peak_dbfs": -6.82,
+          "peak_dbtp_4x": -6.81,
+          "decoded_seconds": 0.35229
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.35519,
+          "peak_dbfs": -6.64,
+          "peak_dbtp_4x": -6.58,
+          "decoded_seconds": 0.35229
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.35519,
+          "peak_dbfs": -6.49,
+          "peak_dbtp_4x": -6.49,
+          "decoded_seconds": 0.35229
+        }
+      ]
+    },
+    "spawn": {
+      "description": "Spawn \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "spawn": [
+          0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/spawn_1.ogg",
+          "seconds": 0.6734,
+          "peak_dbfs": -6.51,
+          "peak_dbtp_4x": -6.5,
+          "decoded_seconds": 0.6705
+        },
+        {
+          "file": "sounds/spawn_2.ogg",
+          "seconds": 0.6734,
+          "peak_dbfs": -6.21,
+          "peak_dbtp_4x": -6.2,
+          "decoded_seconds": 0.6705
+        }
+      ]
+    },
+    "death": {
+      "description": "Unstable collapse \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.49,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 1.6,
+          "peak_dbfs": -6.21,
+          "peak_dbtp_4x": -6.2,
+          "decoded_seconds": 1.6
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 1.6,
+          "peak_dbfs": -6.33,
+          "peak_dbtp_4x": -6.31,
+          "decoded_seconds": 1.6
+        }
+      ]
+    },
+    "walk": {
+      "description": "Walk contact \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "walk": [
+          0,
+          8.0
+        ]
+      },
+      "volume": 0.31,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.2442,
+          "peak_dbfs": -6.66,
+          "peak_dbtp_4x": -6.65,
+          "decoded_seconds": 0.24129
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.2442,
+          "peak_dbfs": -6.13,
+          "peak_dbtp_4x": -6.11,
+          "decoded_seconds": 0.24129
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.2442,
+          "peak_dbfs": -7.22,
+          "peak_dbtp_4x": -7.16,
+          "decoded_seconds": 0.24129
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.2442,
+          "peak_dbfs": -6.0,
+          "peak_dbtp_4x": -5.98,
+          "decoded_seconds": 0.24129
+        }
+      ]
+    },
+    "run": {
+      "description": "Run contact \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "run": [
+          0,
+          5.0
+        ]
+      },
+      "volume": 0.39,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.2442,
+          "peak_dbfs": -6.4,
+          "peak_dbtp_4x": -6.4,
+          "decoded_seconds": 0.24129
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.2442,
+          "peak_dbfs": -6.08,
+          "peak_dbtp_4x": -6.08,
+          "decoded_seconds": 0.24129
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.2442,
+          "peak_dbfs": -6.03,
+          "peak_dbtp_4x": -6.02,
+          "decoded_seconds": 0.24129
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.2442,
+          "peak_dbfs": -7.14,
+          "peak_dbtp_4x": -7.11,
+          "decoded_seconds": 0.24129
+        }
+      ]
+    },
+    "attack": {
+      "description": "Contact accent \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "attack": [
+          7
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.3478,
+          "peak_dbfs": -5.94,
+          "peak_dbtp_4x": -5.92,
+          "decoded_seconds": 0.3449
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.3478,
+          "peak_dbfs": -6.0,
+          "peak_dbtp_4x": -5.97,
+          "decoded_seconds": 0.3449
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.3478,
+          "peak_dbfs": -6.86,
+          "peak_dbtp_4x": -6.82,
+          "decoded_seconds": 0.37007
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Contact accent \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "heavy_attack": [
+          16
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 0.5254,
+          "peak_dbfs": -6.05,
+          "peak_dbtp_4x": -6.04,
+          "decoded_seconds": 0.52249
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 0.5254,
+          "peak_dbfs": -6.5,
+          "peak_dbtp_4x": -6.47,
+          "decoded_seconds": 0.52249
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 0.5254,
+          "peak_dbfs": -6.28,
+          "peak_dbtp_4x": -6.22,
+          "decoded_seconds": 0.52249
+        }
+      ]
+    },
+    "rapid": {
+      "description": "Contact accent \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "rapid": [
+          5,
+          11
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/rapid_1.ogg",
+          "seconds": 0.21,
+          "peak_dbfs": -8.96,
+          "peak_dbtp_4x": -8.96,
+          "decoded_seconds": 0.2071
+        },
+        {
+          "file": "sounds/rapid_2.ogg",
+          "seconds": 0.21,
+          "peak_dbfs": -8.21,
+          "peak_dbtp_4x": -8.18,
+          "decoded_seconds": 0.2071
+        },
+        {
+          "file": "sounds/rapid_3.ogg",
+          "seconds": 0.21,
+          "peak_dbfs": -8.77,
+          "peak_dbtp_4x": -8.74,
+          "decoded_seconds": 0.2071
+        }
+      ]
+    },
+    "lunge": {
+      "description": "Contact accent \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "lunge": [
+          10
+        ]
+      },
+      "volume": 0.52,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/lunge_1.ogg",
+          "seconds": 0.38,
+          "peak_dbfs": -6.55,
+          "peak_dbtp_4x": -6.52,
+          "decoded_seconds": 0.3771
+        },
+        {
+          "file": "sounds/lunge_2.ogg",
+          "seconds": 0.38,
+          "peak_dbfs": -8.03,
+          "peak_dbtp_4x": -8.01,
+          "decoded_seconds": 0.3771
+        },
+        {
+          "file": "sounds/lunge_3.ogg",
+          "seconds": 0.38,
+          "peak_dbfs": -7.11,
+          "peak_dbtp_4x": -7.09,
+          "decoded_seconds": 0.3771
+        }
+      ]
+    },
+    "buildup": {
+      "description": "Pressure rise \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "ether_buildup": [
+          0
+        ]
+      },
+      "volume": 0.39,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/buildup_1.ogg",
+          "seconds": 0.8,
+          "peak_dbfs": -8.35,
+          "peak_dbtp_4x": -8.34,
+          "decoded_seconds": 0.7971
+        },
+        {
+          "file": "sounds/buildup_2.ogg",
+          "seconds": 0.8,
+          "peak_dbfs": -8.42,
+          "peak_dbtp_4x": -8.41,
+          "decoded_seconds": 0.7971
+        }
+      ]
+    },
+    "growth": {
+      "description": "growth shell movement \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "growth": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/growth_1.ogg",
+          "seconds": 0.7,
+          "peak_dbfs": -5.83,
+          "peak_dbtp_4x": -5.82,
+          "decoded_seconds": 0.6971
+        },
+        {
+          "file": "sounds/growth_2.ogg",
+          "seconds": 0.7,
+          "peak_dbfs": -6.23,
+          "peak_dbtp_4x": -6.17,
+          "decoded_seconds": 0.6971
+        }
+      ]
+    },
+    "contraction": {
+      "description": "contraction shell movement \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "contraction": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/contraction_1.ogg",
+          "seconds": 0.55,
+          "peak_dbfs": -6.95,
+          "peak_dbtp_4x": -6.88,
+          "decoded_seconds": 0.5471
+        },
+        {
+          "file": "sounds/contraction_2.ogg",
+          "seconds": 0.55,
+          "peak_dbfs": -6.43,
+          "peak_dbtp_4x": -6.43,
+          "decoded_seconds": 0.5471
+        }
+      ]
+    },
+    "convulsion": {
+      "description": "convulsion shell movement \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "convulsion": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/convulsion_1.ogg",
+          "seconds": 0.95,
+          "peak_dbfs": -6.71,
+          "peak_dbtp_4x": -6.7,
+          "decoded_seconds": 0.9471
+        },
+        {
+          "file": "sounds/convulsion_2.ogg",
+          "seconds": 0.95,
+          "peak_dbfs": -6.48,
+          "peak_dbtp_4x": -6.43,
+          "decoded_seconds": 0.9471
+        }
+      ]
+    },
+    "discharge_wind": {
+      "description": "Inhale before discharge \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "discharge": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/discharge_wind_1.ogg",
+          "seconds": 0.55,
+          "peak_dbfs": -8.47,
+          "peak_dbtp_4x": -8.46,
+          "decoded_seconds": 0.5471
+        },
+        {
+          "file": "sounds/discharge_wind_2.ogg",
+          "seconds": 0.55,
+          "peak_dbfs": -8.91,
+          "peak_dbtp_4x": -8.9,
+          "decoded_seconds": 0.5471
+        }
+      ]
+    },
+    "discharge": {
+      "description": "Organic impact \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "discharge": [
+          12
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/discharge_1.ogg",
+          "seconds": 0.6142,
+          "peak_dbfs": -6.6,
+          "peak_dbtp_4x": -6.55,
+          "decoded_seconds": 0.61129
+        },
+        {
+          "file": "sounds/discharge_2.ogg",
+          "seconds": 0.6142,
+          "peak_dbfs": -7.04,
+          "peak_dbtp_4x": -7.03,
+          "decoded_seconds": 0.61129
+        }
+      ]
+    },
+    "saw_cross_wind": {
+      "description": "Inhale before saw_cross \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "saw_cross": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/saw_cross_wind_1.ogg",
+          "seconds": 0.4,
+          "peak_dbfs": -8.81,
+          "peak_dbtp_4x": -8.8,
+          "decoded_seconds": 0.3971
+        },
+        {
+          "file": "sounds/saw_cross_wind_2.ogg",
+          "seconds": 0.4,
+          "peak_dbfs": -7.74,
+          "peak_dbtp_4x": -7.73,
+          "decoded_seconds": 0.3971
+        }
+      ]
+    },
+    "saw_cross": {
+      "description": "Organic impact \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "saw_cross": [
+          9,
+          14
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/saw_cross_1.ogg",
+          "seconds": 0.22499,
+          "peak_dbfs": -6.1,
+          "peak_dbtp_4x": -6.05,
+          "decoded_seconds": 0.22209
+        },
+        {
+          "file": "sounds/saw_cross_2.ogg",
+          "seconds": 0.22499,
+          "peak_dbfs": -6.1,
+          "peak_dbtp_4x": -6.09,
+          "decoded_seconds": 0.22209
+        },
+        {
+          "file": "sounds/saw_cross_3.ogg",
+          "seconds": 0.22499,
+          "peak_dbfs": -6.17,
+          "peak_dbtp_4x": -6.17,
+          "decoded_seconds": 0.22209
+        }
+      ]
+    },
+    "hook_thrust_wind": {
+      "description": "Inhale before hook_thrust \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "hook_thrust": [
+          0
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/hook_thrust_wind_1.ogg",
+          "seconds": 0.35,
+          "peak_dbfs": -8.68,
+          "peak_dbtp_4x": -8.67,
+          "decoded_seconds": 0.3471
+        },
+        {
+          "file": "sounds/hook_thrust_wind_2.ogg",
+          "seconds": 0.35,
+          "peak_dbfs": -9.33,
+          "peak_dbtp_4x": -9.32,
+          "decoded_seconds": 0.3471
+        }
+      ]
+    },
+    "hook_thrust": {
+      "description": "Organic impact \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "hook_thrust": [
+          8
+        ]
+      },
+      "volume": 0.56,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/hook_thrust_1.ogg",
+          "seconds": 0.5,
+          "peak_dbfs": -5.9,
+          "peak_dbtp_4x": -5.9,
+          "decoded_seconds": 0.4971
+        },
+        {
+          "file": "sounds/hook_thrust_2.ogg",
+          "seconds": 0.5,
+          "peak_dbfs": -6.27,
+          "peak_dbtp_4x": -6.26,
+          "decoded_seconds": 0.4971
+        }
+      ]
+    },
+    "attack_wind": {
+      "description": "Short vocal intake before attack \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_wind_1.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -8.95,
+          "peak_dbtp_4x": -8.93,
+          "decoded_seconds": 0.32073
+        },
+        {
+          "file": "sounds/attack_wind_2.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -9.06,
+          "peak_dbtp_4x": -9.05,
+          "decoded_seconds": 0.32073
+        }
+      ]
+    },
+    "heavy_attack_wind": {
+      "description": "Short vocal intake before heavy_attack \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "heavy_attack": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_wind_1.ogg",
+          "seconds": 0.75,
+          "peak_dbfs": -8.12,
+          "peak_dbtp_4x": -8.12,
+          "decoded_seconds": 0.7471
+        },
+        {
+          "file": "sounds/heavy_attack_wind_2.ogg",
+          "seconds": 0.75,
+          "peak_dbfs": -8.62,
+          "peak_dbtp_4x": -8.61,
+          "decoded_seconds": 0.7471
+        }
+      ]
+    },
+    "lunge_wind": {
+      "description": "Short vocal intake before lunge \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "lunge": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/lunge_wind_1.ogg",
+          "seconds": 0.45,
+          "peak_dbfs": -8.45,
+          "peak_dbtp_4x": -8.44,
+          "decoded_seconds": 0.4471
+        },
+        {
+          "file": "sounds/lunge_wind_2.ogg",
+          "seconds": 0.45,
+          "peak_dbfs": -8.26,
+          "peak_dbtp_4x": -8.25,
+          "decoded_seconds": 0.4471
+        }
+      ]
+    },
+    "rapid_wind": {
+      "description": "Short vocal intake before rapid \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "rapid": [
+          0
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/rapid_wind_1.ogg",
+          "seconds": 0.2,
+          "peak_dbfs": -8.13,
+          "peak_dbtp_4x": -8.13,
+          "decoded_seconds": 0.1971
+        },
+        {
+          "file": "sounds/rapid_wind_2.ogg",
+          "seconds": 0.2,
+          "peak_dbfs": -7.99,
+          "peak_dbtp_4x": -7.99,
+          "decoded_seconds": 0.1971
+        }
+      ]
+    },
+    "recovery": {
+      "description": "Rasping exhale \u00b7 dry saw hiss and snapping hooks",
+      "cues_ticks": {
+        "recovery": [
+          0
+        ],
+        "discharge": [
+          15
+        ],
+        "saw_cross": [
+          17
+        ],
+        "hook_thrust": [
+          11
+        ],
+        "attack": [
+          10
+        ],
+        "heavy_attack": [
+          19
+        ],
+        "lunge": [
+          13
+        ],
+        "rapid": [
+          14
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.966,
+        1.034
+      ],
+      "takes": [
+        {
+          "file": "sounds/recovery_1.ogg",
+          "seconds": 0.37739,
+          "peak_dbfs": -6.87,
+          "peak_dbtp_4x": -6.86,
+          "decoded_seconds": 0.37449
+        },
+        {
+          "file": "sounds/recovery_2.ogg",
+          "seconds": 0.37739,
+          "peak_dbfs": -6.25,
+          "peak_dbtp_4x": -6.24,
+          "decoded_seconds": 0.37449
+        }
+      ]
+    }
+  }
+}
