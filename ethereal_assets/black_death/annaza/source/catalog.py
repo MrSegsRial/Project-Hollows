@@ -72,11 +72,17 @@ if __name__=='__main__':
             start,end=c['hide_ticks']
             fx('wind',start-4,start,'chest',2)
             fx('ember',end+1,end+6,'chest',9)
+        if 'parry' in c:
+            bind=c['parry']
+            t=bind['contact']
+            fx('spark',t,t+3,'sword'+bind['blade'],7)
+            if bind['role']=='defender':
+                fx('trail',t-1,m['markers']['redirect']+1,'sword'+bind['blade'],lifetime=2)
         if k in ('parry_reaction','deflect_left','deflect_right'):fx('spark',1,5,'swordL' if k.endswith('left') else 'swordR',7)
         if k=='judgement_of_the_death_judge':
             fx('flare',16,49,'nucleus');fx('ember',34,51,'chest',22)
         if k=='death':fx('ash',34,78,'chest',34);fx('ember',37,61,'nucleus',12)
-        animations[k]=dict(duration_ticks=T,loop=c['loop'],impact_ticks=c['impact'],**{a:c[a] for a in ['markers','hide_ticks','contacts','speed_bps'] if a in c})
+        animations[k]=dict(duration_ticks=T,loop=c['loop'],impact_ticks=c['impact'],**{a:c[a] for a in ['markers','hide_ticks','contacts','speed_bps','parry'] if a in c})
     write('animations/blades.json',dict(step_ticks=.5,space='entity local, no suggested travel',order='clip, sample, L/R, base/mid/tip, XYZ',samples=tracks),False)
     fx={f.stem:'effects/'+f.name for f in sorted((D/'effects').glob('*.png'))}
     phase=dict(model='models/phase_two.json',swap_tick=42,shared_pose=True,trigger_health_fraction=.5,defense_multiplier=.6,attack_multiplier=2,speed_multiplier=1.5,

@@ -2547,6 +2547,396 @@
       "trajectory": "phase_two_rend",
       "weapon_set": "LR",
       "volume": "swept_capsules"
+    },
+    "parry": {
+      "duration": 17,
+      "phase": [
+        1
+      ],
+      "markers": {
+        "contact": 5,
+        "redirect": 9,
+        "recovery": 11
+      },
+      "parry": {
+        "role": "defender",
+        "blade": "L",
+        "contact": 5
+      },
+      "allowed_next": [
+        "combat_idle",
+        "rejection_counter"
+      ],
+      "id": "parry",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          5
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 5,
+          "end": 8,
+          "anchor": "swordL",
+          "count": 7
+        },
+        {
+          "sprite": "trail",
+          "start": 4,
+          "end": 10,
+          "anchor": "swordL",
+          "count": 1,
+          "lifetime": 2
+        }
+      ],
+      "visibility": []
+    },
+    "phase_two_parry": {
+      "duration": 12,
+      "phase": [
+        2
+      ],
+      "markers": {
+        "contact": 3,
+        "redirect": 5,
+        "recovery": 7
+      },
+      "parry": {
+        "role": "defender",
+        "blade": "R",
+        "contact": 3
+      },
+      "allowed_next": [
+        "phase_two_idle",
+        "rejection_counter"
+      ],
+      "id": "phase_two_parry",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          3
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 3,
+          "end": 6,
+          "anchor": "swordR",
+          "count": 7
+        },
+        {
+          "sprite": "trail",
+          "start": 2,
+          "end": 6,
+          "anchor": "swordR",
+          "count": 1,
+          "lifetime": 2
+        }
+      ],
+      "visibility": []
+    },
+    "parried": {
+      "duration": 6,
+      "phase": [
+        1
+      ],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "attacker",
+        "blade": "R",
+        "contact": 0
+      },
+      "allowed_next": [
+        "combat_idle"
+      ],
+      "id": "parried",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          0
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 0,
+          "end": 3,
+          "anchor": "swordR",
+          "count": 7
+        }
+      ],
+      "visibility": []
+    },
+    "parried_left": {
+      "duration": 6,
+      "phase": [
+        1
+      ],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "attacker",
+        "blade": "L",
+        "contact": 0
+      },
+      "allowed_next": [
+        "combat_idle"
+      ],
+      "id": "parried_left",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          0
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 0,
+          "end": 3,
+          "anchor": "swordL",
+          "count": 7
+        }
+      ],
+      "visibility": []
+    },
+    "phase_two_parried": {
+      "duration": 6,
+      "phase": [
+        2
+      ],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "attacker",
+        "blade": "R",
+        "contact": 0
+      },
+      "allowed_next": [
+        "phase_two_idle"
+      ],
+      "id": "phase_two_parried",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          0
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 0,
+          "end": 3,
+          "anchor": "swordR",
+          "count": 7
+        }
+      ],
+      "visibility": []
+    },
+    "phase_two_parried_left": {
+      "duration": 6,
+      "phase": [
+        2
+      ],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "attacker",
+        "blade": "L",
+        "contact": 0
+      },
+      "allowed_next": [
+        "phase_two_idle"
+      ],
+      "id": "phase_two_parried_left",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          0
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 0,
+          "end": 3,
+          "anchor": "swordL",
+          "count": 7
+        }
+      ],
+      "visibility": []
+    },
+    "verdict_bind_1": {
+      "duration": 6,
+      "phase": [
+        2
+      ],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "chain",
+        "contact": 0,
+        "blade": "L",
+        "source": "final_verdict",
+        "start": 35,
+        "rejoin": 41
+      },
+      "allowed_next": [
+        "final_verdict@41"
+      ],
+      "id": "verdict_bind_1",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          0
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 0,
+          "end": 3,
+          "anchor": "swordL",
+          "count": 7
+        }
+      ],
+      "visibility": []
+    },
+    "verdict_bind_2": {
+      "duration": 6,
+      "phase": [
+        2
+      ],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "chain",
+        "contact": 0,
+        "blade": "R",
+        "source": "final_verdict",
+        "start": 46,
+        "rejoin": 52
+      },
+      "allowed_next": [
+        "final_verdict@52"
+      ],
+      "id": "verdict_bind_2",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          0
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 0,
+          "end": 3,
+          "anchor": "swordR",
+          "count": 7
+        }
+      ],
+      "visibility": []
+    },
+    "verdict_bind_3": {
+      "duration": 6,
+      "phase": [
+        2
+      ],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "chain",
+        "contact": 0,
+        "blade": "L",
+        "source": "final_verdict",
+        "start": 57,
+        "rejoin": 63
+      },
+      "allowed_next": [
+        "final_verdict@63"
+      ],
+      "id": "verdict_bind_3",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          0
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 0,
+          "end": 3,
+          "anchor": "swordL",
+          "count": 7
+        }
+      ],
+      "visibility": []
+    },
+    "verdict_bind_4": {
+      "duration": 6,
+      "phase": [
+        2
+      ],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "chain",
+        "contact": 0,
+        "blade": "R",
+        "source": "final_verdict",
+        "start": 68,
+        "rejoin": 74
+      },
+      "allowed_next": [
+        "final_verdict@74"
+      ],
+      "id": "verdict_bind_4",
+      "loop": false,
+      "sound_cues": {
+        "clash": [
+          0
+        ]
+      },
+      "effects": [
+        {
+          "sprite": "spark",
+          "start": 0,
+          "end": 3,
+          "anchor": "swordR",
+          "count": 7
+        }
+      ],
+      "visibility": []
     }
   }
 }

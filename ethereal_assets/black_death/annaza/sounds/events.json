@@ -697,6 +697,36 @@
         ],
         "deflect_right": [
           1
+        ],
+        "parry": [
+          5
+        ],
+        "phase_two_parry": [
+          3
+        ],
+        "parried": [
+          0
+        ],
+        "parried_left": [
+          0
+        ],
+        "phase_two_parried": [
+          0
+        ],
+        "phase_two_parried_left": [
+          0
+        ],
+        "verdict_bind_1": [
+          0
+        ],
+        "verdict_bind_2": [
+          0
+        ],
+        "verdict_bind_3": [
+          0
+        ],
+        "verdict_bind_4": [
+          0
         ]
       },
       "volume": 0.52,

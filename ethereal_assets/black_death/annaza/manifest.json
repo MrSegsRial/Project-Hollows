@@ -1227,6 +1227,168 @@
           14
         ]
       }
+    },
+    "parry": {
+      "duration_ticks": 17,
+      "loop": false,
+      "impact_ticks": [],
+      "markers": {
+        "contact": 5,
+        "redirect": 9,
+        "recovery": 11
+      },
+      "parry": {
+        "role": "defender",
+        "blade": "L",
+        "contact": 5
+      }
+    },
+    "phase_two_parry": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": [],
+      "markers": {
+        "contact": 3,
+        "redirect": 5,
+        "recovery": 7
+      },
+      "parry": {
+        "role": "defender",
+        "blade": "R",
+        "contact": 3
+      }
+    },
+    "parried": {
+      "duration_ticks": 6,
+      "loop": false,
+      "impact_ticks": [],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "attacker",
+        "blade": "R",
+        "contact": 0
+      }
+    },
+    "parried_left": {
+      "duration_ticks": 6,
+      "loop": false,
+      "impact_ticks": [],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "attacker",
+        "blade": "L",
+        "contact": 0
+      }
+    },
+    "phase_two_parried": {
+      "duration_ticks": 6,
+      "loop": false,
+      "impact_ticks": [],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "attacker",
+        "blade": "R",
+        "contact": 0
+      }
+    },
+    "phase_two_parried_left": {
+      "duration_ticks": 6,
+      "loop": false,
+      "impact_ticks": [],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "attacker",
+        "blade": "L",
+        "contact": 0
+      }
+    },
+    "verdict_bind_1": {
+      "duration_ticks": 6,
+      "loop": false,
+      "impact_ticks": [],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "chain",
+        "contact": 0,
+        "blade": "L",
+        "source": "final_verdict",
+        "start": 35,
+        "rejoin": 41
+      }
+    },
+    "verdict_bind_2": {
+      "duration_ticks": 6,
+      "loop": false,
+      "impact_ticks": [],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "chain",
+        "contact": 0,
+        "blade": "R",
+        "source": "final_verdict",
+        "start": 46,
+        "rejoin": 52
+      }
+    },
+    "verdict_bind_3": {
+      "duration_ticks": 6,
+      "loop": false,
+      "impact_ticks": [],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "chain",
+        "contact": 0,
+        "blade": "L",
+        "source": "final_verdict",
+        "start": 57,
+        "rejoin": 63
+      }
+    },
+    "verdict_bind_4": {
+      "duration_ticks": 6,
+      "loop": false,
+      "impact_ticks": [],
+      "markers": {
+        "contact": 0,
+        "recoil": 2,
+        "recovery": 4
+      },
+      "parry": {
+        "role": "chain",
+        "contact": 0,
+        "blade": "R",
+        "source": "final_verdict",
+        "start": 68,
+        "rejoin": 74
+      }
     }
   },
   "combat": "animations/combat.json",
@@ -1946,6 +2108,36 @@
           ],
           "deflect_right": [
             1
+          ],
+          "parry": [
+            5
+          ],
+          "phase_two_parry": [
+            3
+          ],
+          "parried": [
+            0
+          ],
+          "parried_left": [
+            0
+          ],
+          "phase_two_parried": [
+            0
+          ],
+          "phase_two_parried_left": [
+            0
+          ],
+          "verdict_bind_1": [
+            0
+          ],
+          "verdict_bind_2": [
+            0
+          ],
+          "verdict_bind_3": [
+            0
+          ],
+          "verdict_bind_4": [
+            0
           ]
         },
         "volume": 0.52,

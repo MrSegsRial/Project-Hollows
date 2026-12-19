@@ -88,6 +88,7 @@ for row in [
 def cue(k,t,s):
     bank[s]['cues_ticks'].setdefault(k,[]).append(t)
 for k,c in motion.items():
+    if 'parry' in c:cue(k,c['parry']['contact'],'clash')
     for foot in c.get('contacts',[]):cue(k,foot['tick'],'step' if c['ticks']>21 else 'dash')
     for strike in score[k].get('strikes',[]):
         t=strike['impact'];style=strike['style']

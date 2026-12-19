@@ -88,3 +88,13 @@ The final column uses sound event suffixes and absolute local ticks. The phase c
 | phase_two_entry | 9 | no | 2 | — |
 | phase_two_reset | 12 | no | 2 | — |
 | phase_two_rend | 26 | no | 2 | swing @ 6, cut_r @ 9, swing @ 14, cut_l @ 17 |
+| parry | 17 | no | 1 | clash @ 5 |
+| phase_two_parry | 12 | no | 2 | clash @ 3 |
+| parried | 6 | no | 1 | clash @ 0 |
+| parried_left | 6 | no | 1 | clash @ 0 |
+| phase_two_parried | 6 | no | 2 | clash @ 0 |
+| phase_two_parried_left | 6 | no | 2 | clash @ 0 |
+| verdict_bind_1 | 6 | no | 2 | clash @ 0 |
+| verdict_bind_2 | 6 | no | 2 | clash @ 0 |
+| verdict_bind_3 | 6 | no | 2 | clash @ 0 |
+| verdict_bind_4 | 6 | no | 2 | clash @ 0 |

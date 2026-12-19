@@ -1,5 +1,5 @@
 """Authored dual blade poses. Degrees and blocks. +az aims toward +X."""
-import json,math,sys
+import json,math,sys,copy
 from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation as Rot
@@ -237,4 +237,71 @@ seq('phase_two_entry',(0,pred),(4,pose(trail,high,-16,-32,.184)),(9,loadR),phase
 seq('phase_two_reset',(0,endL),(5,pose(guard,trail,-19,19,.219)),(12,pred),phase=[2])
 attack('phase_two_rend',[(0,pred),(5,behind),(9,decap),(12,pose(high,follow,-12,29,.175)),(17,slashL),(20,endL),(26,pred)],
        [hit(9,'R','cut',0),hit(17,'L','cut',10)],phase=[2])
+# Each phase has a successful blade catch and a different answer to losing a bind.
+# The defender has no hit frames here. Any counter is a separate warned strike.
+def defend(k,phase,frames,side,t,turn):
+    clip(k,frames,phase=[phase],markers=dict(contact=t,redirect=turn,recovery=turn+2),
+         parry=dict(role='defender',blade=side,contact=t),allowed_next=['combat_idle' if phase==1 else 'phase_two_idle','rejection_counter'])
+    clips[k]['parry']=score[k]['parry']
+    clips[k]['markers']=score[k]['markers']
+
+# Phase I: receive on the short blade, brace with the long blade, peel out to the left.
+receive=pose(arm(48,-7,55,-27,49,61),arm(18,6,46,18,-11,9),-11,19,.135,-.055,.226)
+lock=pose(arm(45,-6,66,-42,38,65),arm(26,-8,63,-46,26,-49),-8,2,.18,0,.256,nod=-6)
+peel=pose(arm(71,21,40,47,29,92),arm(47,3,52,-52,17,-72),-13,-34,.151,.079,.292,roll=-6)
+defend('parry',1,[(0,combat),(3,receive),(5,lock),(6,lock),(9,peel),(12,pose(ready,guard,-7,-19,.128)),(17,combat)],'L',5,9)
+
+# Phase II: slip underneath, beat the attack out with the long sword,
+# then rotate the second guard up under its line as the mantle catches up.
+beat=pose(arm(-21,28,41,126,-16),arm(59,-16,38,-51,6,92),-24,26,.25,-.132,.29,roll=14)
+lift=pose(arm(45,5,36,-21,42,33),arm(84,29,34,71,42,107),-11,-21,.175,.089,.245,roll=-12)
+defend('phase_two_parry',2,[(0,pred),(2,pose(ready,guard,-25,15,.228,-.116,.27)),(3,beat),(5,lift),
+    (8,pose(lead,trail,-17,-31,.192,.053,.28)),(12,pred)],'R',3,5)
+
+def rebound(k,phase,blade,frames):
+    clip(k,frames,phase=[phase],markers=dict(contact=0,recoil=2,recovery=4),
+         parry=dict(role='attacker',blade=blade,contact=0),
+         allowed_next=['combat_idle' if phase==1 else 'phase_two_idle'])
+    clips[k]['parry']=score[k]['parry']
+    clips[k]['markers']=score[k]['markers']
+
+# Give the player a clear win. The struck arm breaks line while the free
+# blade protects the opening. No hidden damage markers or automatic riposte.
+rebound('parried',1,'R',[(0,slashR),(2,pose(ready,arm(97,39,49,86,64,49),5,-31,.185,-.089,.24,nod=9)),
+    (4,pose(guard,arm(43,43,55,112,31),-9,12,.191)),(6,combat)])
+rebound('parried_left',1,'L',[(0,slashL),(2,pose(arm(81,46,25,97,48,-45),lead,1,34,.193,.091,-.137,roll=11)),
+    (4,pose(arm(16,33,44,71,-7),cross,-13,13,.159)),(6,combat)])
+rebound('phase_two_parried',2,'R',[(0,decap),(2,pose(guard,arm(31,53,33,101,-24,54),-29,-26,.274,.12,.2,roll=14)),
+    (4,pose(lead,trail,-21,-29,.234,.096,.27)),(6,pred)])
+rebound('phase_two_parried_left',2,'L',[(0,slashL),(2,pose(arm(112,18,21,59,73,-49),ready,-18,32,.221,-.121,-.139,roll=-14)),
+    (4,pose(arm(32,39,61,88,19),lead,-24,9,.214,.01,.164)),(6,pred)])
+
+# Final Verdict keeps its original age. Replace just the visual poses of a
+# successfully parried beat, with exactly matching entry and exit frames.
+for j,(start,side,dx,dy,twist) in enumerate([(35,'L',27,-36,42),(46,'R',-22,43,-38),
+                                             (57,'L',-31,-18,51),(68,'R',33,31,-47)],1):
+    k='verdict_bind_'+str(j)
+    keys=copy.deepcopy(clips['final_verdict']['keys'][start:start+7])
+    s=-1 if side=='L' else 1
+    other='R' if side=='L' else 'L'
+    for tick,key in enumerate(keys):
+        key['time']=tick
+        if tick in (0,6):continue
+        p=key['pose']
+        impulse=[0,.74,1,.66,.32,.09,0][tick]
+        follow=[0,.08,.44,1,.72,.31,0][tick]
+        def bend(id,angles,scale=impulse):
+            out=p[id]
+            for i,v in enumerate(angles):out[i]=round(out[i]+v*scale,5)
+        bend('upper'+side,[dx,dy,s*19])
+        bend('lower'+side,[22,0,0])
+        bend('hand'+side,[dx*.46,dy*.29,twist])
+        bend('upper'+other,[12,-s*16,0],follow)
+        bend('chest',[6,-s*11,4*s],follow)
+        bend('kasa',[-5,0,-6*s],follow)
+        bend('mantle'+side,[12,7*s,9*s],follow)
+    parry=dict(role='chain',contact=0,blade=side,source='final_verdict',start=start,rejoin=start+6)
+    marks=dict(contact=0,recoil=2,recovery=4)
+    clips[k]=dict(ticks=6,loop=False,impact=[],keys=keys,parry=parry,markers=marks)
+    score[k]=dict(duration=6,phase=[2],markers=marks,parry=parry,allowed_next=['final_verdict@'+str(start+6)])
 export()
