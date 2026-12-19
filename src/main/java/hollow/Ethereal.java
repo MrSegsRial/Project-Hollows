@@ -18,7 +18,7 @@ public class Ethereal extends EntityMob {
     static final DataParameter<Float> GAIT=EntityDataManager.createKey(Ethereal.class,DataSerializers.FLOAT);
     static final DataParameter<String> ACTION=EntityDataManager.createKey(Ethereal.class,DataSerializers.STRING);
     static final DataParameter<Integer> CUE=EntityDataManager.createKey(Ethereal.class,DataSerializers.VARINT);
-    public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian","inverto_humanoid","inverto_quadruped","inverto_hunter","inverto_heavy","inverto_avian","cacophony_humanoid","cacophony_quadruped","cacophony_hunter","cacophony_heavy","cacophony_avian"};
+    public static final String[] IDS={"petra_humanoid","petra_quadruped","petra_hunter","petra_heavy","petra_avian","irradiant_humanoid","irradiant_quadruped","irradiant_hunter","irradiant_heavy","irradiant_avian","inverto_humanoid","inverto_quadruped","inverto_hunter","inverto_heavy","inverto_avian","cacophony_humanoid","cacophony_quadruped","cacophony_hunter","cacophony_heavy","cacophony_avian","miasma_humanoid","miasma_quadruped","miasma_hunter","miasma_heavy","miasma_avian"};
     final HeavyMotion heavy=new HeavyMotion();
     int nextIdle,fading;
     private boolean deathRecorded;

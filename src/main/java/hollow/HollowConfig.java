@@ -4,6 +4,7 @@ import net.minecraftforge.common.config.Config;
 
 @Config(modid = "projecthollow")
 public class HollowConfig {
+    @Config.RangeInt(min=1,max=400) public static int dischargeTicks=45;
     @Config.RangeInt(min=2,max=16) public static int waveRadius=7;
     @Config.RangeInt(min=1,max=12000) public static int dilationCooldown=160,dilationTicks=40;
     @Config.RangeDouble(min=1,max=256) public static double dilationRadius=100;
