@@ -1,0 +1,17 @@
+package hollow;
+
+import net.minecraftforge.common.config.Config;
+
+@Config(modid = "projecthollow")
+public class HollowConfig {
+    @Config.RangeInt(min=1,max=200) public static int intervalTicks = 20;
+    @Config.RangeInt(min=0) public static int passivePerSecond = 10;
+    @Config.RangeInt(min=100) public static int zenlessLimit = 1000000;
+    @Config.RangeInt(min=0) public static int depletion = 0;
+    @Config.RangeInt(min=1,max=3600) public static int collapseSeconds = 30;
+    @Config.RangeInt(min=8,max=96) public static int segments = 48;
+    @Config.RangeInt(min=32,max=512) public static int visibility = 192;
+    @Config.RangeInt(min=0) public static int futureCorruptionBudget = 32;
+    @Config.RangeInt(min=1,max=10000) public static int minLimitRadius = 200;
+    @Config.RangeInt(min=1,max=10000) public static int maxLimitRadius = 1000;
+}
