@@ -1,0 +1,488 @@
+{
+  "format": "Vorbis mono 44100 Hz",
+  "source": "inverto/source/sound.py",
+  "events": {
+    "idle": {
+      "description": "Resting breath \u00b7 offset twin voices",
+      "cues_ticks": {
+        "idle": [
+          0
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/idle_1.ogg",
+          "seconds": 0.9846,
+          "peak_dbfs": -8.12,
+          "peak_dbtp_4x": -8.11
+        },
+        {
+          "file": "sounds/idle_2.ogg",
+          "seconds": 1.0374,
+          "peak_dbfs": -8.19,
+          "peak_dbtp_4x": -8.18
+        },
+        {
+          "file": "sounds/idle_3.ogg",
+          "seconds": 0.9974,
+          "peak_dbfs": -8.77,
+          "peak_dbtp_4x": -8.76
+        }
+      ]
+    },
+    "detect": {
+      "description": "Alert rise \u00b7 offset twin voices",
+      "cues_ticks": {
+        "on_detection": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/detect_1.ogg",
+          "seconds": 0.5434,
+          "peak_dbfs": -9.49,
+          "peak_dbtp_4x": -9.48
+        },
+        {
+          "file": "sounds/detect_2.ogg",
+          "seconds": 0.53,
+          "peak_dbfs": -9.13,
+          "peak_dbtp_4x": -9.13
+        }
+      ]
+    },
+    "aggression": {
+      "description": "Territorial roar \u00b7 offset twin voices",
+      "cues_ticks": {
+        "on_aggression": [
+          0
+        ]
+      },
+      "volume": 0.69,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/aggression_1.ogg",
+          "seconds": 1.4902,
+          "peak_dbfs": -8.85,
+          "peak_dbtp_4x": -8.84
+        },
+        {
+          "file": "sounds/aggression_2.ogg",
+          "seconds": 1.4634,
+          "peak_dbfs": -9.22,
+          "peak_dbtp_4x": -9.21
+        }
+      ]
+    },
+    "attack": {
+      "description": "Strike windup \u00b7 offset twin voices",
+      "cues_ticks": {
+        "attack": [
+          4
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/attack_1.ogg",
+          "seconds": 0.4701,
+          "peak_dbfs": -9.06,
+          "peak_dbtp_4x": -9.05
+        },
+        {
+          "file": "sounds/attack_2.ogg",
+          "seconds": 0.4834,
+          "peak_dbfs": -9.1,
+          "peak_dbtp_4x": -9.09
+        },
+        {
+          "file": "sounds/attack_3.ogg",
+          "seconds": 0.4598,
+          "peak_dbfs": -8.96,
+          "peak_dbtp_4x": -8.96
+        }
+      ]
+    },
+    "heavy_attack": {
+      "description": "Overhead rush \u00b7 offset twin voices",
+      "cues_ticks": {
+        "heavy_attack": [
+          13
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/heavy_attack_1.ogg",
+          "seconds": 0.8021,
+          "peak_dbfs": -9.09,
+          "peak_dbtp_4x": -9.08
+        },
+        {
+          "file": "sounds/heavy_attack_2.ogg",
+          "seconds": 0.828,
+          "peak_dbfs": -8.83,
+          "peak_dbtp_4x": -8.83
+        },
+        {
+          "file": "sounds/heavy_attack_3.ogg",
+          "seconds": 0.8052,
+          "peak_dbfs": -9.15,
+          "peak_dbtp_4x": -9.15
+        }
+      ]
+    },
+    "hurt": {
+      "description": "Fracture yelp \u00b7 offset twin voices",
+      "cues_ticks": {
+        "hurt": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/hurt_1.ogg",
+          "seconds": 0.5011,
+          "peak_dbfs": -9.44,
+          "peak_dbtp_4x": -9.44
+        },
+        {
+          "file": "sounds/hurt_2.ogg",
+          "seconds": 0.4638,
+          "peak_dbfs": -8.94,
+          "peak_dbtp_4x": -8.93
+        },
+        {
+          "file": "sounds/hurt_3.ogg",
+          "seconds": 0.4863,
+          "peak_dbfs": -9.23,
+          "peak_dbtp_4x": -9.23
+        }
+      ]
+    },
+    "death": {
+      "description": "Descending voice and shattering overtones \u00b7 offset twin voices",
+      "cues_ticks": {
+        "death": [
+          0
+        ]
+      },
+      "volume": 0.55,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/death_1.ogg",
+          "seconds": 1.6,
+          "peak_dbfs": -8.73,
+          "peak_dbtp_4x": -8.72
+        },
+        {
+          "file": "sounds/death_2.ogg",
+          "seconds": 1.6,
+          "peak_dbfs": -9.18,
+          "peak_dbtp_4x": -9.17
+        }
+      ]
+    },
+    "walk": {
+      "description": "Claw contact walk \u00b7 offset twin voices",
+      "cues_ticks": {
+        "walk": [
+          0,
+          11.0
+        ]
+      },
+      "volume": 0.32,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/walk_1.ogg",
+          "seconds": 0.3583,
+          "peak_dbfs": -6.23,
+          "peak_dbtp_4x": -6.22
+        },
+        {
+          "file": "sounds/walk_2.ogg",
+          "seconds": 0.3248,
+          "peak_dbfs": -6.41,
+          "peak_dbtp_4x": -6.4
+        },
+        {
+          "file": "sounds/walk_3.ogg",
+          "seconds": 0.3434,
+          "peak_dbfs": -6.02,
+          "peak_dbtp_4x": -5.99
+        },
+        {
+          "file": "sounds/walk_4.ogg",
+          "seconds": 0.3402,
+          "peak_dbfs": -7.29,
+          "peak_dbtp_4x": -7.28
+        }
+      ]
+    },
+    "run": {
+      "description": "Claw contact run \u00b7 offset twin voices",
+      "cues_ticks": {
+        "run": [
+          0,
+          7.0
+        ]
+      },
+      "volume": 0.44,
+      "pitch": [
+        0.965,
+        1.035
+      ],
+      "takes": [
+        {
+          "file": "sounds/run_1.ogg",
+          "seconds": 0.3457,
+          "peak_dbfs": -6.94,
+          "peak_dbtp_4x": -6.9
+        },
+        {
+          "file": "sounds/run_2.ogg",
+          "seconds": 0.3441,
+          "peak_dbfs": -7.07,
+          "peak_dbtp_4x": -7.06
+        },
+        {
+          "file": "sounds/run_3.ogg",
+          "seconds": 0.3566,
+          "peak_dbfs": -6.11,
+          "peak_dbtp_4x": -6.09
+        },
+        {
+          "file": "sounds/run_4.ogg",
+          "seconds": 0.3382,
+          "peak_dbfs": -6.43,
+          "peak_dbtp_4x": -6.42
+        }
+      ]
+    },
+    "spawn": {
+      "description": "Opening pressure field \u00b7 offset twin voices",
+      "cues_ticks": {
+        "spawn": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/spawn_1.ogg",
+          "seconds": 1.7,
+          "peak_dbfs": -5.48,
+          "peak_dbtp_4x": -5.42
+        },
+        {
+          "file": "sounds/spawn_2.ogg",
+          "seconds": 1.7,
+          "peak_dbfs": -5.7,
+          "peak_dbtp_4x": -5.69
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        0.965,
+        1.035
+      ]
+    },
+    "fragment": {
+      "description": "Armor scattering outward \u00b7 offset twin voices",
+      "cues_ticks": {
+        "fragment": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/fragment_1.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -8.5,
+          "peak_dbtp_4x": -8.47
+        },
+        {
+          "file": "sounds/fragment_2.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -8.53,
+          "peak_dbtp_4x": -8.52
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        0.965,
+        1.035
+      ]
+    },
+    "reassemble": {
+      "description": "Converging shards \u00b7 offset twin voices",
+      "cues_ticks": {
+        "reassemble": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/reassemble_1.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -6.74,
+          "peak_dbtp_4x": -6.74
+        },
+        {
+          "file": "sounds/reassemble_2.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -7.87,
+          "peak_dbtp_4x": -7.86
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        0.965,
+        1.035
+      ]
+    },
+    "disappear": {
+      "description": "Vacuum extraction \u00b7 offset twin voices",
+      "cues_ticks": {
+        "disappear": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/disappear_1.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -6.67,
+          "peak_dbtp_4x": -6.61
+        },
+        {
+          "file": "sounds/disappear_2.ogg",
+          "seconds": 0.8229,
+          "peak_dbfs": -6.37,
+          "peak_dbtp_4x": -6.35
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        1,
+        1
+      ]
+    },
+    "reappear": {
+      "description": "Pressure snap and falling whine \u00b7 offset twin voices",
+      "cues_ticks": {
+        "reappear": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/reappear_1.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -5.41,
+          "peak_dbtp_4x": -5.4
+        },
+        {
+          "file": "sounds/reappear_2.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -6.95,
+          "peak_dbtp_4x": -6.89
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        1,
+        1
+      ]
+    },
+    "teleport_attack": {
+      "description": "Void breach into a cutting impact \u00b7 offset twin voices",
+      "cues_ticks": {
+        "teleport_attack": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/teleport_attack_1.ogg",
+          "seconds": 1.9,
+          "peak_dbfs": -5.6,
+          "peak_dbtp_4x": -5.57
+        },
+        {
+          "file": "sounds/teleport_attack_2.ogg",
+          "seconds": 1.9,
+          "peak_dbfs": -4.93,
+          "peak_dbtp_4x": -4.92
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        1,
+        1
+      ]
+    },
+    "distortion_windup": {
+      "description": "Converging pitch bands \u00b7 offset twin voices",
+      "cues_ticks": {
+        "distortion_windup": [
+          0
+        ]
+      },
+      "takes": [
+        {
+          "file": "sounds/distortion_windup_1.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -8.83,
+          "peak_dbtp_4x": -8.82
+        },
+        {
+          "file": "sounds/distortion_windup_2.ogg",
+          "seconds": 0.7971,
+          "peak_dbfs": -8.59,
+          "peak_dbtp_4x": -8.58
+        }
+      ],
+      "volume": 0.52,
+      "pitch": [
+        0.965,
+        1.035
+      ]
+    }
+  }
+}

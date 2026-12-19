@@ -12,7 +12,8 @@
     },
     {
       "id": "inverto_humanoid",
-      "manifest": "inverto/humanoid/manifest.json"
+      "manifest": "inverto/humanoid/manifest.json",
+      "sounds": "inverto/humanoid/sounds/events.json"
     },
     {
       "id": "inverto_hunter",
