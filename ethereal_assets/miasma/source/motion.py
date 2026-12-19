@@ -28,7 +28,7 @@ def tissue(t,a,jaw=0):
         pose['costal'+L]=[0,-s*24*a,s*9*pulse]
         if B:pose['shield'+L]=[6*a,0,s*15*a,s*.075*a,.17*pulse,0]
         if H:pose['finger'+L]=[-28*a,0,11*s*pulse]
-        if R:pose['sickle'+L]=[23*a+4*sin(t*1.67)*a,0,13*s*a]
+        if R:pose['sickle'+L]=[23*max(0,a)+4*sin(t*1.67)*a,0,13*s*a]
         if A:
             for j in range(4):
                 wave=sin(.45*t-j*.86)
@@ -61,6 +61,8 @@ for k in ['growth','contraction','ether_buildup','recovery','convulsion']:
             pose.update(torso=[19*twitch,-12*twitch,13*twitch],head=[-22*twitch,19*twitch])
             for s,L in [(-1,'L'),(1,'R')]:
                 pose[('front' if Q else 'wing' if A else 'arm')+L]=[s*33*twitch,0,11*twitch]
+            if R:
+                for l in "LR":pose["sickle"+l]=[42*abs(twitch)]
             return pose
         pose=tissue(t,a,14*a)
         pose.update(torso=[-9*a],head=[17*a])
@@ -107,7 +109,7 @@ for k,(length,hits) in score(n).items():
                 if R:
                     pose['root']=[0,0,0,0,0,-.49*fire]
                     if k=='hook_thrust':x=(93 if s<0 else -14)*fire-21*prep
-                    pose['sickle'+L]=[-19*prep+27*fire,0,s*(14*prep-26*fire)]
+                    pose['sickle'+L]=[-7*prep+27*fire,0,s*(14*prep-26*fire)]
                 if k=='carapace_crush':
                     x=123*prep+46*fire
                     pose['torso']=[17*prep-39*fire]

@@ -82,6 +82,11 @@
       "sounds": "miasma/humanoid/sounds/events.json"
     },
     {
+      "id": "miasma_hunter",
+      "manifest": "miasma/hunter/manifest.json",
+      "sounds": "miasma/hunter/sounds/events.json"
+    },
+    {
       "id": "miasma_quadruped",
       "manifest": "miasma/quadruped/manifest.json",
       "sounds": "miasma/quadruped/sounds/events.json"

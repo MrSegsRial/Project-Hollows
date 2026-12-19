@@ -163,6 +163,27 @@ for s,L in [(-1,'L'),(1,'R')]:
                 thorn(start,[(2+j*2)*u,(8-j*1.6)*u,3*u],u*1.46)
         else:tube(at(k),at(k)+[-5*u,5*u,u],at(k)+[-6*u,-6*u,3*u],u,1,.17)
 # Specialized anatomy
+if R:
+    use('torso')
+    for s,L in [(-1,'L'),(1,'R')]:
+        a=use('arm'+L)
+        tube(a,a+[s*4*u,6*u,3*u],a+[s*7*u,7*u,9*u],1.42*u,1,.06)
+        spike(a,a+[s*4*u,7*u,7*u],.77*u,3)
+        d=at('hand'+L)
+        bone('sickle'+L,'hand'+L,d)
+        mid=d+[s*14*u,-u,-(5+s)*u]
+        end=d+[s*11*u,-6*u,-(11+s*2)*u]
+        tube(d,mid,end,2.1*u,1,.022,.49,7)
+        tube(d-[0,u,0],mid-[0,2*u,0],end,1.21*u,2,.024,.38,5)
+        tube(d-[0,u,0],mid-[0,3*u,0],end,.38*u,3,.04,1,4)
+        for j in range(7):
+            f=.16+j*.101
+            a=d*(1-f)**2+2*mid*f*(1-f)+end*f*f
+            spike(a,a+[-s*(2.57-f)*u,-(3.74-1.73*f)*u,-u],u*(.82-f*.41),2)
+    use('head')
+    tube(head+[0,u,u],head+[0,6*u,0],head+[u,7*u,10*u],1.37*u,1,.04)
+    use('pelvis')
+    tube(pel,pel+[0,-8*u,10*u],pel+[-7*u,-4*u,17*u],.71*u,1,.11)
 if Q:
     use('torso')
     rear=at('tail0')
