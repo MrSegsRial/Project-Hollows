@@ -163,6 +163,41 @@ for s,L in [(-1,'L'),(1,'R')]:
                 thorn(start,[(2+j*2)*u,(8-j*1.6)*u,3*u],u*1.46)
         else:tube(at(k),at(k)+[-5*u,5*u,u],at(k)+[-6*u,-6*u,3*u],u,1,.17)
 # Specialized anatomy
+if A:
+    use('head')
+    tube(head+[0,0,-u],head+[0,u,-7*u],head+[0,-3*u,-7*u],1.57*u,2,.051)
+    for s,L in [(-1,'L'),(1,'R')]:
+        a=use('wing'+L+'Joint')
+        tip=a+[s*16*u,3*u,0]
+        tube(a,a+[s*6*u,7*u,0],tip,1.21*u,2,.12)
+        def span(j,t):
+            root=a+V([s*j*3.25*u,(2.44*j-.51*j*j)*u,0])
+            end=a+V([s*(3+6*j)*u,(-13+3.2*j)*u,(9-j)*u])
+            mid=root+V([s*(1.2+j*2)*u,1.5*u,4*u])
+            return root*(1-t)**2+mid*2*t*(1-t)+end*t*t
+        for j in range(4):
+            v=span(j,0)
+            bone('digit'+L+str(j),'wing'+L+'Joint',v)
+            tube(v,v+[s*(1.2+j*2)*u,1.5*u,4*u],span(j,1),.9*u,2,.04)
+            spike(v,v+[s*2*u,3*u,u],.83*u,1)
+            verts=[];faces=[]
+            for l in range(7):
+                x=l/6
+                tear=[1,.86,.75,.52 if j%2 else .68,.83,.81,1][l]
+                for z in range(5):
+                    t=z/4*tear
+                    point=(1-x)*span(j,t)+x*span(j+1,t)
+                    point[2]+=u*np.sin(x*np.pi)*t*1.2
+                    verts.append(point)
+                    if l and z and not (z==3 and l==2 and j==2):
+                        k=len(verts)-1
+                        for face in [[k-6,k-1,k],[k-6,k,k-5]]:
+                            faces.extend([face,face[::-1]])
+            cur['parts'].append(dict(tile=1 if j%2 else 0,vertices=verts,faces=faces))
+            tube(v,span(j,.46)+[s*u,0,-u],span(j,.91),.22*u,3,.12,1,4)
+            if j==3:tube(span(4,0),span(4,0)+[s*9*u,2*u,4*u],span(4,1),.89*u,2,.051)
+        use('tail2')
+        thorn(at('tail2'),[s*6*u,-4*u,11*u],1.67*u)
 if B:
     use('torso')
     gem(c+[0,7*u,4*u],pel-[0,u,0],9.61*u,0,.59,.87,9)
