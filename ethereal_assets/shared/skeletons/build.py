@@ -47,8 +47,8 @@ for s in [-1,1]:
 # Shield radius, vertical offset, socket projection, guard count
 radius,dy,offset,count={
     'humanoid':(2.05,-.6,1.35,4),'hunter':(1.65,-1.45,1.35,3),
-    'heavy':(3.25,-.35,2,6),'avian':(1.28,-1.3,1.3,3),
-    'quadruped':(1.86,-1.85,2,4)}[name]
+    'heavy':(3.25,-.35,2,6),'avian':(1.28,-3.35,2.05,3),
+    'quadruped':(1.86,-2.45,2.3,4)}[name]
 center=V([0,c+dy,front-offset])
 bone('core','torso',center)
 def radial(i,r,d):
