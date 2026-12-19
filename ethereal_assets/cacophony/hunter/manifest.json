@@ -1,0 +1,1315 @@
+{
+  "id": "cacophony_hunter",
+  "variant": "cacophony",
+  "editable": {
+    "format": "Blockbench free 4.10",
+    "path": "models/hunter.bbmodel"
+  },
+  "runtime": {
+    "model": "models/rig.json",
+    "base": "textures/skin.png",
+    "emissive": "textures/light.png",
+    "core_emissive": "textures/core_emissive.png",
+    "motion": "animations/motion.json"
+  },
+  "model_format": "EtherealMesh indexed triangles JSON v1",
+  "bounds": {
+    "center": [
+      0.0,
+      1.383846,
+      -0.784002
+    ],
+    "dimensions": [
+      3.1529,
+      2.767693,
+      2.434855
+    ]
+  },
+  "coordinates": {
+    "units": "blocks",
+    "runtime_scale": 1,
+    "editor_units_per_block": 16,
+    "order": "XYZ",
+    "up": "+Y",
+    "forward": "-Z",
+    "origin": "root at ground",
+    "space": "absolute bind pose",
+    "rotation": "XYZ degrees"
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "pivot": [
+        0.0,
+        1.51905,
+        0.0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "pivot": [
+        0.0,
+        1.51905,
+        0.0
+      ]
+    },
+    "core": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.04036,
+        -0.55169
+      ]
+    },
+    "nucleus": {
+      "parent": "core",
+      "pivot": [
+        0.0,
+        2.04036,
+        -0.55169
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.34762,
+        -0.62143
+      ]
+    },
+    "legL": {
+      "parent": "pelvis",
+      "pivot": [
+        -0.20714,
+        1.51905,
+        0.0
+      ]
+    },
+    "legLKnee": {
+      "parent": "legL",
+      "pivot": [
+        -0.29,
+        0.86586,
+        -0.20714
+      ]
+    },
+    "legLFoot": {
+      "parent": "legLKnee",
+      "pivot": [
+        -0.28586,
+        0.1381,
+        0.1381
+      ]
+    },
+    "armL": {
+      "parent": "torso",
+      "pivot": [
+        -0.22786,
+        2.20952,
+        -0.27619
+      ]
+    },
+    "armLJoint": {
+      "parent": "armL",
+      "pivot": [
+        -0.5731,
+        1.45,
+        -0.1381
+      ]
+    },
+    "handL": {
+      "parent": "armLJoint",
+      "pivot": [
+        -0.71119,
+        0.89762,
+        -0.62143
+      ]
+    },
+    "legR": {
+      "parent": "pelvis",
+      "pivot": [
+        0.20714,
+        1.51905,
+        0.0
+      ]
+    },
+    "legRKnee": {
+      "parent": "legR",
+      "pivot": [
+        0.29,
+        0.86586,
+        -0.20714
+      ]
+    },
+    "legRFoot": {
+      "parent": "legRKnee",
+      "pivot": [
+        0.28586,
+        0.1381,
+        0.1381
+      ]
+    },
+    "armR": {
+      "parent": "torso",
+      "pivot": [
+        0.22786,
+        2.20952,
+        -0.27619
+      ]
+    },
+    "armRJoint": {
+      "parent": "armR",
+      "pivot": [
+        0.5731,
+        1.45,
+        -0.1381
+      ]
+    },
+    "handR": {
+      "parent": "armRJoint",
+      "pivot": [
+        0.71119,
+        0.89762,
+        -0.62143
+      ]
+    },
+    "throat": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.22342,
+        -0.75943
+      ]
+    },
+    "membrane": {
+      "parent": "torso",
+      "pivot": [
+        0.0,
+        2.04036,
+        -0.1875746
+      ]
+    },
+    "ribsL": {
+      "parent": "torso",
+      "pivot": [
+        -0.18768,
+        2.1576600000000004,
+        -0.1185746
+      ]
+    },
+    "ribsR": {
+      "parent": "torso",
+      "pivot": [
+        0.18768,
+        2.1576600000000004,
+        -0.1185746
+      ]
+    },
+    "jaw": {
+      "parent": "head",
+      "pivot": [
+        0.0,
+        2.27862,
+        -0.62143
+      ]
+    },
+    "tineL0": {
+      "parent": "handL",
+      "pivot": [
+        -0.88645,
+        0.69062,
+        -0.75943
+      ]
+    },
+    "tineL1": {
+      "parent": "handL",
+      "pivot": [
+        -0.6739299999999999,
+        0.69062,
+        -0.75943
+      ]
+    },
+    "tineR0": {
+      "parent": "handR",
+      "pivot": [
+        0.6739299999999999,
+        0.69062,
+        -0.75943
+      ]
+    },
+    "tineR1": {
+      "parent": "handR",
+      "pivot": [
+        0.88645,
+        0.69062,
+        -0.75943
+      ]
+    }
+  },
+  "core": {
+    "bone": "core",
+    "center_bone": "nucleus",
+    "pivot": [
+      0.0,
+      2.04036,
+      -0.55169
+    ],
+    "pulse_period_ticks": 32,
+    "center": [
+      0.001688,
+      2.04036,
+      -0.546547
+    ],
+    "dimensions": [
+      0.328221,
+      0.329,
+      0.245014
+    ]
+  },
+  "suggested_body_hitbox": {
+    "center": [
+      0,
+      1.225,
+      0
+    ],
+    "dimensions": [
+      0.84,
+      2.45,
+      0.84
+    ]
+  },
+  "suggested_core_hitbox": {
+    "bone": "nucleus",
+    "center": [
+      0.0,
+      2.04036,
+      -0.597222
+    ],
+    "dimensions": [
+      0.209114,
+      0.2553,
+      0.143663
+    ]
+  },
+  "ticks_per_second": 20,
+  "animations": {
+    "idle": {
+      "duration_ticks": 32,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "walk": {
+      "duration_ticks": 16,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "run": {
+      "duration_ticks": 10,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "attack": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": [
+        7
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          3
+        ],
+        "impact": [
+          7
+        ],
+        "recovery": 10
+      }
+    },
+    "heavy_attack": {
+      "duration_ticks": 26,
+      "loop": false,
+      "impact_ticks": [
+        16
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          12
+        ],
+        "impact": [
+          16
+        ],
+        "recovery": 19
+      }
+    },
+    "lunge": {
+      "duration_ticks": 18,
+      "loop": false,
+      "impact_ticks": [
+        10
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          6
+        ],
+        "impact": [
+          10
+        ],
+        "recovery": 13
+      }
+    },
+    "rapid": {
+      "duration_ticks": 16,
+      "loop": false,
+      "impact_ticks": [
+        5,
+        11
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          1,
+          7
+        ],
+        "impact": [
+          5,
+          11
+        ],
+        "recovery": 14
+      }
+    },
+    "hurt": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "death": {
+      "duration_ticks": 28,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "spawn": {
+      "duration_ticks": 34,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "resonance_idle": {
+      "duration_ticks": 32,
+      "loop": true,
+      "impact_ticks": []
+    },
+    "acoustic_buildup": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "chamber_expansion": {
+      "duration_ticks": 12,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "acoustic_recovery": {
+      "duration_ticks": 14,
+      "loop": false,
+      "impact_ticks": []
+    },
+    "sonic_pulse": {
+      "duration_ticks": 25,
+      "loop": false,
+      "impact_ticks": [
+        10
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          6
+        ],
+        "impact": [
+          10
+        ],
+        "recovery": 13
+      }
+    },
+    "sustained": {
+      "duration_ticks": 46,
+      "loop": false,
+      "impact_ticks": [
+        10,
+        18,
+        26
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          6,
+          14,
+          22
+        ],
+        "impact": [
+          10,
+          18,
+          26
+        ],
+        "recovery": 29
+      }
+    },
+    "resonance_overload": {
+      "duration_ticks": 41,
+      "loop": false,
+      "impact_ticks": [
+        19
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          15
+        ],
+        "impact": [
+          19
+        ],
+        "recovery": 22
+      }
+    },
+    "fork_lunge": {
+      "duration_ticks": 21,
+      "loop": false,
+      "impact_ticks": [
+        11
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          7
+        ],
+        "impact": [
+          11
+        ],
+        "recovery": 14
+      }
+    },
+    "blade_trill": {
+      "duration_ticks": 28,
+      "loop": false,
+      "impact_ticks": [
+        10,
+        14,
+        18
+      ],
+      "markers": {
+        "anticipation": 0,
+        "blue_cue": [
+          6,
+          11,
+          15
+        ],
+        "impact": [
+          10,
+          14,
+          18
+        ],
+        "recovery": 21
+      }
+    }
+  },
+  "dependencies": [
+    "Minecraft Forge 1.12.2 client",
+    "Java 8",
+    "LWJGL 2 compatibility OpenGL",
+    "Gson",
+    "shared/runtime/EtherealMesh.java"
+  ],
+  "limitations": [
+    "Offline renders only. Forge and Blockbench unverified.",
+    "Rigid joints may clip. No IK or automatic clip transitions.",
+    "Immediate mode requires profiling. Bloom is preview only."
+  ],
+  "audio": {
+    "catalog": "sounds/events.json",
+    "event_prefix": "projecthollow:cacophony_hunter.",
+    "format": "Vorbis mono 44100 Hz",
+    "source": "cacophony/source/sound.py",
+    "events": {
+      "idle": {
+        "description": "Resting call \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "idle": [
+            0
+          ],
+          "resonance_idle": [
+            0
+          ]
+        },
+        "volume": 0.25,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/idle_1.ogg",
+            "seconds": 0.81989,
+            "peak_dbfs": -8.22,
+            "peak_dbtp_4x": -8.16
+          },
+          {
+            "file": "sounds/idle_2.ogg",
+            "seconds": 0.81989,
+            "peak_dbfs": -8.09,
+            "peak_dbtp_4x": -8.08
+          },
+          {
+            "file": "sounds/idle_3.ogg",
+            "seconds": 0.81989,
+            "peak_dbfs": -8.16,
+            "peak_dbtp_4x": -8.16
+          }
+        ]
+      },
+      "detect": {
+        "description": "Detect \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "on_detect": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/detect_1.ogg",
+            "seconds": 0.37789,
+            "peak_dbfs": -8.7,
+            "peak_dbtp_4x": -8.69
+          },
+          {
+            "file": "sounds/detect_2.ogg",
+            "seconds": 0.37789,
+            "peak_dbfs": -8.53,
+            "peak_dbtp_4x": -8.5
+          }
+        ]
+      },
+      "aggression": {
+        "description": "Aggression \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "on_aggression": [
+            0
+          ]
+        },
+        "volume": 0.55,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/aggression_1.ogg",
+            "seconds": 1.01029,
+            "peak_dbfs": -8.31,
+            "peak_dbtp_4x": -8.29
+          },
+          {
+            "file": "sounds/aggression_2.ogg",
+            "seconds": 1.01029,
+            "peak_dbfs": -8.31,
+            "peak_dbtp_4x": -8.29
+          }
+        ]
+      },
+      "hurt": {
+        "description": "Hurt \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "hurt": [
+            0
+          ]
+        },
+        "volume": 0.41,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/hurt_1.ogg",
+            "seconds": 0.34685,
+            "peak_dbfs": -8.03,
+            "peak_dbtp_4x": -8.0
+          },
+          {
+            "file": "sounds/hurt_2.ogg",
+            "seconds": 0.34685,
+            "peak_dbfs": -7.95,
+            "peak_dbtp_4x": -7.93
+          },
+          {
+            "file": "sounds/hurt_3.ogg",
+            "seconds": 0.34685,
+            "peak_dbfs": -8.5,
+            "peak_dbtp_4x": -8.49
+          }
+        ]
+      },
+      "spawn": {
+        "description": "Spawn \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "spawn": [
+            0
+          ]
+        },
+        "volume": 0.44,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/spawn_1.ogg",
+            "seconds": 0.6159,
+            "peak_dbfs": -8.14,
+            "peak_dbtp_4x": -8.09
+          },
+          {
+            "file": "sounds/spawn_2.ogg",
+            "seconds": 0.6159,
+            "peak_dbfs": -8.8,
+            "peak_dbtp_4x": -8.79
+          }
+        ]
+      },
+      "death": {
+        "description": "Unstable collapse \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "death": [
+            0
+          ]
+        },
+        "volume": 0.49,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/death_1.ogg",
+            "seconds": 1.4,
+            "peak_dbfs": -6.49,
+            "peak_dbtp_4x": -6.48
+          },
+          {
+            "file": "sounds/death_2.ogg",
+            "seconds": 1.4,
+            "peak_dbfs": -6.62,
+            "peak_dbtp_4x": -6.62
+          }
+        ]
+      },
+      "walk": {
+        "description": "Walk contact \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "walk": [
+            0,
+            8.0
+          ]
+        },
+        "volume": 0.31,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/walk_1.ogg",
+            "seconds": 0.2215,
+            "peak_dbfs": -6.8,
+            "peak_dbtp_4x": -6.74
+          },
+          {
+            "file": "sounds/walk_2.ogg",
+            "seconds": 0.2215,
+            "peak_dbfs": -5.49,
+            "peak_dbtp_4x": -5.48
+          },
+          {
+            "file": "sounds/walk_3.ogg",
+            "seconds": 0.2215,
+            "peak_dbfs": -6.47,
+            "peak_dbtp_4x": -6.43
+          },
+          {
+            "file": "sounds/walk_4.ogg",
+            "seconds": 0.2215,
+            "peak_dbfs": -6.66,
+            "peak_dbtp_4x": -6.66
+          }
+        ]
+      },
+      "run": {
+        "description": "Run contact \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "run": [
+            0,
+            5.0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/run_1.ogg",
+            "seconds": 0.2215,
+            "peak_dbfs": -6.28,
+            "peak_dbtp_4x": -6.27
+          },
+          {
+            "file": "sounds/run_2.ogg",
+            "seconds": 0.2215,
+            "peak_dbfs": -6.69,
+            "peak_dbtp_4x": -6.65
+          },
+          {
+            "file": "sounds/run_3.ogg",
+            "seconds": 0.2215,
+            "peak_dbfs": -6.66,
+            "peak_dbtp_4x": -6.63
+          },
+          {
+            "file": "sounds/run_4.ogg",
+            "seconds": 0.2215,
+            "peak_dbfs": -6.57,
+            "peak_dbtp_4x": -6.56
+          }
+        ]
+      },
+      "attack": {
+        "description": "Contact accent \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "attack": [
+            7
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_1.ogg",
+            "seconds": 0.31669,
+            "peak_dbfs": -8.13,
+            "peak_dbtp_4x": -8.11
+          },
+          {
+            "file": "sounds/attack_2.ogg",
+            "seconds": 0.31669,
+            "peak_dbfs": -7.78,
+            "peak_dbtp_4x": -7.77
+          },
+          {
+            "file": "sounds/attack_3.ogg",
+            "seconds": 0.31669,
+            "peak_dbfs": -7.78,
+            "peak_dbtp_4x": -7.77
+          }
+        ]
+      },
+      "heavy_attack": {
+        "description": "Contact accent \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "heavy_attack": [
+            16
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_1.ogg",
+            "seconds": 0.47989,
+            "peak_dbfs": -6.38,
+            "peak_dbtp_4x": -6.35
+          },
+          {
+            "file": "sounds/heavy_attack_2.ogg",
+            "seconds": 0.50358,
+            "peak_dbfs": -6.84,
+            "peak_dbtp_4x": -6.8
+          },
+          {
+            "file": "sounds/heavy_attack_3.ogg",
+            "seconds": 0.47989,
+            "peak_dbfs": -6.45,
+            "peak_dbtp_4x": -6.45
+          }
+        ]
+      },
+      "rapid": {
+        "description": "Contact accent \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "rapid": [
+            5,
+            11
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/rapid_1.ogg",
+            "seconds": 0.2071,
+            "peak_dbfs": -8.0,
+            "peak_dbtp_4x": -7.99
+          },
+          {
+            "file": "sounds/rapid_2.ogg",
+            "seconds": 0.2071,
+            "peak_dbfs": -8.51,
+            "peak_dbtp_4x": -8.51
+          },
+          {
+            "file": "sounds/rapid_3.ogg",
+            "seconds": 0.2071,
+            "peak_dbfs": -7.82,
+            "peak_dbtp_4x": -7.82
+          }
+        ]
+      },
+      "lunge": {
+        "description": "Contact accent \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "lunge": [
+            10
+          ]
+        },
+        "volume": 0.52,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/lunge_1.ogg",
+            "seconds": 0.3771,
+            "peak_dbfs": -7.67,
+            "peak_dbtp_4x": -7.67
+          },
+          {
+            "file": "sounds/lunge_2.ogg",
+            "seconds": 0.3771,
+            "peak_dbfs": -7.44,
+            "peak_dbtp_4x": -7.43
+          },
+          {
+            "file": "sounds/lunge_3.ogg",
+            "seconds": 0.3771,
+            "peak_dbfs": -7.98,
+            "peak_dbtp_4x": -7.98
+          }
+        ]
+      },
+      "buildup": {
+        "description": "Pressure rise \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "acoustic_buildup": [
+            0
+          ]
+        },
+        "volume": 0.39,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/buildup_1.ogg",
+            "seconds": 0.6971,
+            "peak_dbfs": -9.19,
+            "peak_dbtp_4x": -9.17
+          },
+          {
+            "file": "sounds/buildup_2.ogg",
+            "seconds": 0.6971,
+            "peak_dbfs": -9.27,
+            "peak_dbtp_4x": -9.24
+          }
+        ]
+      },
+      "expand": {
+        "description": "Chamber opening \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "chamber_expansion": [
+            0
+          ]
+        },
+        "volume": 0.35,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/expand_1.ogg",
+            "seconds": 0.5971,
+            "peak_dbfs": -6.86,
+            "peak_dbtp_4x": -6.86
+          },
+          {
+            "file": "sounds/expand_2.ogg",
+            "seconds": 0.5971,
+            "peak_dbfs": -6.7,
+            "peak_dbtp_4x": -6.68
+          }
+        ]
+      },
+      "sonic_pulse_wind": {
+        "description": "Inhale before sonic_pulse \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "sonic_pulse": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/sonic_pulse_wind_1.ogg",
+            "seconds": 0.4471,
+            "peak_dbfs": -9.19,
+            "peak_dbtp_4x": -9.17
+          },
+          {
+            "file": "sounds/sonic_pulse_wind_2.ogg",
+            "seconds": 0.46295,
+            "peak_dbfs": -8.13,
+            "peak_dbtp_4x": -8.1
+          }
+        ]
+      },
+      "sonic_pulse": {
+        "description": "Resonant discharge \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "sonic_pulse": [
+            10
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/sonic_pulse_1.ogg",
+            "seconds": 0.5615,
+            "peak_dbfs": -5.85,
+            "peak_dbtp_4x": -5.83
+          },
+          {
+            "file": "sounds/sonic_pulse_2.ogg",
+            "seconds": 0.5615,
+            "peak_dbfs": -6.07,
+            "peak_dbtp_4x": -6.05
+          }
+        ]
+      },
+      "sustained_wind": {
+        "description": "Inhale before sustained \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "sustained": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/sustained_wind_1.ogg",
+            "seconds": 0.4471,
+            "peak_dbfs": -9.22,
+            "peak_dbtp_4x": -9.2
+          },
+          {
+            "file": "sounds/sustained_wind_2.ogg",
+            "seconds": 0.46295,
+            "peak_dbfs": -8.74,
+            "peak_dbtp_4x": -8.74
+          }
+        ]
+      },
+      "sustained": {
+        "description": "Resonant discharge \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "sustained": [
+            10,
+            18,
+            26
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/sustained_1.ogg",
+            "seconds": 0.37211,
+            "peak_dbfs": -6.66,
+            "peak_dbtp_4x": -6.63
+          },
+          {
+            "file": "sounds/sustained_2.ogg",
+            "seconds": 0.37211,
+            "peak_dbfs": -6.2,
+            "peak_dbtp_4x": -6.19
+          },
+          {
+            "file": "sounds/sustained_3.ogg",
+            "seconds": 0.37211,
+            "peak_dbfs": -7.02,
+            "peak_dbtp_4x": -7.0
+          }
+        ]
+      },
+      "resonance_overload_wind": {
+        "description": "Inhale before resonance_overload \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "resonance_overload": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/resonance_overload_wind_1.ogg",
+            "seconds": 0.91283,
+            "peak_dbfs": -8.66,
+            "peak_dbtp_4x": -8.64
+          },
+          {
+            "file": "sounds/resonance_overload_wind_2.ogg",
+            "seconds": 0.91283,
+            "peak_dbfs": -9.05,
+            "peak_dbtp_4x": -9.01
+          }
+        ]
+      },
+      "resonance_overload": {
+        "description": "Resonant discharge \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "resonance_overload": [
+            19
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/resonance_overload_1.ogg",
+            "seconds": 0.5615,
+            "peak_dbfs": -6.74,
+            "peak_dbtp_4x": -6.73
+          },
+          {
+            "file": "sounds/resonance_overload_2.ogg",
+            "seconds": 0.5615,
+            "peak_dbfs": -6.27,
+            "peak_dbtp_4x": -6.26
+          }
+        ]
+      },
+      "fork_lunge_wind": {
+        "description": "Inhale before fork_lunge \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "fork_lunge": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/fork_lunge_wind_1.ogg",
+            "seconds": 0.51229,
+            "peak_dbfs": -9.13,
+            "peak_dbtp_4x": -9.12
+          },
+          {
+            "file": "sounds/fork_lunge_wind_2.ogg",
+            "seconds": 0.51229,
+            "peak_dbfs": -9.18,
+            "peak_dbtp_4x": -9.15
+          }
+        ]
+      },
+      "fork_lunge": {
+        "description": "Resonant discharge \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "fork_lunge": [
+            11
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/fork_lunge_1.ogg",
+            "seconds": 0.4971,
+            "peak_dbfs": -5.97,
+            "peak_dbtp_4x": -5.95
+          },
+          {
+            "file": "sounds/fork_lunge_2.ogg",
+            "seconds": 0.4971,
+            "peak_dbfs": -6.39,
+            "peak_dbtp_4x": -6.38
+          }
+        ]
+      },
+      "blade_trill_wind": {
+        "description": "Inhale before blade_trill \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "blade_trill": [
+            0
+          ]
+        },
+        "volume": 0.42,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/blade_trill_wind_1.ogg",
+            "seconds": 0.4471,
+            "peak_dbfs": -9.31,
+            "peak_dbtp_4x": -9.31
+          },
+          {
+            "file": "sounds/blade_trill_wind_2.ogg",
+            "seconds": 0.47166,
+            "peak_dbfs": -8.83,
+            "peak_dbtp_4x": -8.81
+          }
+        ]
+      },
+      "blade_trill": {
+        "description": "Resonant discharge \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "blade_trill": [
+            10,
+            14,
+            18
+          ]
+        },
+        "volume": 0.56,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/blade_trill_1.ogg",
+            "seconds": 0.17209,
+            "peak_dbfs": -9.75,
+            "peak_dbtp_4x": -9.74
+          },
+          {
+            "file": "sounds/blade_trill_2.ogg",
+            "seconds": 0.17209,
+            "peak_dbfs": -7.88,
+            "peak_dbtp_4x": -7.88
+          },
+          {
+            "file": "sounds/blade_trill_3.ogg",
+            "seconds": 0.17209,
+            "peak_dbfs": -9.66,
+            "peak_dbtp_4x": -9.64
+          }
+        ]
+      },
+      "recovery": {
+        "description": "Vented breath \u00b7 beating fork pair and fast friction trill",
+        "cues_ticks": {
+          "acoustic_recovery": [
+            0
+          ],
+          "sonic_pulse": [
+            13
+          ],
+          "sustained": [
+            29
+          ],
+          "resonance_overload": [
+            22
+          ],
+          "fork_lunge": [
+            14
+          ],
+          "blade_trill": [
+            21
+          ]
+        },
+        "volume": 0.28,
+        "pitch": [
+          0.966,
+          1.034
+        ],
+        "takes": [
+          {
+            "file": "sounds/recovery_1.ogg",
+            "seconds": 0.3439,
+            "peak_dbfs": -8.06,
+            "peak_dbtp_4x": -8.06
+          },
+          {
+            "file": "sounds/recovery_2.ogg",
+            "seconds": 0.3439,
+            "peak_dbfs": -7.51,
+            "peak_dbtp_4x": -7.51
+          }
+        ]
+      }
+    }
+  }
+}

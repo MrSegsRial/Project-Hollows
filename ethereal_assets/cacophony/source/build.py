@@ -159,6 +159,28 @@ for s,L in [(-1,'L'),(1,'R')]:
         for j in [-1,0,1]:
             arch(d+[j*u,-3*u,-u],d+[j*2*u,-8*u,-u],d+[j*1.6*u,-9*u,-5*u],.64*u)
 # Special anatomy
+if R:
+    for s,L in [(-1,'L'),(1,'R')]:
+        a=use('arm'+L)
+        for j in [0,1]:
+            spike(a+[s*u,-u,0],a+[s*(5+j*2)*u,(8-j*3)*u,8*u],1.45*u,2)
+        d=use('hand'+L)
+        junction=d+[s*u,-2*u,-2*u]
+        gem(d+[0,u,0],junction,1.82*u,0,.91)
+        for j,sign in enumerate([-1,1]):
+            v=junction+[sign*1.54*u,-u,0]
+            arch(d,junction+[sign*2*u,0,0],v,u*.96)
+            bone('tine'+L+str(j),'hand'+L,v)
+            end=v+[s*9*u,-(6+sign)*u,-(14+3*s)*u]
+            gem(v,end,1.04*u,1,.49,.69,4)
+            spike(v+[0,-.72*u,0],end-[0,.25*u,0],.35*u,3)
+            gem(v+.73*(end-v),end+[s*u,-u,-u],.67*u,2,.12,.65,4)
+    use('head')
+    for s in [-1,1]:
+        flute(head+[s*u,0,0],head+[s*2*u,5*u,6*u],1.55*u)
+    use('torso')
+    for s in [-1,1]:
+        spike(c+[s*u,0,0],c+[s*4*u,-6*u,9*u],1.31*u,1)
 if Q:
     use('head')
     gem(head+[0,u,-u],head-[0,.28*u,7.1*u],1.86*u,0,.73)
