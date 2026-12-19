@@ -2,9 +2,15 @@
 
 ![Annaza in both phases](previews/phases.png)
 
-[Full body](previews/annaza.png) · [Timing sheet](TIMING.md) · [Manifest](manifest.json) · [Combat data](animations/combat.json) · [Sound bank](sounds/events.json)
+[Low guard](previews/guard.png) · [Phase I](previews/annaza.png) · [Phase II](previews/phase_two.png) · [Timing sheet](TIMING.md) · [Manifest](manifest.json) · [Combat data](animations/combat.json) · [Sound bank](sounds/events.json)
 
 Black Death has one individually authored boss and no normal species. The only traces of the ancient samurai are his two swords and the precision with which he uses them. His face stays dark beneath the red-lined woven kasa. The broken crest sits underneath it. The long silence in idle gives way to short bursts of violent motion.
+
+## Two appearances on one skeleton
+
+Phase I has five rows of shoulder armor, a bound waist, fluted hakama and a staggered low guard. The walking pose settles onto each planted leg two ticks after contact. Footsteps pair a heel strike with the delayed rattle of armor. Phase II opens the split mantle and reveals a broken red ring, luminous mask slits and wider fractures across the chest. The red moon, mist and ridge line are offline scenery. The broken ring and cloth are actual geometry.
+
+Both appearances share 33 ordered bone names, parents and pivots. The two mantle bones follow the chest. The eclipse follows the pelvis. All three slots are empty in Phase I so the same pose array drives both. These additions are decorative. Keep the same body, nucleus and sword targets. The 16 attack trajectories are unchanged from 274cb29.
 
 ## Import into Forge 1.12.2
 
@@ -16,7 +22,7 @@ python3 shared/stage.py /tmp/annaza-stage black_death_annaza
 
 1. Under src/main/resources/assets/projecthollow copy ethereal_assets/black_death/annaza and sounds/ethereals/black_death_annaza to the corresponding resource paths. Merge sounds.json by key. Copy the black_death_annaza row into the existing subscriber using the [registration helper](../../shared/audio/SoundRegistration.java). Register each ID once.
 2. Use a separate boss definition. Preserve the 30 normal roster positions. Exclude classification boss and normal_roster false from ordinary species selection. Keep the existing common Skeleton and client renderer where integrated. The staged EtherealMesh.java is a reference. Copy body and nucleus suggestions into the host definition if needed. The generic stager excludes the manifest, editable files and preview material.
-3. Load models/rig.json and animations/motion.json normally. Load animations/combat.json separately using Gson for boss state metadata and animations/blades.json for reference points. Older pose readers ignore extra fields. They do not dispatch effects, move entities, select targets, award hits, change health or hide geometry. No gameplay code is included.
+3. Preload models/rig.json and models/phase_two.json with the same animations/motion.json. Load animations/combat.json separately using Gson for boss state metadata and animations/blades.json for reference points. Older pose readers ignore extra fields. They do not dispatch effects, move entities, select targets, award hits, change health or hide geometry. No gameplay code is included.
 4. Keep one fractional local age per clip, nominally 20 ticks per second. Schedule pose, trails, indicators and audio from the same age. Fire zero once at entry, then fire events in the interval after the previous age through the new age. Split wraps, suppress events while frozen and clear queued events on cancellation. Fade active sounds if retiming or interruption would leave a tail during a disappearance. At normal speed the authored cues leave both absences silent.
 
 ## Scale and rig
@@ -51,7 +57,7 @@ For modular Final Verdict playback use the nine named sections of the same conti
 
 ## Rendering and phase change
 
-Use the opaque skin pass, a full-bright body pass excluding nucleus, then a nucleus-only pass with the 32-tick pulse. At half health the host can select judgement_of_the_death_judge. Lower at 13, tremble from 16, flare at 34 and switch to phase_two_light.png and phase_two_core.png at 42. Hold the nucleus at full brightness thereafter. Exit into the aggressive stance at 55. The phase metadata specifies defense ×0.6, attack ×2 and movement ×1.5. Phase-specific gait speeds already include the movement change. Use shorter reaction clips and preserve warning windows. This is an escalation with no healing or resurrection.
+Use the opaque skin pass, a full-bright body pass excluding nucleus, then a nucleus-only pass with the 32-tick pulse. At half health the host can select judgement_of_the_death_judge. Lower at 13, tremble from 16, flare at 34 and switch to phase_two_light.png and phase_two_core.png at 42. At the same tick, select the complete rig at combat.phase_two.model in place of the base rig. Keep the animation age and sampled pose unchanged. Draw the selected rig in all three passes and keep that selection through subsequent actions, including death. Use the host phase flag when loading a boss already in Phase II. A client that only switches maps will miss the mantle, ring and face changes. Hold the nucleus at full brightness thereafter. Exit into the aggressive stance at 55. The phase metadata specifies defense ×0.6, attack ×2 and movement ×1.5. Phase-specific gait speeds already include the movement change. Use shorter reaction clips and preserve warning windows. This is an escalation with no healing or resurrection.
 
 The host must skip every mesh and trail pass for hide_ticks [a,b] while a ≤ age < b+1. Effect ranges use inclusive integer endpoints. Use textured quads with depth testing, no depth writes and restored blend state. No external shader is required. Draw trail as a ribbon from recent blade base and tip pairs, newest at U=1, fading after three local ticks. For Twin Crimson draw both ribbons and center the cross billboard at the closest midpoint between the two swept edges. Place sweep horizontally around the root. Use wind as a rotating expanding ring at disappearance, ember for brief return motes, spark at deflection, flare at the nucleus and alpha-blended ash during collapse. Keep the dodge indicator in its own pass. Phase portraits use an offline backdrop and bloom.
 
@@ -59,7 +65,7 @@ Sound definitions include file duration, gain, pitch range and four-times-oversa
 
 ## Rebuild and test
 
-From ethereal_assets with Python 3, NumPy, SciPy, Pillow, FFmpeg with libvorbis and DejaVu fonts, run the following commands. Preserve manual edits first. The generator writes both model formats. The editable project contains meshes and pivots. Motion and audio are authored separately.
+From ethereal_assets with Python 3, NumPy, SciPy, Pillow, FFmpeg with libvorbis and DejaVu fonts, run the following commands. Preserve manual edits first. The generator writes both model formats. The editable projects models/annaza.bbmodel and models/annaza_phase_two.bbmodel contain the corresponding meshes and identical pivots. Motion and audio are authored separately.
 
 ```sh
 D=black_death/annaza
@@ -72,4 +78,4 @@ python3 "$D/source/verify.py"
 python3 shared/check_library.py
 ```
 
-Use the [shared Java 8 instructions](../../README.md) and compile source/CheckBlades.java with shared/runtime/*.java. Run projecthollow.client.ethereal.CheckBlades with black_death/annaza as its argument. This verifies the half-tick samples independently against the Java sampler. The host must implement the custom cue colors, transitions, time-scaled clock, visibility and FX. Live Forge rendering, latency, multiplayer dodge fairness, audio stacking, terrain contact and Blockbench round trips remain untested. Profile the 14,644-triangle mesh in the intended renderer.
+Use the [shared Java 8 instructions](../../README.md) and compile source/CheckBlades.java with shared/runtime/*.java. Run projecthollow.client.ethereal.CheckBlades with black_death/annaza as its argument. This verifies the half-tick samples independently against the Java sampler. The host must implement the custom cue colors, transitions, time-scaled clock, visibility and FX. Live Forge rendering, latency, multiplayer dodge fairness, audio stacking, terrain contact and Blockbench round trips remain untested. Profile the 16,492-triangle Phase I and 20,564-triangle Phase II meshes in the intended renderer. Check cape clearance during spins, especially near walls.
