@@ -105,6 +105,7 @@ public class Dash implements IMessage,IMessageHandler<Dash,IMessage> {
             direct.getEntityData().setBoolean("projecthollowDodged",true);
         }
         d.perfect=true;
+        Dilation.activate(p,HollowConfig.dilationRadius,HollowConfig.dilationTicks,HollowConfig.dilationRate,7,Dilation.Stack.STRONGEST);
         d.lock=HollowConfig.dilationCooldown;
         p.getServerWorld().spawnParticle(EnumParticleTypes.END_ROD,p.posX,p.posY+1,p.posZ,18,.45,.5,.45,.08);
         p.world.playSound(null,p.posX,p.posY,p.posZ,net.minecraft.init.SoundEvents.BLOCK_NOTE_CHIME,SoundCategory.PLAYERS,.65f,1.6f);

@@ -16,6 +16,7 @@ import net.minecraftforge.fml.relauncher.Side;
 public final class ProjectHollow {
     public static class Proxy {
         public void models() {}
+        public void slowed(int[] ids,int tint){}
         public void shake(Ethereal mob) {}
         public Crystal at(net.minecraft.util.math.BlockPos p) { return null; }
         public void stains(long[] data) {}
@@ -34,6 +35,7 @@ public final class ProjectHollow {
     @Mod.EventHandler public void init(FMLPreInitializationEvent event) {
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","ethereal"),Ethereal.class,"projecthollow.ethereal",1,this,96,2,true);
         proxy.models();
+        channel.registerMessage(Dilation.class,Dilation.class,6,Side.CLIENT);
         channel.registerMessage(Dash.class,Dash.class,5,Side.SERVER);
         channel.registerMessage(PacketStains.class,PacketStains.class,4,Side.CLIENT);
         channel.registerMessage(PacketCrystals.class,PacketCrystals.class,3,Side.CLIENT);
