@@ -1057,6 +1057,60 @@
           }
         ]
       },
+      "attack_wind": {
+        "description": "Short vocal intake before attack \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/attack_wind_1.ogg",
+            "seconds": 0.2971,
+            "peak_dbfs": -8.36,
+            "peak_dbtp_4x": -8.35
+          },
+          {
+            "file": "sounds/attack_wind_2.ogg",
+            "seconds": 0.2971,
+            "peak_dbfs": -8.33,
+            "peak_dbtp_4x": -8.33
+          }
+        ]
+      },
+      "heavy_attack_wind": {
+        "description": "Short vocal intake before heavy_attack \u00b7 three uneven glottal beats and split harmonics",
+        "cues_ticks": {
+          "heavy_attack": [
+            0
+          ]
+        },
+        "volume": 0.36,
+        "pitch": [
+          1,
+          1
+        ],
+        "takes": [
+          {
+            "file": "sounds/heavy_attack_wind_1.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -8.49,
+            "peak_dbtp_4x": -8.48
+          },
+          {
+            "file": "sounds/heavy_attack_wind_2.ogg",
+            "seconds": 0.7471,
+            "peak_dbfs": -8.93,
+            "peak_dbtp_4x": -8.92
+          }
+        ]
+      },
       "recovery": {
         "description": "Vented breath \u00b7 three uneven glottal beats and split harmonics",
         "cues_ticks": {
@@ -1074,6 +1128,12 @@
           ],
           "rib_chorus": [
             29
+          ],
+          "attack": [
+            10
+          ],
+          "heavy_attack": [
+            19
           ]
         },
         "volume": 0.28,
