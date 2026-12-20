@@ -11,7 +11,7 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(dependencies="required-after:geckolib3",modid="projecthollow",name="Project: Ascension",version="0.0.8-attributes",acceptableRemoteVersions="[0.0.8-attributes]",acceptedMinecraftVersions="[1.12.2]")
+@Mod(dependencies="required-after:geckolib3",modid="projecthollow",name="Project: Ascension",version="0.0.8-artifacts",acceptableRemoteVersions="[0.0.8-artifacts]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
     public static class Proxy {

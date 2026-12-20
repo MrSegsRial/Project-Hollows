@@ -28,6 +28,14 @@ public final class Artifacts {
             for(int[] range:new int[][]{positive,negative})
                 if(range.length!=2||range[0]<1||range[1]<range[0]||range[1]>100000)throw new IllegalArgumentException(id);
         }
+        boolean validRoll(NBTTagCompound n){
+            String bonus=n.getString("bonus"),cost=n.getString("cost");
+            if(!id.equals(n.getString("id"))||!bonus.matches("STR|END|AGI|VIT|INT|PER")||
+               n.getInteger("value")<1||n.getInteger("value")>100000)return false;
+            if(n.getBoolean("flawless"))return !n.hasKey("cost")&&!n.hasKey("penalty");
+            return cost.matches("STR|END|AGI|VIT|INT|PER")&&!cost.equals(bonus)&&
+                n.getInteger("penalty")>=1&&n.getInteger("penalty")<=100000;
+        }
         int amount(Random rng,int[] range){return range[0]+rng.nextInt(range[1]-range[0]+1);}
         NBTTagCompound roll(Random rng,boolean perfect){
             NBTTagCompound n=new NBTTagCompound();
@@ -99,7 +107,7 @@ public final class Artifacts {
             Ring ring=(Ring)s.getItem();
             NBTTagCompound n=read(s);
             if(n==null){n=ring.def.roll(p.world.rand,false);s.setTagInfo(KEY,n);}
-            if(ring.def.id.equals(n.getString("id"))){
+            if(ring.def.validRoll(n)){
                 apply(stats,"bonus",n.getString("bonus"),n.getInteger("value"));
                 apply(stats,"cost",n.getString("cost"),-n.getInteger("penalty"));return;
             }
