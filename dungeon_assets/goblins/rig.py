@@ -47,6 +47,8 @@ def clip(k,T,func,loop=False,hits=[],events={},recover=None):
    r=p.bone.matrix_local.to_quaternion()
    p.rotation_quaternion=r.inverted()@Quaternion((0,0,1),z*pi/180)@Quaternion((0,1,0),y*pi/180)@Quaternion((1,0,0),x*pi/180)@r
    p.keyframe_insert('rotation_quaternion',frame=at+t)
+   if n=='socket_string':
+    p.location=r.inverted()@(V(state.get('pull',(0,0,0)))*size);p.keyframe_insert('location',frame=at+t)
    if n=='pelvis':
     p.location=r.inverted()@(V(state.get('move',(0,0,0)))*size);p.keyframe_insert('location',frame=at+t)
  at+=T+1
@@ -77,9 +79,11 @@ fallen={'pelvis':(-87,0,0),'move':(0,0,-.313),'upper_l':(-25,36,0),'upper_r':(-2
 action('death',26,[(0,rest),(5,pose(-18,8,23,26)),(17,fallen),(26,fallen)])
 action('spawn',20,[(0,pose(68,0,4,4,20,.165)),(14,pose(-9,-8,-12,-10)),(20,rest)])
 load=pose(3,27,-109,-6,-24,.06);cut=pose(22,-19,-43,8,64,.038)
-action('attack',19,[(0,rest),(7,load),(10,cut),(13,pose(16,-33,-12,7,63)),(19,rest)],[10],{},13)
-action('block',16,[(0,rest),(4,pose(7,24,1,-53,5,.048)),(10,pose(-4,17,5,-41)),(16,rest)],[],{'guard':4},10)
-action('combo',27,[(0,rest),(5,load),(8,cut),(12,pose(12,-32,-66,-12,45)),(16,pose(12,26,-64,13,52)),(20,pose(9,31,-24,0)),(27,rest)],[8,16],{},20)
+if R=='fighter':
+ action('attack',19,[(0,rest),(7,load),(10,cut),(13,pose(16,-33,-12,7,63)),(19,rest)],[10],{},13)
+ action('block',16,[(0,rest),(4,pose(7,24,1,-53,5,.048)),(10,pose(-4,17,5,-41)),(16,rest)],[],{'guard':4},10)
+ action('combo',27,[(0,rest),(5,load),(8,cut),(12,pose(12,-32,-66,-12,45)),(16,pose(12,26,-64,13,52)),(20,pose(9,31,-24,0)),(27,rest)],[8,16],{},20)
+exec((D.parent/'moves.py').read_text())
 S.frame_end=at-1;S.frame_set(1)
 tri=sum(len(p.vertices)-2 for p in mesh.polygons)
 print('COUNT',tri,len(bones),flush=True)
