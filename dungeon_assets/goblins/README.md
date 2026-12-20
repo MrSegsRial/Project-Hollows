@@ -1,4 +1,5 @@
 # Ashjaw tribe · dungeon encounter assets
+Use the [native GeckoLib roster](native/README.md) for Minecraft. The earlier Blender and GLB studies below remain available for reference.
 
 ![Roster under simulated skylight](tribe.png)
 

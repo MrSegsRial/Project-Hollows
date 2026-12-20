@@ -6,14 +6,15 @@ D=Path(__file__).resolve().parent;A=D/'assets/projecthollow'
 bones=json.loads((A/'geo/goblin_fighter.geo.json').read_text())['minecraft:geometry'][0]['bones']
 tex=np.asarray(Image.open(A/'textures/entity/goblin_fighter.png'))[:,:,:3]
 clips=json.loads((A/'animations/goblin_fighter.animation.json').read_text())['animations']
+actor='goblin_fighter'
 def sample(d,t):
  if type(d)==list:return np.array(d)
  return np.array([np.interp(t,list(map(float,d)),v) for v in zip(*d.values())])
 def render(k,t,angle,N=440,tilt=-15,span=29):
- anim=clips['animation.goblin_fighter.'+k]
+ anim=clips['animation.'+actor+'.'+k]
  t=max(0,t-(0 if anim['loop'] else 2))/20
  cam=Rotation.from_euler('yx',[angle,tilt],degrees=True).as_matrix()
- scale=N/span
+ scale=N/span*anim['bones']['root'].get('scale',[1])[0]
  y,x=np.mgrid[:N,:N]
  bg=np.clip(1-((x/N-.5)**2+(y/N-.36)**2)*1.85,0,1)
  shadow=np.exp(-((x/N-.5)**2*26+(y/N-.868)**2*750))

@@ -1,0 +1,108 @@
+{
+  "goblin_scout": {
+    "rank": "F",
+    "triangles": 312,
+    "bones": 12,
+    "actions": 10,
+    "timing": "scout.json",
+    "resources": {
+      "assets/projecthollow/geo/goblin_scout.geo.json": 10559,
+      "assets/projecthollow/animations/goblin_scout.animation.json": 181915,
+      "assets/projecthollow/textures/entity/goblin_scout.png": 2263
+    },
+    "sockets": [
+      "socket_core",
+      "socket_element",
+      "socket_weapon"
+    ]
+  },
+  "goblin_fighter": {
+    "rank": "F+",
+    "triangles": 300,
+    "bones": 13,
+    "actions": 11,
+    "timing": "timing.json",
+    "resources": {
+      "assets/projecthollow/geo/goblin_fighter.geo.json": 10454,
+      "assets/projecthollow/animations/goblin_fighter.animation.json": 209017,
+      "assets/projecthollow/textures/entity/goblin_fighter.png": 2102
+    },
+    "sockets": [
+      "socket_core",
+      "socket_element",
+      "socket_weapon"
+    ]
+  },
+  "goblin_archer": {
+    "rank": "F+",
+    "triangles": 384,
+    "bones": 15,
+    "actions": 10,
+    "timing": "archer.json",
+    "resources": {
+      "assets/projecthollow/geo/goblin_archer.geo.json": 12893,
+      "assets/projecthollow/animations/goblin_archer.animation.json": 204500,
+      "assets/projecthollow/textures/entity/goblin_archer.png": 2356
+    },
+    "sockets": [
+      "nock",
+      "socket_core",
+      "socket_element",
+      "socket_weapon",
+      "string_bottom",
+      "string_top"
+    ]
+  },
+  "goblin_assassin": {
+    "rank": "E",
+    "triangles": 396,
+    "bones": 13,
+    "actions": 11,
+    "timing": "assassin.json",
+    "resources": {
+      "assets/projecthollow/geo/goblin_assassin.geo.json": 12886,
+      "assets/projecthollow/animations/goblin_assassin.animation.json": 203409,
+      "assets/projecthollow/textures/entity/goblin_assassin.png": 2376
+    },
+    "sockets": [
+      "socket_core",
+      "socket_element",
+      "socket_offhand",
+      "socket_weapon"
+    ]
+  },
+  "goblin_shaman": {
+    "rank": "E+",
+    "triangles": 348,
+    "bones": 12,
+    "actions": 10,
+    "timing": "shaman.json",
+    "resources": {
+      "assets/projecthollow/geo/goblin_shaman.geo.json": 11468,
+      "assets/projecthollow/animations/goblin_shaman.animation.json": 223515,
+      "assets/projecthollow/textures/entity/goblin_shaman.png": 2550
+    },
+    "sockets": [
+      "socket_core",
+      "socket_element",
+      "socket_weapon"
+    ]
+  },
+  "goblin_chieftain": {
+    "rank": "D\u2013E+",
+    "triangles": 480,
+    "bones": 12,
+    "actions": 11,
+    "timing": "chieftain.json",
+    "resources": {
+      "assets/projecthollow/geo/goblin_chieftain.geo.json": 14867,
+      "assets/projecthollow/animations/goblin_chieftain.animation.json": 257638,
+      "assets/projecthollow/textures/entity/goblin_chieftain.png": 3868
+    },
+    "sockets": [
+      "socket_core",
+      "socket_element",
+      "socket_weapon"
+    ]
+  }
+}

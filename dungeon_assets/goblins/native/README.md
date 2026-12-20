@@ -1,3 +1,30 @@
+# Ashjaw tribe · native GeckoLib 3.0.31 / Forge 1.12.2
+
+![Six native goblins](lineup.png)
+
+[Motion reel](tribe.mp4) · [Attack poses](strikes.png) · [Resource paths, file sizes, sockets and timings](roster.json)
+
+| Role | Rank | Equivalent triangles | Bones | Combat actions |
+|---|---|---:|---:|---|
+| Scout | F | 312 | 12 | jab, withdraw |
+| Fighter | F+ | 300 | 13 | sword strike, block, combo |
+| Archer | F+ | 384 | 15 | draw and release, reposition |
+| Assassin | E | 396 | 13 | lunge, flurry, evade |
+| Shaman | E+ | 348 | 12 | cast, ward |
+| Chieftain | D and E+ gate boss | 480 | 12 | hammer slam, cleave, command |
+
+### Integration for Codex 1
+
+Copy only assets/projecthollow into src/main/resources/assets/. Read roster.json at build time to locate the timing sidecars and generate the controller tables. Use animation.goblin_ROLE.ACTION with the exact action keys in each sidecar. All six share idle, walk, run, combat, stagger, heavy_stagger, death and spawn. There are 63 authored timelines plus 12 compatibility aliases. Follow the Fighter controller guidance below for every role, substituting the corresponding timing file. Keep the Chieftain's 1.46 root scale in playback and avoid applying it again in the renderer.
+
+Use one nearest-filter cutout atlas per type. Six 64×64 RGBA textures occupy 96 KiB decoded before mipmaps. Share model resources across instances and isolate animation state per entity. CPU pose evaluation, driver allocations and crowd performance have not been benchmarked.
+
+Weapons are modeled. Use socket_weapon for the grip, socket_element for effects, socket_core for body effects and socket_offhand for the Assassin's second weapon. For the Archer draw a dynamic line from string_top through nock to string_bottom during draw, returning to a direct line at release. The string and arrow are client additions and absent from these previews. Check handedness, nock alignment, staff clearance, hammer contact, boss bounds and server event synchronization in Forge. The external reel plays clips consecutively without the host controller's crossfade, particles or projectiles.
+
+### Rebuild and checks
+
+Run python fighter.py ROLE for each lowercase role, then python verify.py, python gallery.py and python reel.py from here. Verification requires the preserved sibling combat.json files in the repository. It checks timing equality excluding Blender offsets, UV bounds, bone references, cycle endpoints and ordinary triangle limits. The Java checker below now covers all six exports and 75 animation entries.
+
 # Ashjaw Fighter · native benchmark
 
 ![Fighter](views.png)
