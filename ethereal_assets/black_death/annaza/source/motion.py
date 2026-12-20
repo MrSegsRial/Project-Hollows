@@ -296,10 +296,12 @@ cres=[(6,'L','rise'),(12,'R','level'),(18,'L','fall'),(24,'R','level')]
 cutset('crimson_crescent_ii',cres,31,2,projectiles=[projectile(t,'crescent','sword'+hand,27,1.8,deg) for (t,hand,_),deg in zip(cres,[41,0,-46,0])])
 # Embed both tips at the same floor height, compensating for unequal blade lengths.
 raise_pair=pose(arm(98,14,45,8,-48),arm(102,14,47,10,-53),4,0,.095)
-plant=pose(arm(36,15,79,7,-62),arm(40,15,79,9,-55),-19,0,.167,step=.19)
+plant=pose(arm(24,15,72,7,-62),arm(28,15,72,9,-55),-19,0,.167,step=.19)
 def floor_lock(p,t):
-    if not 13<=t<=40:return
-    # Rotate each arm into its exact ground contact during the last two ticks.
+    if not 13<=t<=40:
+        for side in "LR":p["shoulder"+side].extend([0,0,0])
+        return
+    # Rotate each arm into its exact ground contact during the last three ticks.
     from catalog import matrix,endpoints
     w=min(1,(t-12)/3,(41-t)/3)
     for side in 'LR':
@@ -338,8 +340,12 @@ def shiver(p,t):
     p['head'][0]+=round(4.1*amp*math.cos(t*1.74),4)
     for s,L in [(-1,'L'),(1,'R')]:
         p['shoulder'+L][2]+=round(s*5*amp*math.sin(t*1.66),4)
-seq('judgement_of_the_death_judge',(0,combat),(13,still),(21,pose(low,low,-4,0,.116,nod=-18)),(34,pose(low,low,-13,0,.22,nod=-21)),(42,pose(wide,wide,11,0,.124,nod=18)),(49,pred),(55,pred),
-    edit=shiver,phase=[1],markers=dict(lower=13,tremble=16,flare=34,permanent_glow=42,resume=55),allowed_next=['phase_two_idle','phase_two_advance','final_verdict'])
+seq('judgement_of_the_death_judge',(0,combat),(8,still),(12,pose(low,low,-6,0,.116,nod=-18)),
+    (23,pose(low,low,-13,0,.21,nod=-22)),(28,pose(low,low,-16,0,.24,nod=-23)),
+    (36,pose(guard,guard,-14,-8,.196,nod=-12)),(40,crossed),(42,pose(wide,wide,11,0,.124,nod=18)),
+    (46,pose(wide,wide,4,-8,.105,nod=9)),(52,pred),(55,pred),
+    edit=shiver,phase=[1],markers=dict(lower=8,core_charge=12,tremble=16,fracture=21,ignite=28,flare=36,
+    permanent_glow=42,halo=42,eruption=42,mantle=46,resume=55),allowed_next=['phase_two_idle','phase_two_advance','final_verdict'])
 seq('phase_two_idle',(0,pred),(13,pose(trail,lead,-21,-28,.207,.07,.314,nod=9)),(31,pred),loop=True,phase=[2])
 gait('phase_two_advance',16,5.85,-23,.43,.216,phase=2)
 gait('phase_two_sprint',12,9.9,-32,.513,.304,phase=2)
