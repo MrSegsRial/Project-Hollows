@@ -1,10 +1,10 @@
 # Attribute verification
 
-Target Forge 14.23.5.2860, Minecraft 1.12.2, stable 39 mappings, Java 8 (Corretto 8u514), Gradle 4.9. Feature build SHA-256 fa79ea6347a9d7ed8e3cb62ce258209a08286938766ac783ef3b5809a7b1f961.
+Target Forge 14.23.5.2860, Minecraft 1.12.2, stable 39 mappings, Java 8 (Corretto 8u514), Gradle 4.9. Feature build SHA-256 0be51e41d804ec6d03c691d5db5c072396328a3a4b0707685cc90716d6d0c6bb.
 
 ## Passed
 
-- Clean Gradle build including reobfuscation. 30 tests, no failures, errors or skips. The original suite includes progression, threshold migration, compressed NBT round trips, stale revisions, player isolation and dash movement.
+- Clean Gradle build including reobfuscation. 31 tests, no failures, errors or skips. The original suite includes progression, threshold migration, compressed NBT round trips, stale revisions, player isolation and dash movement.
 - AttributeTest covers atomic batches, old stat ordering, negative, malformed, overflow and overspend rejection, packet encode/decode, distinct snapshot balances, armor replacement, damage, magic, penetration, critical hits, large values, dash floor and stagger. CoreCheck additionally exercises timed expiration, multiplication, percentages and cache reuse on Java 8.
 - LayersTest exercises every half-slot at exact boundaries and adjacent values through a billion layers, both rows, plus layout anchoring at four scaled widths.
 - check_common.py inspected 15 packaged common classes for Java 8 bytecode and direct references to client packages. Confirmed the registry ships and the screenshot harness does not.
@@ -26,3 +26,5 @@ Run gradle clean build on JDK 8 and gradle 4.9. Run python verification/attribut
 For server acceptance use an already authorized test server and a copy of legacy player data. Verify each client can spend only its own balance, simultaneous confirmations, stale packets after reconnect, Nether and End returns, logout during cooldown, restart with reserve HP, equipment removal, poison/wither/headroom and hardcore display. Compare the server's /phsystem NAME inspect with each owner screen. Check that other armor mods do not depend on reading the suppressed vanilla armor attribute before enabling them.
 
 [Configuration and integration](../../ATTRIBUTES.md)
+
+The refreshed screenshots use Minecraft Gui.ICONS directly. LayersTest also checks vanilla half armor, half hearts, poison, wither and hardcore UV selection. No icon texture ships with this change.

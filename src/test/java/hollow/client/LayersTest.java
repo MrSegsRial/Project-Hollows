@@ -17,4 +17,26 @@ public class LayersTest {
    }
   }
  }
+ @Test public void vanillaAtlas(){
+  java.util.List<String> draws=new java.util.ArrayList<>();
+  Layers.Sprite sprite=(x,y,u,v,w,c)->draws.add(x+":"+u+":"+v+":"+w);
+  Layers.row(sprite,0,0,1,false,0);
+  assertEquals(11,draws.size());
+  assertEquals("0:61:0:9",draws.get(1));
+  draws.clear();
+  Layers.row(sprite,0,0,21,true,0);
+  assertEquals(21,draws.size());
+  assertEquals("0:34:9:9",draws.get(1));
+  assertEquals("0:25:9:5",draws.get(2));
+  draws.clear();
+  Layers.row(sprite,0,0,21,false,4);
+  assertEquals("0:52:45:9",draws.get(1));
+  assertEquals("0:79:45:9",draws.get(2));
+  draws.clear();
+  Layers.row(sprite,0,0,20,false,1);
+  assertEquals("0:88:0:9",draws.get(1));
+  draws.clear();
+  Layers.row(sprite,0,0,20,false,2);
+  assertEquals("0:124:0:9",draws.get(1));
+ }
 }

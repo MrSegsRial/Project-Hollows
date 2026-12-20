@@ -13,9 +13,12 @@ import static org.lwjgl.opengl.GL11.*;
 
 @Mod.EventBusSubscriber(modid="projecthollow",value=Side.CLIENT)
 public final class LayerHud {
-    static final Layers.Pixel ink=(x,y,w,h,c)->{
+    static final Layers.Sprite ink=(x,y,u,v,w,c)->{
         glColor3ub((byte)(c>>16),(byte)(c>>8),(byte)c);
-        glVertex2i(x,y);glVertex2i(x+w,y);glVertex2i(x+w,y+h);glVertex2i(x,y+h);
+        glTexCoord2f(u/256f,v/256f);glVertex2i(x,y);
+        glTexCoord2f(u/256f,(v+9)/256f);glVertex2i(x,y+9);
+        glTexCoord2f((u+w)/256f,(v+9)/256f);glVertex2i(x+w,y+9);
+        glTexCoord2f((u+w)/256f,v/256f);glVertex2i(x+w,y);
     };
     private static long oldHp=-1,oldMax=-1,oldArmor=-1,oldGold=-1;
     private static int oldFlags=-1,oldDash=-1;
@@ -50,10 +53,11 @@ public final class LayerHud {
         }
         int x=Layers.left(e.getResolution().getScaledWidth()),y=e.getResolution().getScaledHeight()-GuiIngameForge.left_height;
         GuiIngameForge.left_height+=flags.isEmpty()?36:46;
+        mc.getTextureManager().bindTexture(net.minecraft.client.gui.Gui.ICONS);
         glPushAttrib(GL_CURRENT_BIT|GL_ENABLE_BIT);
-        glDisable(GL_TEXTURE_2D);glDisable(GL_LIGHTING);glDisable(GL_CULL_FACE);glDisable(GL_DEPTH_TEST);
+        glEnable(GL_TEXTURE_2D);glDisable(GL_LIGHTING);glDisable(GL_CULL_FACE);glDisable(GL_DEPTH_TEST);
         glBegin(GL_QUADS);
-        Layers.row(ink,x,y,hp,false);Layers.row(ink,x,y-18,armor,true);
+        Layers.row(ink,x,y,hp,false,status);Layers.row(ink,x,y-18,armor,true,status);
         glEnd();glPopAttrib();
         label(mc,health,x,y-9,0xffffff);label(mc,defense,x,y-27,0x91dcff);
         if(!flags.isEmpty())label(mc,flags,x,y-37,0xffdb60);
