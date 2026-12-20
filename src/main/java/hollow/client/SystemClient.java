@@ -92,7 +92,7 @@ public final class SystemClient {
     public static void mouse(MouseEvent e){
         if(page==null || mc.currentScreen!=null || (e.getButton()!=0 && e.getButton()!=1))return;
         // Let vanilla see both attack edges, including clicks that select a button.
-        if(e.getButton()==1 && e.isButtonstate())e.setCanceled(true);
+        if((e.getButton()==1 || page==Page.INVENTORY) && e.isButtonstate())e.setCanceled(true);
         if(!e.isButtonstate() || closing!=0 || !mc.inGameHasFocus)return;
         if(e.getButton()==1){
             if(page==Page.HOME || page==Page.NOTICE)close();
@@ -114,6 +114,10 @@ public final class SystemClient {
                 config.get("display","quality",1).set(index);
             }
             config.save();
+        }else if(page==Page.INVENTORY){
+            boolean remove=profile.view.hasKey("slot"+index);
+            if(remove||mc.player.getHeldItemMainhand().getItem() instanceof hollow.Artifacts.Ring)
+                hollow.RingSlots.request(index,remove?-1:mc.player.inventory.currentItem,profile.revision);
         }else if(page==Page.STATUS){
             StatPanel panel=Hologram.stats;
             if(index==13&&panel.sum()>0)PlayerSystem.Allocate.request(panel.pending,profile.revision);

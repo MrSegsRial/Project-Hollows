@@ -40,6 +40,7 @@ public final class PlayerSystem extends CommandBase {
         if(cfg.hasChanged())cfg.save();
         ProjectHollow.channel.registerMessage(Snapshot.class,Snapshot.class,9,Side.CLIENT);
         ProjectHollow.channel.registerMessage(Allocate.class,Allocate.class,10,Side.SERVER);
+        ProjectHollow.channel.registerMessage(RingSlots.class,RingSlots.class,11,Side.SERVER);
     }
 
     // Forge copies the persisted subtag across respawns, including End returns.

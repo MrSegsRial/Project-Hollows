@@ -101,23 +101,4 @@ public final class Artifacts {
             if(!world.isRemote&&read(s)==null)s.setTagInfo(KEY,def.roll(world.rand,false));
         }
     }
-    static void equip(EntityPlayerMP p,Attributes stats){
-        ItemStack s=p.getHeldItemOffhand();
-        if(s.getItem() instanceof Ring){
-            Ring ring=(Ring)s.getItem();
-            NBTTagCompound n=read(s);
-            if(n==null){n=ring.def.roll(p.world.rand,false);s.setTagInfo(KEY,n);}
-            if(ring.def.validRoll(n)){
-                apply(stats,"bonus",n.getString("bonus"),n.getInteger("value"));
-                apply(stats,"cost",n.getString("cost"),-n.getInteger("penalty"));return;
-            }
-        }
-        stats.remove("artifact:bonus");stats.remove("artifact:cost");
-    }
-    private static void apply(Attributes stats,String slot,String id,int value){
-        if(!id.matches("STR|END|AGI|VIT|INT|PER")||Math.abs((long)value)>100000||value==0){
-            stats.remove("artifact:"+slot);return;
-        }
-        stats.put(new Attributes.Mod("artifact:"+slot,id,Attributes.Source.EQUIPMENT,Attributes.Op.FLAT,value,0));
-    }
 }

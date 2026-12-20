@@ -18,7 +18,7 @@ public class ArtifactClient {
     @SubscribeEvent public static void tooltip(ItemTooltipEvent e){
         if(!(e.getItemStack().getItem() instanceof Artifacts.Ring))return;
         Artifacts.Ring ring=(Artifacts.Ring)e.getItemStack().getItem();
-        e.getToolTip().add("§b"+ring.def.rank+"  •  Offhand");
+        e.getToolTip().add("§b"+ring.def.rank+"  •  System ring");
         NBTTagCompound n=Artifacts.read(e.getItemStack());
         if(n==null){e.getToolTip().add("§7Rolls on pickup");return;}
         e.getToolTip().add("§a+"+n.getInteger("value")+" "+n.getString("bonus"));
