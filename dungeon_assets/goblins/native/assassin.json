@@ -1,0 +1,108 @@
+{
+  "id": "goblin_assassin",
+  "rank": "E",
+  "fps": 20,
+  "blend_ticks": 2,
+  "clips": {
+    "idle": {
+      "ticks": 40,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "ticks": 14,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "ticks": 12,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "heavy_stagger": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "ticks": 20,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "attack": {
+      "ticks": 18,
+      "loop": false,
+      "physical": [
+        9
+      ],
+      "events": {
+        "dash": 6
+      },
+      "telegraph": [
+        0,
+        7
+      ],
+      "recovery": [
+        12,
+        18
+      ]
+    },
+    "flurry": {
+      "ticks": 23,
+      "loop": false,
+      "physical": [
+        6,
+        11,
+        16
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        4
+      ],
+      "recovery": [
+        18,
+        23
+      ]
+    },
+    "evade": {
+      "ticks": 14,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "sidestep": 5
+      },
+      "telegraph": [
+        0,
+        3
+      ],
+      "recovery": [
+        9,
+        14
+      ]
+    }
+  }
+}
