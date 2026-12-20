@@ -1,4 +1,5 @@
 {
+  "system.open": {"sounds": ["projecthollow:system_open"]},
   "irradiant_avian.idle": {
     "category": "hostile",
     "sounds": [

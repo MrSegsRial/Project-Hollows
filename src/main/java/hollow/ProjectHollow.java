@@ -16,6 +16,7 @@ import net.minecraftforge.fml.relauncher.Side;
 public final class ProjectHollow {
     public static class Proxy {
         public void models() {}
+        public void system(SystemProfile profile,boolean welcome) {}
         public void slowed(int[] ids,int tint){}
         public void shake(Ethereal mob) {}
         public Crystal at(net.minecraft.util.math.BlockPos p) { return null; }
@@ -52,6 +53,7 @@ public final class ProjectHollow {
         }
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","ethereal"),Ethereal.class,"projecthollow.ethereal",1,this,96,2,true);
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","annaza"),Annaza.class,"projecthollow.annaza",2,this,128,1,true);
+        PlayerSystem.init(cfg);
         proxy.models();
         channel.registerMessage(Parry.class,Parry.class,7,Side.SERVER);
         channel.registerMessage(PacketDefense.class,PacketDefense.class,8,Side.CLIENT);
@@ -70,6 +72,7 @@ public final class ProjectHollow {
         sent.clear();
         meshes.clear();
         event.registerServerCommand(new CommandHollow());
+        event.registerServerCommand(new PlayerSystem());
     }
 
     @SubscribeEvent public static void tick(TickEvent.WorldTickEvent event) {
