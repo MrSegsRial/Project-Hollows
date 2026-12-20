@@ -92,7 +92,7 @@ def clip(k,T,keys=None,hits=(),events=None):
  c=clips[k]=dict(ticks=T,loop=loop,physical=sorted(set(a for a,n in hits)),events=events or {})
  if k in actions:
   ts=c['physical']+list((events or {}).values())
-  c.update(telegraph=[0,(events or {}).get('release',min(ts))-2 if k in ('shoot','bolt') else min(ts)-2],windows=[dict(ticks=[a,a+2],socket=n) for a,n in hits],recovery=[max(ts)+2,T])
+  c.update(telegraph=[0,(events or {}).get('release',min(ts))-2 if r=='mage_marrow' else min(ts)-2],windows=[dict(ticks=[a,a+2],socket=n) for a,n in hits],recovery=[max(ts)+2,T])
   assert all(n in bones for a,n in hits) and max(ts)+2<T
  tracks={}
  for t in range(start,T+1):

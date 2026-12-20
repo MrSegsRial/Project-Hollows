@@ -25,5 +25,14 @@
     "combat": "gravekeeper.json",
     "clips": 11,
     "triangles": 456
+  },
+  "mage_marrow": {
+    "rank": "E+",
+    "geometry": "assets/projecthollow/geo/mage_marrow.geo.json",
+    "texture": "assets/projecthollow/textures/entity/mage_marrow.png",
+    "animation": "assets/projecthollow/animations/mage_marrow.animation.json",
+    "combat": "mage_marrow.json",
+    "clips": 12,
+    "triangles": 924
   }
 }

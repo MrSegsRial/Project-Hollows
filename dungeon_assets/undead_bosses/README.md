@@ -9,3 +9,5 @@ Gravekeeper has a shovel shaft from socket_weapon to socket_edge. Burial emits a
 Executioner advances toward the locked target during ticks 6–18 of advance. Sentence steps at 15. Sweep a short rust-colored edge ribbon over the last three samples and stop emission at recovery.
 
 Commander uses the shield center socket_bash for left-hand windows (use a 0.55 block shield radius). Guard and parry close at release. Advance on each march anticipation. Draw a brief procedural spark fan at the shield boss.
+
+Marrow charges a procedural staff helix from cast through channel and releases once. Lance uses a swept projectile sphere. Barrier uses a hemispherical mesh at the caster facing the offhand. Blight projects a disk at the locked ground point. Summon marks an unoccupied placement disk only. Repel is a caster-centered sphere. Radii are in spells. All durations and effects after release belong to the host.
