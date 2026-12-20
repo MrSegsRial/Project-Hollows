@@ -34,5 +34,14 @@
     "combat": "mage_marrow.json",
     "clips": 12,
     "triangles": 924
+  },
+  "rotten_warden": {
+    "rank": "D",
+    "geometry": "assets/projecthollow/geo/rotten_warden.geo.json",
+    "texture": "assets/projecthollow/textures/entity/rotten_warden.png",
+    "animation": "assets/projecthollow/animations/rotten_warden.animation.json",
+    "combat": "rotten_warden.json",
+    "clips": 12,
+    "triangles": 1164
   }
 }

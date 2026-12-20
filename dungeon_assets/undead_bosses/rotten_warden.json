@@ -1,0 +1,243 @@
+{
+  "id": "rotten_warden",
+  "rank": "D",
+  "fps": 20,
+  "blend_ticks": 2,
+  "triangles": 1164,
+  "bones": 15,
+  "atlas": 128,
+  "sockets": {
+    "socket_core": [
+      0,
+      21,
+      -3
+    ],
+    "socket_ground": [
+      0,
+      0,
+      0
+    ],
+    "socket_weapon": [
+      -10.0,
+      14,
+      0
+    ],
+    "socket_offhand": [
+      10.0,
+      14,
+      0
+    ],
+    "socket_edge": [
+      -10.0,
+      14,
+      -25
+    ]
+  },
+  "clips": {
+    "idle": {
+      "ticks": 44,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "ticks": 42,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "ticks": 22,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "ticks": 26,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "ticks": 14,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "smash": {
+      "ticks": 50,
+      "loop": false,
+      "physical": [
+        28
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        26
+      ],
+      "windows": [
+        {
+          "ticks": [
+            28,
+            30
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.74,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        30,
+        50
+      ]
+    },
+    "sweep": {
+      "ticks": 47,
+      "loop": false,
+      "physical": [
+        23
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        21
+      ],
+      "windows": [
+        {
+          "ticks": [
+            23,
+            25
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.74,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        25,
+        47
+      ]
+    },
+    "seize": {
+      "ticks": 44,
+      "loop": false,
+      "physical": [
+        17
+      ],
+      "events": {
+        "release": 31
+      },
+      "telegraph": [
+        0,
+        15
+      ],
+      "windows": [
+        {
+          "ticks": [
+            17,
+            19
+          ],
+          "socket": "socket_offhand",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.74,
+          "base": "hand_l"
+        }
+      ],
+      "recovery": [
+        33,
+        44
+      ]
+    },
+    "charge": {
+      "ticks": 45,
+      "loop": false,
+      "physical": [
+        25
+      ],
+      "events": {
+        "rush": 11,
+        "stop": 27
+      },
+      "telegraph": [
+        0,
+        9
+      ],
+      "windows": [
+        {
+          "ticks": [
+            25,
+            27
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.74,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        29,
+        45
+      ]
+    },
+    "rupture": {
+      "ticks": 69,
+      "loop": false,
+      "physical": [
+        24,
+        44
+      ],
+      "events": {
+        "wave": 47,
+        "echo": 53
+      },
+      "telegraph": [
+        0,
+        22
+      ],
+      "windows": [
+        {
+          "ticks": [
+            24,
+            26
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.74,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            44,
+            46
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.74,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        55,
+        69
+      ]
+    }
+  },
+  "rings_blocks": [
+    3,
+    5
+  ]
+}

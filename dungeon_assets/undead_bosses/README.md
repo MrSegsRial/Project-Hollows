@@ -11,3 +11,5 @@ Executioner advances toward the locked target during ticks 6–18 of advance. Se
 Commander uses the shield center socket_bash for left-hand windows (use a 0.55 block shield radius). Guard and parry close at release. Advance on each march anticipation. Draw a brief procedural spark fan at the shield boss.
 
 Marrow charges a procedural staff helix from cast through channel and releases once. Lance uses a swept projectile sphere. Barrier uses a hemispherical mesh at the caster facing the offhand. Blight projects a disk at the locked ground point. Summon marks an unoccupied placement disk only. Repel is a caster-centered sphere. Radii are in spells. All durations and effects after release belong to the host.
+
+Warden charge travels only during rush to stop. Seize tests the offhand and releases at 31. Rupture spawns two expanding ground annuli, wave and echo, projected below the mace at impact. Suggested thickness 0.35 blocks. Scale 1.91 on a 34-unit standing rig gives roughly four blocks.
