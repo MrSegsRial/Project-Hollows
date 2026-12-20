@@ -13,7 +13,8 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import static org.lwjgl.opengl.GL11.*;
 
 public final class HollowRenderer extends ProjectHollow.Proxy {
-    public void models() { EtherealRender.install(); JudgeRender.install(); DodgeClient.init(); hollow.client.vfx.VfxProbe.install(); }
+    @Override public void system(hollow.SystemProfile p,boolean welcome){SystemClient.receive(p,welcome);}
+    public void models() { SystemClient.init(); EtherealRender.install(); JudgeRender.install(); DodgeClient.init(); hollow.client.vfx.VfxProbe.install(); }
     public void defense(int k,int t,int w){Minecraft.getMinecraft().addScheduledTask(()->DodgeClient.signal(k,t,w));}
     public void slowed(int[] ids,int tint){DodgeClient.receive(ids,tint);}
     float shake;
