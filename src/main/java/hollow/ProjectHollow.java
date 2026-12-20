@@ -11,7 +11,7 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid="projecthollow",name="Project Hollow",version="0.0.6",acceptableRemoteVersions="[0.0.6]",acceptedMinecraftVersions="[1.12.2]")
+@Mod(dependencies="required-after:geckolib3",modid="projecthollow",name="Project Hollow",version="0.0.6",acceptableRemoteVersions="[0.0.6]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
     public static class Proxy {
@@ -53,6 +53,7 @@ public final class ProjectHollow {
         }
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","ethereal"),Ethereal.class,"projecthollow.ethereal",1,this,96,2,true);
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","annaza"),Annaza.class,"projecthollow.annaza",2,this,128,1,true);
+        net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","prism"),Prism.class,"projecthollow.prism",3,this,96,1,true);
         proxy.models();
         channel.registerMessage(Parry.class,Parry.class,7,Side.SERVER);
         channel.registerMessage(PacketDefense.class,PacketDefense.class,8,Side.CLIENT);
