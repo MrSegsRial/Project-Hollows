@@ -13,6 +13,7 @@ final class Hologram {
     static final int ICE=0xeaffff,BLUE=0x56dfff,MUTED=0x89bede,RED=0xff5970;
     private static final String[] names={"STATUS","SKILLS","QUESTS","TITLES","INVENTORY","SETTINGS"};
     private static final String[] attributes={"Strength","Agility","Vitality","Intelligence","Perception"};
+    private static final String[] opening={"Next opening: Left","Next opening: Center","Next opening: Right"};
     private static final String[] modes={"LOW","HIGH","ULTRA"};
     private static final String[] values=new String[5];
     private static String level,progress,points,identity;
@@ -40,6 +41,7 @@ final class Hologram {
         }
         g.dispose();
         atlas=new DynamicTexture(image);
+        atlas.setBlurMipmap(true,false);
     }
 
     static void refresh(SystemProfile p){
@@ -173,7 +175,7 @@ final class Hologram {
                 if(profile.points>0)button(i,222,y-16,40,32,"+",false);
             }
         }else if(page==Page.SETTINGS){
-            button(3,-150,85,300,44,left?"Next opening: Left":"Next opening: Right",false);
+            button(3,-150,85,300,44,opening[position.ordinal()],false);
             text("Visual quality",0,-59,23,ICE);
             for(int i=0;i<3;i++)button(i,-256+i*178,20,156,54,modes[i],quality==i);
         }else{
@@ -183,7 +185,7 @@ final class Hologram {
         text(notice?"AIM  /  LEFT CLICK TO ENTER":page==Page.HOME?"LEFT CLICK   Select       RIGHT CLICK   Close":"RIGHT CLICK   Back",0,175,16,BLUE);
     }
 
-    static void draw(long clock){
+    static void draw(long clock,double bx,double by,double bz){
         time=clock;
         long age=time-start;
         double t=Math.min(1,age/390.);
@@ -191,40 +193,46 @@ final class Hologram {
         opacity=(float)(t*t*(3-2*t));
         focus=-1;
         int mode=glGetInteger(GL_MATRIX_MODE);
+        int unit=glGetInteger(org.lwjgl.opengl.GL13.GL_ACTIVE_TEXTURE);
         glPushAttrib(GL_ALL_ATTRIB_BITS);
-        glMatrixMode(GL_PROJECTION);glPushMatrix();glLoadIdentity();
-        double f=plane.fov*.05,w=f*plane.aspect;
-        glFrustum(-w,w,-f,f,.05,10);
-        glMatrixMode(GL_MODELVIEW);glPushMatrix();glLoadIdentity();
+        glMatrixMode(GL_MODELVIEW);glPushMatrix();
         try{
-            glDisable(GL_CULL_FACE);glDisable(GL_LIGHTING);glDisable(GL_DEPTH_TEST);
-            glDisable(GL_ALPHA_TEST);glDisable(GL_TEXTURE_2D);glDepthMask(false);
+            net.minecraft.client.renderer.OpenGlHelper.setActiveTexture(org.lwjgl.opengl.GL13.GL_TEXTURE1);
+            glDisable(GL_TEXTURE_2D);
+            net.minecraft.client.renderer.OpenGlHelper.setActiveTexture(org.lwjgl.opengl.GL13.GL_TEXTURE0);
+            glDisable(GL_FOG);glDisable(GL_CULL_FACE);glDisable(GL_LIGHTING);
+            glEnable(GL_DEPTH_TEST);glDepthFunc(GL_LEQUAL);glDepthMask(false);
+            glDisable(GL_ALPHA_TEST);glDisable(GL_TEXTURE_2D);
             glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
             glBindTexture(GL_TEXTURE_2D,atlas.getGlTextureId());
-            glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);
-            glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
-            glRotated(plane.pitch,1,0,0);glRotated(plane.yaw,0,1,0);
-            glTranslated(0,0,-1);
-            glScaled(plane.unit,-plane.unit,plane.unit);
+            glTranslated(plane.cx-bx,plane.cy-by,plane.cz-bz);
+            matrix.clear();
+            matrix.put((float)plane.rx).put((float)plane.ry).put((float)plane.rz).put(0);
+            matrix.put((float)plane.ux).put((float)plane.uy).put((float)plane.uz).put(0);
+            matrix.put((float)-plane.nx).put((float)-plane.ny).put((float)-plane.nz).put(0);
+            matrix.put(0).put(0).put(0).put(1).flip();
+            glMultMatrix(matrix);
+            glScaled(plane.face*plane.unit,-plane.unit,plane.unit);
             glTranslated(0,plane.bob,0);
             glScaled(.75+.25*opacity,.025+.975*opacity,1);
             shell();
-            if(t>=1)content(age);
-            hover=focus;
-            // A constant pixel-space reticle stays visible above the translucent panel.
-            glLoadIdentity();
-            glTranslated(0,0,-1);
-            double pixel=2*plane.fov/mc.displayHeight;
-            glScaled(pixel,pixel,pixel);
-            double r=focus<0?3:5;
-            for(int side=-1;side<=1;side+=2){
-                rect(side*r,-1,side*5,2,ICE,.98);
-                rect(-1,side*r,2,side*5,ICE,.98);
+            if(t>=1){
+                content(age);
+                hover=focus;
+                if(plane.inside(-320,-210,640,420)){
+                    glTranslated(plane.x,plane.y,0);
+                    double r=focus<0?4:6;
+                    for(int side=-1;side<=1;side+=2){
+                        rect(side*r,-1,side*6,2,ICE,.98);
+                        rect(-1,side*r,2,side*6,ICE,.98);
+                    }
+                    if(focus>=0){color(BLUE,1);diamond(0,0,2);}
+                }
             }
-            if(focus>=0){color(BLUE,1);diamond(0,0,2);}
         }finally{
-            glPopMatrix();glMatrixMode(GL_PROJECTION);glPopMatrix();glMatrixMode(mode);
+            glPopMatrix();glMatrixMode(mode);
             glPopAttrib();
+            net.minecraft.client.renderer.OpenGlHelper.setActiveTexture(unit);
         }
     }
 }
