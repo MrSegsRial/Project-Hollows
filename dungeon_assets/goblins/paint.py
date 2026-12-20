@@ -16,4 +16,8 @@ w=.065*noise(26)+.038*noise(117)+.032*grain
 w+=np.where(np.isin(ids,[5,6,10]),.065*np.sin(x*2.4)*np.sin(y*2.5)+.13*(grain>1.75),0)
 w+=np.where(np.isin(ids,[7,8,9]),.08*np.sin(x*.05+y*.1)+.25*(np.sin(x*.24+y*1.1+noise(12))>.983),0)
 w+=np.where((ids==1)&(noise(205)>1.44),-.15,0)
+wear=noise(34)+.62*noise(163)
+w+=np.where(np.isin(ids,[5,6,7,8,9,10]),np.clip(wear*.161,-.35,.28),0)
+rgb[(ids==7)&(wear>1.73)]=[108,64,35]
+w+=np.where((ids==7)&(np.sin(x*.26+y*.54+noise(16)*.82)>.992),.73,0)
 Image.fromarray(np.clip(rgb*(1+w[:,:,None]),0,255).astype('uint8')).save('hide.png')

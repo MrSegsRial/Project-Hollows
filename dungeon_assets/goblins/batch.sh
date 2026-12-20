@@ -1,8 +1,7 @@
 set -e
-for r in "$@";do
- blender -b -t 2 --python-exit-code 1 -P forge.py -- "$r" > /tmp/"$r".log 2>&1
- grep COUNT /tmp/"$r".log
- git add "$r"
- git commit -qm "Export Goblin $r rig, textured mesh, timings and three views"
+for r in "$@"; do
+ bash make.sh "$r"
+ git add "$r"/{master.blend,model.glb,combat.json,hide.png,view*.png,sky.png,torch.png}
+ git commit -qm "Fit feral tribal proportions, worn kit and lighting studies to $r"
  git push
 done
