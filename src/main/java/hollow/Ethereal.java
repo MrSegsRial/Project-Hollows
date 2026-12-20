@@ -42,7 +42,7 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
                 phase=dataManager.get(GAIT);
                 if(phase<lastPhase || phase-lastPhase>5)lastPhase=phase;
             }else{
-                phase=debugUntil>ticksExisted?phase+1:Gait.advance(phase,Math.hypot(posX-x,posZ-z),reference);
+                phase=Gait.advance(phase,Math.hypot(posX-x,posZ-z),reference);
                 dataManager.set(GAIT,phase);
             }
         }
@@ -113,7 +113,7 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
     }
     final Signature moves=new Signature();
     int signature;
-    int nextRay,roar,debugUntil;
+    int nextRay,roar;
     boolean engaged;
     double desired;
     private static final Map<Integer,Skeleton> rigs=new HashMap<>();
@@ -234,7 +234,7 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
         int age=ticksExisted-start,r=role();
         EntityLivingBase t=getAttackTarget();
         desired=0;
-        if(debugUntil>ticksExisted||ticksExisted<stagger)return;
+        if(ticksExisted<stagger)return;
         if(t!=null&&!t.isEntityAlive()){setAttackTarget(null);t=null;}
         double d=t==null?100:getDistance(t);
         double reach=r==3?3.6:r==2?3:2.15;
@@ -332,7 +332,7 @@ public class Ethereal extends EntityMob implements Parry.Reaction {
             // A path supplies direction and jump requests only. Never add vanilla forward acceleration.
             double bps=role()==3?heavy.speed(this,ticksExisted-start):
                 action.equals("walk")?walkSpeed():MathHelper.clamp(desired,0,1)*speed();
-            if(debugUntil>ticksExisted || (action.equals("walk")&&t==null&&getNavigator().noPath()))bps=0;
+            if((action.equals("walk")&&t==null&&getNavigator().noPath()))bps=0;
             double step=bps/20;
             if(t!=null && (canEntityBeSeen(t)||action.equals("charge")))rotationYaw=heading;
             else if(t==null && role()==3 && HeavyMotion.burst(action))rotationYaw=heading;

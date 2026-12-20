@@ -116,22 +116,11 @@ public final class PlayerSystem extends CommandBase {
 
     public String getName(){return "phsystem";}
     public int getRequiredPermissionLevel(){return 2;}
-    public String getUsage(ICommandSender s){return "/phsystem <player> awaken | xp <amount> | levels <count> | inspect";}
+    public String getUsage(ICommandSender s){return "/phsystem <player> inspect";}
     public void execute(MinecraftServer server,ICommandSender s,String[] args)throws CommandException{
-        if(args.length<2)throw new WrongUsageException(getUsage(s));
+        if(args.length!=2 || !args[1].equals("inspect"))throw new WrongUsageException(getUsage(s));
         EntityPlayerMP player=getPlayer(server,s,args[0]);
         SystemProfile p=load(player);
-        boolean welcome=false;
-        if(args.length==2 && args[1].equals("awaken"))welcome=p.awaken();
-        else if(args.length==3 && p.awake && args[1].equals("xp"))p.grant(parseInt(args[2],1,10000000));
-        else if(args.length==3 && p.awake && args[1].equals("levels")){
-            int count=parseInt(args[2],1,100);
-            for(int i=0;i<count && p.level<SystemProfile.LIMIT;i++){
-                p.advance(p.needed);
-                p.revision++;
-            }
-        }else if(args.length!=2 || !args[1].equals("inspect"))throw new WrongUsageException(getUsage(s));
-        publish(player,p,welcome);
         s.sendMessage(new TextComponentString(player.getName()+" "+p.save()));
     }
 }

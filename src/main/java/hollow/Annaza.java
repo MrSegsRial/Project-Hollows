@@ -119,14 +119,9 @@ public final class Annaza extends HighEthereal {
         }
         sounds(0);
     }
-    private boolean preview;
-    void demonstrate(String id){
-        play(id);
-        preview=getAttackTarget()==null;
-    }
     public void escalate(){
         if(plan.phase!=0)return;
-        preview=false;plan.phase=1;play(CHANGE);sync();
+        plan.phase=1;play(CHANGE);sync();
     }
     private void sounds(int age){
         if(clip()==null||clip().sound_cues==null||isSilent())return;
@@ -194,10 +189,6 @@ public final class Annaza extends HighEthereal {
         field.tick(this);
         wait--;guardLock--;verdictLock--;velocity=0;
         EntityLivingBase t=getAttackTarget();
-        if(preview){
-            if(plan.age<clip().duration){sounds(++plan.age);sync();return;}
-            preview=false;play("idle");
-        }
         if(t!=null&&!eligible(t)){setAttackTarget(null);t=null;}
         if(t==null){
             for(EntityPlayer p:world.playerEntities)if(eligible(p)&&getDistance(p)<=judgeDetect&&canEntityBeSeen(p)
