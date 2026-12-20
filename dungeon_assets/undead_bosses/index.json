@@ -43,5 +43,14 @@
     "combat": "rotten_warden.json",
     "clips": 12,
     "triangles": 1164
+  },
+  "unyielding_king": {
+    "rank": "D+",
+    "geometry": "assets/projecthollow/geo/unyielding_king.geo.json",
+    "texture": "assets/projecthollow/textures/entity/unyielding_king.png",
+    "animation": "assets/projecthollow/animations/unyielding_king.animation.json",
+    "combat": "unyielding_king.json",
+    "clips": 16,
+    "triangles": 1524
   }
 }

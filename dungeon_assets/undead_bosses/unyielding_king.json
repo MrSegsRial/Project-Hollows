@@ -1,0 +1,478 @@
+{
+  "id": "unyielding_king",
+  "rank": "D+",
+  "fps": 20,
+  "blend_ticks": 2,
+  "triangles": 1524,
+  "bones": 18,
+  "atlas": 128,
+  "sockets": {
+    "socket_core": [
+      0,
+      25,
+      -3
+    ],
+    "socket_ground": [
+      0,
+      0,
+      0
+    ],
+    "socket_weapon": [
+      -8.5,
+      18,
+      0
+    ],
+    "socket_offhand": [
+      8.5,
+      18,
+      0
+    ],
+    "socket_crown": [
+      0,
+      40,
+      -5
+    ],
+    "socket_edge": [
+      -8.5,
+      18,
+      -38
+    ],
+    "socket_rune": [
+      -8.5,
+      18,
+      -9
+    ]
+  },
+  "clips": {
+    "idle": {
+      "ticks": 44,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "ticks": 26,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "ticks": 14,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "ticks": 26,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "ticks": 14,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "parry": {
+      "ticks": 18,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "parry": 5,
+        "release": 10
+      },
+      "telegraph": [
+        0,
+        3
+      ],
+      "windows": [],
+      "recovery": [
+        12,
+        18
+      ]
+    },
+    "counter": {
+      "ticks": 29,
+      "loop": false,
+      "physical": [
+        17
+      ],
+      "events": {
+        "parry": 5,
+        "release": 9
+      },
+      "telegraph": [
+        0,
+        3
+      ],
+      "windows": [
+        {
+          "ticks": [
+            17,
+            19
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        19,
+        29
+      ]
+    },
+    "lunge": {
+      "ticks": 32,
+      "loop": false,
+      "physical": [
+        16
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        14
+      ],
+      "windows": [
+        {
+          "ticks": [
+            16,
+            18
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        18,
+        32
+      ]
+    },
+    "sweep": {
+      "ticks": 36,
+      "loop": false,
+      "physical": [
+        19
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        17
+      ],
+      "windows": [
+        {
+          "ticks": [
+            19,
+            21
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        21,
+        36
+      ]
+    },
+    "decree": {
+      "ticks": 59,
+      "loop": false,
+      "physical": [
+        15,
+        29,
+        45
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        13
+      ],
+      "windows": [
+        {
+          "ticks": [
+            15,
+            17
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            29,
+            31
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            45,
+            47
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        47,
+        59
+      ]
+    },
+    "phase_transition": {
+      "ticks": 54,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "kneel": 12,
+        "ignite": 26,
+        "burst": 33,
+        "ascend": 46
+      },
+      "telegraph": [
+        0,
+        10
+      ],
+      "windows": [],
+      "recovery": [
+        48,
+        54
+      ]
+    },
+    "pursuit": {
+      "ticks": 33,
+      "loop": false,
+      "physical": [
+        9,
+        17,
+        24
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        7
+      ],
+      "windows": [
+        {
+          "ticks": [
+            9,
+            11
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            17,
+            19
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            24,
+            26
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        26,
+        33
+      ]
+    },
+    "tempest": {
+      "ticks": 49,
+      "loop": false,
+      "physical": [
+        9,
+        17,
+        25,
+        37
+      ],
+      "events": {
+        "flare": 39
+      },
+      "telegraph": [
+        0,
+        7
+      ],
+      "windows": [
+        {
+          "ticks": [
+            9,
+            11
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            17,
+            19
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            25,
+            27
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            37,
+            39
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        41,
+        49
+      ]
+    },
+    "last_oath": {
+      "ticks": 78,
+      "loop": false,
+      "physical": [
+        12,
+        21,
+        30,
+        39,
+        48,
+        64
+      ],
+      "events": {
+        "ring": 67
+      },
+      "telegraph": [
+        0,
+        10
+      ],
+      "windows": [
+        {
+          "ticks": [
+            12,
+            14
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            21,
+            23
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            30,
+            32
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            39,
+            41
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            48,
+            50
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            64,
+            66
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.38,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        69,
+        78
+      ]
+    }
+  },
+  "phase1": [
+    "parry",
+    "counter",
+    "lunge",
+    "sweep",
+    "decree"
+  ],
+  "phase2": [
+    "parry",
+    "counter",
+    "pursuit",
+    "tempest",
+    "last_oath"
+  ],
+  "ring_radius_blocks": 5
+}
