@@ -1,0 +1,199 @@
+{
+  "id": "undead_knight",
+  "rank": "D",
+  "fps": 20,
+  "blend_ticks": 2,
+  "triangles": 468,
+  "bones": 15,
+  "atlas": 128,
+  "sockets": [
+    "socket_core",
+    "socket_weapon",
+    "socket_offhand",
+    "socket_edge",
+    "socket_guard"
+  ],
+  "clips": {
+    "idle": {
+      "ticks": 44,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "ticks": 30,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "ticks": 20,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "ticks": 26,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "ticks": 14,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "cleave": {
+      "ticks": 32,
+      "loop": false,
+      "physical": [
+        18
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        16
+      ],
+      "windows": [
+        {
+          "ticks": [
+            18,
+            20
+          ],
+          "socket": "socket_edge"
+        }
+      ],
+      "recovery": [
+        20,
+        32
+      ]
+    },
+    "crush": {
+      "ticks": 42,
+      "loop": false,
+      "physical": [
+        24
+      ],
+      "events": {
+        "ground": 24
+      },
+      "telegraph": [
+        0,
+        22
+      ],
+      "windows": [
+        {
+          "ticks": [
+            24,
+            26
+          ],
+          "socket": "socket_edge"
+        }
+      ],
+      "recovery": [
+        26,
+        42
+      ]
+    },
+    "parry": {
+      "ticks": 20,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "parry": 6,
+        "release": 10
+      },
+      "telegraph": [
+        0,
+        4
+      ],
+      "windows": [],
+      "recovery": [
+        12,
+        20
+      ]
+    },
+    "counter": {
+      "ticks": 30,
+      "loop": false,
+      "physical": [
+        17
+      ],
+      "events": {
+        "parry": 6,
+        "release": 10
+      },
+      "telegraph": [
+        0,
+        15
+      ],
+      "windows": [
+        {
+          "ticks": [
+            17,
+            19
+          ],
+          "socket": "socket_edge"
+        }
+      ],
+      "recovery": [
+        19,
+        30
+      ]
+    },
+    "chain": {
+      "ticks": 56,
+      "loop": false,
+      "physical": [
+        14,
+        24,
+        43
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        12
+      ],
+      "windows": [
+        {
+          "ticks": [
+            14,
+            16
+          ],
+          "socket": "socket_edge"
+        },
+        {
+          "ticks": [
+            24,
+            26
+          ],
+          "socket": "socket_edge"
+        },
+        {
+          "ticks": [
+            43,
+            45
+          ],
+          "socket": "socket_edge"
+        }
+      ],
+      "recovery": [
+        45,
+        56
+      ]
+    }
+  }
+}
