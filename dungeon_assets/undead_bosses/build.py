@@ -130,7 +130,8 @@ write(A/f'animations/{r}.animation.json',dict(format_version='1.8.0',animations=
 count=sum(map(len,tiles.values()))*12
 for k,c in clips.items():
  for hit in c.get('windows',[]):
-  hit.update(shape='swept_capsule',radius_blocks=radius,base='hand_l' if hit['socket']==L else W)
+  if r=='dead_commander' and hit['socket']==L:hit['socket']='socket_bash'
+  hit.update(shape='swept_capsule',radius_blocks=.55 if hit['socket']=='socket_bash' else radius,base='hand_l' if hit['socket']in (L,'socket_bash') else W)
 write(r+'.json',dict(id=r,rank=rank,fps=20,blend_ticks=2,triangles=count,bones=len(bones),atlas=size,sockets={n:b['pivot'] for n,b in bones.items() if n.startswith('socket')},clips=clips,**extra))
 import uuid,base64
 def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,r+x))

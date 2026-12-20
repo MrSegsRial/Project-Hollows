@@ -1,4 +1,13 @@
 {
+  "dead_commander": {
+    "rank": "E",
+    "geometry": "assets/projecthollow/geo/dead_commander.geo.json",
+    "texture": "assets/projecthollow/textures/entity/dead_commander.png",
+    "animation": "assets/projecthollow/animations/dead_commander.animation.json",
+    "combat": "dead_commander.json",
+    "clips": 13,
+    "triangles": 816
+  },
   "forgotten_executioner": {
     "rank": "F+",
     "geometry": "assets/projecthollow/geo/forgotten_executioner.geo.json",

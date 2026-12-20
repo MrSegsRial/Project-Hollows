@@ -7,3 +7,5 @@ Local socket pivots use sixteenths of a block, Y up and forward −Z. Resolve pa
 Gravekeeper has a shovel shaft from socket_weapon to socket_edge. Burial emits a terrain-projected expanding ring at socket_ground after impact. Use a 16-segment strip and a few directional dirt chips. Ring radius in the sidecar is a visual suggestion.
 
 Executioner advances toward the locked target during ticks 6–18 of advance. Sentence steps at 15. Sweep a short rust-colored edge ribbon over the last three samples and stop emission at recovery.
+
+Commander uses the shield center socket_bash for left-hand windows (use a 0.55 block shield radius). Guard and parry close at release. Advance on each march anticipation. Draw a brief procedural spark fan at the shield boss.
