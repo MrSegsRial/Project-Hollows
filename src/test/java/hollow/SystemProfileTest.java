@@ -11,7 +11,7 @@ public class SystemProfileTest {
         SystemProfile a=new SystemProfile(),b=new SystemProfile();
         assertFalse(a.grant(100));
         assertTrue(a.awaken());
-        assertTrue(a.grant(225));
+        assertTrue(a.grant(413));
         assertEquals(3,a.level);
         assertEquals(6,a.points);
         assertFalse(a.awaken());
@@ -38,7 +38,7 @@ public class SystemProfileTest {
         assertFalse(b.spend(2,r));
         assertEquals(2,b.points);
         assertEquals(40,b.xp);
-        assertEquals(125,b.needed);
+        assertEquals(313,b.needed);
         assertEquals(1,b.stats[2]);
         assertEquals(a.profession,b.profession);
         assertEquals(a.title,b.title);

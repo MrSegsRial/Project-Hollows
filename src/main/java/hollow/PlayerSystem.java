@@ -30,9 +30,11 @@ public final class PlayerSystem extends CommandBase {
 
     private static boolean orbXP;
     static void init(Configuration cfg){
-        orbXP=cfg.getBoolean("orbXP","system",true,"Copy collected orb XP into the System");
+        MonsterXP.configure(cfg);
+        orbXP=cfg.getBoolean("convertOrbs","system",false,"Copy collected orb XP into the System");
         SystemProfile.base=cfg.getInt("baseXP","system",100,1,1000000,"Initial XP threshold");
-        SystemProfile.step=cfg.getInt("xpStep","system",25,0,10000,"Added XP per level");
+        double power=cfg.get("system","exponent",1.65).getDouble();
+        SystemProfile.exponent=Double.isFinite(power)?Math.max(1,Math.min(4,power)):1.65;
         SystemProfile.reward=cfg.getInt("points","system",3,1,100,"Points per level");
         if(cfg.hasChanged())cfg.save();
         ProjectHollow.channel.registerMessage(Snapshot.class,Snapshot.class,9,Side.CLIENT);
@@ -40,8 +42,11 @@ public final class PlayerSystem extends CommandBase {
     }
 
     // Forge copies the persisted subtag across respawns, including End returns.
-    private static SystemProfile load(EntityPlayerMP player){
-        return SystemProfile.read(player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).getCompoundTag(KEY));
+    static SystemProfile load(EntityPlayerMP player){
+        SystemProfile p=SystemProfile.read(player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).getCompoundTag(KEY));
+        p.needed=SystemProfile.threshold(p.level);
+        if(p.xp>=p.needed)p.advance(p.xp);
+        return p;
     }
 
     private static void publish(EntityPlayerMP player,SystemProfile data,boolean welcome){
@@ -125,12 +130,8 @@ public final class PlayerSystem extends CommandBase {
         else if(args.length==3 && p.awake && args[1].equals("levels")){
             int count=parseInt(args[2],1,100);
             for(int i=0;i<count && p.level<SystemProfile.LIMIT;i++){
-                int remaining=p.needed-p.xp;
-                while(remaining>0){
-                    int amount=Math.min(10000000,remaining);
-                    p.grant(amount);
-                    remaining-=amount;
-                }
+                p.advance(p.needed);
+                p.revision++;
             }
         }else if(args.length!=2 || !args[1].equals("inspect"))throw new WrongUsageException(getUsage(s));
         publish(player,p,welcome);

@@ -4,7 +4,11 @@ import net.minecraft.nbt.NBTTagCompound;
 
 /** Server-owned progression. Only the owner receives a snapshot. */
 public final class SystemProfile {
-    static int base=100,step=25,reward=3;
+    static int base=100,reward=3;
+    static double exponent=1.65;
+    static int threshold(int level){
+        return (int)Math.max(1,Math.min(1000000000,StrictMath.floor(base*StrictMath.pow(level,exponent))));
+    }
     static final int LIMIT=10000;
     public boolean awake;
     public int level=1,xp,needed=base,points;
@@ -21,15 +25,18 @@ public final class SystemProfile {
 
     boolean grant(int amount){
         if(!awake || amount<=0 || amount>10000000 || level>=LIMIT)return false;
-        xp+=amount;
-        while(xp>=needed && level<LIMIT){
-            xp-=needed;
-            points+=reward;
-            needed=base+step*level++;
-        }
-        if(level==LIMIT)xp=0;
+        advance((long)xp+amount);
         revision++;
         return true;
+    }
+
+    void advance(long total){
+        while(total>=needed && level<LIMIT){
+            total-=needed;
+            points+=reward;
+            needed=threshold(++level);
+        }
+        xp=level==LIMIT?0:(int)total;
     }
 
     boolean spend(int stat,long expected){
@@ -59,7 +66,7 @@ public final class SystemProfile {
         if(n==null || !n.getBoolean("awake"))return p;
         p.awake=true;
         p.level=Math.max(1,Math.min(LIMIT,n.getInteger("level")));
-        p.needed=Math.max(1,Math.min(101000000,n.getInteger("required")));
+        p.needed=Math.max(1,Math.min(1000000000,n.getInteger("required")));
         p.xp=Math.max(0,Math.min(p.needed-1,n.getInteger("xp")));
         p.points=Math.max(0,Math.min(1000000,n.getInteger("points")));
         int[] a=n.getIntArray("stats");
