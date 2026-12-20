@@ -1,10 +1,18 @@
-# Project Hollow 0.0.6 — The Death Judge
+# Project Hollows 0.0.7 — Crimson Ascension
 
-[Crimson Ascension rendering foundation and client diagnostic](VFX.md)
+[Installation and upgrades](INSTALL.md) · [Changelog](CHANGELOG.md) · [The System](SYSTEM.md) · [Crimson VFX](VFX.md)
 
 Minecraft 1.12.2 · Forge 14.23.5.2860 · Java 8 · Overworld
 
-[Mod JAR](downloads/projecthollow-0.0.6.jar) · [Source ZIP](downloads/projecthollow-0.0.6-source.zip) · [Configuration](CONFIG.md) · [Test results and limitations](TESTS.md) · [Heavy movement recording](docs/ethereals/heavy41.mp4) · [Original 0.0.4 combat recording](docs/ethereals/combat.mp4)
+[Mod JAR](downloads/projecthollow-0.0.7.jar) · [Source ZIP](downloads/projecthollow-0.0.7-source.zip) · [Configuration](CONFIG.md) · [Test results and limitations](TESTS.md) · [Heavy movement recording](docs/ethereals/heavy41.mp4) · [Original 0.0.4 combat recording](docs/ethereals/combat.mp4)
+
+## Crimson Ascension
+
+Your first death awakens the System. Press **K** to open it, aim at a panel entry and left click to select. Right click goes back. Monster XP is shared among qualifying contributors. Levels award three stat points each.
+
+Annaza changes phase at half health. Watch for gold parry windows and dodge red attacks. His 94-tick Final Verdict ends with a traveling cross. On slower clients start with LOW effects in [graphics settings](INSTALL.md#graphics).
+
+![The System and Annaza in Minecraft](docs/unified/system.png)
 
 ## The Death Judge
 
@@ -70,7 +78,7 @@ These are in-game captures. The runtime models, three texture passes, motion tra
 
 ## Upgrade and play
 
-1. Stop the game and server. Back up the whole world, including region files and `data/projecthollow.dat`, and the existing config. Use the same 0.0.6 JAR on server and clients. Remove previous Project Hollow JARs. No additional renderer or sound mod is required.
+1. Stop the game and server. Back up the whole world, including region files and `data/projecthollow.dat`, and the existing config. Use the same 0.0.7 JAR on server and clients. Remove previous Project Hollow JARs. No additional renderer or sound mod is required.
 2. Review the new exposure settings and block exclusions before loading a valued world. Eligible Hollows without population data receive one pending group on first processing. Unloaded members still count. Restoring individual region files independently can invalidate ownership.
 3. Use a difficulty above Peaceful. Try `/hollow spawn petra 32`, then move 44 blocks forward. Stand on open ground, wait about 20 seconds and inspect `/hollow ethereal population <uuid>`. A safe loaded column is required. Use survival mode for combat.
 4. Watch the chest nucleus during attacks. A direct hit aimed through the animated nucleus deals double damage by default. The rest of the Heavy takes half damage. Killing an owned Ethereal reduces its Hollow's EPC once. Collapse or manual Hollow removal clears loaded creatures in staggered intervals. Unloaded creatures clear when they next tick.
@@ -91,8 +99,6 @@ Use permission level 2. Replace `<entity>` with one entity UUID, player name or 
 | `/hollow ethereal population <hollow_id>` | Saved count, capacity, initial allocation, age and next attempt |
 | `/hollow ethereal bio <entity>` | Dose and innate tolerance |
 | `/hollow ethereal set <entity> <dose>` | Set absolute dose from zero to tolerance |
-| `/hollow ethereal animation <entity> sprint` | Preview a supported clip on a Heavy. Try flight on an Avian or radiance on an Irradiant |
-| `/hollow ethereal sound <entity> aggression` | Play a positional cue. An unknown key lists available clips and events |
 | `/hollow ethereal mark <x> <y> <z>` | Force the probability roll for an eligible additional block inside active coverage |
 | `/hollow corruption chunk` | Includes the additional block emission potential separately from registered materials |
 
@@ -123,12 +129,9 @@ Distributed sampling starts independent patches. Local sampling revisits indexed
 | `/hollow corruption crystal stats` | Counts by stage, occupied cells and outstanding cleanup |
 | `/hollow corruption crystal list` | Formations anchored within 128 blocks |
 | `/hollow corruption crystal info <uuid>` | Stage and potential, origin, direction, dimension caps, growth, speed, total emission potential |
-| `/hollow corruption crystal spawn <1-5> <face> [x y z]` | Place a test formation against a solid block in an active Hollow |
-| `/hollow corruption crystal step` | Spend one bounded growth batch |
 | `/hollow corruption crystal remove <uuid>` | Remove one test formation without loot |
 | `/hollow corruption local` | Lifetime local samples and changes across the save |
 
-Try `/hollow corruption crystal spawn 5 up` while looking at the floor several blocks away inside a large Hollow. Use up, down, north, south, east or west. The optional coordinates specify the first air cell, with the supporting block one step opposite the growth direction. Supply coordinates from the console. The entire shape must fit loaded, in-bounds air under active coverage and clear of entities. Test formations skip stage rewards and have normal residual emissions.
 
 ## Materials and resource packs
 
@@ -155,7 +158,7 @@ Clients receive changed nearby snapshots at most twice per second. Each formatio
 
 ## First Hollow
 
-Install Forge and put `projecthollow-0.0.6.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
+Install Forge and put `projecthollow-0.0.7.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead and 3–4 blocks below the local height map. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
 
 ## Build
 
@@ -229,7 +232,6 @@ New commands and companions sample one local height-map column when born. They s
 | `/hollow corruption info <id>` | Lifetime attempts, successful changes including formations, and most recently sampled emission rate |
 | `/hollow corruption chunk` | Current chunk coordinates, counts by material and total residual emission potential, even outside Hollows |
 | `/hollow corruption epc <id>` | Current balance and cumulative income from passive generation, transformations and emissions since upgrade |
-| `/hollow corruption step <id>` | One batch capped at the smaller configured budget. No extra passive generation or emission tick |
 
 The initial balance, manual EPC edits and reproduction transfers are excluded from income counters. All seven variants share the same material and atmosphere defaults. Anomalies double the target fog tint and particle density. Boundary transitions fade over roughly one second per level after the next membership update. Corrupted matter remains safe to handle and cannot spread on its own.
 

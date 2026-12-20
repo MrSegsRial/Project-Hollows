@@ -1,3 +1,15 @@
+# Crimson Ascension effects in 0.0.7
+
+[Client setup and fallback](INSTALL.md#graphics) · [Flow implementation and measurements](UNIFIED.md)
+
+JudgeRender installs the Flow layer automatically. No command is needed. LOW, HIGH and ULTRA cap subdivisions at 16, 48 and 96 respectively. Only successfully rendered replacement trails suppress corresponding legacy effects. The diagnostic command and probe shaders were removed for release.
+
+---
+
+# Historical rendering foundation notes
+
+The following notes describe the earlier development branch. Its diagnostic commands require the old checkout.
+
 # Crimson Ascension rendering handoff
 
 This branch starts at Death Judge 745fc75. It adds a client diagnostic and an empty optional integration point. All authored assets, sprite effects, attacks, parry contracts, damage and packets are unchanged. The existing downloads are the earlier gameplay release. Build this branch with Java 8 and the existing Gradle wrapper.

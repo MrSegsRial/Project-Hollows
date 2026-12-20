@@ -1,10 +1,10 @@
 # Crimson Ascension and The System 1.1
 
-Install one copy of `projecthollow-0.0.7-crimson.1.jar` on both ends of a backed-up Minecraft 1.12.2 test world with Forge 14.23.5.2860 and Java 8. Remove older Project Hollow jars from that instance. The network version must match. No separate asset pack, GeckoLib or Petra branch is required.
+Install one copy of `projecthollow-0.0.7.jar` on both ends of a backed-up Minecraft 1.12.2 test world with Forge 14.23.5.2860 and Java 8. Remove older Project Hollow jars from that instance. The network version must match. No separate asset pack, GeckoLib or Petra branch is required.
 
 The base is dev/system-foundation at 97d2f7d. The selective Annaza import comes from ethereal-asset-development at c7e94f7. The System retains its existing packets, first-death awakening, persistent profile, side preference, polynomial progression and independent power-source interfaces. See [SYSTEM.md](SYSTEM.md) and [CONFIG.md](CONFIG.md). After awakening, K toggles the panel. Aim and left click to select. Right click goes back.
 
-For a test fight use `/hollow encounter test ~ ~ ~8` on clear, loaded, level ground outside a palace with operator permission. Check `/hollow encounter inspect`. Half health triggers transformation automatically. Operators can also use `/hollow encounter phase`. Use a disposable world because the encounter is lethal.
+For the release, follow the [palace guide](ENCOUNTER.md). Standalone test spawns and forced phases are removed. The evidence below records integration testing before release packaging.
 
 ## Runtime
 

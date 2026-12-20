@@ -1,3 +1,20 @@
+# 0.0.7 release verification
+
+The release branch starts at dev/unified-crimson-system commit 02e31bb. OpenJDK 8u514, Gradle 4.9 and Forge 14.23.5.2860 completed clean build including reobfJar. All 43 tests passed in 16 suites, with no skips. The packaged classes target Java 8. Archive checks found no probe shaders, probe classes, client gallery or scripted encounter harness.
+
+A Forge universal dedicated server and two Minecraft 1.12.2 clients loaded the identical release JAR using cached runtime libraries and a loopback offline test world. Forge logged the expected version change from 0.0.7-crimson.1. Both profiles retained their previous values.
+
+| Player | Level | XP | Available points |
+|---|---:|---:|---:|
+| Observer | 4 | 975 | 9 |
+| Fighter | 8 | 2167 | 21 |
+
+Both clients connected on LOW. Observer linked Flow. Fighter used shaders disabled. Both observed the death message when Annaza killed Fighter. A vanilla summon supplied a 500 HP boss for this check. After a save, dedicated restart and Observer reconnect, inspection returned the same boss UUID at 500 HP in Phase II idle and the same Observer profile. Both compressed player saves also restored independently. Attempts to grant XP and spawn a test encounter with removed commands were rejected.
+
+The earlier [two-client integration run](UNIFIED.md) covers forced shader failure, attack timing and XP sharing. This release smoke test used software GL, without a physical low-end GPU, online authentication or a long-duration load test. It verifies a copied development world, not every historical save or mod combination. The test environment emitted library-path, offline skin lookup and terminal logging warnings. None prevented the connections or save checks. Back up before upgrading.
+
+---
+
 # 0.0.6 verification and limits
 
 [Evidence](verification/judge.txt) · [Ascension baseline](https://github.com/MrSegsRial/Project-Hollows/blob/ef97efd/TESTS.md)

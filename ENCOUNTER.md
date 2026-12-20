@@ -24,12 +24,7 @@ Generation is opt-in. A future world generator can call `Sanctuary.tryGenerate(W
 | Command | Use |
 |---|---|
 | `/hollow encounter cancel <hollow_uuid>` | Release a failed survey before construction starts |
-| `/hollow encounter test <x> <y> <z>` | Spawn a standalone test boss on clear loaded ground outside the palace |
 | `/hollow encounter inspect` | Nearest loaded living judge, health, phase, local tick, active pose and hit ticks |
-| `/hollow encounter phase` | Trigger the irreversible transformation for testing |
-| `/hollow encounter play <clip>` | Preview a clip without a target. With a live target this starts a real attack. Use final_verdict only in Phase II |
-| `/hollow sky <variant>` | Preview irradiant, inverto, petra, cacophony, miasma, nilak or black_death until membership refresh |
-| `/hollow sky reset` | Restore membership atmosphere |
 | `/hollow profile` | Read server work times, queue length and local spread counters |
 
 ## Duel
@@ -39,14 +34,14 @@ Read each ring separately. Tap R with a sword facing the attacker on gold. Use L
 | Clip | What to watch |
 |---|---|
 | twin_crimson | Backstep, crossed swords, lethal lunge |
-| execution | Ten local ticks hidden, safe reposition behind the target, fatal cut. Failed landing checks lead to recovery |
+| execution | Disappearance, checked landing and fatal cut. Blocked landings lead to recovery |
 | rejection | Stance and hold, weapon deflection, separate counter |
 | deaths_embrace | Both blades sweep the surrounding area |
 | false_judgement | Feint followed by the real contact |
 | crimson_pursuit | Closing strike with a parry opportunity |
 | final_verdict | Four contacts, spin, disappearance, Execution and Twin Crimson |
 
-Final Verdict binds cover ticks 35–41, 46–52, 57–63 and 68–74. Each successful deflection changes the pose while the attack clock advances. A perfect dodge slows local action time. Cooldowns are measured in server ticks.
+Final Verdict lasts 94 ticks. Parry at 18, 24, 30 and 36 to bind the blades until 22, 28, 34 and 40 respectively. The spin hits at 46. Annaza vanishes at 54–59. Dodge the fatal strikes at 67 and 86 and the traveling cross released at 87.
 
 ![Phase II](docs/judge/phase2.png)
 

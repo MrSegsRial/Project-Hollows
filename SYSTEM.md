@@ -1,6 +1,6 @@
 # The System · Phase 1.1
 
-This branch starts at `crimson-vfx-foundation` (11b191e). Install the same `0.0.7-crimson.1` development jar on client and server, replacing any other Project Hollow jar in a test instance. It targets Forge 14.23.5.2860, Minecraft 1.12.2, Java 8 and LWJGL 2. The protocol has its own version so unrelated 0.0.6 builds cannot join by accident. This branch does not include the separate GeckoLib or Petra branches.
+The release combines Phase 1.1 with Crimson Ascension. Install the same 0.0.7 JAR on both sides using Forge 14.23.5.2860, Minecraft 1.12.2 and Java 8. See [installation](INSTALL.md).
 
 ## Play
 
@@ -13,7 +13,7 @@ Status shows level, XP, available points and five attributes. Aim at a plus to s
 * PlayerSystem handles the server respawn event. A return from the End is excluded. The first death respawn flips the locked profile once. Login, subsequent death and dimension changes synchronize the profile without replaying the introduction. Forge copies the PlayerPersisted subcompound during player replacement. HollowSystem sits alongside the existing biology tag and is saved with the individual player. Class and title identifiers start empty.
 * Snapshot (9) carries NBT and a one-time welcome flag only to the owner. Allocate (10) carries a stat index and the observed revision. The sender's connection supplies the player. Its server thread checks the player is current, alive and connected, then verifies awakening, index, revision and point balance. Each accepted mutation advances the revision. Concurrent clicks against one revision spend at most one point. The client waits for the new snapshot. No client XP, level, target UUID or cost is trusted.
 * The next level requires `floor(baseXP × level^exponent)` with defaults 100 and 1.65. The first thresholds are 100, 313 and 612. The server clamps the exponent to 1–4, caps thresholds at one billion and uses a long accumulator. Level 10,000 is the ceiling. Each level grants three points by default. The server recalculates thresholds on restore, retaining level, XP and allocations. Excess XP carries into further levels. Clients display the server threshold. In projecthollow.cfg, use system.baseXP, exponent, points and convertOrbs. The old xpStep and orbXP keys are ignored. Vanilla orb conversion now defaults off, including on upgraded saves. Enable convertOrbs only if you also want orb XP before Mending.
-* Operators (permission level 2) can run `/phsystem <player> inspect`, `/phsystem <player> awaken`, `/phsystem <player> xp 150` or `/phsystem <player> levels 2`. Awakening is permanent. The development override skips the death requirement. Levels advances to the next threshold for each level requested, up to 100 at a time. Use a fresh profile to test natural awakening.
+* Operators with permission level 2 can read a profile using `/phsystem <player> inspect`. The release removes development overrides for awakening, levels and XP.
 
 ## Monster rewards
 
