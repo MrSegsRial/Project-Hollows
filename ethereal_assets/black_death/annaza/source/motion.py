@@ -226,44 +226,66 @@ cutset('phase_two_finish',[(7,'L','rise'),(12,'R','level'),(17,'L','fall'),(23,'
 reverse=pose(arm(16,32,57,157,-11,165),guard,-14,23,.198,step=-.24)
 seq('reverse_grip',(0,combat),(3,pose(arm(53,47,32,91,19,83),lead)),(7,reverse),swordplay=True,allowed_next=['reverse_turn'])
 attack('reverse_turn',[(0,reverse),(5,pose(arm(55,28,26,132,15,141),cross,-11,26,.157,spin=39)),(10,pose(arm(64,11,12,150,5,152),trail,-12,27,.187,spin=-146)),(13,wheel(-235)),(18,wheel(-360)),(21,pose(lead,high,-13,-24,.157,spin=-360)),(26,pose(spin=-360))],[hit(10,'L','reverse')],swordplay=True,phase=[1],markers=dict(turn=[5,18]))
-attack('twin_crimson',[(0,combat),(11,crossed),(16,crossed),(23,retreat),(28,retreat),(32,rush),(34,xhit),(38,release),(46,release),(58,combat)],
-       [hit(34,'LR','cross',0,'red',9)],[[0,0,0],[16,0,0],[24,0,.87],[28,0,.87],[34,0,-2.32],[38,0,-2.61],[58,0,-2.61]],
-       markers=dict(cross=11,backward_step=16,plant=24,lunge=28,impact=34,recovery=43))
-def stalking(t):
-    if t>=32:return {s:(-.146*s,0,0) for s in [-1,1]}
-    return {s:(s*.254*math.cos(math.tau*t/32),0,.119*max(0,s*math.sin(math.tau*t/32))**2) for s in [-1,1]}
-attack('execution',[(0,combat),(5,pose(low,low,0,0,.025,0,.017,nod=-4)),(14,pose(low,ready,-2,10,.059)),(24,pose(ready,low,-4,-11,.093)),(31,vanish),(37,vanish),(42,behind),(48,behind),(52,decap),(56,endR),(69,combat)],
-       [hit(52,'R','execution',42,'red',6)],[[0,0,0],[31,0,-1.47],[41,0,-1.47],[42,0,0],[52,0,-.57],[69,0,-.57]],
-       feet=stalking,hide_ticks=[32,41],markers=dict(wind=27,disappear=32,reappear=42,reanchor=42))
-# Rejection is a held state chain. The host selects which side is struck.
-seq('rejection',(0,combat),(5,pose(lead,guard,-8,-27,.122)),(11,block),allowed_next=['rejection_hold'])
-seq('rejection_hold',(0,block),(14,pose(guard,cross,-10,7,.144,step=.255,nod=-4)),(28,block),loop=True,defensive_window=[0,27],allowed_next=['deflect_left','deflect_right','rejection_exit'])
+# Suggested travel lives outside the bind skeleton. Keep ranged events separate.
+def projectile(t,shape,origin,reach,speed,roll=0):
+    return dict(release=t,shape=shape,origin=origin,range_blocks=reach,speed_blocks_per_tick=speed,roll_deg=roll,
+                orientation='locked aim at release',collision='host_sweep',on_impact='burst',on_expire='dissolve',
+                fatal=shape=='cross',parryable=False,indicator='red' if shape=='cross' else 'blue',
+                radius=.32 if shape=='crescent' else .47,span=3.3 if shape=='crescent' else 4.8)
+def wave(t,r):
+    return dict(release=t,shape='ring',origin='ground',max_radius=r,duration=10,width=.58,
+                collision='host_annulus',parryable=False,indicator='red',fatal=False,warning=t-8)
+attack('twin_crimson',[(0,combat),(5,crossed),(8,crossed),(12,retreat),(14,retreat),(16,rush),(18,xhit),(20,release),(24,release),(31,block)],
+ [hit(18,'LR','cross',0,'red',5)],[[0,0,0],[8,0,0],[12,0,1.19],[14,0,1.19],[18,0,-4.41],[20,0,-4.84],[31,0,-4.84]],
+ markers=dict(cross=5,ignite=6,backward_step=8,plant=12,lunge=14,impact=18,recovery=23),projectiles=[projectile(19,'cross','blade_intersection',20,1.6)])
+for ph in [1,2]:
+    for direction,bearing,hand,kind in [('rear',180,'R','level'),('left',-90,'L','rise'),('right',90,'R','fall'),('front',0,'L','thrust')]:
+        k='execution'+('' if direction=='rear' else '_'+direction)+('_ii' if ph==2 else '')
+        out=13 if ph==1 else 8;back=out+(10 if ph==1 else 6);t=back+(9 if ph==1 else 7)
+        a,b,c=arc(hand,kind);finish=t+(11 if ph==1 else 7)
+        attack(k,[(0,combat if ph==1 else pred),(out-6,still if ph==1 else chase),(out-1,vanish),(out+1,vanish),
+                  (back,a),(t-2,a),(t,b),(t+2,c),(finish,block if ph==1 else pred)],
+               [hit(t,hand,'execution',back,'red',4)],[[0,0,0],[out-1,0,-1.15],[back-1,0,-1.15],[back,0,0],[t-2,0,0],[t,0,-1.11],[finish,0,-1.11]],
+               phase=[ph],hide_ticks=[out,back-1],markers=dict(wind=out-5,disappear=out,reappear=back,reanchor=back),
+               landing=dict(direction=direction,bearing_from_target_forward=bearing,distance=2.84,face_target=True,require_clear=True),swordplay=True)
+# Rejection receives, traps, and then peels the opponent's edge across the body.
+catch=pose(arm(41,-5,58,-31,37,36),arm(38,-5,59,-31,38,-33),-8,2,.18,0,.256,nod=-6)
 counter=pose(guard,arm(57,43,48,77,32,66),-9,-26,.193)
-seq('deflect_left',(0,block),(3,pose(wide,cross,-6,-25,.152,roll=-9)),(7,counter),markers=dict(clash=1),allowed_next=['rejection_counter'])
-seq('deflect_right',(0,block),(3,pose(guard,wide,-13,28,.145,roll=11)),(7,counter),markers=dict(clash=1),allowed_next=['rejection_counter'])
-attack('rejection_counter',[(0,counter),(4,decap),(8,endR),(18,combat)],[hit(4,'R','riposte',0,'gold')])
-seq('rejection_exit',(0,block),(6,pose(low,guard,-4,11,.123)),(14,combat))
-attack('deaths_embrace',[(0,combat),(13,windup),(18,wheel(0)),(24,wheel(139)),(29,wheel(270)),(34,wheel(360)),(41,revolved(endR)),(51,revolved(combat))],
-       [hit(24,'LR','rotation',0,'gold',11)],markers=dict(extension=18,sweep=[18,34]),coverage_degrees=360)
-attack('false_judgement',[(0,combat),(11,feint),(14,feint),(17,switch),(21,switch),(27,slashL),(31,endL),(43,combat)],
-       [hit(27,'L','reversal',17)],markers=dict(false_anticipation=0,cancel=14,real_transition=17))
-attack('crimson_pursuit',[(0,combat),(5,pred),(9,chase),(14,pose(trail,trail,-24,16,.169,step=-.333)),(19,chase),(23,behind),(28,slashR),(32,endR),(41,combat)],
-       [hit(28,'R','closing',19)],[[0,0,0],[5,0,-.25],[12,0,-2.37],[23,0,-6.41],[28,0,-7.13],[41,0,-7.13]],markers=dict(accelerate=1,close=23))
-score['crimson_pursuit']['allowed_next']+=['left_return','deaths_embrace']
-# One curve across every cut. Section boundaries are shared poses, not idle resets.
-fv=[(0,pred),(6,chase),(11,pose(trail,trail,-23,16,.17,step=-.33)),(16,chase),(19,behind),(24,slashR),
-    (28,pose(high,follow,-12,27,.179)),(31,loadL),(35,slashL),(39,pose(follow,high,-9,-31,.196)),(42,loadR),(46,slashR),
-    (50,pose(trail,follow,-22,38,.203)),(53,switch),(57,slashL),(61,pose(follow,wide,-12,-31,.17)),(64,behind),(68,decap),
-    (72,endR),(78,windup),(83,wheel(0)),(90,wheel(164)),(98,wheel(360)),(103,revolved(vanish)),
-    (109,revolved(vanish)),(114,revolved(behind)),(120,revolved(behind)),(125,revolved(decap)),(129,revolved(endR)),
-    (137,revolved(crossed)),(142,revolved(crossed)),(149,revolved(retreat)),(153,revolved(retreat)),
-    (157,revolved(rush)),(159,revolved(xhit)),(163,revolved(release)),(170,revolved(release)),(179,revolved(pred))]
-beats=[hit(24,'R','closing',14)]+[hit(t,side,'chain',t-8,'blue',3) for t,side in zip([35,46,57,68],'LRLR')]
-beats.extend([hit(90,'LR','rotation',73,'gold',8),hit(125,'R','execution',114,'red',4),hit(159,'LR','cross',130,'red',7)])
-attack('final_verdict',fv,beats,[[0,0,0],[5,0,-.47],[19,0,-5.93],[24,0,-6.36],[68,0,-7.68],[103,0,-7.68],[113,0,-7.68],[114,0,0],[125,0,-.53],[142,0,-.53],[149,0,.37],[153,0,.37],[159,0,-2.77],[179,0,-2.77]],
-       phase=[2],hide_ticks=[104,113],markers=dict(sweep=[83,98],wind=99,disappear=104,reappear=114,reanchor=114,cross=137,backward_step=142,lunge=153),
-       sections={key:[a,b] for key,a,b in zip(['pursuit','left_high','right_high','left_low','right_level','rotation','execution','twin_crimson','recover'],[0,27,38,49,60,72,98,129,166],[27,38,49,60,72,98,129,166,179])})
-score['final_verdict']['allowed_next']=['phase_two_idle','phase_two_advance']
+seq('rejection',(0,combat),(3,pose(lead,guard,-8,-27,.122)),(7,block),allowed_next=['rejection_hold'])
+seq('rejection_hold',(0,block),(10,pose(guard,cross,-10,7,.144,step=.255,nod=-4)),(20,block),loop=True,defensive_window=[0,19],allowed_next=['deflect_left','deflect_right','rejection_exit'])
+for side,s in [('left',-1),('right',1)]:
+    seq('deflect_'+side,(0,block),(1,catch),(2,catch),(4,pose(wide if s<0 else guard,cross if s<0 else wide,-8,26*s,.16,roll=10*s)),(6,counter),
+        markers=dict(clash=1,redirect=4),swordplay=True,allowed_next=['rejection_counter'])
+cutset('rejection_counter',[(5,'R','thrust')],15,entry=counter)
+seq('rejection_exit',(0,block),(4,pose(low,guard,-4,11,.123)),(9,combat))
+slip=pose(trail,guard,-25,23,.29,-.15,.28,roll=16)
+seq('rejection_ii',(0,pred),(3,slip),(5,pose(lead,guard,-18,13,.217)),phase=[2],defensive_window=[2,5],allowed_next=['redirection_ii','phase_two_idle'])
+seq('redirection_ii',(0,slip),(1,pose(guard,arm(62,17,29,17,29,67),-27,14,.267,-.15,.25)),(3,pose(high,wide,-13,-33,.17,.14,.21)),(4,loadL),
+    markers=dict(clash=1,redirect=3),swordplay=True,phase=[2],allowed_next=['rejection_counter_ii'])
+cutset('rejection_counter_ii',[(5,'L','fall'),(10,'R','rise'),(15,'L','level'),(21,'LR','scissors')],27,2,entry=loadL)
+attack('deaths_embrace',[(0,combat),(7,windup),(10,wheel(0)),(13,wheel(111)),(16,wheel(205)),(19,wheel(322)),(21,wheel(388)),(24,revolved(endR)),(31,revolved(combat))],
+       [hit(13,'L','rotation',0),hit(19,'R','rotation',14)],markers=dict(extension=10,sweep=[10,21]),coverage_degrees=388,waves=[wave(21,10)])
+attack('false_judgement',[(0,combat),(6,feint),(8,feint),(10,switch),(14,switch),(17,slashL),(19,endL),(28,loadR)],
+       [hit(17,'L','reversal',10)],[[0,0,0],[10,-.39,0],[14,-.51,0],[17,.56,-1.69],[28,.56,-1.69]],markers=dict(false_anticipation=0,cancel=8,real_transition=10))
+attack('crimson_pursuit',[(0,combat),(4,pred),(6,chase),(9,pose(trail,trail,-24,16,.169,step=-.333)),(12,chase),(14,behind),(17,slashR),(19,endR),(25,loadL)],
+       [hit(17,'R','closing',9)],[[0,0,0],[4,0,-.19],[7,0,-4.15],[14,0,-20.64],[17,0,-22.75],[25,0,-22.75]],markers=dict(accelerate=4,close=14,eruption=18),engagement=25)
+# Chain without resets. Six ticks between alternating strikes. Four-tick parry inserts.
+fv=[(0,pred),(3,chase),(7,pose(trail,trail,-22,15,.166,step=-.3)),(10,behind),(12,slashR)]
+beats=[hit(12,'R','closing',4,tail=2)]
+for i,(t,side,kind) in enumerate([(18,'L','fall'),(24,'R','rise'),(30,'L','low'),(36,'R','level')]):
+    a,b,c=arc(side,kind);fv.extend([(t-2,a),(t,b),(t+2,c)])
+    beats.append(hit(t,side,'chain',t-5,tail=2))
+fv += [(40,windup),(42,wheel(0)),(46,wheel(169)),(50,wheel(360)),(53,revolved(vanish)),(56,revolved(vanish)),
+       (60,revolved(behind)),(65,revolved(behind)),(67,revolved(decap)),(69,revolved(endR)),
+       (74,revolved(crossed)),(76,revolved(crossed)),(80,revolved(retreat)),(82,revolved(retreat)),(84,revolved(rush)),
+       (86,revolved(xhit)),(88,revolved(release)),(90,revolved(release)),(94,revolved(pred))]
+beats.extend([hit(46,'LR','rotation',39,tail=4),hit(67,'R','execution',60,'red',3),hit(86,'LR','cross',70,'red',4)])
+edges=[0,15,21,27,33,39,50,70,90,94]
+attack('final_verdict',fv,beats,[[0,0,0],[3,0,-.36],[10,0,-8.6],[12,0,-9.17],[36,0,-11.94],[53,0,-11.94],[59,0,-11.94],[60,0,0],[67,0,-.76],[76,0,-.76],[80,0,.47],[82,0,.47],[86,0,-4.3],[94,0,-4.3]],
+       phase=[2],hide_ticks=[54,59],markers=dict(accelerate=2,sweep=[42,50],wind=49,disappear=54,reappear=60,reanchor=60,cross=74,ignite=75,backward_step=76,lunge=82),
+       landing=dict(direction='rear',bearing_from_target_forward=180,distance=2.7,face_target=True,require_clear=True),
+       projectiles=[projectile(87,'cross','blade_intersection',20,1.85)],
+       sections={k:[a,b] for k,a,b in zip(['pursuit','left_high','right_rise','left_low','right_level','rotation','execution','twin_crimson','recover'],edges,edges[1:])})
 def shiver(p,t):
     amp=math.sin(math.pi*max(0,min(1,(t-15)/31)))**2
     p['chest'][2]+=round(3.2*amp*math.sin(t*2.1),4)
@@ -318,18 +340,18 @@ rebound('phase_two_parried_left',2,'L',[(0,slashL),(2,pose(arm(112,18,21,59,73,-
 
 # Final Verdict keeps its original age. Replace just the visual poses of a
 # successfully parried beat, with exactly matching entry and exit frames.
-for j,(start,side,dx,dy,twist) in enumerate([(35,'L',27,-36,42),(46,'R',-22,43,-38),
-                                             (57,'L',-31,-18,51),(68,'R',33,31,-47)],1):
+for j,(start,side,dx,dy,twist) in enumerate([(18,'L',27,-36,42),(24,'R',-22,43,-38),
+                                             (30,'L',-31,-18,51),(36,'R',33,31,-47)],1):
     k='verdict_bind_'+str(j)
-    keys=copy.deepcopy(clips['final_verdict']['keys'][start:start+7])
+    keys=copy.deepcopy(clips['final_verdict']['keys'][start:start+5])
     s=-1 if side=='L' else 1
     other='R' if side=='L' else 'L'
     for tick,key in enumerate(keys):
         key['time']=tick
-        if tick in (0,6):continue
+        if tick in (0,4):continue
         p=key['pose']
-        impulse=[0,.74,1,.66,.32,.09,0][tick]
-        follow=[0,.08,.44,1,.72,.31,0][tick]
+        impulse=[0,.8,1,.38,0][tick]
+        follow=[0,.23,.85,.61,0][tick]
         def bend(id,angles,scale=impulse):
             out=p[id]
             for i,v in enumerate(angles):out[i]=round(out[i]+v*scale,5)
@@ -340,8 +362,8 @@ for j,(start,side,dx,dy,twist) in enumerate([(35,'L',27,-36,42),(46,'R',-22,43,-
         bend('chest',[6,-s*11,4*s],follow)
         bend('kasa',[-5,0,-6*s],follow)
         bend('mantle'+side,[12,7*s,9*s],follow)
-    parry=dict(role='chain',contact=0,blade=side,source='final_verdict',start=start,rejoin=start+6)
+    parry=dict(role='chain',contact=0,blade=side,source='final_verdict',start=start,rejoin=start+4)
     marks=dict(contact=0,recoil=2,recovery=4)
-    clips[k]=dict(ticks=6,loop=False,impact=[],keys=keys,parry=parry,markers=marks)
-    score[k]=dict(duration=6,phase=[2],markers=marks,parry=parry,allowed_next=['final_verdict@'+str(start+6)])
+    clips[k]=dict(ticks=4,loop=False,impact=[],keys=keys,parry=parry,markers=marks)
+    score[k]=dict(duration=4,phase=[2],markers=marks,parry=parry,allowed_next=['final_verdict@'+str(start+4)])
 export()
