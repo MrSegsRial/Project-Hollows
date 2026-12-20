@@ -5,7 +5,9 @@ import random,json,math
 D=Path(__file__).resolve().parent
 A=D/'assets/projecthollow'
 for p in ('geo','textures/entity','animations'):(A/p).mkdir(parents=True,exist_ok=True)
-name='goblin_fighter'
+import sys,kit
+role=sys.argv[1] if len(sys.argv)>1 else 'fighter'
+name='goblin_'+role
 bones={}
 tiles={}
 def bone(n,p,pivot):
@@ -34,15 +36,16 @@ for s,h in [(-1,'r'),(1,'l')]:
  box(arm,'pauldron',5,13,-2,4,2,4)
  bone(leg,'root',[1.6*s,7,0]);box(leg,'boot',1.6,0,-1.5,3,7,3)
 bone('socket_weapon','hand_r',[-5,7.5,0])
-cube('socket_weapon','grip',[-5.5,7, -.4],[1,1,4])
-cube('socket_weapon','hilt',[-5.5,5.5,-2.4],[1,4,1])
-cube('socket_weapon','blade',[-5.5,6.5,-10.4],[1,2,8])
-cube('socket_weapon','point',[-5.5,6.5,-12.4],[1,1,2])
-bone('socket_element','socket_weapon',[-5,7,-12.4])
-bone('shield','hand_l',[5,8,-1])
-cube('shield','shield',[2,5,-3.5],[7,7,2])
-cube('shield','boss',[4,7,-4.5],[3,3,1])
-cube('shield','foot',[3,4,-3.5],[5,1,2])
+if role=='fighter':
+ cube('socket_weapon','grip',[-5.5,7, -.4],[1,1,4])
+ cube('socket_weapon','hilt',[-5.5,5.5,-2.4],[1,4,1])
+ cube('socket_weapon','blade',[-5.5,6.5,-10.4],[1,2,8])
+ cube('socket_weapon','point',[-5.5,6.5,-12.4],[1,1,2])
+ bone('socket_element','socket_weapon',[-5,7,-12.4])
+ bone('shield','hand_l',[5,8,-1])
+ cube('shield','shield',[2,5,-3.5],[7,7,2])
+ cube('shield','boss',[4,7,-4.5],[3,3,1])
+ cube('shield','foot',[3,4,-3.5],[5,1,2])
 palette=dict(zip('abcdexyuvwIJKBTVRQPGHNOFZULM12345',
 '283622 425334 617545 809452 a4b965 171711 f4c854 50242a 922f2e c74c34 232434 424552 636776 372326 59362b 805037 a56e3c da983e f9cf70 a6a4a0 d7d6bf 75634c a59565 e3d7a4 122028 27303c 96a2a6 a6b2ba 50382f 95584b 533b33 31242a 1c1721'.split()))
 patterns={
@@ -57,6 +60,7 @@ patterns={
 'boss':['KGK','GQJ','KJI'],'foot':['IJJJI'],'hilt':['P','R','R','P'],'blade':['G','H'],'point':['H'],'grip':['T']}
 for k in ('ear','tip'):patterns[k+'r']=[row[::-1] for row in patterns[k+'l']]
 base=dict(face='cccdcb',coat='bbccTB',nose='bccd',arm='bccc',pauldron='JKJK',bracer='JIK',boot='BTB',hilt='RQ',blade='KG',shield='JIK',sash='vuv',tusk='ON',point='HG',grip='TB',boss='GJK',foot='JI')
+kit.equip(role,bone,cube,palette,patterns,base)
 rng=random.Random(39)
 atlas=Image.new('RGBA',(64,64));used=set()
 for (k,w,h,d),items in sorted(tiles.items(),key=lambda pair:-sum(pair[0][2:])):
@@ -74,12 +78,12 @@ for (k,w,h,d),items in sorted(tiles.items(),key=lambda pair:-sum(pair[0][2:])):
    elif k=='boot' and j>=d:token=rng.choice(patterns[k][j-d])
    elif k=='bracer' and j>=d:token=rng.choice(patterns[k][j-d])
    atlas.putpixel((u+i,v+j),tuple(bytes.fromhex(palette[token])))
-atlas.save(A/'textures/entity/goblin_fighter.png')
+atlas.save(A/f'textures/entity/{name}.png')
 def write(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
 desc=dict(identifier='geometry.'+name,texture_width=64,texture_height=64,visible_bounds_width=4,visible_bounds_height=4,visible_bounds_offset=[0,1,0])
-write(A/'geo/goblin_fighter.geo.json',{'format_version':'1.12.0','minecraft:geometry':[dict(description=desc,bones=list(bones.values()))]})
+write(A/f'geo/{name}.geo.json',{'format_version':'1.12.0','minecraft:geometry':[dict(description=desc,bones=list(bones.values()))]})
 print(len(bones),sum(map(len,tiles.values())),len(used))
-meta=json.loads((D.parent/'fighter/combat.json').read_text())
+meta=json.loads((D.parent/role/'combat.json').read_text())
 clips=meta['clips']
 bank={}
 # body pitch, twist, head pitch, right shoulder, wrist, guard, shield, stride, drop
@@ -95,6 +99,7 @@ poses=dict(attack=[(2,guard),(6,wind),(8,wind),(10,hit),(12,end),(15,end),(19,gu
  heavy_stagger=[(2,guard),(6,(-37,22,22,27,3,30,8,19,-.7)),(13,(31,8,16,-9,0,0,3,12,-.8)),(22,guard)],
  spawn=[(2,(52,0,15,-16,-17,-13,-14,26,-2)),(13,(-9,12,-3,-12,-20,-22,0,9,0)),(20,guard)],
  death=[(2,guard),(6,(-19,16,18,23,0,26,0,8,-.46)),(16,down),(26,down)])
+kit.motion(role,poses,guard,wind,hit,end)
 def interpolate(keys,t):
  for (a,l),(b,r) in zip(keys,keys[1:]):
   if a<=t<=b:
@@ -113,6 +118,7 @@ def values(k,t,T):
  if k=='death':
   angle,drop=interpolate([(2,(0,0)),(7,(-12,0)),(16,(-87,3.1)),(19,(-90,3)),(26,(-90,3))],t)
   rot['root']=[angle,0,0];d=drop
+ kit.adjust(role,k,t,rot)
  return rot,d
 for k,c in clips.items():
  tracks={};T=c['ticks'];start=0 if c['loop'] else 2
@@ -124,7 +130,8 @@ for k,c in clips.items():
  for n in tracks:
   for channel,keys in tracks[n].items():
    if all(v==keys['0'] for v in keys.values()):tracks[n][channel]=keys['0']
+ if role=='chieftain':tracks['root']['scale']=[1.46]*3
  bank[k]=dict(loop=c['loop'],animation_length=(T-start)/20,bones=tracks)
 bank['move']=bank['walk'];bank['phase_transition']=bank['spawn']
-write(A/'animations/goblin_fighter.animation.json',dict(format_version='1.8.0',animations={'animation.'+name+'.'+k:v for k,v in bank.items()}))
-write(D/'timing.json',dict(id=name,rank=meta['rank'],fps=20,blend_ticks=2,clips={k:{a:v for a,v in c.items() if a!='first'} for k,c in clips.items()}))
+write(A/f'animations/{name}.animation.json',dict(format_version='1.8.0',animations={'animation.'+name+'.'+k:v for k,v in bank.items()}))
+write(D/('timing.json' if role=='fighter' else role+'.json'),dict(id=name,rank=meta['rank'],fps=20,blend_ticks=2,clips={k:{a:v for a,v in c.items() if a!='first'} for k,c in clips.items()}))
