@@ -28,7 +28,8 @@ public final class SystemClient {
     static Page page;
     static int quality,hover=-1,selected=-1;
     static long start,closing,lastSound,flash;
-    static float anchorYaw,anchorPitch;
+    static float anchorYaw;
+    static boolean left;
     private static boolean pending,held;
     private static Configuration config;
     private static int delay;
@@ -37,6 +38,7 @@ public final class SystemClient {
         ClientRegistry.registerKeyBinding(key);
         config=new Configuration(new File(mc.gameDir,"config/hollow-system-client.cfg"));
         config.load();
+        left=config.getBoolean("left","display",false,"Open on the left");
         quality=config.getInt("quality","display",1,0,2,"0 Low, 1 High, 2 Ultra");
         if(config.hasChanged())config.save();
         Hologram.init();
@@ -57,12 +59,12 @@ public final class SystemClient {
     static long now(){return System.nanoTime()/1000000L;}
 
     static void open(Page next){
+        if(page==null)anchorYaw=PanelSpace.anchor(mc.player.rotationYaw,left,
+            mc.gameSettings.fovSetting,(double)mc.displayWidth/mc.displayHeight);
         page=next;
         start=now();
         closing=0;
         hover=selected=-1;
-        anchorYaw=mc.player.rotationYaw;
-        anchorPitch=MathHelper.clamp(mc.player.rotationPitch,-70,70);
         if(lastSound==0 || start-lastSound>=450){
             mc.getSoundHandler().playSound(PositionedSoundRecord.getMasterRecord(PlayerSystem.OPEN,1));
             lastSound=start;
@@ -103,8 +105,13 @@ public final class SystemClient {
         if(page==Page.NOTICE)open(Page.HOME);
         else if(page==Page.HOME)open(pages[index+2]);
         else if(page==Page.SETTINGS){
-            quality=index;
-            config.get("display","quality",1).set(index);
+            if(index==3){
+                left=!left;
+                config.get("display","left",false).set(left);
+            }else{
+                quality=index;
+                config.get("display","quality",1).set(index);
+            }
             config.save();
         }else if(page==Page.STATUS && profile.points>0)
             PlayerSystem.Allocate.request(index,profile.revision);
@@ -141,15 +148,9 @@ public final class SystemClient {
     @SubscribeEvent public static void overlay(RenderGameOverlayEvent.Post e){
         if(page==null || e.getType()!=RenderGameOverlayEvent.ElementType.ALL || mc.player==null)return;
         double yaw=MathHelper.wrapDegrees(mc.player.rotationYaw-anchorYaw);
-        double pitch=mc.player.rotationPitch-anchorPitch;
+        double pitch=mc.player.rotationPitch;
         long time=now();
         plane.aim(yaw,pitch,mc.gameSettings.fovSetting,(double)mc.displayWidth/mc.displayHeight,2*Math.sin(time*.0016));
-        if(Math.abs(yaw)>85 || Math.abs(pitch)>85 || Math.abs(plane.x)>510 || (Math.abs(plane.y)>385 && Math.abs(mc.player.rotationPitch)<70)){
-            anchorYaw=mc.player.rotationYaw;
-            anchorPitch=MathHelper.clamp(mc.player.rotationPitch,-70,70);
-            hover=-1;
-            return;
-        }
         Hologram.draw(time);
     }
 }

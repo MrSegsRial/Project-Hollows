@@ -173,6 +173,7 @@ final class Hologram {
                 if(profile.points>0)button(i,222,y-16,40,32,"+",false);
             }
         }else if(page==Page.SETTINGS){
+            button(3,-150,85,300,44,left?"Next opening: Left":"Next opening: Right",false);
             text("Visual quality",0,-59,23,ICE);
             for(int i=0;i<3;i++)button(i,-256+i*178,20,156,54,modes[i],quality==i);
         }else{

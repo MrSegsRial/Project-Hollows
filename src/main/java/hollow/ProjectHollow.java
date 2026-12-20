@@ -11,7 +11,7 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid="projecthollow",name="Project Hollow",version="0.0.6-system.1",acceptableRemoteVersions="[0.0.6-system.1]",acceptedMinecraftVersions="[1.12.2]")
+@Mod(modid="projecthollow",name="Project Hollow",version="0.0.6-system.1.1",acceptableRemoteVersions="[0.0.6-system.1.1]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
     public static class Proxy {
