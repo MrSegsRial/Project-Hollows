@@ -140,6 +140,10 @@ public final class CrimsonField {
     void publish(Annaza e){
         if(!dirty||e.world.isRemote)return;
         dirty=false;
+        e.getDataManager().set(Annaza.FIELD,snapshot());
+        e.getDataManager().set(Annaza.CLOCK,clock);
+    }
+    NBTTagCompound snapshot(){
         NBTTagCompound data=new NBTTagCompound();
         NBTTagList list=new NBTTagList();
         for(Site s:sites){
@@ -150,8 +154,7 @@ public final class CrimsonField {
             list.appendTag(n);
         }
         data.setTag("casts",list);
-        e.getDataManager().set(Annaza.FIELD,data);
-        e.getDataManager().set(Annaza.CLOCK,clock);
+        return data;
     }
     void restore(NBTTagCompound data){
         sites.clear();

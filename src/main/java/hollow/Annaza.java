@@ -341,7 +341,7 @@ public final class Annaza extends HighEthereal {
         Entity e=src.getImmediateSource();
         if(e==null)return false;
         Vec3d core=attachment("nucleus",poseAge()),p=e.getPositionEyes(1);
-        return segment(new AxisAlignedBB(core,core).grow(.2),p,p.add(e.getLookVec().scale(getDistance(e)+3)));
+        return segment(new AxisAlignedBB(core.x,core.y,core.z,core.x,core.y,core.z).grow(.2),p,p.add(e.getLookVec().scale(getDistance(e)+3)));
     }
     public boolean attackEntityFrom(DamageSource src,float damage){
         if(!world.isRemote&&!src.isUnblockable()){
@@ -383,6 +383,10 @@ public final class Annaza extends HighEthereal {
         facing=n.getFloat("Facing");dataManager.set(BIND,0);
         verdictLock=n.getInteger("Verdict");guardLock=n.getInteger("GuardLock");wait=n.getInteger("Wait");
         if(!"death".equals(plan.action))plan.begin(plan.phase>0?"phase_two_idle":"idle");
+    }
+    @Override public void setDead(){
+        field.clear();
+        super.setDead();
     }
     public void onDeath(DamageSource src){super.onDeath(src);if(!world.isRemote){play("death");if(owner!=null){HollowManager m=HollowManager.get((WorldServer)world);Sanctuary s=m.palaces.get(owner);if(s!=null){s.defeated=true;m.markDirty();}}}}
     protected void onDeathUpdate(){
