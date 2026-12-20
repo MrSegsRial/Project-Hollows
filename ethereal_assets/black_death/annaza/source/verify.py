@@ -93,3 +93,50 @@ with tempfile.TemporaryDirectory() as tmp:
     files={p.relative_to(assets/'ethereal_assets/black_death/annaza').as_posix() for p in (assets/'ethereal_assets/black_death/annaza').rglob('*') if p.is_file()}
     assert files==set(meta['runtime'].values())
 print(f'{faces} triangles, {len(peaks)} takes, loudest {max(peaks):.2f} dBTP (4x estimate)')
+library=read(combat['library']);profiles=library['effects']
+assert set(read('levels.json'))==set(bank['events'])
+for spec in library['sheets'].values():
+    im=Image.open(D/spec['path'])
+    assert list(im.size)==spec['size'] and im.mode=='RGBA'
+    w,h=spec['cell']
+    frames=[im.crop((x,y,x+w,y+h)) for y in range(0,im.height,h) for x in range(0,im.width,w)]
+    assert all(a.getbbox() for a in frames)
+    assert len({a.tobytes() for a in frames})==len(frames)==spec['frames']
+for name,v in profiles.items():
+    assert v['sheet'] in library['sheets'] and len(v['scale'])==len(v['opacity'])==4
+    if not v['mesh']:continue
+    shape=read(v['mesh'])
+    xyz=np.array(shape['vertices']);tri=np.array(shape['triangles'])
+    assert len(xyz)==len(shape['uv']) and tri.min()>=0 and tri.max()<len(xyz)
+    a,b,c=xyz[tri].transpose(1,0,2)
+    assert np.linalg.norm(np.cross(b-a,c-a),axis=1).min()>1e-9
+    if name=='cross':assert (xyz[:,0]*xyz[:,1]).min()<-.9 and (xyz[:,0]*xyz[:,1]).max()>.9
+for key,m in data.items():
+    T=m['duration']
+    assert len(tracks[key])==2*T+1
+    ticks=[p[0] for p in m['root_curve']]
+    assert ticks==sorted(set(ticks)) and 0<=min(ticks)<=max(ticks)<=T,key
+    events=[t for times in m['sound_cues'].values() for t in times]+clips[key]['impact']
+    for e in m['vfx']+combat['phase_two']['persistent']:
+        assert e['effect'] in profiles
+        anchor=e['anchor']
+        if anchor=='blade_intersection':assert np.isfinite(tracks[key][2*e['tick']]).all()
+        else:
+            assert anchor in bones
+            mat=matrix(clips[key]['keys'][e.get('tick',0)]['pose'])[anchor]
+            assert np.isfinite(mat@np.r_[bones[anchor]['pivot'],1]).all()
+        if 'tick' in e:
+            assert 0<=e['tick']<=e['end']<=T,(key,e)
+            events.append(e['tick'])
+    for p in m.get('projectiles',[]):
+        assert p['on_impact'] in profiles and p['on_expire'] in profiles
+        assert p['release']<=T and p['shape'] in profiles
+    for p in m.get('pillars',[]):assert p['warning']<p['eruption']<p['active_until']<=T
+    assert min(events or [0])>=0 and max(events or [0])<=T,key
+    for step in (.25,1,1.5,2.25):
+        seen_ticks=[t for t in events if t==0]
+        for a in np.arange(0,T,step):seen_ticks.extend(t for t in events if a<t<=min(a+step,T))
+        assert sorted(events)==sorted(seen_ticks)
+for frame in tracks['hellfire_dominion'][30:77]:
+    assert max(abs(edge[2][1]+.05) for edge in frame)<.001
+print(len(profiles),'profiles,',sum(len(m['vfx']) for m in data.values()),'spawns, four clock steps passed')

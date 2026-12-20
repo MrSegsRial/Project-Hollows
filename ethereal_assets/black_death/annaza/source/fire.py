@@ -16,7 +16,7 @@ def mesh(name,fn,n=48,sections=1):
     save(name,dict(vertices=pts,uv=uv,triangles=tri,double_sided=True))
 def polar(r,a):return [np.cos(a)*r,np.sin(a)*r,0]
 mesh('crescent',lambda j,t,s:polar(1-(1-s)*(.025+.38*np.sin(t*np.pi)),(t-.5)*2.95))
-mesh('cross',lambda j,t,s:[2*t-1,(1-2*j)*(2*t-1)+(s-.5)*(.025+.34*np.sin(t*np.pi)),.12*np.cos(t*np.pi)])
+mesh('cross',lambda j,t,s:[2*t-1,(1-2*j)*(2*t-1)+(s-.5)*(.025+.34*np.sin(t*np.pi)),.12*np.cos(t*np.pi)],sections=2)
 mesh('annulus',lambda j,t,s:[(s*.128+.872)*np.cos(t*np.pi*2),0,(s*.128+.872)*np.sin(t*np.pi*2)],80)
 mesh('spire',lambda j,t,s:[(s-.5)*np.cos(j*np.pi/3)*(1-.41*t),t,(s-.5)*np.sin(j*np.pi/3)*(1-.41*t)],12,3)
 N=128
@@ -44,7 +44,7 @@ def frame(key,i):
         spread=.18+.84*q
         z=(ridge(r,spread)**1.7+ridge(r-spread*.68,.24)*.44+ridge(sin((17 if key=='parry' else 9)*a+.49*r+q),.24)*ridge(r-.4*spread,.74*spread))*sat((1-q)*2)
         if key=='dissolve':z*=sat(1.22+1.8*turbulence-q*1.3)
-    elif key=='warning':z=ridge(r-.8,.036)+.85*ridge(r-.55-.2*sin(f),.031)+.77*ridge(sin(4*a),.11)*ridge(r-.68,.21)
+    elif key=='warning':z=ridge(r-.8,.036)+.85*ridge(r-.55-.2*sin(f),.031)+.77*ridge(sin(4*a+f*.5),.11)*ridge(r-.68,.21)
     elif key=='fracture':z=ridge(sin(5*a+.52*sin(r*17+a*6)+.2*sin(54*r+a*9)),.097)*sat((q*1.3-r)*16)+.26*ridge(r-q,.12)
     elif key=='burn':z=sat((np.maximum(abs(x),abs(y))-.77+.17*turbulence)*4)*.82
     elif key=='echo':z=.42+.37*ridge(y+sin(3*x+f)*.11,.13)+.18*turbulence
