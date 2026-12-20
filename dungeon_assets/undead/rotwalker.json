@@ -1,0 +1,117 @@
+{
+  "id": "rotwalker",
+  "rank": "F",
+  "fps": 20,
+  "blend_ticks": 2,
+  "triangles": 264,
+  "bones": 12,
+  "atlas": 64,
+  "sockets": [
+    "socket_core",
+    "socket_weapon",
+    "socket_offhand"
+  ],
+  "clips": {
+    "idle": {
+      "ticks": 44,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "ticks": 38,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "ticks": 26,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "ticks": 14,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "claw": {
+      "ticks": 29,
+      "loop": false,
+      "physical": [
+        15
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        13
+      ],
+      "windows": [
+        {
+          "ticks": [
+            15,
+            17
+          ],
+          "socket": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        17,
+        29
+      ]
+    },
+    "grab": {
+      "ticks": 42,
+      "loop": false,
+      "physical": [
+        19
+      ],
+      "events": {
+        "release": 31
+      },
+      "telegraph": [
+        0,
+        17
+      ],
+      "windows": [
+        {
+          "ticks": [
+            19,
+            21
+          ],
+          "socket": "socket_weapon"
+        },
+        {
+          "ticks": [
+            19,
+            21
+          ],
+          "socket": "socket_offhand"
+        }
+      ],
+      "recovery": [
+        21,
+        42
+      ]
+    }
+  }
+}
