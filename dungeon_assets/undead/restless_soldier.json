@@ -1,0 +1,161 @@
+{
+  "id": "restless_soldier",
+  "rank": "E",
+  "fps": 20,
+  "blend_ticks": 2,
+  "triangles": 288,
+  "bones": 14,
+  "atlas": 64,
+  "sockets": [
+    "socket_core",
+    "socket_weapon",
+    "socket_offhand",
+    "socket_edge",
+    "socket_bash"
+  ],
+  "clips": {
+    "idle": {
+      "ticks": 44,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "ticks": 26,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "ticks": 16,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "ticks": 26,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "ticks": 14,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "block": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "guard": 5,
+        "release": 15
+      },
+      "telegraph": [
+        0,
+        3
+      ],
+      "windows": [],
+      "recovery": [
+        17,
+        22
+      ]
+    },
+    "bash": {
+      "ticks": 23,
+      "loop": false,
+      "physical": [
+        11
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        9
+      ],
+      "windows": [
+        {
+          "ticks": [
+            11,
+            13
+          ],
+          "socket": "socket_bash"
+        }
+      ],
+      "recovery": [
+        13,
+        23
+      ]
+    },
+    "slash": {
+      "ticks": 24,
+      "loop": false,
+      "physical": [
+        12
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        10
+      ],
+      "windows": [
+        {
+          "ticks": [
+            12,
+            14
+          ],
+          "socket": "socket_edge"
+        }
+      ],
+      "recovery": [
+        14,
+        24
+      ]
+    },
+    "combo": {
+      "ticks": 35,
+      "loop": false,
+      "physical": [
+        12,
+        22
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        10
+      ],
+      "windows": [
+        {
+          "ticks": [
+            12,
+            14
+          ],
+          "socket": "socket_edge"
+        },
+        {
+          "ticks": [
+            22,
+            24
+          ],
+          "socket": "socket_edge"
+        }
+      ],
+      "recovery": [
+        24,
+        35
+      ]
+    }
+  }
+}
