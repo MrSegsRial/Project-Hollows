@@ -51,10 +51,10 @@
     "fire_wick.png": "effects/crimson/wick.png",
     "levels": "levels.json",
     "flow_distort.frag": "effects/flow/distort.frag",
+    "flow_distort.vert": "effects/flow/distort.vert",
     "flow_flow.frag": "effects/flow/flow.frag",
     "flow_flow.vert": "effects/flow/flow.vert",
-    "flow_materials.json": "effects/flow/materials.json",
-    "flow_screen.vert": "effects/flow/screen.vert"
+    "flow_materials.json": "effects/flow/materials.json"
   },
   "model_format": "EtherealMesh indexed triangles JSON v1",
   "bounds": {

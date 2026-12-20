@@ -27,12 +27,14 @@ for key in ids:
         allowed.update({'models/phase_two.json','textures/phase_two_light.png','textures/phase_two_core.png','animations/combat.json','animations/blades.json'})
         allowed.update('effects/'+sprite+'.png' for sprite in 'ash cross ember flare spark sweep trail wind'.split())
         allowed.add('levels.json')
-        allowed.update('effects/flow/'+p for p in 'materials.json flow.vert flow.frag screen.vert distort.frag'.split())
+        allowed.update('effects/flow/'+p for p in 'materials.json flow.vert flow.frag distort.vert distort.frag'.split())
         allowed.update('effects/crimson/'+n+'.png' for n in 'burn burst current dissolve echo embers fracture inferno parry pillar ribbon scar shard smoke warning wick'.split())
         allowed.update('effects/crimson/'+n+'.json' for n in 'annulus crescent cross library spire'.split())
     assert set(meta['runtime'].values())==allowed
     for rel in sorted(allowed) if not audio_only else ():
         copy(path.parent/rel,dest/'src/main/resources/assets/projecthollow/ethereal_assets'/path.parent.relative_to(root)/rel)
+        if rel in ('effects/flow/flow.vert','effects/flow/flow.frag'):
+            copy(path.parent/rel,dest/'src/main/resources/assets/projecthollow/shaders'/Path(rel).name)
     print(key)
     for event,spec in meta.get('audio',{}).get('events',{}).items():
         files=[]

@@ -1,13 +1,10 @@
 {
- "version":1,"program":["flow.vert","flow.frag"],"composite":["screen.vert","distort.frag"],
- "clock":"local ticks","blend":["ONE","ONE"],"historyStep":0.5,
- "layers_radius_heat_gain":[[1,0.32,0.41],[0.61,0.62,0.48],[0.24,1.04,0.76]],
- "tube_segments":[56,16],
- "blade_fire":{"radius":0.115,"lift":0.32,"tongues":13},
- "column":{"radius":0.74,"height":6.8,"jets":5,"ticks":14},
- "cross":{"radius":0.39,"span":4.8,"braids":3},
- "blast_ring":{"radius":0.23,"segments":160},
- "crescent":{"radius":0.27,"span":3.3},
- "ribbon":["razor","wide","rising","descending","crossed","turn","finisher","afterburn","ascended"],
- "secondary":["cinder","armor_smoke","splinter","vanish","afterimage","scorch","telegraph","fractures"]
+ "version":2,"program":"flow","optional_post":"distort","blend":["SRC_ALPHA","ONE"],
+ "clock":"poseTime","historyStep":0.5,
+ "channels":["heat","flex","seed","opacity"],
+ "quality_station_flank_spark_trailRows":{"LOW":[16,2,4,6],"HIGH":[48,4,12,12],"ULTRA":[96,6,24,20]},
+ "layers_heat_alpha":[[0.95,0.57],[0.56,0.34],[0.32,0.27]],
+ "blade_fire":{"radius":0.043,"lift":0.57,"drag":0.42},
+ "burning_judgement":{"envelope":[[0,0.08],[2,0.34],[3,1.26],[6,1],[10,0.66]],"flash":3,"sustain":6},
+ "ribbon":["razor","wide","rising","descending","crossed","turn","finisher","afterburn","ascended"]
 }
