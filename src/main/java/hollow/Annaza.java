@@ -144,7 +144,7 @@ public final class Annaza extends HighEthereal {
     }
     protected String choose(EntityLivingBase t,CombatPlan.Phase phase){
         double d=getDistance(t);
-        if(d<4 && guardLock<=0 && rand.nextInt(5)==0){
+        if(gait() && d<4 && guardLock<=0 && rand.nextInt(5)==0){
             guardLock=90;
             return rand.nextBoolean()?(second()?"rejection_ii":"rejection"):(second()?"phase_two_parry":"parry");
         }
@@ -168,7 +168,7 @@ public final class Annaza extends HighEthereal {
             }else if(c.projectiles.length>0){
                 if(d>c.projectiles[0].range_blocks || d<3)continue;
             }else if(d>3.2+Math.max(0,-c.offset(c.strikes[0].impact,2)))continue;
-            if(rand.nextInt(++count)==0)pick=id;
+            if(rand.nextInt(++count)==0)pick=gait()&&id.equals("reverse_turn")?"reverse_grip":id;
         }
         return pick;
     }
@@ -180,7 +180,7 @@ public final class Annaza extends HighEthereal {
         return true;
     }
     protected boolean interruptible(CombatPlan.Strike a){return false;}
-    private void aim(Vec3d point){
+    void aim(Vec3d point){
         facing=(float)Math.toDegrees(Math.atan2(point.z-posZ,point.x-posX))-90;
     }
     private void moveState(String state,double speed){
@@ -280,7 +280,7 @@ public final class Annaza extends HighEthereal {
                 if(getPositionVector().squareDistanceTo(before.add(delta))>.04){play("recovery");return;}
             }
         }
-        if(t!=null&&move.id.equals(FINAL)&&(age==15||age==21||age==27||age==33))aim(t.getPositionVector());
+        if(t!=null&&move.id.equals(FINAL)&&(age==13||age==19||age==25||age==31))aim(t.getPositionVector());
         field.emit(this,c,age);
         contact=c.at(age);
         if(contact!=null){

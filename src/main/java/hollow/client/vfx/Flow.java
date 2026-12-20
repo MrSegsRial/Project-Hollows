@@ -223,6 +223,8 @@ public final class Flow implements JudgeVfx.Layer,DynamicStrip.Station {
                 power=max(power,peak*envelope(d));
                 if(d>=0&&d<4)flash=d;
             }
+            if(f.pose.equals(Annaza.CHANGE)&&t>=28&&t<42)power=max(power,min(1,(t-27)*.12));
+            if(f.pose.equals("twin_crimson")&&t>=6&&t<=19)power=max(power,.67);
             if(clip.markers!=null&&clip.markers.has("ignite")&&t>=clip.markers.get("ignite").getAsDouble())power=max(.7,power);
             if(clip.parry!=null&&side.equals(clip.parry.blade)){power=max(.5,power);flash=t-clip.parry.contact;}
             if(f.pose.equals("burning_judgement")){
@@ -234,6 +236,7 @@ public final class Flow implements JudgeVfx.Layer,DynamicStrip.Station {
                 for(Fx fx:clip.effects)if("trail".equals(fx.sprite)&&bone.equals(fx.anchor)&&t>=fx.start&&t<fx.end+1)f.replace(fx);
             }
         }
+        if(f.action.equals(Annaza.CHANGE)&&t>=42)ring((t-42)*.73,t,max(0,1-(t-42)/13));
         if(f.action.equals(Annaza.FINAL)&&f.tick>=86)ring((f.tick-86+f.partial)*1.25,t,.85);
         for(Site s:e.field.sites){
             glPushMatrix();

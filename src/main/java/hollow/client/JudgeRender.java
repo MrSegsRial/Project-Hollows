@@ -14,6 +14,7 @@ import static org.lwjgl.opengl.GL11.*;
 final class JudgeRender extends Render<Annaza> {
     static void install(){hollow.client.vfx.Flow.install();RenderingRegistry.registerEntityRenderingHandler(Annaza.class,JudgeRender::new);}
     JudgeRender(RenderManager manager){super(manager);}
+    private final float[][][] guards=new float[2][][];
     private final EtherealMesh[] meshes=new EtherealMesh[2];
     private EtherealMesh mesh(int i){
         if(meshes[i]==null)try(Reader a=read("models/"+(i==0?"rig":"phase_two")+".json");Reader b=read("animations/motion.json")){
@@ -35,6 +36,19 @@ final class JudgeRender extends Render<Annaza> {
         EtherealMesh mesh=mesh(phase?1:0);
         float t=e.poseAge()+(e.updateBlocked?0:partial);
         float[][] pose=mesh.sample(e.pose(),t,0,0);
+        // Blend the last two settling ticks only. Never shorten an incoming warning.
+        Clip clip=e.clip();
+        if(clip.strikes.length>0 && t>clip.duration-2 && e.pose().equals(e.currentAction())
+                && t>=clip.strikes[clip.strikes.length-1].recovery){
+            int index=phase?1:0;
+            if(guards[index]==null)guards[index]=mesh.sample(phase?"phase_two_idle":"combat_idle",0,0,0);
+            float mix=Math.min(1,(t-clip.duration+2)*.5f);
+            for(int i=0;i<pose.length;i++)for(int j=0;j<6;j++){
+                float delta=guards[index][i][j]-pose[i][j];
+                if(j<3)delta=net.minecraft.util.math.MathHelper.wrapDegrees(delta);
+                pose[i][j]+=mix*delta;
+            }
+        }
         float u=OpenGlHelper.lastBrightnessX,v=OpenGlHelper.lastBrightnessY;
         glPushAttrib(GL_ALL_ATTRIB_BITS);glPushMatrix();
         try{
@@ -80,6 +94,10 @@ final class JudgeRender extends Render<Annaza> {
             }
             glColor4f(gold||red?1:.08f,gold?.8f:red?.12f:.66f,gold||red?.12f:1,1);
             if(gold)ring(.29f,.014f);
+            for(Cast shot:clip.projectiles)if(shot.release==hit.impact && "crescent".equals(shot.shape)){
+                glColor4f(.08f,.6f,1,1);
+                ring(.49f,.023f);
+            }
             if(red){
                 glBegin(GL_LINES);
                 for(int i:new int[]{1,-1}){glVertex2f(-.17f,.17f*i);glVertex2f(.17f,-.17f*i);}
