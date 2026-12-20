@@ -40,9 +40,9 @@ When a player parries one of the four alternating contacts and the combo continu
 
 | Override | Sword | Start | Rejoin |
 | --- | --- | ---: | ---: |
-| verdict_bind_1 | Left | 35 | 41 |
-| verdict_bind_2 | Right | 46 | 52 |
-| verdict_bind_3 | Left | 57 | 63 |
-| verdict_bind_4 | Right | 68 | 74 |
+| verdict_bind_1 | Left | 18 | 22 |
+| verdict_bind_2 | Right | 24 | 28 |
+| verdict_bind_3 | Left | 30 | 34 |
+| verdict_bind_4 | Right | 36 | 40 |
 
-The first and last pose of each override match the underlying combination exactly. Use the existing local animation clock during time dilation. No new rendering dependency or sound registration is required. This branch supplies assets only. Integration and live Forge playback remain with the gameplay project.
+The first and last pose of each override match the underlying combination exactly. Use the existing local animation clock during time dilation. Register the extended Annaza sound bank and use the override blade track for fire. This branch supplies assets only. Integration and live Forge playback remain with the gameplay project.

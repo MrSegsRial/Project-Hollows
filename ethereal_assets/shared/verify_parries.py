@@ -20,7 +20,7 @@ for entry in read('asset_index.json')['species']:
     else:
         assert len(reactions)==10
         data=read(path.parent/meta['runtime']['combat'])['clips']
-        assert {data[k]['parry']['start'] for k in reactions if k.startswith('verdict_bind_')}=={35,46,57,68}
+        assert {data[k]['parry']['start'] for k in reactions if k.startswith('verdict_bind_')}=={18,24,30,36}
     for k in reactions:
         c=clips[k];p=c['parry'];frames=c['keys']
         assert p==meta['animations'][k]['parry'] and not c['impact'] and not c['loop']

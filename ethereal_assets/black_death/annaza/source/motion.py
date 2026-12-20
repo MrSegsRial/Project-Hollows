@@ -229,7 +229,7 @@ attack('reverse_turn',[(0,reverse),(5,pose(arm(55,28,26,132,15,141),cross,-11,26
 # Suggested travel lives outside the bind skeleton. Keep ranged events separate.
 def projectile(t,shape,origin,reach,speed,roll=0):
     return dict(release=t,shape=shape,origin=origin,range_blocks=reach,speed_blocks_per_tick=speed,roll_deg=roll,
-                orientation='locked aim at release',collision='host_sweep',on_impact='burst',on_expire='dissolve',
+                orientation='locked aim at release',collision='host_sweep',on_impact='impact',on_expire='dissolve',
                 fatal=shape=='cross',parryable=False,indicator='red' if shape=='cross' else 'blue',
                 radius=.32 if shape=='crescent' else .47,span=3.3 if shape=='crescent' else 4.8)
 def wave(t,r):
@@ -349,13 +349,13 @@ seq('judgement_of_the_death_judge',(0,combat),(8,still),(12,pose(low,low,-6,0,.1
 seq('phase_two_idle',(0,pred),(13,pose(trail,lead,-21,-28,.207,.07,.314,nod=9)),(31,pred),loop=True,phase=[2])
 gait('phase_two_advance',16,5.85,-23,.43,.216,phase=2)
 gait('phase_two_sprint',12,9.9,-32,.513,.304,phase=2)
-seq('phase_two_entry',(0,pred),(4,pose(trail,high,-16,-32,.184)),(9,loadR),phase=[2],allowed_next=['right_draw@9','alternating_pair@15'])
+seq('phase_two_entry',(0,pred),(4,pose(trail,high,-16,-32,.184)),(9,loadR),phase=[2],allowed_next=['phase_two_rend','phase_two_finish'])
 seq('phase_two_reset',(0,endL),(5,pose(guard,trail,-19,19,.219)),(12,pred),phase=[2])
 # Each phase has a successful blade catch and a different answer to losing a bind.
 # The defender has no hit frames here. Any counter is a separate warned strike.
 def defend(k,phase,frames,side,t,turn):
     clip(k,frames,phase=[phase],markers=dict(contact=t,redirect=turn,recovery=turn+2),
-         parry=dict(role='defender',blade=side,contact=t),allowed_next=['combat_idle' if phase==1 else 'phase_two_idle','rejection_counter'])
+         parry=dict(role='defender',blade=side,contact=t),allowed_next=['combat_idle' if phase==1 else 'phase_two_idle','rejection_counter' if phase==1 else 'rejection_counter_ii'])
     clips[k]['parry']=score[k]['parry']
     clips[k]['markers']=score[k]['markers']
 
@@ -381,13 +381,13 @@ def rebound(k,phase,blade,frames):
 
 # Give the player a clear win. The struck arm breaks line while the free
 # blade protects the opening. No hidden damage markers or automatic riposte.
-rebound('parried',1,'R',[(0,slashR),(2,pose(ready,arm(97,39,49,86,64,49),5,-31,.185,-.089,.24,nod=9)),
+rebound('parried',1,'R',[(0,arc('R','fall')[1]),(2,pose(ready,arm(97,39,49,86,64,49),5,-31,.185,-.089,.24,nod=9)),
     (4,pose(guard,arm(43,43,55,112,31),-9,12,.191)),(6,combat)])
-rebound('parried_left',1,'L',[(0,slashL),(2,pose(arm(81,46,25,97,48,-45),lead,1,34,.193,.091,-.137,roll=11)),
+rebound('parried_left',1,'L',[(0,arc('L','rise')[1]),(2,pose(arm(81,46,25,97,48,-45),lead,1,34,.193,.091,-.137,roll=11)),
     (4,pose(arm(16,33,44,71,-7),cross,-13,13,.159)),(6,combat)])
-rebound('phase_two_parried',2,'R',[(0,decap),(2,pose(guard,arm(31,53,33,101,-24,54),-29,-26,.274,.12,.2,roll=14)),
+rebound('phase_two_parried',2,'R',[(0,arc('R','level')[1]),(2,pose(guard,arm(31,53,33,101,-24,54),-29,-26,.274,.12,.2,roll=14)),
     (4,pose(lead,trail,-21,-29,.234,.096,.27)),(6,pred)])
-rebound('phase_two_parried_left',2,'L',[(0,slashL),(2,pose(arm(112,18,21,59,73,-49),ready,-18,32,.221,-.121,-.139,roll=-14)),
+rebound('phase_two_parried_left',2,'L',[(0,arc('L','rise')[1]),(2,pose(arm(112,18,21,59,73,-49),ready,-18,32,.221,-.121,-.139,roll=-14)),
     (4,pose(arm(32,39,61,88,19),lead,-24,9,.214,.01,.164)),(6,pred)])
 
 # Final Verdict keeps its original age. Replace just the visual poses of a

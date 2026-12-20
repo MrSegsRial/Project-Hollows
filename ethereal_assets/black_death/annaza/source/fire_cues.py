@@ -17,3 +17,12 @@ def decorate(k,m):
     if 'eruption' in marks:emit('eruption',marks['eruption'],'pelvis')
     if k=='burning_judgement':
         for side in 'LR':emit('impact',3,'sword'+side)
+    if 'parry' in m or 'clash' in marks:
+        bind=m.get('parry',{})
+        at=bind.get('contact',marks.get('clash'))
+        for hand in bind.get('blade','LR'):
+            socket='sword'+hand
+            emit('clash',at,socket,along=.57)
+            emit('splinter',at,socket,count=13,along=.57)
+            emit('cinder',at,socket,count=18,along=.57)
+            emit('razor',at,socket,min(at+3,m['duration']))
