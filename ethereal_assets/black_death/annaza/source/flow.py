@@ -59,9 +59,9 @@ def sword(k,t,s,q,power,flash,history=3):
         edge=np.exp(-((u-.93)*12)**2)
         yield strip(*ab,.28+.44*edge,.19*edge,seed,(1-ages/history)**1.6*taper*v*(.73+.7*edge)*power)
     yield from burst(e[1],t-flash,count)
-def scene(k,t,q):
+def scene(k,t,q,second=None):
     if k!="burning_judgement":
-        yield from combat(k,t,q)
+        yield from combat(k,t,q,second)
         return
     m=M['burning_judgement']
     power=np.interp(t,*np.array(m['envelope']).T)
@@ -118,12 +118,12 @@ def pillar(at,d,q,j):
         yield from tube(p,rad,q,(j*.17+i*.2)%1,pulse*(1-u*.58)*(.74 if not i else .39),1.)
     yield from burst(at+up*.2,d,[2,4,6][q],1.4)
 
-def combat(k,t,q):
+def combat(k,t,q,second):
     m=A[k]
     if m['visibility'] and m['visibility'][0]<=t<m['visibility'][1]+1:return
     hits=m.get('strikes',[])
     for s,side in enumerate('LR'):
-        power=.55 if 2 in m['phase'] and m['phase']!=[1,2] else .16
+        power=.55 if (m["phase"]==[2] if second is None else second) else (.16 if hits or m.get("pillars") else 0.)
         flash=-9
         for j,h in enumerate(hits):
             if side not in h['blades']:continue
@@ -132,7 +132,10 @@ def combat(k,t,q):
             power=max(power,peak*np.interp(d,[-6,-2,0,1,5],[0,.54,1,.92,0]))
             if 0<=d<4:flash=h['impact']
         if 'ignite' in m.get('markers',{}) and t>=m['markers']['ignite']:power=max(power,.7)
-        if 'parry' in m:flash=m['parry']['contact']
+        if "parry" in m:
+            flash=m["parry"]["contact"] if m["parry"]["blade"]==side else -9
+            power=max(power,.5)
+        if not power:continue
         yield from sword(k,t,s,q,power,flash,4 if power>1 else 3)
     for p in m.get('projectiles',[]):
         hand=0 if p['origin']=='swordL' else 1
