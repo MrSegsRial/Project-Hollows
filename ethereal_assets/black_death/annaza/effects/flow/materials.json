@@ -1,0 +1,13 @@
+{
+ "version":1,"program":["flow.vert","flow.frag"],"composite":["screen.vert","distort.frag"],
+ "clock":"local ticks","blend":["ONE","ONE"],"historyStep":0.5,
+ "layers_radius_heat_gain":[[1,0.32,0.41],[0.61,0.62,0.48],[0.24,1.04,0.76]],
+ "tube_segments":[56,16],
+ "blade_fire":{"radius":0.115,"lift":0.32,"tongues":13},
+ "column":{"radius":0.74,"height":6.8,"jets":5,"ticks":14},
+ "cross":{"radius":0.39,"span":4.8,"braids":3},
+ "blast_ring":{"radius":0.23,"segments":160},
+ "crescent":{"radius":0.27,"span":3.3},
+ "ribbon":["razor","wide","rising","descending","crossed","turn","finisher","afterburn","ascended"],
+ "secondary":["cinder","armor_smoke","splinter","vanish","afterimage","scorch","telegraph","fractures"]
+}

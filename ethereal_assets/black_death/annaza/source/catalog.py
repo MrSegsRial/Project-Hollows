@@ -94,6 +94,7 @@ if __name__=='__main__':
         blades='animations/blades.json',**{'fx_'+k:v for k,v in fx.items()})
     runtime.update({'fire_'+p.name:str(p.relative_to(D)) for p in sorted((D/'effects/crimson').iterdir()) if p.suffix in ('.png','.json')})
     runtime['levels']='levels.json'
+    runtime.update({'flow_'+p.name:str(p.relative_to(D)) for p in sorted((D/'effects/flow').iterdir()) if p.suffix in ('.vert','.frag','.json')})
     write('manifest.json',dict(id='black_death_annaza',display_name='Annaza, The Death Judge',variant='black_death',classification='boss',
         roster='unique',editable=dict(format='Blockbench free 4.10',path='models/annaza.bbmodel',phase_two='models/annaza_phase_two.bbmodel'),runtime=runtime,
         model_format='EtherealMesh indexed triangles JSON v1',bounds=bounds(),body_bounds=bounds([n for n in bones if not n.startswith('sword')]),
