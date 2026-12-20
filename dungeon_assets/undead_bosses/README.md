@@ -1,0 +1,7 @@
+# Hollowborn bosses
+
+Use index.json for paths. Rank describes the monster only. Merge only assets/projecthollow into the matching resource tree for Forge 1.12.2 and GeckoLib 3.0.31. Bind nearest filtered RGBA. Use animation.ID.KEY from the matching ID.json server data. Each Bedrock bbmodel embeds its atlas and editable rig. Import the corresponding animation JSON separately. Python build.py ID rebuilds from the authored Python design, overwriting local edits. Keep edited projects separately.
+
+Local socket pivots use sixteenths of a block, Y up and forward −Z. Resolve parent transforms and animated root scale once. Use a two tick controller transition then sample one-shots at max(0,age−2)/20 seconds. Loops use age/20. Play death once and hold. Move the entity in the host. Server data uses 20 ticks/sec, half-open windows and single-fire events. Telegraph is anticipation, physical is first contact, windows specify shaft-to-tip swept capsules with radii in blocks. Evaluate using authoritative poses and deduplicate per target and strike. Recovery locks the next action. Use separate event times for releases. Do not infer extra hits from visual effects.
+
+Gravekeeper has a shovel shaft from socket_weapon to socket_edge. Burial emits a terrain-projected expanding ring at socket_ground after impact. Use a 16-segment strip and a few directional dirt chips. Ring radius in the sidecar is a visual suggestion.

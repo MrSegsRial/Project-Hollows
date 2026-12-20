@@ -1,0 +1,11 @@
+{
+  "gravekeeper": {
+    "rank": "F",
+    "geometry": "assets/projecthollow/geo/gravekeeper.geo.json",
+    "texture": "assets/projecthollow/textures/entity/gravekeeper.png",
+    "animation": "assets/projecthollow/animations/gravekeeper.animation.json",
+    "combat": "gravekeeper.json",
+    "clips": 11,
+    "triangles": 456
+  }
+}
