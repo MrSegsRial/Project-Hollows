@@ -20,7 +20,7 @@ public final class Prism extends GeoEthereal implements Parry.Reaction {
     @Override protected void serverStep(Pose pose,int age){
         if(pose==Pose.ATTACK){
             if(age==10 && target!=null && target.isEntityAlive() && target.world==world
-                    && !target.isSpectator() && getDistanceSq(target)<=9 && canEntityBeSeen(target)
+                    && !target.isSpectator() && !target.capabilities.disableDamage && getDistanceSq(target)<=9 && canEntityBeSeen(target)
                     && Parry.front(this,target)){
                 target.attackEntityFrom(DamageSource.causeMobDamage(this),3);
             }
@@ -34,7 +34,7 @@ public final class Prism extends GeoEthereal implements Parry.Reaction {
             return;
         }
         if(ticksExisted%5!=0)return;
-        target=world.getClosestPlayerToEntity(this,12);
+        target=world.getClosestPlayer(posX,posY,posZ,12,true);
         if(target==null)return;
         faceEntity(target,180,90);
         if(getDistanceSq(target)>6.25){
