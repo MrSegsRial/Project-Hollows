@@ -36,6 +36,7 @@ public class HollowConfig {
     @Config.RangeInt(min=1,max=1200) public static int dashCooldown=10,dashProtection=4;
     public static boolean allowSummons=true;
     @Config.RangeInt(min=0,max=8) public static int summonLimit=2;
+    @Config.RangeInt(min=8,max=256) public static int buildColumns=64;
     public static int dungeonDimension=88;
     @Config.RangeInt(min=1,max=100000) public static int gateFrequency=160;
     @Config.RangeInt(min=1,max=12) public static int baseThreat=2,rankThreat=2,lootBase=1;

@@ -70,8 +70,9 @@ public class Portal extends Entity {
             dim=0;
             BlockPos root=BlockPos.fromLong(r.gate);
             m.world.getChunk(root);
-            dest=null;
-            for(BlockPos q:BlockPos.getAllInBox(root.add(-3,-1,-3),root.add(3,2,3)))
+            BlockPos saved=BlockPos.fromLong(r.returns.getOrDefault(p.getUniqueID(),r.gate));
+            dest=m.world.getBlockState(saved.down()).isTopSolid()&&m.world.isAirBlock(saved)&&m.world.isAirBlock(saved.up())?saved:null;
+            if(dest==null)for(BlockPos q:BlockPos.getAllInBox(root.add(-3,-1,-3),root.add(3,2,3)))
                 if(m.world.getBlockState(q.down()).isTopSolid()&&m.world.isAirBlock(q)&&m.world.isAirBlock(q.up())){dest=q;break;}
             if(dest==null){
                 BlockPos spawn=m.world.getSpawnPoint();
@@ -83,13 +84,14 @@ public class Portal extends Entity {
             }
         }else{
             if(p.world.getDifficulty()==EnumDifficulty.PEACEFUL||p.dimension!=0||r.stage==4||p.getDistanceSqToCenter(BlockPos.fromLong(r.gate))>36)return;
-            WorldServer dungeon=p.getServer().getWorld(dim);
-            r.build(dungeon);m.markDirty();dest=r.at(0,0);
+            if(!r.built){m.depths.request(r,p,m);return;}
+            r.returns.put(p.getUniqueID(),p.getPosition().toLong());m.markDirty();dest=r.at(0,0);
         }
         final BlockPos to=dest;
         p.changeDimension(dim,(world,entity,yaw)->entity.setLocationAndAngles(to.getX()+.5,to.getY(),to.getZ()+.5,0,0));
         p.connection.setPlayerLocation(to.getX()+.5,to.getY(),to.getZ()+.5,0,0);
         p.fallDistance=0;
+        if(exit){r.returns.remove(p.getUniqueID());m.markDirty();}
     }
     static long current(EntityPlayer p){return Math.round(p.posX/512)+50000L*Math.round(p.posZ/512);}
     @SubscribeEvent public static void protect(net.minecraftforge.event.world.BlockEvent.BreakEvent e){
@@ -110,6 +112,7 @@ public class Portal extends Entity {
         if(mob.instance==0||mob.getHealth()>0)return;
         WorldServer w=(WorldServer)mob.world;
         HollowManager m=manager(w);Dungeon.Run r=m.runs.get(mob.instance);
+        if(r!=null&&r.layout!=null){Depths.died(r,mob,w,m);return;}
         if(r==null||!r.defeated(mob.getUniqueID()))return;
         m.markDirty();
         if(r.stage==2)r.door(w,net.minecraft.init.Blocks.AIR);

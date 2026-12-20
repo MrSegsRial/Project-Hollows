@@ -41,6 +41,7 @@ public final class ProjectHollow {
         Portal.register(this);
         PlayerSystem.init(cfg);
         Artifacts.configure(event.getModConfigurationDirectory());
+        Loot.init(cfg);
         proxy.models();
         channel.registerMessage(Parry.class,Parry.class,7,Side.SERVER);
         channel.registerMessage(PacketDefense.class,PacketDefense.class,8,Side.CLIENT);
@@ -59,6 +60,7 @@ public final class ProjectHollow {
         }
         if (event.side!=Side.SERVER || event.phase!=TickEvent.Phase.END || event.world.provider.getDimension()!=0) return;
         WorldServer w=(WorldServer)event.world;
+        HollowManager.get(w).depths.tick(HollowManager.get(w));
         for(Sanctuary site:HollowManager.get(w).palaces.values())site.tick(HollowManager.get(w));
     }
 }

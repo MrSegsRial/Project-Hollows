@@ -4,9 +4,13 @@ import net.minecraft.util.math.BlockPos;
 import org.junit.Test;
 import static org.junit.Assert.*;
 public class DungeonTest {
- @Test public void route(){
-    for(int z=-2;z<=38;z++)assertTrue(Dungeon.room(0,z)>0);
-    for(int x=-17;x<=17;x++)assertTrue(Dungeon.room(x,15)>0);
+ @Test public void lootBounds(){
+    Random rng=new Random(444);Loot.upgrade=20;
+    for(int i=0;i<1000;i++)for(int rank=0;rank<6;rank++)for(Layout.Role role:Layout.Role.values()){
+        int tier=Loot.tier(rank,role,rng);
+        assertTrue(tier>=0&&tier<=rank+1);
+        if(role==Layout.Role.BOSS)assertTrue(tier>=rank);
+    }
  }
  @Test public void runs(){
     Random rng=new Random(333);

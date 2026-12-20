@@ -10,6 +10,7 @@ public final class HollowManager extends WorldSavedData {
     static final String KEY="projecthollow";
     final Map<UUID,Sanctuary> palaces=new LinkedHashMap<>();
     WorldServer world;
+    final Depths depths=new Depths();
     final Map<Long,Dungeon.Run> runs=new LinkedHashMap<>();
     static final com.google.gson.Gson gson=new com.google.gson.Gson();
     public HollowManager(String name) { super(name); }

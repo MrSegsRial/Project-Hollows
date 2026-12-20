@@ -93,7 +93,14 @@ public class Raider extends EntityMob implements IAnimatable,Parry.Reaction {
     protected void updateAITasks(){
         if(instance!=0){
             if(world.getClosestPlayerToEntity(this,60)==null)return;
-            if(Math.abs(posX-Dungeon.center(instance))>19||posY<63||posZ-Dungeon.row(instance)< -5||posZ-Dungeon.row(instance)>42)
+            Dungeon.Run r=Portal.manager((net.minecraft.world.WorldServer)world).runs.get(instance);
+            if(r!=null&&r.layout!=null){
+                Layout.Node n=r.layout.nodes.get(room);
+                if(n.cleared||r.stage==4){setDead();return;}
+                BlockPos home=r.at(n.x,n.z).up(n.y);
+                if(getDistanceSqToCenter(home)>196||posY<home.getY()-2)
+                    setPositionAndUpdate(home.getX()+.5,home.getY(),home.getZ()+.5);
+            }else if(Math.abs(posX-Dungeon.center(instance))>19||posY<63||posZ-Dungeon.row(instance)< -5||posZ-Dungeon.row(instance)>42)
                 setPositionAndUpdate(Dungeon.center(instance)+.5,64,Dungeon.row(instance)+(room==0?16:34));
         }
         cooldown--;stagger--;
@@ -189,7 +196,7 @@ public class Raider extends EntityMob implements IAnimatable,Parry.Reaction {
             add.setPosition(p.getX()+.5,p.getY(),p.getZ()+.5);
             if(!world.getBlockState(p.down()).isTopSolid()||!add.isNotColliding())continue;
             if(world.spawnEntity(add)){
-                run.active.add(add.getUniqueID());run.summoned++;data.markDirty();
+                run.active.add(add.getUniqueID());if(run.layout!=null)run.guards.put(add.getUniqueID(),room);run.summoned++;data.markDirty();
             }
             break;
         }
