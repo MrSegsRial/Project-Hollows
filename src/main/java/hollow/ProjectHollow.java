@@ -34,6 +34,7 @@ public final class ProjectHollow {
     private static final Map<EntityPlayerMP,double[]> last=new WeakHashMap<>();
 
     @Mod.EventHandler public void init(FMLPreInitializationEvent event) {
+        software.bernie.geckolib3.GeckoLib.initialize();
         net.minecraftforge.common.config.Configuration cfg=new net.minecraftforge.common.config.Configuration(event.getSuggestedConfigurationFile());
         if(!cfg.hasKey("migration","judge")){
             if(HollowConfig.corruptionInterval==10)cfg.get("general","corruptionInterval",40).set(HollowConfig.corruptionInterval=40);

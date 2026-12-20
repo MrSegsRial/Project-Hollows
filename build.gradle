@@ -17,8 +17,11 @@ minecraft {
         server { workingDirectory project.file('run-server') }
     }
 }
+repositories { maven { url "https://api.modrinth.com/maven" } }
 dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
+    // GeckoLib Forge 1.12.2, release 3.0.31 (immutable Modrinth version ID)
+    implementation fg.deobf("maven.modrinth:geckolib:PePYVhnE")
     testImplementation 'junit:junit:4.13.2'
 }
 jar.finalizedBy('reobfJar')
@@ -30,6 +33,7 @@ jar.duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 // MergeTool's development Side enum can include BUKKIT, which Forge 2860
 // cannot initialize. Use the official runtime enum only on dev launch paths.
 configurations { forgeRuntimeEnum }
+repositories { maven { url "https://api.modrinth.com/maven" } }
 dependencies {
     forgeRuntimeEnum 'net.minecraftforge:forge:1.12.2-14.23.5.2860:universal@jar'
 }
