@@ -15,9 +15,36 @@ import static hollow.JudgeRig.*;
 public final class Annaza extends HighEthereal {
     static final DataParameter<Integer> BIND=EntityDataManager.createKey(Annaza.class,DataSerializers.VARINT);
     public static final String CHANGE=AnnazaContract.JUDGEMENT, FINAL="final_verdict";
-    public static final List<String> DAMAGE=Arrays.asList("right_draw","left_return","overhead","needle","flank_left",
-        "flank_right","low_reap","alternating_pair","rejection_counter","deaths_embrace","false_judgement",
-        "crimson_pursuit","phase_two_rend",FINAL);
+    static final DataParameter<Integer> CLOCK=EntityDataManager.createKey(Annaza.class,DataSerializers.VARINT);
+    static final DataParameter<Integer> SERIAL=EntityDataManager.createKey(Annaza.class,DataSerializers.VARINT);
+    static final DataParameter<NBTTagCompound> FIELD=EntityDataManager.createKey(Annaza.class,DataSerializers.COMPOUND_TAG);
+    public final CrimsonField field=new CrimsonField();
+    public int sequence(){return dataManager.get(SERIAL);}
+    public float heading(){return facing;}
+    public void notifyDataManagerChange(DataParameter<?> key){
+        super.notifyDataManagerChange(key);
+        if(world.isRemote && key.equals(FIELD))field.restore(dataManager.get(FIELD));
+    }
+    private final Map<String,Integer> cooldown=new HashMap<>();
+    private Vec3d landing;
+    private String previousBearing="";
+    private boolean caught;
+    static int damage(String name){
+        switch(name){
+            case "right_draw":case "needle":case "left_descending":case "right_rising":return 18;
+            case "left_return":case "alternating_pair":case "advancing_cuts":case "retreating_cuts":return 16;
+            case "overhead":return 36;
+            case "flank_left":case "flank_right":case "phase_two_rend":case "backstep_counter":return 20;
+            case "low_reap":case "false_judgement":case "reverse_turn":return 24;
+            case "rejection_counter":case "deaths_embrace":return 34;
+            case "crimson_pursuit":case "phase_two_finish":return 22;
+            case "paired_finish":case "delayed_edge":case FINAL:return 32;
+            case "phase_two_barrage":case "ashen_dance":case "rejection_counter_ii":return 14;
+            case "crimson_crescent":case "crimson_crescent_left":case "crimson_crescent_rising":
+            case "crimson_crescent_diagonal":case "crimson_crescent_ii":return 17;
+            default:return 0;
+        }
+    }
     public UUID owner;
     public BlockPos anchor;
     private int wait,guardLock,verdictLock,mode;
@@ -51,19 +78,19 @@ public final class Annaza extends HighEthereal {
         for(Map.Entry<String,Clip> entry:clips.entrySet()){
             String k=entry.getKey();Clip c=entry.getValue();
             int[] ticks=Arrays.stream(c.strikes).mapToInt(h->h.impact).toArray();
-            int index=DAMAGE.indexOf(k);
+
             plan.attacks.put(k,new CombatPlan.Strike(k,c.duration,ticks,Parry.Cue.BLUE,
-                index<0?0:Matter.Kind.setting(judgeDamage,index),3,180,judgeResistance,false,null));
+                damage(k),3,180,judgeResistance,false,null));
         }
         plan.begin("idle");
     }
-    protected void entityInit(){super.entityInit();dataManager.register(BIND,0);}
+    protected void entityInit(){super.entityInit();dataManager.register(BIND,0);dataManager.register(CLOCK,0);dataManager.register(SERIAL,0);dataManager.register(FIELD,new NBTTagCompound());}
     public String getName(){return "Annaza, The Death Judge";}
     public boolean second(){return plan.phase>0&&(!plan.action.equals(CHANGE)||plan.age>=42);}
     public Clip clip(){return clips.get(plan.action);}
     public String pose(){
         int b=dataManager.get(BIND);
-        return b>0&&plan.action.equals(FINAL)&&plan.age>=b&&plan.age<=b+6?"verdict_bind_"+bind(b):plan.action;
+        return b>0&&plan.action.equals(FINAL)&&plan.age>=b&&bind(b)>0&&plan.age<clips.get("verdict_bind_"+bind(b)).parry.rejoin?"verdict_bind_"+bind(b):plan.action;
     }
     public int poseAge(){return pose().equals(plan.action)?plan.age:plan.age-dataManager.get(BIND);}
     public boolean parryable(){return contact!=null&&contact.parryable&&!contact.fatal;}
@@ -80,8 +107,16 @@ public final class Annaza extends HighEthereal {
     }
     private boolean gait(){return Arrays.asList("idle","combat_idle","walk","pursuit","sprint","phase_two_idle","phase_two_advance","phase_two_sprint").contains(plan.action);}
     public void play(String name){
+        field.cancelWarnings(sequence());
+        dataManager.set(SERIAL,sequence()+1);
+        landing=null;caught=false;deflected=false;
+        if(name.equals("death")||name.equals(CHANGE))field.clear();
+        field.publish(this);
         plan.begin(name);dataManager.set(BIND,0);velocity=0;
-        if(clip().strikes.length>0)last=name;
+        if(clip().selection!=null){
+            last=name;
+            cooldown.put(name,ticksExisted+clip().duration+(name.equals(FINAL)?240:clip().pillars.length>0?140:25));
+        }
         sounds(0);
     }
     private boolean preview;
@@ -96,10 +131,10 @@ public final class Annaza extends HighEthereal {
     private void sounds(int age){
         if(clip()==null||clip().sound_cues==null||isSilent())return;
         clip().sound_cues.forEach((key,times)->{
-            if(key.equals("clash")||key.startsWith("cut_")&&deflected)return;
+            if(deflected && (key.startsWith("cut_")||key.startsWith("beat_")))return;
             for(double t:times)if(Math.round(t)==age){
                 SoundEvent snd=SoundEvent.REGISTRY.getObject(new ResourceLocation("projecthollow","black_death_annaza."+key));
-                if(snd!=null)world.playSound(null,posX,posY+1.6,posZ,snd,SoundCategory.HOSTILE,levels.getOrDefault(key,.6f),.98f+rand.nextFloat()*.04f);
+                if(snd!=null)world.playSound(null,posX,posY+1.6,posZ,snd,SoundCategory.HOSTILE,levels.getOrDefault(key,.6f),pitch.get(key)[0]+rand.nextFloat()*(pitch.get(key)[1]-pitch.get(key)[0]));
             }
         });
     }
@@ -109,18 +144,40 @@ public final class Annaza extends HighEthereal {
     }
     protected String choose(EntityLivingBase t,CombatPlan.Phase phase){
         double d=getDistance(t);
-        if(second()&&verdictLock<=0&&d>=6&&d<=11){verdictLock=240;return FINAL;}
-        if(d>5)return rand.nextBoolean()?"execution":"crimson_pursuit";
-        if(guardLock<=0&&rand.nextInt(5)==0){
-            guardLock=90;return rand.nextBoolean()?"rejection":second()?"phase_two_parry":"parry";
+        if(d<4 && guardLock<=0 && rand.nextInt(5)==0){
+            guardLock=90;
+            return rand.nextBoolean()?(second()?"rejection_ii":"rejection"):(second()?"phase_two_parry":"parry");
         }
-        if(d>3.3)return "twin_crimson";
-        String k;
-        do{
-            int i=rand.nextInt(second()?13:12);
-            k=i==8?"execution":i==11?"deaths_embrace":DAMAGE.get(i);
-        }while(k.equals(last));
-        return k;
+        String pick=null;
+        int count=0;
+        for(Clip c:clips.values()){
+            String id=c.id;
+            if(c.selection==null || id.contains("counter") && id.startsWith("rejection") || id.equals(last)
+                    || !c.available(second()) || cooldown.getOrDefault(id,0)>ticksExisted)continue;
+            if(!gait() && !Arrays.asList(clip().allowed_next).contains(id))continue;
+            if(c.landing!=null){
+                if(d>12 || previousBearing.equals(id.replace("_ii","")) || Blink.reserve(this,t,c.landing)==null)continue;
+                if(id.equals(FINAL)){if(d>=5)return id;continue;}
+            }else if(id.equals("crimson_pursuit")){
+                if(d<6||d>25)continue;
+            }else if(id.equals("ashen_dance")){
+                if(d<5.6||d>7||!clearPath(c))continue;
+            }else if(c.pillars.length>0){
+                if(d>10 || (world.getEntitiesWithinAABB(EntityPlayer.class,t.getEntityBoundingBox().grow(4)).size()<2 &&
+                    t.getPositionVector().squareDistanceTo(new Vec3d(t.prevPosX,t.prevPosY,t.prevPosZ))>.01))continue;
+            }else if(c.projectiles.length>0){
+                if(d>c.projectiles[0].range_blocks || d<3)continue;
+            }else if(d>3.2+Math.max(0,-c.offset(c.strikes[0].impact,2)))continue;
+            if(rand.nextInt(++count)==0)pick=id;
+        }
+        return pick;
+    }
+    private boolean clearPath(Clip c){
+        for(double[] row:c.root_curve){
+            Vec3d d=rotate(new Vec3d(row[1],0,row[2]),facing);
+            if(!world.getCollisionBoxes(this,getEntityBoundingBox().offset(d.x,0,d.z)).isEmpty())return false;
+        }
+        return true;
     }
     protected boolean interruptible(CombatPlan.Strike a){return false;}
     private void aim(Vec3d point){
@@ -134,6 +191,7 @@ public final class Annaza extends HighEthereal {
     protected void updateAITasks(){
         if(anchor==null)anchor=getPosition();
         if(getHealth()<=getMaxHealth()*.5&&plan.phase==0)escalate();
+        field.tick(this);
         wait--;guardLock--;verdictLock--;velocity=0;
         EntityLivingBase t=getAttackTarget();
         if(preview){
@@ -156,11 +214,13 @@ public final class Annaza extends HighEthereal {
         }else{
             aim(t.getPositionVector());
             double d=getDistance(t);
-            if(wait>0)moveState(second()?"phase_two_idle":"combat_idle",0);
-            else if(d>10||!canEntityBeSeen(t)){
+            String next=wait<=0 && canEntityBeSeen(t)?choose(t,plan.current()):null;
+            if(next!=null)play(next);
+            else if(wait>0)moveState(second()?"phase_two_idle":"combat_idle",0);
+            else {
                 boolean fast=d>17;
                 moveState(fast?(second()?"phase_two_sprint":"sprint"):(second()?"phase_two_advance":"pursuit"),fast?judgeSprint:judgePursuit);
-            }else play(choose(t,plan.current()));
+            }
         }
         sync();
     }
@@ -169,10 +229,17 @@ public final class Annaza extends HighEthereal {
             case "rejection":play("rejection_hold");break;
             case "rejection_hold":play("rejection_exit");break;
             case "deflect_left":case "deflect_right":play("rejection_counter");break;
+            case "rejection_ii":play("phase_two_idle");break;
+            case "redirection_ii":play("rejection_counter_ii");break;
+            case "parry":case "phase_two_parry":play(caught?(second()?"rejection_counter_ii":"rejection_counter"):(second()?"phase_two_idle":"combat_idle"));break;
+            case "reverse_grip":play("reverse_turn");break;
+            case CHANGE:play("burning_judgement");break;
             default:
-                if(wait<=0&&second()&&t!=null&&getDistance(t)<=10&&canEntityBeSeen(t)){
-                    aim(t.getPositionVector());play(choose(t,plan.current()));
-                }else{play("combat_idle");wait=Math.max(wait,second()?2:10);}
+                String next=null;
+                if(wait<=0 && t!=null && canEntityBeSeen(t) && clip().allowed_next!=null){
+                    aim(t.getPositionVector());next=choose(t,plan.current());
+                }
+                play(next!=null?next:second()?"phase_two_idle":"combat_idle");
         }
     }
     public void travel(float strafe,float up,float forward){
@@ -190,19 +257,36 @@ public final class Annaza extends HighEthereal {
     protected void frame(CombatPlan.Strike move,int age,EntityLivingBase t){
         Clip c=clip();deflected=false;
         before=getPositionVector();
-        if(c.hide_ticks!=null&&age==c.hide_ticks[1]+1){
-            if(!Blink.behind(this,t)){play("recovery");return;}
-            aim(t.getPositionVector());before=getPositionVector();
+        if(c.landing!=null && age==c.hide_ticks[0]-1){
+            landing=Blink.reserve(this,t,c.landing);
+            if(landing==null){play("recovery");return;}
+        }
+        if(c.hide_ticks!=null && age==c.hide_ticks[1]+1){
+            if(landing==null || !safe(landing) || t==null ||
+                world.rayTraceBlocks(landing.add(0,1,0),t.getPositionEyes(1))!=null){play("recovery");return;}
+            previousBearing=move.id.replace("_ii","");
+            setPositionAndUpdate(landing.x,landing.y,landing.z);
+            fallDistance=0;aim(t.getPositionVector());before=getPositionVector();
         }else if(!hidden()&&c.root_curve!=null){
             Vec3d delta=rotate(new Vec3d(c.offset(age,1)-c.offset(age-1,1),0,c.offset(age,2)-c.offset(age-1,2)),facing);
-            if(world.isAreaLoaded(getPosition(),4))move(MoverType.SELF,delta.x,0,delta.z);
+            double length=delta.length();
+            if(length>0 && t!=null && !move.id.equals("ashen_dance") && delta.dotProduct(t.getPositionVector().subtract(before))>0){
+                double gap=Math.max(0,Math.hypot(t.posX-posX,t.posZ-posZ)-1.65);
+                if(gap<length)delta=delta.scale(gap/length);
+            }
+            if(delta.length()>0){
+                if(!safe(before.add(delta))){play("recovery");return;}
+                move(MoverType.SELF,delta.x,0,delta.z);
+                if(getPositionVector().squareDistanceTo(before.add(delta))>.04){play("recovery");return;}
+            }
         }
-        if(!hidden()&&t!=null&&plan.action.equals(FINAL)&&age>=27&&age<=68&&c.next(age)==null&&c.at(age)==null)
-            aim(t.getPositionVector());
+        if(t!=null&&move.id.equals(FINAL)&&(age==15||age==21||age==27||age==33))aim(t.getPositionVector());
+        field.emit(this,c,age);
         contact=c.at(age);
         if(contact!=null){
             for(EntityPlayer p:new ArrayList<>(world.playerEntities)){
                 if(eligible(p)&&canEntityBeSeen(p)&&connects(p,move.id,age,contact)){
+                    field.blade(p);field.blockOverlap(sequence(),age,p);
                     int immune=p.hurtResistantTime;
                     p.hurtResistantTime=0;
                     if(!p.attackEntityFrom(contact.fatal?new EntityDamageSource("mob",this){ public Vec3d getDamageLocation(){return null;} }:DamageSource.causeMobDamage(this),contact.fatal?1000000f:(float)(move.damage*plan.current().attack)))
@@ -212,7 +296,16 @@ public final class Annaza extends HighEthereal {
             }
             contact=null;
         }
-        if(plan.action.equals(move.id)&&!deflected)sounds(age);
+        if(plan.action.equals(move.id))sounds(age);
+        field.publish(this);
+    }
+    private boolean safe(Vec3d p){
+        BlockPos b=new BlockPos(p);
+        AxisAlignedBB box=getEntityBoundingBox().offset(p.x-posX,p.y-posY,p.z-posZ);
+        return world.isAreaLoaded(b,2)&&world.getWorldBorder().contains(b)&&
+            (anchor==null||b.distanceSq(anchor)<judgeLeash*judgeLeash)&&
+            world.getBlockState(b.down()).isTopSolid()&&!world.containsAnyLiquid(box)&&
+            world.getCollisionBoxes(this,box).isEmpty()&&world.checkNoEntityCollision(box,this);
     }
     static boolean segment(AxisAlignedBB box,Vec3d a,Vec3d b){
         return box.contains(a)||box.contains(b)||box.calculateIntercept(a,b)!=null;
@@ -220,8 +313,8 @@ public final class Annaza extends HighEthereal {
     boolean connects(EntityLivingBase t,String name,int age,Hit hit){
         double[][][][] track=tracks.get(name);
         AxisAlignedBB box=t.getEntityBoundingBox().grow(.061);
-        boolean sweep=name.equals("deaths_embrace")||name.equals(FINAL)&&age==90;
-        int first=sweep?(age==90?83:18)*2:age*2-2,end=sweep?(age==90?98:34)*2:age*2;
+        int first=hit.sample_interval[0]*2,end=hit.sample_interval[1]*2;
+        boolean sweep=end-first>2;
         for(int side=0;side<2;side++)if(hit.blades.contains(side==0?"L":"R")){
             Vec3d[] old=null;
             for(int sample=first;sample<=end;sample++){
@@ -254,16 +347,18 @@ public final class Annaza extends HighEthereal {
         if(!world.isRemote&&!src.isUnblockable()){
             if(hidden())return false;
             Entity e=src.getImmediateSource();
-            int open=plan.action.equals("parry")?5:plan.action.equals("phase_two_parry")?3:-10;
-            if(e instanceof EntityPlayerMP&&Parry.armed((EntityPlayerMP)e)&&Parry.front(this,e)
-                &&(plan.action.equals("rejection_hold")||plan.age>=open&&plan.age<=open+3)){
-                Parry.clash((EntityPlayerMP)e,this);
-                play(rand.nextBoolean()?"deflect_left":"deflect_right");return false;
+            if(e instanceof EntityPlayerMP && Parry.armed((EntityPlayerMP)e) && Parry.front(this,e)
+                    && clip()!=null && clip().catches(plan.age) && !caught){
+                if(plan.action.equals("rejection_hold"))play(rand.nextBoolean()?"deflect_left":"deflect_right");
+                else if(plan.action.equals("rejection_ii"))play("redirection_ii");
+                else caught=true;
+                return false;
             }
         }
         return super.attackEntityFrom(src,damage);
     }
     protected void onDeflect(CombatPlan.Strike move,EntityPlayerMP p){
+        if(deflected||contact==null)return;
         deflected=true;
         if(plan.action.equals(FINAL)){
             if(bind(plan.age)>0)dataManager.set(BIND,plan.age);
@@ -285,13 +380,13 @@ public final class Annaza extends HighEthereal {
         super.readEntityFromNBT(n);
         if(n.hasKey("Throne"))anchor=BlockPos.fromLong(n.getLong("Throne"));
         if(n.hasUniqueId("Sanctuary"))owner=n.getUniqueId("Sanctuary");
-        facing=n.getFloat("Facing");dataManager.set(BIND,n.getInteger("Bind"));
+        facing=n.getFloat("Facing");dataManager.set(BIND,0);
         verdictLock=n.getInteger("Verdict");guardLock=n.getInteger("GuardLock");wait=n.getInteger("Wait");
-        if(clip()==null)plan.begin("idle");
+        if(!"death".equals(plan.action))plan.begin(plan.phase>0?"phase_two_idle":"idle");
     }
     public void onDeath(DamageSource src){super.onDeath(src);if(!world.isRemote){play("death");if(owner!=null){HollowManager m=HollowManager.get((WorldServer)world);Sanctuary s=m.palaces.get(owner);if(s!=null){s.defeated=true;m.markDirty();}}}}
     protected void onDeathUpdate(){
         if(!world.isRemote){plan.age++;sounds(plan.age);sync();}
-        if(plan.age>=clips.get("death").duration){deathTime=19;super.onDeathUpdate();}
+        if(!world.isRemote&&plan.age>=clips.get("death").duration){deathTime=19;super.onDeathUpdate();}
     }
 }

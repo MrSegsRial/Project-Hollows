@@ -24,6 +24,6 @@ public class CombatTest {
     }
     @Test public void arcAndTeleport(){
         assertTrue(Parry.facing(.5,120));assertFalse(Parry.facing(.49,120));
-        assertTrue(AnnazaContract.hidden("execution",9));assertFalse(AnnazaContract.hidden("execution",10));
+        assertTrue(JudgeRig.clips.get("execution").hidden(22));assertFalse(JudgeRig.clips.get("execution").hidden(23));
     }
 }

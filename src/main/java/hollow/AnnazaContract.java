@@ -15,18 +15,4 @@ public final class AnnazaContract {
     public static void transition(CombatPlan plan){
         if(plan.attacks.containsKey(JUDGEMENT))plan.begin(JUDGEMENT);
     }
-    public static boolean hidden(String action,int age){return action.equals("execution")&&age<10;}
-    public static void execution(HighEthereal e,EntityLivingBase t,int age){
-        if(age==1)((WorldServer)e.world).spawnParticle(EnumParticleTypes.CLOUD,e.posX,e.posY+1,e.posZ,32,.6,1,.6,.18);
-        if(age==10){
-            if(!Blink.behind(e,t)){e.plan.stop(8);return;}
-            e.rotationYaw=(float)Math.toDegrees(Math.atan2(t.posZ-e.posZ,t.posX-e.posX))-90;
-        }
-    }
-    public static void twin(HighEthereal e,int age,int back,int lunge,double speed){
-        if(age==back||age==lunge){
-            double yaw=Math.toRadians(e.rotationYaw),v=age==back?-speed:speed;
-            e.motionX=-Math.sin(yaw)*v;e.motionZ=Math.cos(yaw)*v;
-        }
-    }
 }

@@ -64,7 +64,7 @@ public class JudgeProbe {
     NBTTagCompound n=new NBTTagCompound();e.writeEntityToNBT(n);Annaza copy=new Annaza(w);copy.readEntityFromNBT(n);
     check(copy.second()&&copy.owner.equals(e.owner),"phase NBT");
     for(int i=0;i<4;i++){
-        int hit=35+11*i;
+        int hit=18+6*i;
         e.setPosition(.5,5,.5);player.setPosition(.5,5,2.6);
         if(i==0)e.play(Annaza.FINAL);
         e.plan.age=hit-1;Parry.states.remove(player);Parry.begin(player);
@@ -74,7 +74,7 @@ public class JudgeProbe {
     Parry.states.remove(player);
     for(int j=0;j<2;j++){
         e.setPosition(.5,5,.5);player.setPosition(.5,5,3.1);
-        e.play("twin_crimson");e.plan.age=33;
+        e.play("twin_crimson");e.plan.age=17;
         Dash d=new Dash();d.active=d.moved=true;d.age=j==0?1:6;Dash.states.put(player,d);
         e.updateAITasks();
         System.out.println("CHECK fatal "+j+" "+player.getHealth()+" pos "+e.posZ+" perfect "+d.perfect);

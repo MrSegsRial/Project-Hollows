@@ -4,7 +4,7 @@ import static org.junit.Assert.*;
 import static hollow.JudgeRig.*;
 public class JudgeTest {
  @Test public void contract(){
-    assertEquals(60,clips.size());
+    assertEquals(89,clips.size());
     Skeleton second=rig("phase_two");
     int hits=0;
     for(String id:clips.keySet()){
@@ -20,8 +20,8 @@ public class JudgeTest {
             assertFalse(h.fatal&&h.parryable);
         }
     }
-    assertEquals(25,hits);
-    for(int i=1;i<=4;i++)assertEquals(i,bind(24+11*i));
+    assertEquals(75,hits);
+    for(int i=1;i<=4;i++)assertEquals(i,bind(12+6*i));
     for(Species s:Species.roster.values()){
         assertEquals(7,s.clips.get("parried").duration_ticks);
         assertNotNull(s.clips.get("parry").parry);
