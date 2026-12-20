@@ -30,11 +30,11 @@ def equip(role,bone,cube,palette,patterns,base):
  bone('socket_element',W,[-5,7,-6-length])
  bone('socket_edge',W,[-5,7,-4])
  for s,l in [(-1,'r'),(1,'l')]:
-  add('leg_'+l,[3*s/2-1.5,1,-2],[3,3,1],'JK',['KGK','JQJ','IJI'])
+  if i!=2:add('leg_'+l,[3*s/2-1.5,1,-2],[3,3,1],'JK',['KGK','JQJ','IJI'])
   add('arm_'+l,[5.5*s-2,12,-2.25],[4,2,1],'JK',['KJGK','RIIR'])
   if i:
    add('arm_'+l,[5.5*s-2.5,14,-2.5],[5,2,5],'JK' if i<3 else 'RQ',['KKGKK','QJJJQ'])
-   add('head',[4.5*s-.5,16,-4.8],[1,4,2],'JKR')
+   if i!=2:add('head',[4.5*s-.5,16,-4.8],[1,4,2],'JKR')
   if i>=2:
    add('arm_'+l,[6*s-1,16,-1],[2,2 if king else 1,2],'QP' if king else 'GK')
    add('body',[2.5*s-1,5,-2.4],[2,4,1],'JI',['RQ','KJ','JK','RQ'])
@@ -107,8 +107,9 @@ def motion(role,out,guard,*unused):
    start=max(max(x for x in keys if x<a)+1,a-(10 if b=='slam' else 7))
    keys[start]=wind
    keys[a-(4 if b=='slam' else 3)]=wind
-   keys[a]=poses[b]
-   p=list(poses[b]);p[1]+=(-15 if b in ('back','bash') else 13);p[0]+=3;p[-1]-=.1
+   keys[a]=list(poses[b])
+   if b=='slam' and role=='king':keys[a][4]=-6
+   p=list(keys[a]);p[1]+=(-15 if b in ('back','bash') else 13);p[0]+=3;p[-1]-=.1
    if b=='slam':p[4]-=4
    keys[a+2]=p
    if a==beats[-1][0]:keys[a+4]=p
@@ -116,7 +117,7 @@ def motion(role,out,guard,*unused):
 def adjust(role,k,t,rot):
  x,y,_=rot['body']
  if k in moves[role]:
-  rot['hand_r'][1]=round(-.42*y,2)
+  rot['hand_r'][1]=round(-.80*y-9*min(1,(t-2)/4,(moves[role][k][0]-t)/4),2)
   if k in ('parry','riposte','block') and role!='champion':
    rot['hand_r'][1]+=min(1,max(0,(t-2)/2),max(0,(events[k]['release']+3-t)/3))*-56
   if role=='champion':rot['shield']=[0,0,0]

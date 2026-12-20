@@ -1,0 +1,12 @@
+{
+ "status":"provisional server tuning, no runtime code",
+ "warrior":{"rank":"F","health":60,"damage":5,"armor":4,"xp":35,"speed":0.24},
+ "champion":{"rank":"F+","health":95,"damage":7,"armor":8,"xp":60,"speed":0.23},
+ "veteran":{"rank":"E","health":145,"damage":9,"armor":10,"xp":110,"speed":0.30},
+ "chieftain":{"rank":"E+","health":215,"damage":12,"armor":13,"xp":175,"speed":0.25},
+ "king":{"rank":"D","health":340,"damage":16,"armor":17,"xp":320,"speed":0.26,
+  "phase1":["attack","edict","bulwark","quake"],
+  "transition":{"health_fraction":0.5,"once":true,"clip":"phase_transition"},
+  "phase2":["quake","onslaught","reversal","execution"],
+  "area_radii_blocks":{"quake":{"ring":4},"execution":{"ring":3,"outer_ring":6}}}
+}

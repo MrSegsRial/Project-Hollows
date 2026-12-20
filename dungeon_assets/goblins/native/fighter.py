@@ -76,6 +76,9 @@ for (k,w,h,d),items in sorted(tiles.items(),key=lambda pair:-sum(pair[0][2:])):
    token=rng.choice(base.get(k,'bccd'))
    if j>=d and d<=i<d+w:token=patterns[k][j-d][i-d]
    elif k=='face' and j<d:token=rng.choice('dddecd')
+   elif royal and d>=10 and h==3 and j>=d:
+    token=('GJH'[j-d] if role!='king' else 'QIP'[j-d])
+    if j==d+1 and i%5==2:token='D' if role=='king' else 'K'
    elif k=='blade':token='H' if j==d+1 else 'K' if j==d else 'G'
    elif k=='coat' and j>=d:token=rng.choice(['uvv','uuv','bcc','bcb','JIK','BTB','BTB','JIJ'][j-d])
    elif k=='boot' and j>=d:token=rng.choice(patterns[k][j-d])

@@ -1,0 +1,105 @@
+{
+  "warrior": {
+    "id": "goblin_warrior",
+    "rank": "F",
+    "timing": "warrior.json",
+    "resources": [
+      "assets/projecthollow/geo/goblin_warrior.geo.json",
+      "assets/projecthollow/animations/goblin_warrior.animation.json",
+      "assets/projecthollow/textures/entity/goblin_warrior.png"
+    ],
+    "bones": 13,
+    "triangles": 360,
+    "atlas": 128,
+    "clips": 12,
+    "sockets": [
+      "socket_core",
+      "socket_edge",
+      "socket_element",
+      "socket_weapon"
+    ]
+  },
+  "champion": {
+    "id": "goblin_champion",
+    "rank": "F+",
+    "timing": "champion.json",
+    "resources": [
+      "assets/projecthollow/geo/goblin_champion.geo.json",
+      "assets/projecthollow/animations/goblin_champion.animation.json",
+      "assets/projecthollow/textures/entity/goblin_champion.png"
+    ],
+    "bones": 15,
+    "triangles": 432,
+    "atlas": 128,
+    "clips": 13,
+    "sockets": [
+      "socket_bash",
+      "socket_core",
+      "socket_edge",
+      "socket_element",
+      "socket_weapon"
+    ]
+  },
+  "veteran": {
+    "id": "goblin_veteran",
+    "rank": "E",
+    "timing": "veteran.json",
+    "resources": [
+      "assets/projecthollow/geo/goblin_veteran.geo.json",
+      "assets/projecthollow/animations/goblin_veteran.animation.json",
+      "assets/projecthollow/textures/entity/goblin_veteran.png"
+    ],
+    "bones": 14,
+    "triangles": 468,
+    "atlas": 128,
+    "clips": 13,
+    "sockets": [
+      "socket_core",
+      "socket_edge",
+      "socket_element",
+      "socket_parry",
+      "socket_weapon"
+    ]
+  },
+  "chieftain": {
+    "id": "goblin_chieftain",
+    "rank": "E+",
+    "timing": "chieftain.json",
+    "resources": [
+      "assets/projecthollow/geo/goblin_chieftain.geo.json",
+      "assets/projecthollow/animations/goblin_chieftain.animation.json",
+      "assets/projecthollow/textures/entity/goblin_chieftain.png"
+    ],
+    "bones": 12,
+    "triangles": 480,
+    "atlas": 64,
+    "clips": 11,
+    "sockets": [
+      "socket_core",
+      "socket_element",
+      "socket_weapon"
+    ]
+  },
+  "king": {
+    "id": "goblin_king",
+    "rank": "D",
+    "timing": "king.json",
+    "resources": [
+      "assets/projecthollow/geo/goblin_king.geo.json",
+      "assets/projecthollow/animations/goblin_king.animation.json",
+      "assets/projecthollow/textures/entity/goblin_king.png"
+    ],
+    "bones": 17,
+    "triangles": 828,
+    "atlas": 128,
+    "clips": 16,
+    "sockets": [
+      "socket_core",
+      "socket_crown",
+      "socket_edge",
+      "socket_element",
+      "socket_ring",
+      "socket_weapon"
+    ]
+  }
+}
