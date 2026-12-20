@@ -286,6 +286,52 @@ attack('final_verdict',fv,beats,[[0,0,0],[3,0,-.36],[10,0,-8.6],[12,0,-9.17],[36
        landing=dict(direction='rear',bearing_from_target_forward=180,distance=2.7,face_target=True,require_clear=True),
        projectiles=[projectile(87,'cross','blade_intersection',20,1.85)],
        sections={k:[a,b] for k,a,b in zip(['pursuit','left_high','right_rise','left_low','right_level','rotation','execution','twin_crimson','recover'],edges,edges[1:])})
+# The release is always a separate event, even when it coincides with blade contact.
+for i,(hand,style,roll) in enumerate([('R','level',0),('L','level',0),('R','fall',-42),('L','rise',42)]):
+    name=['crimson_crescent','crimson_crescent_left','crimson_crescent_diagonal','crimson_crescent_rising'][i]
+    t=9+i%3
+    cutset(name,[(t,hand,style)],t+11,finish=loadL if hand=='R' else loadR,
+           projectiles=[projectile(t, 'crescent','sword'+hand,24,1.5,roll)])
+cres=[(6,'L','rise'),(12,'R','level'),(18,'L','fall'),(24,'R','level')]
+cutset('crimson_crescent_ii',cres,31,2,projectiles=[projectile(t,'crescent','sword'+hand,27,1.8,deg) for (t,hand,_),deg in zip(cres,[41,0,-46,0])])
+# Embed both tips at the same floor height, compensating for unequal blade lengths.
+raise_pair=pose(arm(98,14,45,8,-48),arm(102,14,47,10,-53),4,0,.095)
+plant=pose(arm(36,15,79,7,-62),arm(40,15,79,9,-55),-19,0,.167,step=.19)
+def floor_lock(p,t):
+    if not 13<=t<=40:return
+    # Rotate each arm into its exact ground contact during the last two ticks.
+    from catalog import matrix,endpoints
+    w=min(1,(t-12)/3,(41-t)/3)
+    for side in 'LR':
+        dy=endpoints(matrix(p),side)[-1][1]
+        torso=mat(*p['abdomen'])@mat(*p['chest'])
+        p['shoulder'+side].extend(np.round(torso.T@[0,(-.05-dy)*w,0],5).tolist())
+rings=[]
+for j,(radius,count,warn,burst) in enumerate([(2.8,6,16,28),(5.9,9,21,33),(9.2,12,26,38)]):
+    rings.append(dict(warning=warn,eruption=burst,active_until=burst+3,radius=radius,columns=count,
+        offset_degrees=17*j,footprint_radius=.72,height=6.8,indicator='red',parryable=False,fatal=False,placement='project to safe ground, retain gaps'))
+seq('hellfire_dominion',(0,combat),(8,raise_pair),(12,raise_pair),(15,plant),(27,plant),(38,plant),(43,pose(guard,guard,-11,0,.24)),(51,block),
+    swordplay=True,edit=floor_lock,markers=dict(ignite=7,ground_stab=15,fracture=16,release=38,recovery=41),
+    pillars=rings,waves=[wave(38,10)],allowed_next=['backstep','crimson_crescent','phase_two_idle'])
+# Pivot and cut whilst crossing the target's flanks. No hidden frames.
+dance=[(7,'R','thrust'),(14,'L','rise'),(21,'R','fall'),(28,'L','level'),(35,'R','thrust'),(42,'LR','scissors')]
+path=[[0,0,0],[4,0,-.35],[7,0,-4.1],[10,-.35,-4.3],[14,-2.1,-6.25],[17,0,-7.99],[21,2.17,-6.25],[25,1.1,-4.5],[28,0,-4.08],[32,0,-1.38],[35,0,-4.23],[40,0,-4.36],[42,0,-5.02],[49,0,-5.02]]
+turns=[0,-90,-270,-360,-360,-360]
+frames=[(0,pred),(3,chase)]
+for (t,side,style),yaw in zip(dance,turns):
+    moves=arc(side,style) if side!='LR' else (crossed,xhit,release)
+    for delta,m in zip([-2,0,2],moves):
+        angle=yaw+(-15 if delta==-2 and t in (14,21,28) else 0)
+        q=m.copy();q[17]=angle;frames.append((t+delta,q))
+frames.extend([(32,retreat.copy()),(49,pred.copy())])
+for t,m in frames:
+    if t in (32,49):m[17]=-360
+bounds=[0,10,17,24,30,33,38,49]
+attack('ashen_dance',sorted(frames,key=lambda f:f[0]),[hit(t,h,k,max(0,t-6),tail=2) for t,h,k in dance],
+       path,phase=[2],swordplay=True,markers=dict(dash=[3,11,18,25,33,40],retreat=30,reengage=33,finish=42),
+       sections={k:[a,b] for k,a,b in zip(['forward','left','right','turn','withdraw','reengage','finish'],bounds,bounds[1:])})
+seq('burning_judgement',(0,pred),(3,pose(guard,lead,-16,18,.18)),(6,pose(wide,wide,-13,0,.22)),(10,pred),
+    phase=[2],markers=dict(ignite=3,sustain=6),allowed_next=['phase_two_rend','ashen_dance','phase_two_idle'])
 def shiver(p,t):
     amp=math.sin(math.pi*max(0,min(1,(t-15)/31)))**2
     p['chest'][2]+=round(3.2*amp*math.sin(t*2.1),4)
