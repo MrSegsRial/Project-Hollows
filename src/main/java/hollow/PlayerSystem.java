@@ -28,7 +28,9 @@ public final class PlayerSystem extends CommandBase {
         e.getRegistry().register(OPEN);
     }
 
+    private static boolean orbXP;
     static void init(Configuration cfg){
+        orbXP=cfg.getBoolean("orbXP","system",true,"Copy collected orb XP into the System");
         SystemProfile.base=cfg.getInt("baseXP","system",100,1,1000000,"Initial XP threshold");
         SystemProfile.step=cfg.getInt("xpStep","system",25,0,10000,"Added XP per level");
         SystemProfile.reward=cfg.getInt("points","system",3,1,100,"Points per level");
@@ -62,6 +64,12 @@ public final class PlayerSystem extends CommandBase {
     @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e){sync(e.player,false);}
     @SubscribeEvent public static void changed(PlayerEvent.PlayerChangedDimensionEvent e){sync(e.player,false);}
     @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent e){sync(e.player,!e.isEndConquered());}
+
+    @SubscribeEvent(priority=net.minecraftforge.fml.common.eventhandler.EventPriority.LOWEST)
+    public static void pickup(net.minecraftforge.event.entity.player.PlayerPickupXpEvent e){
+        if(orbXP && e.getEntityPlayer() instanceof EntityPlayerMP)
+            grantXP((EntityPlayerMP)e.getEntityPlayer(),e.getOrb().getXpValue());
+    }
 
     public static boolean grantXP(EntityPlayerMP player,int amount){
         if(player instanceof FakePlayer || !player.getServerWorld().isCallingFromMinecraftThread())return false;

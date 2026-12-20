@@ -62,7 +62,7 @@ public final class SystemClient {
         closing=0;
         hover=selected=-1;
         anchorYaw=mc.player.rotationYaw;
-        anchorPitch=mc.player.rotationPitch;
+        anchorPitch=MathHelper.clamp(mc.player.rotationPitch,-70,70);
         if(lastSound==0 || start-lastSound>=450){
             mc.getSoundHandler().playSound(PositionedSoundRecord.getMasterRecord(PlayerSystem.OPEN,1));
             lastSound=start;
@@ -79,6 +79,10 @@ public final class SystemClient {
             KeyBinding.setKeyBindState(k.getKeyCode(),false);
             while(k.isPressed()){}
         }
+    }
+
+    @SubscribeEvent public static void keys(net.minecraftforge.fml.common.gameevent.InputEvent.KeyInputEvent e){
+        if(page!=null && mc.currentScreen==null)suppress();
     }
 
     @SubscribeEvent(priority=EventPriority.HIGHEST)
@@ -140,9 +144,9 @@ public final class SystemClient {
         double pitch=mc.player.rotationPitch-anchorPitch;
         long time=now();
         plane.aim(yaw,pitch,mc.gameSettings.fovSetting,(double)mc.displayWidth/mc.displayHeight,2*Math.sin(time*.0016));
-        if(Math.abs(yaw)>85 || Math.abs(pitch)>85 || Math.abs(plane.x)>510 || Math.abs(plane.y)>385){
+        if(Math.abs(yaw)>85 || Math.abs(pitch)>85 || Math.abs(plane.x)>510 || (Math.abs(plane.y)>385 && Math.abs(mc.player.rotationPitch)<70)){
             anchorYaw=mc.player.rotationYaw;
-            anchorPitch=mc.player.rotationPitch;
+            anchorPitch=MathHelper.clamp(mc.player.rotationPitch,-70,70);
             hover=-1;
             return;
         }

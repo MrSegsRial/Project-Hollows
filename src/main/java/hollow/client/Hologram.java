@@ -98,6 +98,12 @@ final class Hologram {
         text(label,x+w*.5,y+h*.5,20,lit?ICE:0xbdeaff);
     }
 
+    private static void diamond(int x,int y,int r){
+        glBegin(GL_QUADS);
+        glVertex2i(x,y-r);glVertex2i(x+r,y);glVertex2i(x,y+r);glVertex2i(x-r,y);
+        glEnd();
+    }
+
     private static void shell(){
         rect(-320,-210,640,420,0x02112b,.89);
         rect(-314,-204,628,408,0x06244b,.41);
@@ -122,6 +128,21 @@ final class Hologram {
             rect(xs*322,ys*212,-xs*50,-ys*4,ICE,1);
             rect(xs*322,ys*212,-xs*4,-ys*32,ICE,1);
             rect(xs*329,ys*188,-xs*2,-ys*64,BLUE,.85);
+        }
+        for(int side=-1;side<=1;side+=2){
+            color(BLUE,.85);
+            diamond(side*254,-162,6);
+            diamond(side*267,-162,3);
+            rect(side*193,-163,side*51,1.5,BLUE,.65);
+            for(int j=0;j<3;j++){
+                rect(side*(300-6*j),-189,side*2,14-j*3,ICE,.7);
+                rect(side*(300-6*j),189,side*2,-14+j*3,ICE,.7);
+            }
+            if(quality>0){
+                double y=145*Math.sin(time*.0018)*side;
+                rect(side*320,y-24,-side*2,48,ICE,.94);
+                rect(side*325,y-24,-side*10,48,BLUE,.14);
+            }
         }
         rect(-265,-121,530,1.5,BLUE,.6);
         rect(-265,146,530,1.4,BLUE,.55);
@@ -189,6 +210,17 @@ final class Hologram {
             shell();
             if(t>=1)content(age);
             hover=focus;
+            // A constant pixel-space reticle stays visible above the translucent panel.
+            glLoadIdentity();
+            glTranslated(0,0,-1);
+            double pixel=2*plane.fov/mc.displayHeight;
+            glScaled(pixel,pixel,pixel);
+            double r=focus<0?3:5;
+            for(int side=-1;side<=1;side+=2){
+                rect(side*r,-1,side*5,2,ICE,.98);
+                rect(-1,side*r,2,side*5,ICE,.98);
+            }
+            if(focus>=0){color(BLUE,1);diamond(0,0,2);}
         }finally{
             glPopMatrix();glMatrixMode(GL_PROJECTION);glPopMatrix();glMatrixMode(mode);
             glPopAttrib();
