@@ -1,0 +1,4 @@
+allprojects { afterEvaluate {
+ sourceSets.main.java.srcDir 'verification/attributes'
+ tasks.withType(JavaExec).all { if(name=='runClient') args '--width','1280','--height','800' }
+} }

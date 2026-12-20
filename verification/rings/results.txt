@@ -1,0 +1,6 @@
+[22:53:08] [Server thread/INFO] [STDOUT]: [hollow.ServerCheck:fill:46]: RINGS PASS ten to six migration and partial returns
+[22:53:08] [Server thread/INFO] [STDOUT]: [hollow.ServerCheck:fill:51]: RINGS PASS equip, stacking, full, replay, save and reload
+[22:53:12] [Server thread/INFO] [STDOUT]: [hollow.ServerCheck:respawn:59]: RINGS PASS death
+[22:53:14] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:38]: RINGS PASS sync
+[22:53:15] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:43]: RINGS PASS removal sync
+[22:53:15] [Server thread/INFO] [STDOUT]: [hollow.ServerCheck:removed:65]: RINGS PASS unequip, exact stack, no duplicate

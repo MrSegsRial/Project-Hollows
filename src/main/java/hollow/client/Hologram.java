@@ -1,6 +1,5 @@
 package hollow.client;
 
-import hollow.SystemProfile;
 import hollow.client.vfx.DynamicStrip;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -12,11 +11,8 @@ import static org.lwjgl.opengl.GL11.*;
 final class Hologram {
     static final int ICE=0xeaffff,BLUE=0x56dfff,MUTED=0x89bede,RED=0xff5970;
     private static final String[] names={"STATUS","SKILLS","QUESTS","TITLES","INVENTORY","SETTINGS"};
-    private static final String[] attributes={"Strength","Agility","Vitality","Intelligence","Perception"};
     private static final String[] opening={"Next opening: Left","Next opening: Center","Next opening: Right"};
     private static final String[] modes={"LOW","HIGH","ULTRA"};
-    private static final String[] values=new String[5];
-    private static String level,progress,points,identity;
     private static final int[] advance=new int[128];
     private static DynamicTexture atlas;
     private static float opacity;
@@ -44,13 +40,6 @@ final class Hologram {
         atlas.setBlurMipmap(true,false);
     }
 
-    static void refresh(SystemProfile p){
-        level="LEVEL   "+p.level;
-        progress=p.xp+"  /  "+p.needed+" XP";
-        points="Available points    "+p.points;
-        identity="Class   "+(p.profession.isEmpty()?"None":p.profession)+"     /     Title   "+(p.title.isEmpty()?"None":p.title);
-        for(int i=0;i<5;i++)values[i]=Integer.toString(p.stats[i]);
-    }
 
     private static void color(int rgb,double a){
         glColor4d((rgb>>16&255)/255.,(rgb>>8&255)/255.,(rgb&255)/255.,a*opacity);
@@ -97,7 +86,7 @@ final class Hologram {
         frame(x,y,w,h,lit?2:1.2,lit?ICE:BLUE,lit?1:.6);
         rect(x,y,3,h,BLUE,lit?1:.45);
         if(hot)frame(x-4,y-4,w+8,h+8,1,BLUE,.65);
-        text(label,x+w*.5,y+h*.5,20,lit?ICE:0xbdeaff);
+        text(label,x+w*.5,y+h*.5,h==26?Math.min(16,w*1.5/Math.max(1,label.length())):20,lit?ICE:0xbdeaff);
     }
 
     private static void diamond(int x,int y,int r){
@@ -146,11 +135,19 @@ final class Hologram {
                 rect(side*325,y-24,-side*10,48,BLUE,.14);
             }
         }
+        if(page==Page.STATUS||page==Page.INVENTORY)return;
         rect(-265,-121,530,1.5,BLUE,.6);
         rect(-265,146,530,1.4,BLUE,.55);
         rect(-42,-122,84,3,ICE,.95);
     }
 
+    static final StatPanel stats=new StatPanel();
+    static final StatPanel.Ink ink=new StatPanel.Ink(){
+        public void line(String s,int x,int y,int size,int rgb){text(s,x,y,size,rgb);}
+        public void button(int id,int x,int y,int w,String label,boolean on){
+            Hologram.button(id,x,y,w,26,label,on);
+        }
+    };
     private static void content(long age){
         boolean notice=page==Page.NOTICE;
         text(notice?"N O T I F I C A T I O N":page==Page.HOME?"S Y S T E M":page.name(),0,-162,31,ICE);
@@ -161,19 +158,23 @@ final class Hologram {
             if(age>1200)button(0,-112,81,224,46,"ENTER",false);
         }else if(page==Page.HOME){
             for(int i=0;i<6;i++)button(i,-265+(i%2)*282,-96+i/2*78,248,58,names[i],false);
-        }else if(page==Page.STATUS){
-            text(level,-174,-72,26,ICE);
-            text(progress,-174,-34,17,BLUE);
-            rect(-254,-10,160,4,MUTED,.3);
-            rect(-254,-10,160.*profile.xp/profile.needed,4,BLUE,1);
-            text(points,-174,29,18,profile.points==0?MUTED:ICE);
-            text(identity,0,119,16,MUTED);
-            for(int i=0;i<5;i++){
-                int y=-90+43*i;
-                text(attributes[i],88,y,18,ICE);
-                text(values[i],183,y,19,BLUE);
-                if(profile.points>0)button(i,222,y-16,40,32,"+",false);
+        }else if(page==Page.INVENTORY){
+            text("LEFT HAND",-140,-130,17,BLUE);
+            text("RIGHT HAND",140,-130,17,BLUE);
+            for(int i=0;i<hollow.RingSlots.COUNT;i++){
+                int x=i<hollow.RingSlots.PER_HAND?-273:7,y=-100+i%hollow.RingSlots.PER_HAND*68;
+                net.minecraft.nbt.NBTTagCompound n=profile.view.getCompoundTag("slot"+i);
+                boolean filled=n.hasKey("name");
+                String title=filled?n.getString("rank")+"   "+n.getString("name"):"[ Empty ]";
+                button(i,x,y,266,26,(i%hollow.RingSlots.PER_HAND+1)+"   "+title,false);
+                if(filled)text(n.getBoolean("valid")?n.getString("effect"):"Inactive roll",x+133,y+43,16,MUTED);
             }
+            net.minecraft.item.ItemStack held=mc.player.getHeldItemMainhand();
+            text(held.getItem() instanceof hollow.Artifacts.Ring?"Ready   /   "+held.getDisplayName():"Select a ring in your hotbar",0,118,16,ICE);
+            text(profile.view.getInteger("waiting")>0?"Free inventory space to reclaim "+profile.view.getInteger("waiting")+" retired rings":mc.player.inventory.getFirstEmptyStack()<0?"Inventory full  /  Free a space before removal":
+                "Select an empty slot to equip or a filled slot to remove",0,141,14,BLUE);
+        }else if(page==Page.STATUS){
+            stats.draw(profile,ink,mc.world.getTotalWorldTime());
         }else if(page==Page.SETTINGS){
             button(3,-150,85,300,44,opening[position.ordinal()],false);
             text("Visual quality",0,-59,23,ICE);

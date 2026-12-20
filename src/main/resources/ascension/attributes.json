@@ -1,0 +1,284 @@
+{
+  "dashBase": 8,
+  "dashFloor": 1,
+  "dashStart": 10,
+  "dashRate": 0.035,
+  "armorK": 50,
+  "stats": [
+    {
+      "id": "STR",
+      "description": "Power, penetration and stagger",
+      "base": 10,
+      "min": 0,
+      "max": 1000000,
+      "knee": 0,
+      "weights": {}
+    },
+    {
+      "id": "AGI",
+      "description": "Dash recovery, speed and criticals",
+      "base": 10,
+      "min": 0,
+      "max": 1000000,
+      "knee": 0,
+      "weights": {}
+    },
+    {
+      "id": "VIT",
+      "description": "Health capacity and recovery",
+      "base": 10,
+      "min": 0,
+      "max": 1000000,
+      "knee": 0,
+      "weights": {}
+    },
+    {
+      "id": "END",
+      "description": "Armor, stamina and stability",
+      "base": 10,
+      "min": 0,
+      "max": 1000000,
+      "knee": 0,
+      "weights": {}
+    },
+    {
+      "id": "INT",
+      "description": "Magic, mana and cooldowns",
+      "base": 10,
+      "min": 0,
+      "max": 1000000,
+      "knee": 0,
+      "weights": {}
+    },
+    {
+      "id": "PER",
+      "description": "Precision and status defense",
+      "base": 10,
+      "min": 0,
+      "max": 1000000,
+      "knee": 0,
+      "weights": {}
+    },
+    {
+      "id": "health",
+      "description": "Maximum health",
+      "base": 20,
+      "min": 1,
+      "max": 1000000,
+      "knee": 0,
+      "weights": {
+        "VIT": 2
+      }
+    },
+    {
+      "id": "armor",
+      "description": "Innate plus equipment armor",
+      "base": 0,
+      "min": 0,
+      "max": 1000000,
+      "knee": 0,
+      "weights": {
+        "END": 1
+      }
+    },
+    {
+      "id": "physical_damage",
+      "description": "Weapon damage multiplier",
+      "base": 1,
+      "min": 0,
+      "max": 10,
+      "knee": 9,
+      "weights": {
+        "STR": 0.025
+      }
+    },
+    {
+      "id": "physical_resistance",
+      "description": "Fraction of damage mitigated",
+      "base": 0,
+      "min": 0,
+      "max": 0.75,
+      "knee": 0.75,
+      "weights": {
+        "VIT": 0.002
+      }
+    },
+    {
+      "id": "magical_damage",
+      "description": "Spell damage multiplier",
+      "base": 1,
+      "min": 0,
+      "max": 10,
+      "knee": 9,
+      "weights": {
+        "INT": 0.025
+      }
+    },
+    {
+      "id": "magical_resistance",
+      "description": "Fraction of damage mitigated",
+      "base": 0,
+      "min": 0,
+      "max": 0.75,
+      "knee": 0.75,
+      "weights": {
+        "INT": 0.002
+      }
+    },
+    {
+      "id": "penetration",
+      "description": "Flat armor ignored",
+      "base": 0,
+      "min": 0,
+      "max": 500,
+      "knee": 500,
+      "weights": {
+        "STR": 0.16
+      }
+    },
+    {
+      "id": "critical_chance",
+      "description": "Critical probability",
+      "base": 0,
+      "min": 0,
+      "max": 0.75,
+      "knee": 0.75,
+      "weights": {
+        "PER": 0.004,
+        "AGI": 0.001
+      }
+    },
+    {
+      "id": "critical_damage",
+      "description": "Critical multiplier",
+      "base": 1.5,
+      "min": 1,
+      "max": 4,
+      "knee": 2.5,
+      "weights": {
+        "PER": 0.01
+      }
+    },
+    {
+      "id": "attack_speed",
+      "description": "Attack speed multiplier",
+      "base": 1,
+      "min": 0.1,
+      "max": 2,
+      "knee": 1,
+      "weights": {
+        "AGI": 0.006
+      }
+    },
+    {
+      "id": "movement_speed",
+      "description": "Movement speed multiplier",
+      "base": 1,
+      "min": 0.1,
+      "max": 1.6,
+      "knee": 0.6,
+      "weights": {
+        "AGI": 0.006
+      }
+    },
+    {
+      "id": "stagger_power",
+      "description": "Stagger multiplier",
+      "base": 1,
+      "min": 0.1,
+      "max": 5,
+      "knee": 4,
+      "weights": {
+        "STR": 0.006
+      }
+    },
+    {
+      "id": "stagger_resistance",
+      "description": "Stagger prevention fraction",
+      "base": 0,
+      "min": 0,
+      "max": 0.85,
+      "knee": 0.85,
+      "weights": {
+        "END": 0.006
+      }
+    },
+    {
+      "id": "stamina",
+      "description": "Maximum stamina",
+      "base": 100,
+      "min": 0,
+      "max": 1000000,
+      "knee": 0,
+      "weights": {
+        "END": 5
+      }
+    },
+    {
+      "id": "stamina_regen",
+      "description": "Stamina per second",
+      "base": 5,
+      "min": 0,
+      "max": 100,
+      "knee": 95,
+      "weights": {
+        "END": 0.2
+      }
+    },
+    {
+      "id": "mana",
+      "description": "Maximum mana",
+      "base": 100,
+      "min": 0,
+      "max": 1000000,
+      "knee": 0,
+      "weights": {
+        "INT": 5
+      }
+    },
+    {
+      "id": "mana_regen",
+      "description": "Mana per second",
+      "base": 5,
+      "min": 0,
+      "max": 100,
+      "knee": 95,
+      "weights": {
+        "INT": 0.2
+      }
+    },
+    {
+      "id": "health_regen",
+      "description": "Extra health per second",
+      "base": 0,
+      "min": 0,
+      "max": 5,
+      "knee": 5,
+      "weights": {
+        "VIT": 0.01
+      }
+    },
+    {
+      "id": "cooldown_reduction",
+      "description": "Skill cooldown fraction",
+      "base": 0,
+      "min": 0,
+      "max": 0.6,
+      "knee": 0.6,
+      "weights": {
+        "INT": 0.002
+      }
+    },
+    {
+      "id": "status_resistance",
+      "description": "Status resistance fraction",
+      "base": 0,
+      "min": 0,
+      "max": 0.8,
+      "knee": 0.8,
+      "weights": {
+        "PER": 0.004
+      }
+    }
+  ]
+}
