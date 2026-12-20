@@ -10,14 +10,14 @@ actor='goblin_fighter'
 def sample(d,t):
  if type(d)==list:return np.array(d)
  return np.array([np.interp(t,list(map(float,d)),v) for v in zip(*d.values())])
-def render(k,t,angle,N=440,tilt=-15,span=29):
+def render(k,t,angle,N=440,tilt=-15,span=29,baseline=None):
  anim=clips['animation.'+actor+'.'+k]
  t=max(0,t-(0 if anim['loop'] else 2))/20
  cam=Rotation.from_euler('yx',[angle,tilt],degrees=True).as_matrix()
  scale=N/span*anim['bones']['root'].get('scale',[1])[0]
  y,x=np.mgrid[:N,:N]
  bg=np.clip(1-((x/N-.5)**2+(y/N-.36)**2)*1.85,0,1)
- shadow=np.exp(-((x/N-.5)**2*26+(y/N-.868)**2*750))
+ shadow=np.exp(-((x/N-.5)**2*26+(y/N-(baseline if baseline else .868))**2*750))
  img=(np.array([20,23,31])+bg[:,:,None]*[59,64,65]-shadow[:,:,None]*[22,23,23]).astype('uint8')
  depth=np.full((N,N),100.)
  mats={'':np.eye(4)}
@@ -39,6 +39,7 @@ def render(k,t,angle,N=440,tilt=-15,span=29):
     r1=basis@r;s1=basis@s
     q=basis@origin+cam@(m[:3,3]-[0,11,0])
     a0,b0=q[:2]*[scale,-scale]+N/2
+    if baseline:b0+=baseline*N-N/2-11*scale
     e,f=r1[:2]*[scale,-scale];g,j=s1[:2]*[scale,-scale]
     xx=[a0,a0+e,a0+g,a0+e+g];yy=[b0,b0+f,b0+j,b0+f+j]
     rect=np.s_[max(0,int(min(yy))):max(0,int(max(yy))+1),max(0,int(min(xx))):max(0,int(max(xx))+1)]

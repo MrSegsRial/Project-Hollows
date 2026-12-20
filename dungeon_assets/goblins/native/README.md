@@ -1,4 +1,5 @@
 # Ashjaw tribe · native GeckoLib 3.0.31 / Forge 1.12.2
+[Gate boss expansion and current ranks](BOSSES.md) · [Boss combat reel](court.mp4)
 
 ![Six native goblins](lineup.png)
 
