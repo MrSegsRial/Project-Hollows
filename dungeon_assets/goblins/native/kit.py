@@ -49,6 +49,7 @@ def equip(role,bone,cube,palette,patterns,base):
    add('body','shaft',[1.5+j*2,16,3],[1,2+j,1],'VR')
    add('body','feather',[1+j*2,18+j,3],[2,3,1],'NO',['OH','NO','TN'])
   bone('nock','hand_l',[5,7,0])
+  for end,y in [('top',14.5),('bottom',.5)]:bone('string_'+end,weapon,[-5,y,1])
  if role=='shaman':
   bone('socket_element',weapon,[-5,19,-1])
   add(weapon,'staff',[-5.5,1,-1.8],[1,16,1],'BTV')
@@ -110,7 +111,8 @@ def motion(role,p,g,w,h,end):
 def adjust(role,k,t,rot):
  if role=='archer':
   if k=='attack':
-   rot['arm_r'][2]=-22;rot['arm_l'][2]=27
+   weight=max(0,min(1,(t-2)/5,(31-t)/9))
+   rot['arm_r'][1]=-18*weight;rot['arm_l'][1]=58*weight;rot['arm_l'][2]=-47*weight
    rot['hand_l'][1]=32
   elif k!='death':rot['hand_r'][0]=-rot['arm_r'][0]
  if role=='assassin':rot['body'][0]+=6

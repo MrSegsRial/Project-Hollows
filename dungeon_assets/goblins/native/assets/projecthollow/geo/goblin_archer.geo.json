@@ -660,6 +660,24 @@
             0
           ],
           "parent": "hand_l"
+        },
+        {
+          "name": "string_top",
+          "pivot": [
+            -5,
+            14.5,
+            1
+          ],
+          "parent": "socket_weapon"
+        },
+        {
+          "name": "string_bottom",
+          "pivot": [
+            -5,
+            0.5,
+            1
+          ],
+          "parent": "socket_weapon"
         }
       ]
     }
