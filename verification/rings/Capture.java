@@ -35,14 +35,24 @@ public class Capture {
   }
   if(tick==150){
    save("rings");
-   if(profile.view.hasKey("slot9"))System.out.println("RINGS PASS sync");
+   if(profile.view.hasKey("slot5")&&!profile.view.hasKey("slot6"))System.out.println("RINGS PASS sync");
    select(0);
   }
   if(tick==175){
    server(ServerCheck::removed);
    if(!profile.view.hasKey("slot0"))System.out.println("RINGS PASS removal sync");
   }
-  if(tick==190)mc.shutdown();
+  if(tick==185){
+   server(p->{
+    long t=p.world.getTotalWorldTime();
+    PlayerStats.of(p).put(new Attributes.Mod("Sprint","AGI",Attributes.Source.BUFF,Attributes.Op.FLAT,8,t+800));
+    PlayerStats.of(p).put(new Attributes.Mod("Fatigue","AGI",Attributes.Source.DEBUFF,Attributes.Op.PERCENT,-.15,t+450));
+   });
+   open(Page.STATUS);select(21);
+  }
+  if(tick==225){save("agility");select(16);select(15);}
+  if(tick==245){save("effects");select(16);select(26);}
+  if(tick==265){save("derivedDetail");mc.shutdown();}
  }
  static void server(java.util.function.Consumer<net.minecraft.entity.player.EntityPlayerMP> f){
   mc.getIntegratedServer().addScheduledTask(()->{

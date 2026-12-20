@@ -111,6 +111,7 @@ public final class PlayerStats {
             i++;
         }
         v.setInteger("size",i);v.setDouble("armor",a.get("armor"));
+        StatDetails.write(a,v);
         s.sent=a.version();s.sync=false;
     }
     private static boolean player(Object e){return e instanceof EntityPlayerMP&&!(e instanceof FakePlayer);}
@@ -120,6 +121,7 @@ public final class PlayerStats {
         if(!p.isEntityAlive())return;
         PlayerStats s=state(p);
         s.stats.expire(p.world.getTotalWorldTime());
+        if(p.ticksExisted%10==0&&RingSlots.returnOverflow(p))s.sync=true;
         if(s.gearDirty||p.ticksExisted%10==0){s.armor(p);s.gearDirty=false;}
         if(p.ticksExisted%20==0&&p.world.getGameRules().getBoolean("naturalRegeneration")){
             float heal=(float)s.stats.get("health_regen");

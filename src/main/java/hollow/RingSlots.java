@@ -9,7 +9,46 @@ import net.minecraftforge.fml.common.network.simpleimpl.*;
 
 /** Owner-only index requests. PlayerPersisted travels with the vanilla player save and respawn. */
 public final class RingSlots implements IMessage,IMessageHandler<RingSlots,IMessage> {
-    static final String KEY="AscensionRings";
+    public static final int PER_HAND=3, COUNT=2*PER_HAND;
+    static final String KEY="AscensionRingsV2",LEGACY="AscensionRings";
+    // Move only retained stacks. The legacy compound doubles as an inactive return queue.
+    static void migrate(NBTTagCompound root){
+        if(!root.hasKey(LEGACY)||root.hasKey(KEY))return;
+        NBTTagCompound old=root.getCompoundTag(LEGACY),bag=new NBTTagCompound();
+        for(int i=0;i<COUNT;i++){
+            String k="slot"+(i<PER_HAND?i:i+2);
+            if(old.hasKey(k)){
+                bag.setTag("slot"+i,old.getCompoundTag(k));
+                old.removeTag(k);
+            }
+        }
+        root.setTag(KEY,bag);
+        if(old.isEmpty())root.removeTag(LEGACY);
+    }
+    static boolean returnOverflow(EntityPlayerMP p){
+        NBTTagCompound root=PlayerStats.persistent(p);
+        if(!root.hasKey(LEGACY)||p.openContainer!=p.inventoryContainer||p.isSpectator())return false;
+        migrate(root);
+        NBTTagCompound old=root.getCompoundTag(LEGACY);
+        boolean changed=false;
+        for(int i=0;i<10;i++){
+            String k="slot"+i;
+            if(!old.hasKey(k))continue;
+            int free=p.inventory.getFirstEmptyStack();
+            if(free<0)break;
+            ItemStack s=new ItemStack(old.getCompoundTag(k));
+            if(!(s.getItem() instanceof Artifacts.Ring)||s.getCount()!=1)continue;
+            old.removeTag(k);
+            p.inventory.setInventorySlotContents(free,s);
+            changed=true;
+        }
+        if(old.isEmpty())root.removeTag(LEGACY);
+        if(changed){
+            p.inventory.markDirty();
+            p.inventoryContainer.detectAndSendChanges();
+        }
+        return changed;
+    }
     private static final Map<EntityPlayerMP,Long> last=new WeakHashMap<>();
     int slot=-1,hand;
     long revision;
@@ -24,7 +63,7 @@ public final class RingSlots implements IMessage,IMessageHandler<RingSlots,IMess
         if(b.readableBytes()!=10){b.skipBytes(b.readableBytes());return;}
         revision=b.readLong();
         int i=b.readByte();hand=b.readByte();
-        if(i>=0&&i<10&&hand>=-1&&hand<9)slot=i;
+        if(i>=0&&i<COUNT&&hand>=-1&&hand<9)slot=i;
     }
     public IMessage onMessage(RingSlots m,MessageContext ctx){
         if(m.slot<0)return null;
@@ -39,12 +78,14 @@ public final class RingSlots implements IMessage,IMessageHandler<RingSlots,IMess
         return null;
     }
     static boolean move(EntityPlayerMP p,int slot,int hand,long revision){
-        if(slot<0||slot>=10||hand< -1||hand>=9||p.connection.player!=p||p.hasDisconnected()
+        if(slot<0||slot>=COUNT||hand< -1||hand>=9||p.connection.player!=p||p.hasDisconnected()
             ||!p.isEntityAlive()||p.isSpectator()||p.openContainer!=p.inventoryContainer
             ||!p.inventory.getItemStack().isEmpty())return false;
         SystemProfile data=PlayerSystem.load(p);
         if(!data.awake||data.revision!=revision)return false;
-        NBTTagCompound root=PlayerStats.persistent(p),bag=root.getCompoundTag(KEY);
+        NBTTagCompound root=PlayerStats.persistent(p);
+        migrate(root);
+        NBTTagCompound bag=root.getCompoundTag(KEY);
         String k="slot"+slot;
         if(hand==-1){
             int free=p.inventory.getFirstEmptyStack();
@@ -73,8 +114,11 @@ public final class RingSlots implements IMessage,IMessageHandler<RingSlots,IMess
         return true;
     }
     static void refresh(EntityPlayerMP p,Attributes a,NBTTagCompound view){
-        NBTTagCompound bag=PlayerStats.persistent(p).getCompoundTag(KEY);
-        for(int i=0;i<10;i++){
+        NBTTagCompound root=PlayerStats.persistent(p);
+        migrate(root);
+        view.setInteger("waiting",root.getCompoundTag(LEGACY).getSize());
+        NBTTagCompound bag=root.getCompoundTag(KEY);
+        for(int i=0;i<COUNT;i++){
             String key="slot"+i,prefix="artifact:"+i+":";
             view.removeTag(key);
             if(bag.hasKey(key)){

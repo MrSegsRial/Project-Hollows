@@ -19,7 +19,7 @@ public class ServerCheck {
         first.setCount(2);
         require(!RingSlots.move(p,0,hand,data.revision));
         first.setCount(1);
-        for(int i=0;i<10;i++){
+        for(int i=0;i<6;i++){
             ItemStack s=i<2?first.copy():Artifacts.create(new java.util.ArrayList<>(Artifacts.all()).get(110+i*3).def.id,rng,i==5);
             p.inventory.setInventorySlotContents(hand,s);
             NBTTagCompound n=Artifacts.read(s);
@@ -32,6 +32,18 @@ public class ServerCheck {
         expected=PlayerStats.persistent(p).getCompoundTag(RingSlots.KEY).copy();
         for(int i=0;i<36;i++)p.inventory.setInventorySlotContents(i,first.copy());
         require(!RingSlots.move(p,0,-1,PlayerSystem.load(p).revision));
+        NBTTagCompound root=PlayerStats.persistent(p),old=new NBTTagCompound();
+        for(int i=0;i<6;i++)old.setTag("slot"+(i<3?i:i+2),expected.getCompoundTag("slot"+i).copy());
+        for(int i:new int[]{3,4,8,9})old.setTag("slot"+i,first.serializeNBT());
+        root.removeTag(RingSlots.KEY);root.setTag(RingSlots.LEGACY,old);
+        require(!RingSlots.returnOverflow(p)&&old.getSize()==4);
+        require(expected.equals(root.getCompoundTag(RingSlots.KEY)));
+        p.inventory.setInventorySlotContents(0,ItemStack.EMPTY);
+        require(RingSlots.returnOverflow(p)&&old.getSize()==3);
+        p.inventory.clear();
+        require(RingSlots.returnOverflow(p)&&!RingSlots.returnOverflow(p));
+        require(!root.hasKey(RingSlots.LEGACY)&&p.inventory.getFirstEmptyStack()==3);
+        System.out.println("RINGS PASS ten to six migration and partial returns");
         p.inventory.clear();p.inventoryContainer.detectAndSendChanges();
         p.getServer().getPlayerList().saveAllPlayerData();
         NBTTagCompound disk=p.world.getSaveHandler().getPlayerNBTManager().readPlayerData(p);

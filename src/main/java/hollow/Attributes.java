@@ -119,7 +119,7 @@ public final class Attributes {
         double b=r.base,f=0,p=0,m=1;
         for(int i=0;i<6;i++)if(PRIMARY[i].equals(id))b+=spent[i];
         for(Map.Entry<String,Double> e:r.weights.entrySet())
-            b+=e.getValue()*(get(e.getKey())-rules.map.get(e.getKey()).base);
+            b+=contribution(e);
         for(Mod mod:mods.values())if(id.equals(mod.id)){
             switch(mod.op){
                 case FLAT:f+=mod.value;break;
@@ -128,6 +128,16 @@ public final class Attributes {
             }
         }
         v=new Value(b,f,p,m,r);cache.put(id,v);return v;
+    }
+    private double contribution(Map.Entry<String,Double> weight){
+        return weight.getValue()*(get(weight.getKey())-rules.map.get(weight.getKey()).base);
+    }
+    Collection<Mod> modifiers(){return Collections.unmodifiableCollection(mods.values());}
+    Rule rule(String id){return rules.map.get(id);}
+    Map<String,Double> contributions(String id){
+        Map<String,Double> result=new LinkedHashMap<>();
+        for(Map.Entry<String,Double> w:rule(id).weights.entrySet())result.put(w.getKey(),contribution(w));
+        return result;
     }
     public double get(String id){return value(id).total;}
     public int dashTicks(){return rules.dashTicks(get("AGI"));}

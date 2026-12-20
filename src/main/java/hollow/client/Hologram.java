@@ -135,7 +135,7 @@ final class Hologram {
                 rect(side*325,y-24,-side*10,48,BLUE,.14);
             }
         }
-        if(page==Page.STATUS)return;
+        if(page==Page.STATUS||page==Page.INVENTORY)return;
         rect(-265,-121,530,1.5,BLUE,.6);
         rect(-265,146,530,1.4,BLUE,.55);
         rect(-42,-122,84,3,ICE,.95);
@@ -161,20 +161,20 @@ final class Hologram {
         }else if(page==Page.INVENTORY){
             text("LEFT HAND",-140,-130,17,BLUE);
             text("RIGHT HAND",140,-130,17,BLUE);
-            for(int i=0;i<10;i++){
-                int x=i<5?-273:7,y=-112+i%5*43;
+            for(int i=0;i<hollow.RingSlots.COUNT;i++){
+                int x=i<hollow.RingSlots.PER_HAND?-273:7,y=-100+i%hollow.RingSlots.PER_HAND*68;
                 net.minecraft.nbt.NBTTagCompound n=profile.view.getCompoundTag("slot"+i);
                 boolean filled=n.hasKey("name");
                 String title=filled?n.getString("rank")+"   "+n.getString("name"):"[ Empty ]";
-                button(i,x,y,266,26,(i%5+1)+"   "+title,false);
-                if(filled)text(n.getBoolean("valid")?n.getString("effect"):"Inactive roll",x+133,y+34,13,MUTED);
+                button(i,x,y,266,26,(i%hollow.RingSlots.PER_HAND+1)+"   "+title,false);
+                if(filled)text(n.getBoolean("valid")?n.getString("effect"):"Inactive roll",x+133,y+43,16,MUTED);
             }
             net.minecraft.item.ItemStack held=mc.player.getHeldItemMainhand();
             text(held.getItem() instanceof hollow.Artifacts.Ring?"Ready   /   "+held.getDisplayName():"Select a ring in your hotbar",0,118,16,ICE);
-            text(mc.player.inventory.getFirstEmptyStack()<0?"Inventory full  /  Free a space before removal":
+            text(profile.view.getInteger("waiting")>0?"Free inventory space to reclaim "+profile.view.getInteger("waiting")+" retired rings":mc.player.inventory.getFirstEmptyStack()<0?"Inventory full  /  Free a space before removal":
                 "Select an empty slot to equip or a filled slot to remove",0,141,14,BLUE);
         }else if(page==Page.STATUS){
-            stats.draw(profile,ink);
+            stats.draw(profile,ink,mc.world.getTotalWorldTime());
         }else if(page==Page.SETTINGS){
             button(3,-150,85,300,44,opening[position.ordinal()],false);
             text("Visual quality",0,-59,23,ICE);
