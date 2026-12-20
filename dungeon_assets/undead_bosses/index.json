@@ -1,4 +1,13 @@
 {
+  "forgotten_executioner": {
+    "rank": "F+",
+    "geometry": "assets/projecthollow/geo/forgotten_executioner.geo.json",
+    "texture": "assets/projecthollow/textures/entity/forgotten_executioner.png",
+    "animation": "assets/projecthollow/animations/forgotten_executioner.animation.json",
+    "combat": "forgotten_executioner.json",
+    "clips": 11,
+    "triangles": 612
+  },
   "gravekeeper": {
     "rank": "F",
     "geometry": "assets/projecthollow/geo/gravekeeper.geo.json",

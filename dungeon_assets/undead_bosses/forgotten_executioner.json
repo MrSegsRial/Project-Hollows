@@ -1,0 +1,216 @@
+{
+  "id": "forgotten_executioner",
+  "rank": "F+",
+  "fps": 20,
+  "blend_ticks": 2,
+  "triangles": 612,
+  "bones": 14,
+  "atlas": 128,
+  "sockets": {
+    "socket_core": [
+      0,
+      23,
+      -3
+    ],
+    "socket_ground": [
+      0,
+      0,
+      0
+    ],
+    "socket_weapon": [
+      -6.5,
+      16,
+      0
+    ],
+    "socket_offhand": [
+      6.5,
+      16,
+      0
+    ],
+    "socket_edge": [
+      -6.5,
+      7,
+      -24
+    ]
+  },
+  "clips": {
+    "idle": {
+      "ticks": 44,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "ticks": 32,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "ticks": 21,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "ticks": 26,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "ticks": 14,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "cleave": {
+      "ticks": 47,
+      "loop": false,
+      "physical": [
+        26
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        24
+      ],
+      "windows": [
+        {
+          "ticks": [
+            26,
+            28
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.41,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        28,
+        47
+      ]
+    },
+    "advance": {
+      "ticks": 53,
+      "loop": false,
+      "physical": [
+        20,
+        34
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        18
+      ],
+      "windows": [
+        {
+          "ticks": [
+            20,
+            22
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.41,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            34,
+            36
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.41,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        36,
+        53
+      ]
+    },
+    "sentence": {
+      "ticks": 63,
+      "loop": false,
+      "physical": [
+        41
+      ],
+      "events": {
+        "step": 15
+      },
+      "telegraph": [
+        0,
+        13
+      ],
+      "windows": [
+        {
+          "ticks": [
+            41,
+            43
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.41,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        43,
+        63
+      ]
+    },
+    "reap": {
+      "ticks": 57,
+      "loop": false,
+      "physical": [
+        22,
+        39
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        20
+      ],
+      "windows": [
+        {
+          "ticks": [
+            22,
+            24
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.41,
+          "base": "socket_weapon"
+        },
+        {
+          "ticks": [
+            39,
+            41
+          ],
+          "socket": "socket_edge",
+          "shape": "swept_capsule",
+          "radius_blocks": 0.41,
+          "base": "socket_weapon"
+        }
+      ],
+      "recovery": [
+        41,
+        57
+      ]
+    }
+  }
+}
