@@ -93,8 +93,8 @@ public class Raider extends EntityMob implements IAnimatable,Parry.Reaction {
     protected void updateAITasks(){
         if(instance!=0){
             if(world.getClosestPlayerToEntity(this,60)==null)return;
-            if(Math.abs(posX-Dungeon.center(instance))>19||posY<63||posZ< -5||posZ>42)
-                setPositionAndUpdate(Dungeon.center(instance)+.5,64,room==0?16:34);
+            if(Math.abs(posX-Dungeon.center(instance))>19||posY<63||posZ-Dungeon.row(instance)< -5||posZ-Dungeon.row(instance)>42)
+                setPositionAndUpdate(Dungeon.center(instance)+.5,64,Dungeon.row(instance)+(room==0?16:34));
         }
         cooldown--;stagger--;
         if(!clip().loop){
@@ -108,7 +108,7 @@ public class Raider extends EntityMob implements IAnimatable,Parry.Reaction {
         if(p==null){if(!action().equals("idle"))play("idle");return;}
         double dist=getDistance(p);
         rotationYaw=rotationYawHead=renderYawOffset=(float)Math.toDegrees(Math.atan2(posX-p.posX,p.posZ-posZ));
-        boolean ranged=spec.id.contains("archer")||spec.id.contains("mage")||spec.id.endsWith("shaman");
+        boolean ranged=spec.id.contains("archer")||(spec.id.contains("mage")||spec.id.equals("mage_marrow"))||spec.id.endsWith("shaman");
         if(dist>(ranged?12:1.35+width)||!canEntityBeSeen(p)){
             if(!action().equals("run"))play("run");
             if(ticksExisted%8==0)getNavigator().tryMoveToEntityLiving(p,1.1);
@@ -132,24 +132,30 @@ public class Raider extends EntityMob implements IAnimatable,Parry.Reaction {
     }
     void step(){
         Roster.Clip c=clip();String k=action();int t=age();
-        if(k.equals("phase_transition")&&t==46)dataManager.set(SECOND,true);
+        if(k.equals("phase_transition")&&(t==c.event("phase_two")||t==c.event("ascend")))dataManager.set(SECOND,true);
         if(c.tracks==null)return;
         rotationYawHead=renderYawOffset=rotationYaw;
         Vec3d dir=Vec3d.fromPitchYaw(0,rotationYaw);
-        if(k.equals("charge")&&t>=c.event("rush")&&t<c.event("stop")||k.equals("advance")&&t>=6&&t<=18||t==c.event("dash")||t==c.event("step")||k.equals("lunge")&&t<9){
+        if(k.equals("charge")&&t>=c.event("rush")&&t<c.event("stop")||k.equals("advance")&&t>=6&&t<=18||t==c.event("dash")||t==c.event("step")||t==c.event("sidestep")||k.equals("march")&&t%8==1&&t<24||k.equals("pursuit")&&t<=10||k.equals("lunge")&&t<9){
             double speed=k.equals("withdraw")||k.equals("reposition")||k.equals("evade")?-.65:.18;
+            if(t==c.event("sidestep"))dir=new Vec3d(dir.z,0,-dir.x);
             move(MoverType.SELF,dir.x*speed,0,dir.z*speed);
         }
         if(t==c.event("support")||t==c.event("rally")||k.equals("barrier")&&t==c.event("release"))
             for(Raider r:world.getEntitiesWithinAABB(Raider.class,getEntityBoundingBox().grow(6)))if(r.instance==instance)r.heal(4);
         if(t==c.event("projectile")||t==c.event("release")&&(k.equals("bolt")||k.equals("lance")||k.equals("shoot")||spec.id.contains("archer"))){
             EntityTippedArrow arrow=new EntityTippedArrow(world,this);
+            if(c.tracks.containsKey("socket_projectile")){
+                Vec3d from=getPositionVector().add(socket("socket_projectile",t));
+                arrow.setPosition(from.x,from.y,from.z);
+            }
             Vec3d v=new Vec3d(target()).add(.5,1,.5).subtract(arrow.getPositionVector());
             arrow.shoot(v.x,v.y+v.length()*.035,v.z,1.5f,0);arrow.setDamage(spec.damage/1.5);world.spawnEntity(arrow);
         }
-        int radius=t==c.event("outer_ring")?6:t==c.event("ring")?k.equals("execution")?3:4:
-            t==c.event("pulse")||t==c.event("wave")||t==c.event("echo")||t==c.event("flare")?5:
-            t==c.event("release")&&(k.equals("repel")||k.equals("blight"))?3:0;
+        if(k.equals("summon")&&(t==c.event("raise_dead")||t==c.event("release")))summon();
+        double radius=t==c.event("outer_ring")?6:t==c.event("ring")&&spec.ash?k.equals("execution")?3:4:
+            t==c.event("pulse")||t==c.event("wave")||t==c.event("echo")?5:
+            t==c.event("release")&&k.equals("repel")?2.5:t==c.event("release")&&k.equals("blight")?4:0;
         if(radius>0){
             Vec3d origin=k.equals("blight")?new Vec3d(target()):getPositionVector();
             for(EntityPlayer p:world.playerEntities)if(p.getPositionVector().distanceTo(origin)<=radius&&canEntityBeSeen(p))hit(p);
@@ -167,6 +173,25 @@ public class Raider extends EntityMob implements IAnimatable,Parry.Reaction {
                 if((Annaza.segment(box,a,b)||Annaza.segment(box,last,b))&&canEntityBeSeen(p)&&struck.add(p.getUniqueID()))hit(p);
                 if(clip()!=c)return;
             }
+        }
+    }
+    // Summons share the encounter ledger, never create a second boss reward.
+    void summon(){
+        if(instance==0||!HollowConfig.allowSummons)return;
+        net.minecraft.world.WorldServer w=(net.minecraft.world.WorldServer)world;
+        HollowManager data=Portal.manager(w);
+        Dungeon.Run run=data.runs.get(instance);
+        if(run==null||!run.active.contains(getUniqueID())||run.summoned>=HollowConfig.summonLimit)return;
+        Raider add=Roster.find("rotwalker").create(world);
+        add.instance=instance;add.room=room;
+        for(EnumFacing side:EnumFacing.HORIZONTALS){
+            BlockPos p=target().offset(side,2);
+            add.setPosition(p.getX()+.5,p.getY(),p.getZ()+.5);
+            if(!world.getBlockState(p.down()).isTopSolid()||!add.isNotColliding())continue;
+            if(world.spawnEntity(add)){
+                run.active.add(add.getUniqueID());run.summoned++;data.markDirty();
+            }
+            break;
         }
     }
     void hit(EntityPlayer p){p.attackEntityFrom(DamageSource.causeMobDamage(this),spec.damage);}

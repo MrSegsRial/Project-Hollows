@@ -56,7 +56,7 @@ public class Portal extends Entity {
         w.spawnEntity(gate);
     }
     public boolean processInitialInteract(EntityPlayer player,EnumHand hand){
-        if(!world.isRemote&&hand==EnumHand.MAIN_HAND)travel((EntityPlayerMP)player,id,exit);
+        if(player instanceof EntityPlayerMP&&hand==EnumHand.MAIN_HAND&&getDistanceSq(player)<=36)travel((EntityPlayerMP)player,id,exit);
         return true;
     }
     static void travel(EntityPlayerMP p,long id,boolean exit){
@@ -73,7 +73,14 @@ public class Portal extends Entity {
             dest=null;
             for(BlockPos q:BlockPos.getAllInBox(root.add(-3,-1,-3),root.add(3,2,3)))
                 if(m.world.getBlockState(q.down()).isTopSolid()&&m.world.isAirBlock(q)&&m.world.isAirBlock(q.up())){dest=q;break;}
-            if(dest==null)dest=m.world.getTopSolidOrLiquidBlock(m.world.getSpawnPoint());
+            if(dest==null){
+                BlockPos spawn=m.world.getSpawnPoint();
+                for(BlockPos column:BlockPos.getAllInBox(spawn.add(-8,0,-8),spawn.add(8,0,8))){
+                    BlockPos q=m.world.getHeight(column);
+                    if(m.world.getBlockState(q.down()).isTopSolid()&&m.world.isAirBlock(q)&&m.world.isAirBlock(q.up())){dest=q;break;}
+                }
+                if(dest==null)dest=m.world.getHeight(spawn).up();
+            }
         }else{
             if(p.world.getDifficulty()==EnumDifficulty.PEACEFUL||p.dimension!=0||r.stage==4||p.getDistanceSqToCenter(BlockPos.fromLong(r.gate))>36)return;
             WorldServer dungeon=p.getServer().getWorld(dim);
@@ -84,7 +91,16 @@ public class Portal extends Entity {
         p.connection.setPlayerLocation(to.getX()+.5,to.getY(),to.getZ()+.5,0,0);
         p.fallDistance=0;
     }
-    static long current(EntityPlayer p){return Math.round(p.posX/512);}
+    static long current(EntityPlayer p){return Math.round(p.posX/512)+50000L*Math.round(p.posZ/512);}
+    @SubscribeEvent public static void protect(net.minecraftforge.event.world.BlockEvent.BreakEvent e){
+        if(e.getWorld().provider.getDimension()==HollowConfig.dungeonDimension&&!e.getPlayer().isCreative())e.setCanceled(true);
+    }
+    @SubscribeEvent public static void placement(net.minecraftforge.event.world.BlockEvent.PlaceEvent e){
+        if(e.getWorld().provider.getDimension()==HollowConfig.dungeonDimension&&!e.getPlayer().isCreative())e.setCanceled(true);
+    }
+    @SubscribeEvent public static void explosions(net.minecraftforge.event.world.ExplosionEvent.Detonate e){
+        if(e.getWorld().provider.getDimension()==HollowConfig.dungeonDimension)e.getAffectedBlocks().clear();
+    }
     @SubscribeEvent public static void spawnCheck(net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn e){
         if(e.getWorld().provider.getDimension()==HollowConfig.dungeonDimension&&!(e.getEntityLiving() instanceof Raider))e.setResult(Event.Result.DENY);
     }

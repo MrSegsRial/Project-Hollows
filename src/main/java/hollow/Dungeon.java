@@ -13,11 +13,13 @@ import net.minecraft.init.Items;
 public class Dungeon extends WorldProviderSurface {
     static DimensionType type;
     public DimensionType getDimensionType(){return type;}
+    public int getRespawnDimension(EntityPlayerMP player){return 0;}
     public boolean canRespawnHere(){return false;}
     public IChunkGenerator createChunkGenerator(){return new ChunkGeneratorFlat(world,world.getSeed(),false,"3;minecraft:bedrock;127;");}
     static final String[] RANK={"F","F+","E","E+","D","D+"};
     static int rank(String s){return Arrays.asList(RANK).indexOf(s.toUpperCase(Locale.ROOT));}
-    static int center(long id){return (int)id*512;}
+    static int center(long id){return (int)(id%50000)*512;}
+    static int row(long id){return (int)(id/50000)*512;}
     static int room(int x,int z){
         if(Math.abs(x)<=4 && Math.abs(z)<=4)return 1;
         if(Math.abs(x)<=7 && Math.abs(z-15)<=6)return 2;
@@ -29,7 +31,7 @@ public class Dungeon extends WorldProviderSurface {
     }
     static class Run {
         long id,gate;
-        int rank,stage;
+        int rank,stage,summoned;
         boolean ash,built;
         String boss;
         List<String> pack=new ArrayList<>();
@@ -52,7 +54,7 @@ public class Dungeon extends WorldProviderSurface {
                 pack.add(pick.id);budget-=rank(pick.rank)+1;
             }
         }
-        BlockPos at(int x,int z){return new BlockPos(center(id)+x,64,z);}
+        BlockPos at(int x,int z){return new BlockPos(center(id)+x,64,row(id)+z);}
         void build(WorldServer w){
             if(built)return;
             Random rng=new Random(gate);
@@ -108,10 +110,11 @@ public class Dungeon extends WorldProviderSurface {
         }
         void visit(EntityPlayerMP p,HollowManager m){
             WorldServer w=p.getServerWorld();
-            int x=p.getPosition().getX()-center(id),z=p.getPosition().getZ();
+            int x=p.getPosition().getX()-center(id),z=p.getPosition().getZ()-row(id);
             if(stage<2&&z>=23||Math.abs(x)>20||z< -6||z>43||p.posY<62||p.posY>71){
-                p.connection.setPlayerLocation(center(id)+.5,64,.5,0,0);return;
+                p.connection.setPlayerLocation(center(id)+.5,64,row(id)+.5,0,0);return;
             }
+            if(!p.isEntityAlive()||p.isSpectator())return;
             if(w.getDifficulty()==EnumDifficulty.PEACEFUL)return;
             if(stage==1||stage==3){
                 if(w.getTotalWorldTime()%100==0&&w.isAreaLoaded(at(0,18),24)){

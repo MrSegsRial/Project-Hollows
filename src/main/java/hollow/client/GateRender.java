@@ -1,5 +1,6 @@
 package hollow.client;
 import hollow.*;
+import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.util.ResourceLocation;
 import static org.lwjgl.opengl.GL11.*;
@@ -11,11 +12,15 @@ final class GateRender extends Render<Portal> {
         double time=(gate.ticksExisted+partial)*.06;
         int n=HollowConfig.vfxQuality.segments;
         boolean ash=gate.label().endsWith("ASHJAW");
+        int unit=glGetInteger(org.lwjgl.opengl.GL13.GL_ACTIVE_TEXTURE);
         glPushAttrib(GL_ALL_ATTRIB_BITS);
         glPushMatrix();
         try{
             glTranslated(x,y+1.5,z);
             glRotatef(-renderManager.playerViewY,0,1,0);
+            OpenGlHelper.setActiveTexture(OpenGlHelper.lightmapTexUnit);
+            glDisable(GL_TEXTURE_2D);
+            OpenGlHelper.setActiveTexture(OpenGlHelper.defaultTexUnit);
             glDisable(GL_TEXTURE_2D);glDisable(GL_LIGHTING);glDisable(GL_CULL_FACE);
             glEnable(GL_BLEND);glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
             glDepthMask(false);glDisable(GL_ALPHA_TEST);glShadeModel(GL_SMOOTH);
@@ -35,7 +40,7 @@ final class GateRender extends Render<Portal> {
                 }
                 glEnd();
             }
-        }finally{glPopMatrix();glPopAttrib();}
+        }finally{glPopMatrix();glPopAttrib();OpenGlHelper.setActiveTexture(unit);}
         renderLivingLabel(gate,gate.label(),x,y,z,32);
     }
 }
