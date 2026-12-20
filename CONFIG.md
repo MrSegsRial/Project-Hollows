@@ -14,19 +14,11 @@ Back up config/projecthollow.cfg and edit while stopped. The server controls com
 | judgeDefense / judgeRageDefense | 0.25 / 0.6 | Base protection and fraction of protection retained in Phase II |
 | judgeRageSpeed / judgeRageAttack | 1.5 / 2 | Phase II multipliers |
 | judgeResistance | 0.8 | Chance to resist extra stagger recovery |
-| judgeDamage | See below | Ordered nonfatal raw damage values. Preserve all fourteen entries |
+| judgeProjectile / judgeWave / judgePillar | 16 / 18 / 24 | Nonfatal detached contacts in HP |
+| judgeBurnSeconds | 2 | Fire after a successful hazard hit |
+| monsterxp → projecthollow:annaza | 4000 | Whole encounter reward, shared among awakened contributors |
 
-| Attack | HP | Attack | HP |
-|---|---:|---|---:|
-| right_draw | 18 | alternating_pair | 16 |
-| left_return | 16 | rejection_counter | 34 |
-| overhead | 36 | deaths_embrace | 34 |
-| needle | 18 | false_judgement | 24 |
-| flank_left | 20 | crimson_pursuit | 22 |
-| flank_right | 20 | phase_two_rend | 20 |
-| low_reap | 24 | final_verdict | 32 |
-
-Read down the left column, then down the right. Fatal contacts use a separate lethal hit. Keep successRecovery below the eleven-tick spacing of Verdict contacts.
+Physical damage uses explicit action IDs in Annaza.damage. The old positional judgeDamage array no longer applies. Fatal contacts use a separate lethal hit. Keep successRecovery below the six-tick spacing of Verdict's alternating cuts.
 
 # Dash and time dilation
 

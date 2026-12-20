@@ -1,0 +1,442 @@
+
+Dedicated server
+CAST 160 crimson_crescent 5 crimson_crescent 0
+CONTACT 37287 165 Fighter 16.0
+CAST 170 crimson_crescent 15 crimson_crescent 0
+CAST 180 crimson_crescent_rising 3 crimson_crescent_rising 0
+CAST 190 hellfire_dominion 10 hellfire_dominion 0
+CAST 200 hellfire_dominion 20 hellfire_dominion 6
+CAST 210 hellfire_dominion 30 hellfire_dominion 28
+CAST 220 hellfire_dominion 40 hellfire_dominion 28
+CONTACT 37287 223 Fighter 18.0
+CAST 230 hellfire_dominion 50 hellfire_dominion 12
+CAST 240 crimson_crescent 8 crimson_crescent 0
+CAST 250 twin_crimson 10 twin_crimson 0
+CONTACT 37287 259 Fighter 1000000.0
+CAST 260 twin_crimson 20 twin_crimson 0
+CAST 270 twin_crimson 30 twin_crimson 0
+CAST 280 judgement_of_the_death_judge 5 judgement_of_the_death_judge 0
+CAST 290 judgement_of_the_death_judge 15 judgement_of_the_death_judge 0
+CAST 300 judgement_of_the_death_judge 25 judgement_of_the_death_judge 0
+CAST 310 judgement_of_the_death_judge 35 judgement_of_the_death_judge 0
+CAST 320 judgement_of_the_death_judge 45 judgement_of_the_death_judge 0
+CAST 330 judgement_of_the_death_judge 55 judgement_of_the_death_judge 0
+CAST 340 burning_judgement 9 burning_judgement 0
+CAST 350 burning_judgement 8 burning_judgement 0
+CAST 360 final_verdict 5 final_verdict 0
+CONTACT 37287 366 Fighter 64.0
+CAST 370 final_verdict 15 final_verdict 0
+CAST 372 final_verdict 17 final_verdict 0
+CAST 373 final_verdict 18 verdict_bind_1 0
+CAST 374 final_verdict 19 verdict_bind_1 0
+CAST 375 final_verdict 20 verdict_bind_1 0
+CAST 376 final_verdict 21 verdict_bind_1 0
+CAST 377 final_verdict 22 final_verdict 0
+CAST 378 final_verdict 23 final_verdict 0
+CAST 379 final_verdict 24 verdict_bind_2 0
+CAST 380 final_verdict 25 verdict_bind_2 0
+CAST 381 final_verdict 26 verdict_bind_2 0
+CAST 382 final_verdict 27 verdict_bind_2 0
+CAST 383 final_verdict 28 final_verdict 0
+CAST 384 final_verdict 29 final_verdict 0
+CAST 385 final_verdict 30 final_verdict 0
+CAST 386 final_verdict 31 final_verdict 0
+CAST 387 final_verdict 32 final_verdict 0
+CAST 388 final_verdict 33 final_verdict 0
+CAST 389 final_verdict 34 final_verdict 0
+CAST 390 final_verdict 35 final_verdict 0
+CAST 391 final_verdict 36 final_verdict 0
+CAST 392 final_verdict 37 final_verdict 0
+CAST 393 final_verdict 38 final_verdict 0
+CAST 394 final_verdict 39 final_verdict 0
+CAST 395 final_verdict 40 final_verdict 0
+CAST 400 final_verdict 45 final_verdict 0
+CONTACT 37287 400 Fighter 64.0
+CAST 410 final_verdict 55 final_verdict 0
+CAST 420 final_verdict 65 final_verdict 0
+CONTACT 37287 421 Fighter 1000000.0
+CAST 430 final_verdict 75 final_verdict 0
+CAST 440 final_verdict 85 final_verdict 0
+CONTACT 37287 440 Fighter 1000000.0
+CAST 441 final_verdict 86 final_verdict 0
+CAST 442 final_verdict 87 final_verdict 1
+CAST 443 final_verdict 88 final_verdict 1
+CAST 444 final_verdict 89 final_verdict 1
+CAST 445 final_verdict 90 final_verdict 1
+CAST 446 final_verdict 91 final_verdict 1
+CAST 447 final_verdict 92 final_verdict 1
+CAST 448 final_verdict 93 final_verdict 1
+CAST 449 final_verdict 94 final_verdict 1
+CAST 450 phase_two_rend 0 phase_two_rend 1
+CAST 460 hellfire_dominion 5 hellfire_dominion 0
+CAST 470 hellfire_dominion 15 hellfire_dominion 0
+CAST 480 hellfire_dominion 25 hellfire_dominion 15
+CONTACT 37287 487 Fighter 24.0
+CAST 490 hellfire_dominion 35 hellfire_dominion 28
+CAST 500 hellfire_dominion 45 hellfire_dominion 22
+CONTACT 37287 500 Fighter 18.0
+CAST 510 crimson_crescent_ii 3 crimson_crescent_ii 0
+CAST 520 phase_two_barrage 10 phase_two_barrage 0
+CAST 530 phase_two_barrage 20 phase_two_barrage 0
+CAST 540 phase_two_barrage 30 phase_two_barrage 0
+CAST 550 phase_two_barrage 40 phase_two_barrage 0
+CAST 560 phase_two_rend 6 phase_two_rend 0
+CONTACT 37287 569 Fighter 16.0
+CAST 570 crimson_crescent_ii 10 crimson_crescent_ii 0
+CONTACT 37287 574 Fighter 16.0
+CAST 580 crimson_crescent_ii 20 crimson_crescent_ii 1
+CONTACT 37287 581 Fighter 16.0
+CONTACT 37287 587 Fighter 16.0
+CAST 590 crimson_crescent_ii 30 crimson_crescent_ii 0
+CAST 600 twin_crimson 7 twin_crimson 0
+CAST 610 hellfire_dominion 10 hellfire_dominion 0
+CAST 620 hellfire_dominion 20 hellfire_dominion 6
+CAST 630 hellfire_dominion 30 hellfire_dominion 28
+CAST 640 hellfire_dominion 40 hellfire_dominion 28
+CAST 650 hellfire_dominion 50 hellfire_dominion 12
+CAST 660 crimson_crescent_ii 8 crimson_crescent_ii 1
+CONTACT 37287 664 Fighter 16.0
+CAST 670 crimson_crescent_ii 18 crimson_crescent_ii 2
+CONTACT 37287 670 Fighter 16.0
+CONTACT 37287 677 Fighter 16.0
+CAST 680 crimson_crescent_ii 28 crimson_crescent_ii 1
+CONTACT 37287 683 Fighter 16.0
+CAST 690 twin_crimson 5 twin_crimson 0
+CAST 700 twin_crimson 15 twin_crimson 0
+CAST 710 twin_crimson 25 twin_crimson 1
+CONTACT 37287 711 Fighter 1000000.0
+CAST 720 crimson_pursuit 2 crimson_pursuit 0
+CAST 730 hellfire_dominion 10 hellfire_dominion 0
+CAST 740 hellfire_dominion 20 hellfire_dominion 6
+CAST 750 hellfire_dominion 30 hellfire_dominion 28
+CAST 760 hellfire_dominion 40 hellfire_dominion 28
+CONTACT 37288 767 Observer 18.0
+CAST 770 hellfire_dominion 50 hellfire_dominion 12
+CAST 780 crimson_crescent_ii 8 crimson_crescent_ii 1
+CONTACT 37287 789 Fighter 16.0
+CONTACT 37288 789 Fighter 16.0
+CAST 790 hellfire_dominion 10 hellfire_dominion 0
+CAST 800 hellfire_dominion 20 hellfire_dominion 6
+CAST 810 hellfire_dominion 30 hellfire_dominion 28
+CAST 820 hellfire_dominion 40 hellfire_dominion 28
+CAST 830 hellfire_dominion 50 hellfire_dominion 12
+CAST 840 crimson_crescent_ii 6 crimson_crescent_ii 1
+CAST 850 final_verdict 10 final_verdict 1
+CONTACT 37287 852 Fighter 16.0
+CAST 860 recovery 10 recovery 0
+CAST 870 crimson_pursuit 3 crimson_pursuit 0
+CAST 880 crimson_pursuit 13 crimson_pursuit 0
+CAST 890 death 10 death 0
+CAST 900 death 20 death 0
+PAYOUT {level:4,stats:[I;0,0,0,0,0],xp:975,awake:1b,title:"",class:"",required:984,points:9,revision:2L} {level:4,stats:[I;0,0,0,0,0],xp:975,awake:1b,title:"",class:"",required:984,points:9,revision:2L}
+CAST 910 death 30 death 0
+CAST 920 death 40 death 0
+CAST 930 death 50 death 0
+
+Observer HIGH
+PROFILE 1 0 0 null
+PROFILE 1 0 0 NOTICE
+PROFILE 1 0 0 null
+Linked projecthollow:shaders/flow.vert and projecthollow:shaders/flow.frag
+OBSERVE 0 idle 0 false 1
+OBSERVE 600 hellfire_dominion 15 false 1
+OBSERVE 2343 crimson_crescent 3 false 1
+OBSERVE 2764 twin_crimson 3 false 1
+OBSERVE 4284 crimson_crescent_left 0 false 1
+OBSERVE 4463 judgement_of_the_death_judge 2 false 1
+OBSERVE 7317 burning_judgement 3 true 1
+OBSERVE 8297 final_verdict 0 true 1
+OBSERVE 13292 phase_two_rend 4 true 1
+OBSERVE 13483 hellfire_dominion 2 true 1
+PROFILE 1 0 0 HOME
+PROFILE 1 0 0 STATUS
+PROFILE 1 0 0 null
+OBSERVE 16069 crimson_crescent_ii 0 true 1
+OBSERVE 16567 phase_two_barrage 7 true 1
+OBSERVE 18320 phase_two_rend 1 true 1
+OBSERVE 18827 crimson_crescent_ii 5 true 1
+OBSERVE 20322 twin_crimson 1 true 1
+OBSERVE 20799 hellfire_dominion 4 true 1
+MEASURE 5246782 1 4
+MEASURE 5246806 1 5
+MEASURE 5246845 1 5
+MEASURE 5246878 1 6
+MEASURE 5246943 1 7
+MEASURE 5246982 1 7
+MEASURE 5247012 1 7
+MEASURE 5247074 1 7
+MEASURE 5247101 1 7
+MEASURE 5247155 1 7
+MEASURE 5247196 1 7
+MEASURE 5247258 1 14
+MEASURE 5247298 1 15
+MEASURE 5247325 1 15
+MEASURE 5247377 1 16
+MEASURE 5247451 1 17
+MEASURE 5247494 1 17
+MEASURE 5247575 1 17
+MEASURE 5247608 1 17
+MEASURE 5247672 1 17
+MEASURE 5247759 1 17
+MEASURE 5247846 1 17
+MEASURE 5247873 1 26
+MEASURE 5247902 1 27
+MEASURE 5247980 1 27
+MEASURE 5248081 1 27
+MEASURE 5248148 1 27
+MEASURE 5248206 1 27
+MEASURE 5248293 1 34
+MEASURE 5248358 1 36
+MEASURE 5248399 1 37
+MEASURE 5248484 1 37
+MEASURE 5248608 1 37
+MEASURE 5248697 1 37
+MEASURE 5248784 1 44
+MEASURE 5248899 1 46
+MEASURE 5249061 1 47
+MEASURE 5249161 1 47
+MEASURE 5249271 1 47
+MEASURE 5249415 1 48
+OBSERVE 23602 crimson_crescent_ii 4 true 2
+OBSERVE 24788 phase_two_idle 0 true 2
+OBSERVE 25094 twin_crimson 5 true 2
+OBSERVE 26781 hellfire_dominion 4 true 2
+MEASURE 5252764 2 4
+MEASURE 5252802 2 4
+MEASURE 5252873 2 4
+MEASURE 5252957 2 4
+MEASURE 5253057 2 4
+MEASURE 5253151 2 11
+MEASURE 5253195 2 13
+MEASURE 5253281 2 14
+MEASURE 5253363 2 14
+MEASURE 5253446 2 14
+MEASURE 5253485 2 14
+MEASURE 5253549 2 14
+MEASURE 5253648 2 14
+MEASURE 5253693 2 23
+MEASURE 5253768 2 23
+MEASURE 5253858 2 24
+MEASURE 5253988 2 24
+MEASURE 5254070 2 30
+MEASURE 5254148 2 31
+MEASURE 5254183 2 32
+MEASURE 5254352 2 33
+MEASURE 5254450 2 34
+MEASURE 5254509 2 34
+MEASURE 5254649 2 34
+MEASURE 5254710 2 43
+MEASURE 5254882 2 44
+MEASURE 5255011 2 44
+MEASURE 5255170 2 44
+OBSERVE 29293 crimson_crescent_ii 1 true 2
+OBSERVE 29610 hellfire_dominion 1 true 2
+MEASURE 5255593 2 1
+MEASURE 5255654 2 1
+MEASURE 5255705 2 3
+MEASURE 5255777 2 4
+MEASURE 5255882 2 4
+MEASURE 5255978 2 4
+MEASURE 5256058 2 4
+MEASURE 5256109 2 4
+MEASURE 5256182 2 12
+MEASURE 5256248 2 13
+MEASURE 5256378 2 14
+MEASURE 5256482 2 14
+MEASURE 5256583 2 14
+MEASURE 5256666 2 21
+MEASURE 5256711 2 23
+MEASURE 5256763 2 24
+MEASURE 5256855 2 24
+MEASURE 5256954 2 24
+MEASURE 5257007 2 24
+MEASURE 5257100 2 30
+MEASURE 5257166 2 31
+MEASURE 5257212 2 32
+MEASURE 5257277 2 34
+MEASURE 5257366 2 35
+MEASURE 5257486 2 35
+MEASURE 5257593 2 35
+MEASURE 5257674 2 36
+MEASURE 5257760 2 43
+MEASURE 5257890 2 44
+MEASURE 5257999 2 44
+MEASURE 5258143 2 51
+OBSERVE 32209 phase_two_sprint 0 true 2
+OBSERVE 32315 crimson_crescent_ii 0 true 2
+OBSERVE 32624 final_verdict 1 true 2
+OBSERVE 33125 recovery 1 true 1
+OBSERVE 33623 phase_two_sprint 0 true 1
+OBSERVE 34103 crimson_pursuit 3 true 1
+OBSERVE 34697 death 3 true 1
+PROFILE 4 975 9 null
+
+Fighter LOW with invalid fragment shader
+PROFILE 1 0 0 NOTICE
+PROFILE 1 0 0 null
+Using fixed pipeline until reload for projecthollow:shaders/flow.vert and projecthollow:shaders/flow.frag
+OBSERVE 0 hellfire_dominion 2 false 1
+OBSERVE 833 crimson_crescent 1 false 1
+OBSERVE 1236 twin_crimson 3 false 1
+OBSERVE 2716 crimson_crescent_left 0 false 1
+OBSERVE 2896 judgement_of_the_death_judge 1 false 1
+OBSERVE 5817 burning_judgement 3 true 1
+OBSERVE 6729 phase_two_idle 0 true 1
+OBSERVE 6827 final_verdict 1 true 1
+OBSERVE 11736 phase_two_rend 3 true 1
+OBSERVE 11876 hellfire_dominion 1 true 1
+PROFILE 1 0 0 HOME
+PROFILE 1 0 0 STATUS
+PROFILE 1 0 0 null
+OBSERVE 14499 crimson_crescent_ii 0 true 1
+OBSERVE 14826 phase_two_barrage 5 true 1
+OBSERVE 16805 phase_two_rend 0 true 1
+OBSERVE 17323 crimson_crescent_ii 5 true 1
+OBSERVE 18828 twin_crimson 1 true 1
+OBSERVE 19305 hellfire_dominion 4 true 1
+MEASURE 5248060 1 27
+MEASURE 5248104 1 27
+MEASURE 5248164 1 27
+MEASURE 5248198 1 27
+MEASURE 5248244 1 27
+MEASURE 5248272 1 34
+MEASURE 5248297 1 35
+MEASURE 5248355 1 36
+MEASURE 5248385 1 37
+MEASURE 5248445 1 37
+MEASURE 5248474 1 37
+MEASURE 5248544 1 37
+MEASURE 5248583 1 37
+MEASURE 5248606 1 37
+MEASURE 5248665 1 37
+MEASURE 5248686 1 37
+MEASURE 5248747 1 37
+MEASURE 5248785 1 44
+MEASURE 5248855 1 45
+MEASURE 5248885 1 47
+MEASURE 5248964 1 47
+MEASURE 5249006 1 47
+MEASURE 5249100 1 47
+MEASURE 5249171 1 47
+MEASURE 5249210 1 47
+MEASURE 5249255 1 47
+MEASURE 5249282 1 47
+MEASURE 5249359 1 47
+OBSERVE 22012 crimson_crescent_ii 4 true 2
+OBSERVE 23314 phase_two_idle 0 true 2
+OBSERVE 23579 twin_crimson 2 true 2
+OBSERVE 25319 hellfire_dominion 4 true 2
+MEASURE 5252790 2 4
+MEASURE 5252900 2 4
+MEASURE 5252987 2 4
+MEASURE 5253089 2 4
+MEASURE 5253166 2 12
+MEASURE 5253200 2 13
+MEASURE 5253257 2 14
+MEASURE 5253314 2 14
+MEASURE 5253410 2 14
+MEASURE 5253548 2 14
+MEASURE 5253654 2 14
+MEASURE 5253699 2 23
+MEASURE 5253769 2 24
+MEASURE 5253848 2 24
+MEASURE 5253956 2 24
+MEASURE 5254070 2 24
+MEASURE 5254112 2 31
+MEASURE 5254176 2 32
+MEASURE 5254279 2 33
+MEASURE 5254350 2 34
+MEASURE 5254411 2 34
+MEASURE 5254493 2 34
+MEASURE 5254579 2 34
+MEASURE 5254646 2 34
+MEASURE 5254701 2 43
+MEASURE 5254791 2 44
+MEASURE 5254893 2 44
+MEASURE 5254979 2 44
+MEASURE 5255084 2 44
+MEASURE 5255165 2 44
+OBSERVE 28225 crimson_crescent_ii 1 true 2
+OBSERVE 28412 hellfire_dominion 4 true 2
+MEASURE 5255883 2 4
+MEASURE 5255954 2 4
+MEASURE 5255982 2 4
+MEASURE 5256044 2 4
+MEASURE 5256085 2 4
+MEASURE 5256171 2 11
+MEASURE 5256212 2 13
+MEASURE 5256255 2 14
+MEASURE 5256299 2 14
+MEASURE 5256369 2 14
+MEASURE 5256444 2 14
+MEASURE 5256495 2 14
+MEASURE 5256568 2 14
+MEASURE 5256680 2 14
+MEASURE 5256751 2 23
+MEASURE 5256852 2 24
+MEASURE 5256916 2 24
+MEASURE 5257002 2 24
+MEASURE 5257080 2 27
+MEASURE 5257116 2 31
+MEASURE 5257171 2 32
+MEASURE 5257201 2 32
+MEASURE 5257263 2 34
+MEASURE 5257369 2 34
+MEASURE 5257458 2 34
+MEASURE 5257511 2 34
+MEASURE 5257599 2 34
+MEASURE 5257666 2 36
+MEASURE 5257701 2 43
+MEASURE 5257755 2 43
+MEASURE 5257809 2 44
+MEASURE 5257882 2 44
+MEASURE 5257968 2 44
+MEASURE 5258084 2 44
+MEASURE 5258148 2 51
+OBSERVE 30733 phase_two_sprint 0 true 2
+OBSERVE 30794 crimson_crescent_ii 0 true 2
+OBSERVE 31136 final_verdict 1 true 2
+OBSERVE 31629 recovery 1 true 1
+OBSERVE 32135 phase_two_sprint 0 true 1
+OBSERVE 32600 crimson_pursuit 3 true 1
+OBSERVE 33211 death 2 true 1
+PROFILE 4 975 9 null
+
+First restart
+RESTORED {level:4,stats:[I;0,0,0,0,0],xp:975,awake:1b,title:"",class:"",required:984,points:9,revision:2L} {level:4,stats:[I;0,0,0,0,0],xp:975,awake:1b,title:"",class:"",required:984,points:9,revision:2L}
+WARNINGS 15
+CANCELLED 0
+SOLO {level:4,stats:[I;0,0,0,0,0],xp:975,awake:1b,title:"",class:"",required:984,points:9,revision:2L} {level:7,stats:[I;0,0,0,0,0],xp:646,awake:1b,title:"",class:"",required:2479,points:18,revision:3L}
+
+Aimed bind probe
+RESTORED {level:4,stats:[I;0,0,0,0,0],xp:975,awake:1b,title:"",class:"",required:984,points:9,revision:2L} {level:7,stats:[I;0,0,0,0,0],xp:646,awake:1b,title:"",class:"",required:2479,points:18,revision:3L}
+CONTACT 2 116 Fighter 64.0
+BIND 17 final_verdict
+BIND 18 verdict_bind_1
+BIND 19 verdict_bind_1
+BIND 20 verdict_bind_1
+BIND 21 verdict_bind_1
+BIND 22 final_verdict
+BIND 23 final_verdict
+BIND 24 verdict_bind_2
+BIND 25 verdict_bind_2
+BIND 26 verdict_bind_2
+BIND 27 verdict_bind_2
+BIND 28 final_verdict
+BIND 29 final_verdict
+BIND 30 verdict_bind_3
+BIND 31 verdict_bind_3
+BIND 32 verdict_bind_3
+BIND 33 verdict_bind_3
+BIND 34 final_verdict
+BIND 35 final_verdict
+BIND 36 verdict_bind_4
+BIND 37 verdict_bind_4
+BIND 38 verdict_bind_4
+BIND 39 verdict_bind_4
+BIND 40 final_verdict
+BIND 41 final_verdict
+CONTACT 2 150 Fighter 64.0
+WARNINGS 15
+CANCELLED 0
+SOLO {level:4,stats:[I;0,0,0,0,0],xp:975,awake:1b,title:"",class:"",required:984,points:9,revision:2L} {level:8,stats:[I;0,0,0,0,0],xp:2167,awake:1b,title:"",class:"",required:3090,points:21,revision:4L}

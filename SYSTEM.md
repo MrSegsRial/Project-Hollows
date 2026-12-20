@@ -1,6 +1,6 @@
 # The System · Phase 1.1
 
-This branch starts at `crimson-vfx-foundation` (11b191e). Install the same `0.0.6-system.1.1` development jar on client and server, replacing any other Project Hollow jar in a test instance. It targets Forge 14.23.5.2860, Minecraft 1.12.2, Java 8 and LWJGL 2. The protocol has its own version so unrelated 0.0.6 builds cannot join by accident. This branch does not include the separate GeckoLib or Petra branches.
+This branch starts at `crimson-vfx-foundation` (11b191e). Install the same `0.0.7-crimson.1` development jar on client and server, replacing any other Project Hollow jar in a test instance. It targets Forge 14.23.5.2860, Minecraft 1.12.2, Java 8 and LWJGL 2. The protocol has its own version so unrelated 0.0.6 builds cannot join by accident. This branch does not include the separate GeckoLib or Petra branches.
 
 ## Play
 
