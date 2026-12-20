@@ -38,4 +38,10 @@ A temporary automated controller launched Minecraft 1.12.2 on a software-rendere
 
 Both paths drew the animated ring. The initial fixed pass inherited flat shading. The final run confirmed a continuous gradient after scoping smooth shading. A deliberately invalid fragment shader in the test copy logged the driver error and selected FIXED. A resource refresh followed by reactivation linked the good pair again. Separate before/after calls checked current program, texture unit, matrix mode, blend enable, depth write mask, 2D texturing, culling, lighting and shade model. Those values matched. This is a subset of GL state. The temporary controller and invalid resource are absent from the distribution. The development Gradle daemon reported a disconnect after Minecraft stopped. The clean build completed separately.
 
-Unverified cases include OptiFine, active packs, unsupported hardware, real GPU performance, link failure injection and a production layer with the revised animations. Next, obtain the new clip IDs, marker units, socket conventions, shader inputs and geometry specs. Validate one effect and its fallback before extending the pass.
+Unverified cases include OptiFine, active packs, unsupported hardware, real GPU performance and a production layer with the revised animations. Next, obtain the new clip IDs, marker units, socket conventions, shader inputs and geometry specs. Validate one effect and its fallback before extending the pass.
+
+## Failure isolation
+
+A skipped pass leaves the animation cursor untouched. If a layer throws a RuntimeException, the pass unwinds, its replacement requests are discarded, and the optional layer is disabled until explicitly installed again. Its owner still handles program cleanup. Pixels already drawn cannot be rolled back. Keep glBegin and glEnd balanced by using DynamicStrip.draw.
+
+The [isolated client harness](verification/vfx/README.md) passed [ten additional checks](docs/vfx/recovery.txt) with an unspawned Annaza. They exercise mismatched shader linking, nested program rejection, marker delivery, selective replacement, an exception during triangle emission and a subsequent shader draw. The snapshot includes model-view contents, current color, blend factors and stack depths. A nested program approximates one conflict with external renderers. Actual OptiFine and shader packs remain untested.

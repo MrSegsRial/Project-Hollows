@@ -1,0 +1,13 @@
+java.io.IOException: Link failed: error: vertex shader output `tint' declared as type `vec4', but fragment shader input declared as type `vec3'
+[03:49:09] [Client thread/INFO] [STDOUT]: [hollow.Gallery:check:59]: VFXTEST link failure null program true
+[03:49:09] [Client thread/INFO] [STDOUT]: [hollow.Gallery:check:59]: VFXTEST link fallback true
+[03:49:09] [Client thread/INFO] [STDOUT]: [hollow.Gallery:check:59]: VFXTEST foreign program skipped true
+[03:49:09] [Client thread/INFO] [STDOUT]: [hollow.Gallery:check:59]: VFXTEST outer shader true
+[03:49:09] [Client thread/INFO] [STDOUT]: [hollow.Gallery:check:59]: VFXTEST marker on first visible pass true
+[03:49:09] [Client thread/INFO] [STDOUT]: [hollow.Gallery:check:59]: VFXTEST one successful claim true
+[03:49:09] [Client thread/ERROR] [ProjectHollow/VFX]: Disabled optional judge layer during idle at tick 0
+java.lang.IllegalStateException: intentional strip failure
+[03:49:09] [Client thread/INFO] [STDOUT]: [hollow.Gallery:check:59]: VFXTEST discard failed claim true
+[03:49:09] [Client thread/INFO] [STDOUT]: [hollow.Gallery:check:59]: VFXTEST faulty layer disabled true
+[03:49:09] [Client thread/INFO] [STDOUT]: [hollow.Gallery:check:59]: VFXTEST GL state after exception true
+[03:49:09] [Client thread/INFO] [STDOUT]: [hollow.Gallery:check:59]: VFXTEST subsequent shader true

@@ -69,10 +69,39 @@ public final class JudgeVfx {
         }
     }
 
+    // Construct the frame only after the GL gate accepts the pass. A skipped
+    // shadow/foreign pass must not advance the visible animation cursor.
+    private static final class Attempt implements AdditivePass.Draw {
+        final Annaza entity;
+        final Skeleton rig;
+        final float[][] joints;
+        final float time;
+        Frame frame;
+        Attempt(Annaza e,Skeleton rig,float[][] joints,float time){
+            entity=e;
+            this.rig=rig;
+            this.joints=joints;
+            this.time=time;
+        }
+        public void render(VfxProgram active){
+            frame=new Frame(entity,rig,joints,time,clocks.computeIfAbsent(entity,key->new Cursor()));
+            layer.draw(frame,active);
+        }
+    }
+
     public static Set<JudgeRig.Fx> render(Annaza e,Skeleton rig,float[][] joints,float time){
         if(layer==null)return Collections.emptySet();
-        Frame frame=new Frame(e,rig,joints,time,clocks.computeIfAbsent(e,key->new Cursor()));
-        AdditivePass.draw(program,program!=null&&HollowConfig.vfxShaders,active->layer.draw(frame,active));
-        return frame.replaced==null?Collections.emptySet():frame.replaced;
+        Attempt attempt=new Attempt(e,rig,joints,time);
+        try{
+            AdditivePass.draw(program,program!=null&&HollowConfig.vfxShaders,attempt);
+        }catch(RuntimeException ex){
+            // Drop any partial replacement claims. The owner retains program ownership.
+            install(null,null);
+            org.apache.logging.log4j.LogManager.getLogger("ProjectHollow/VFX")
+                .error("Disabled optional judge layer during "+e.currentAction()+" at tick "+e.localTick(),ex);
+            return Collections.emptySet();
+        }
+        Frame frame=attempt.frame;
+        return frame==null||frame.replaced==null?Collections.emptySet():frame.replaced;
     }
 }
