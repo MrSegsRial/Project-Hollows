@@ -158,21 +158,6 @@ final class Hologram {
             if(age>1200)button(0,-112,81,224,46,"ENTER",false);
         }else if(page==Page.HOME){
             for(int i=0;i<6;i++)button(i,-265+(i%2)*282,-96+i/2*78,248,58,names[i],false);
-        }else if(page==Page.INVENTORY){
-            text("LEFT HAND",-140,-130,17,BLUE);
-            text("RIGHT HAND",140,-130,17,BLUE);
-            for(int i=0;i<hollow.RingSlots.COUNT;i++){
-                int x=i<hollow.RingSlots.PER_HAND?-273:7,y=-100+i%hollow.RingSlots.PER_HAND*68;
-                net.minecraft.nbt.NBTTagCompound n=profile.view.getCompoundTag("slot"+i);
-                boolean filled=n.hasKey("name");
-                String title=filled?n.getString("rank")+"   "+n.getString("name"):"[ Empty ]";
-                button(i,x,y,266,26,(i%hollow.RingSlots.PER_HAND+1)+"   "+title,false);
-                if(filled)text(n.getBoolean("valid")?n.getString("effect"):"Inactive roll",x+133,y+43,16,MUTED);
-            }
-            net.minecraft.item.ItemStack held=mc.player.getHeldItemMainhand();
-            text(held.getItem() instanceof hollow.Artifacts.Ring?"Ready   /   "+held.getDisplayName():"Select a ring in your hotbar",0,118,16,ICE);
-            text(profile.view.getInteger("waiting")>0?"Free inventory space to reclaim "+profile.view.getInteger("waiting")+" retired rings":mc.player.inventory.getFirstEmptyStack()<0?"Inventory full  /  Free a space before removal":
-                "Select an empty slot to equip or a filled slot to remove",0,141,14,BLUE);
         }else if(page==Page.STATUS){
             stats.draw(profile,ink,mc.world.getTotalWorldTime());
         }else if(page==Page.SETTINGS){

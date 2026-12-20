@@ -1,14 +1,15 @@
 package hollow;
 
-import io.netty.buffer.ByteBuf;
+import net.minecraft.inventory.*;
+import net.minecraft.entity.player.EntityPlayer;
 import java.util.*;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.fml.common.network.simpleimpl.*;
 
-/** Owner-only index requests. PlayerPersisted travels with the vanilla player save and respawn. */
-public final class RingSlots implements IMessage,IMessageHandler<RingSlots,IMessage> {
+
+/** Six ordinary window-zero slots. PlayerPersisted travels with the vanilla player save and respawn. */
+public final class RingSlots {
     public static final int PER_HAND=3, COUNT=2*PER_HAND;
     static final String KEY="AscensionRingsV2",LEGACY="AscensionRings";
     // Move only retained stacks. The legacy compound doubles as an inactive return queue.
@@ -49,69 +50,56 @@ public final class RingSlots implements IMessage,IMessageHandler<RingSlots,IMess
         }
         return changed;
     }
-    private static final Map<EntityPlayerMP,Long> last=new WeakHashMap<>();
-    int slot=-1,hand;
-    long revision;
-    public static void request(int slot,int hotbarOrRemove,long revision){
-        RingSlots m=new RingSlots();
-        m.slot=slot;m.hand=hotbarOrRemove;m.revision=revision;
-        ProjectHollow.channel.sendToServer(m);
-    }
-    public void toBytes(ByteBuf b){b.writeLong(revision).writeByte(slot).writeByte(hand);}
-    public void fromBytes(ByteBuf b){
-        slot=-1;
-        if(b.readableBytes()!=10){b.skipBytes(b.readableBytes());return;}
-        revision=b.readLong();
-        int i=b.readByte();hand=b.readByte();
-        if(i>=0&&i<COUNT&&hand>=-1&&hand<9)slot=i;
-    }
-    public IMessage onMessage(RingSlots m,MessageContext ctx){
-        if(m.slot<0)return null;
-        EntityPlayerMP p=ctx.getServerHandler().player;
-        synchronized(last){
-            long now=System.nanoTime();
-            Long old=last.get(p);
-            if(old!=null&&now-old<80000000L)return null;
-            last.put(p,now);
+    public static final class Socket extends Slot {
+        public final int index;
+        private final EntityPlayer owner;
+        Socket(InventoryBasic bag,int index,EntityPlayer player){
+            super(bag,index,184+22*(index/PER_HAND),37+22*(index%PER_HAND));
+            this.index=index;owner=player;
         }
-        p.getServerWorld().addScheduledTask(()->move(p,m.slot,m.hand,m.revision));
-        return null;
-    }
-    static boolean move(EntityPlayerMP p,int slot,int hand,long revision){
-        if(slot<0||slot>=COUNT||hand< -1||hand>=9||p.connection.player!=p||p.hasDisconnected()
-            ||!p.isEntityAlive()||p.isSpectator()||p.openContainer!=p.inventoryContainer
-            ||!p.inventory.getItemStack().isEmpty())return false;
-        SystemProfile data=PlayerSystem.load(p);
-        if(!data.awake||data.revision!=revision)return false;
-        NBTTagCompound root=PlayerStats.persistent(p);
-        migrate(root);
-        NBTTagCompound bag=root.getCompoundTag(KEY);
-        String k="slot"+slot;
-        if(hand==-1){
-            int free=p.inventory.getFirstEmptyStack();
-            if(free<0||!bag.hasKey(k))return false;
-            ItemStack out=new ItemStack(bag.getCompoundTag(k));
-            if(!(out.getItem() instanceof Artifacts.Ring)||out.getCount()!=1)return false;
-            bag.removeTag(k);
-            p.inventory.setInventorySlotContents(free,out);
-        }else{
-            if(bag.hasKey(k)||p.inventory.currentItem!=hand||p.isHandActive())return false;
-            ItemStack in=p.getHeldItemMainhand();
-            if(!(in.getItem() instanceof Artifacts.Ring)||in.getCount()!=1)return false;
-            Artifacts.Ring ring=(Artifacts.Ring)in.getItem();
-            NBTTagCompound roll=Artifacts.read(in);
-            if(roll==null)in.setTagInfo("AscensionArtifact",ring.def.roll(p.world.rand,false));
-            else if(!ring.def.validRoll(roll))return false;
-            NBTTagCompound saved=in.serializeNBT();
-            p.inventory.setInventorySlotContents(hand,ItemStack.EMPTY);
-            bag.setTag(k,saved);
+        public int getSlotStackLimit(){return 1;}
+        public boolean isItemValid(ItemStack s){
+            if(!(s.getItem() instanceof Artifacts.Ring)||s.getCount()!=1)return false;
+            if(!(owner instanceof EntityPlayerMP))return true;
+            EntityPlayerMP p=(EntityPlayerMP)owner;
+            if(!p.isEntityAlive()||p.isSpectator()||!PlayerSystem.load(p).awake)return false;
+            NBTTagCompound tag=Artifacts.read(s);
+            return tag==null||((Artifacts.Ring)s.getItem()).def.validRoll(tag);
         }
-        root.setTag(KEY,bag);
-        p.inventory.markDirty();
-        p.inventoryContainer.detectAndSendChanges();
-        data.revision++;
-        PlayerSystem.publish(p,data,false);
-        return true;
+    }
+    public static void attach(EntityPlayer player){
+        Container c=player.inventoryContainer;
+        for(Slot slot:c.inventorySlots)if(slot instanceof Socket)return;
+        InventoryBasic bag=new InventoryBasic("Artifacts",true,COUNT);
+        if(player instanceof EntityPlayerMP){
+            EntityPlayerMP p=(EntityPlayerMP)player;
+            NBTTagCompound root=PlayerStats.persistent(p);
+            migrate(root);
+            NBTTagCompound tags=root.getCompoundTag(KEY);
+            for(int i=0;i<COUNT;i++)if(tags.hasKey("slot"+i))
+                bag.setInventorySlotContents(i,new ItemStack(tags.getCompoundTag("slot"+i)));
+            bag.addInventoryChangeListener(inv->{
+                NBTTagCompound saved=new NBTTagCompound();
+                for(int i=0;i<COUNT;i++){
+                    ItemStack stack=inv.getStackInSlot(i);
+                    if(stack.isEmpty())continue;
+                    if(Artifacts.read(stack)==null&&stack.getItem() instanceof Artifacts.Ring)
+                        stack.setTagInfo("AscensionArtifact",((Artifacts.Ring)stack.getItem()).def.roll(p.world.rand,false));
+                    saved.setTag("slot"+i,stack.serializeNBT());
+                }
+                NBTTagCompound live=PlayerStats.persistent(p);
+                if(saved.equals(live.getCompoundTag(KEY)))return;
+                live.setTag(KEY,saved);
+                SystemProfile profile=PlayerSystem.load(p);
+                profile.revision++;
+                PlayerSystem.publish(p,profile,false);
+            });
+        }
+        for(int i=0;i<COUNT;i++){
+            Socket s=new Socket(bag,i,player);
+            s.slotNumber=c.inventorySlots.size();
+            c.inventorySlots.add(s);c.inventoryItemStacks.add(ItemStack.EMPTY);
+        }
     }
     static void refresh(EntityPlayerMP p,Attributes a,NBTTagCompound view){
         NBTTagCompound root=PlayerStats.persistent(p);

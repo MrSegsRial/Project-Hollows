@@ -92,7 +92,7 @@ public final class SystemClient {
     public static void mouse(MouseEvent e){
         if(page==null || mc.currentScreen!=null || (e.getButton()!=0 && e.getButton()!=1))return;
         // Let vanilla see both attack edges, including clicks that select a button.
-        if((e.getButton()==1 || page==Page.INVENTORY) && e.isButtonstate())e.setCanceled(true);
+        if(e.getButton()==1 && e.isButtonstate())e.setCanceled(true);
         if(!e.isButtonstate() || closing!=0 || !mc.inGameHasFocus)return;
         if(e.getButton()==1){
             if(page==Page.HOME || page==Page.NOTICE)close();
@@ -104,7 +104,10 @@ public final class SystemClient {
         selected=index;
         flash=now();
         if(page==Page.NOTICE)open(Page.HOME);
-        else if(page==Page.HOME)open(pages[index+2]);
+        else if(page==Page.HOME&&pages[index+2]==Page.INVENTORY){
+            page=null;
+            mc.displayGuiScreen(new net.minecraft.client.gui.inventory.GuiInventory(mc.player));
+        }else if(page==Page.HOME)open(pages[index+2]);
         else if(page==Page.SETTINGS){
             if(index==3){
                 position=positions[(position.ordinal()+1)%positions.length];
@@ -114,10 +117,6 @@ public final class SystemClient {
                 config.get("display","quality",1).set(index);
             }
             config.save();
-        }else if(page==Page.INVENTORY){
-            boolean remove=profile.view.hasKey("slot"+index);
-            if(remove||mc.player.getHeldItemMainhand().getItem() instanceof hollow.Artifacts.Ring)
-                hollow.RingSlots.request(index,remove?-1:mc.player.inventory.currentItem,profile.revision);
         }else if(page==Page.STATUS){
             StatPanel panel=Hologram.stats;
             if(index==13&&panel.sum()>0)PlayerSystem.Allocate.request(panel.pending,profile.revision);
