@@ -71,16 +71,16 @@ def clip(k,frames,loop=False,feet=None,edit=None,**meta):
         v=fn(t)
         planted=feet(t) if feet else None
         # Unweight the rear heel, transfer to the lead foot, then drive off.
-        local=t-126 if k=='final_verdict' else t
-        if k in ('twin_crimson','final_verdict') and 16<=local<=38:
+        local=t-meta.get('markers',{}).get('backward_step',16)+16
+        if k in ('twin_crimson','final_verdict') and 16<=local<=30:
             def lift(start,end):
                 return math.sin(math.pi*np.clip((local-start)/(end-start),0,1))**2
-            planted={1:(-v[16],0,.165*lift(16,24)+.22*lift(28,35)),
-                     -1:(v[16],0,.083*lift(21,27)+.141*lift(31,38))}
+            planted={1:(-v[16],0,.165*lift(16,20)+.22*lift(21,26)),
+                     -1:(v[16],0,.083*lift(19,22)+.141*lift(23,30))}
         if k in ('sidestep_left','sidestep_right','backstep'):
             lead_side=-1 if k.endswith('left') else 1
             planted={s:(-v[16]*s,0,.152*math.sin(math.pi*np.clip((t-(2 if s==lead_side else 6))/8,0,1))**2) for s in (-1,1)}
-        p=solve(v,t,planted,keys[-1]['pose'] if keys else None,local_twist=min(1,t/3,(times[-1]-t)/3) if k in ('parry','phase_two_parry') else 0)
+        p=solve(v,t,planted,keys[-1]['pose'] if keys else None,local_twist=min(1,t/3,(times[-1]-t)/3) if k in ('parry','phase_two_parry') or meta.get('swordplay') else 0)
         if edit:edit(p,t)
         cycle=math.tau*t/times[-1]
         flare=math.sin(math.pi*min(1,max(0,(t-41)/10))) if k=='judgement_of_the_death_judge' else 0
@@ -139,7 +139,7 @@ kneel=pose(arm(12,26,44,63,-9),arm(18,11,51,22,-8),-24,0,.74,step=.08,nod=-29)
 seq('spawn',(0,kneel),(19,kneel),(28,pose(low,ready,-9,0,.46,nod=-12)),(45,still),(58,still))
 seq('death',(0,pred),(8,pose(wide,ready,11,-18,.28,nod=12)),(24,kneel),(37,kneel),(59,pose(arm(13,48,21,87,1),arm(14,48,18,77,2),-67,-7,.92,nod=-29)),(78,pose(arm(15,51,22,88,2),arm(16,49,18,78,3),-71,-7,.94,nod=-30)))
 # Each strike is independent, including those within a continuous chain.
-def hit(t,blade,kind='cut',start=0,color='blue',tail=4):
+def hit(t,blade,kind='cut',start=0,color='gold',tail=4):
     return dict(anticipation=start,warning=max(start,t-8),bright=t-3,indicator=color,impact=t,
         recovery=t+tail,blades=blade,style=kind,parryable=color!='red',fatal=color=='red',dodgeable=True)
 def attack(k,frames,hits,curve=None,**meta):
@@ -158,28 +158,77 @@ slashR=pose(trail,cut,-18,14,.174,step=.29)
 slashL=pose(cut,trail,-14,-18,.169,step=-.27)
 endR=pose(low,follow,-17,36,.199)
 endL=pose(follow,low,-14,-39,.172)
-attack('right_draw',[(0,combat),(9,loadR),(13,slashR),(17,endR),(27,combat)],[hit(13,'R')])
-attack('left_return',[(0,endR),(5,pose(trail,low,-17,32,.163)),(11,pose(arm(57,6,36,-15,13),ready,-14,-5,.15)),(14,pose(arm(96,-17,32,-51,46),low,-6,-34)),(23,combat)],[hit(11,'L','rise')])
-attack('overhead',[(0,combat),(12,pose(ready,arm(139,12,31,8,99),6,-11,.055)),(18,pose(guard,arm(73,1,19,-11,2),-21,-5,.214)),(22,pose(low,arm(39,4,25,-17,-31),-23,10,.181)),(34,combat)],[hit(18,'R','cleave',0,'gold')])
-attack('needle',[(0,combat),(7,pose(lead,arm(-34,8,93,-12,4),-8,-38,.155)),(12,pose(trail,arm(99,-4,6,-3,2),-21,21,.24,step=.36)),(16,slashR),(25,combat)],[hit(12,'R','thrust')],[[0,0,0],[7,0,0],[12,0,-1.26],[25,0,-1.26]])
-for side,s in [('left',-1),('right',1)]:
-    key='flank_'+side
-    sweep=arm(42,46,34,62,3,84)
-    attack(key,[(0,combat),(7,pose(cross,guard,-12,s*21,.18)),(13,pose(sweep if s<0 else lead,sweep if s>0 else lead,-18,-s*33,.19,s*.105)),(17,pose(wide,wide,-9,-s*41,.12)),(27,combat)],[hit(13,'L' if s<0 else 'R','outward')],[[0,0,0],[13,s*.94,-.26],[27,s*.94,-.26]])
-attack('low_reap',[(0,combat),(10,pose(ready,wide,-14,-38,.27)),(16,pose(trail,arm(34,2,36,-12,-24,76),-26,14,.315)),(20,pose(lead,follow,-22,41,.28)),(31,combat)],[hit(16,'R','low')])
-attack('alternating_pair',[(0,combat),(7,loadL),(11,slashL),(15,pose(follow,high,-7,-39,.118)),(21,slashR),(25,endR),(33,combat)],[hit(11,'L'),hit(21,'R','cut',12)])
 # Signature sequences. Hide ranges follow the inclusive Inverto convention.
 crossed=pose(cross,arm(22,-13,62,-44,36,-21),-8,2,.151,step=.185)
 retreat=pose(arm(32,-12,56,-43,39),arm(20,-11,61,-47,42),-15,5,.24,step=-.315,offset=.083)
 rush=pose(arm(43,-21,38,-61,21),arm(31,-22,57,-62,28),-24,0,.204,step=.08)
 xhit=pose(arm(63,8,19,-42,18,-51),arm(55,7,21,-43,24,-49),-21,0,.213,step=.31)
 release=pose(arm(14,64,9,103,-19,45),arm(12,67,14,109,-21,49),-16,0,.216,step=.28)
-attack('twin_crimson',[(0,combat),(11,crossed),(16,crossed),(23,retreat),(28,retreat),(32,rush),(34,xhit),(38,release),(46,release),(58,combat)],
-       [hit(34,'LR','cross',0,'red',9)],[[0,0,0],[16,0,0],[24,0,.87],[28,0,.87],[34,0,-2.32],[38,0,-2.61],[58,0,-2.61]],
-       markers=dict(cross=11,backward_step=16,plant=24,lunge=28,impact=34,recovery=43))
 vanish=pose(trail,trail,-28,-21,.28)
 behind=pose(lead,arm(94,48,29,105,17,73),-10,-43,.153)
 decap=pose(trail,arm(73,17,14,-21,3,87),-12,9,.172)
+windup=pose(guard,trail,-17,-46,.194,spin=-33)
+def wheel(deg):return pose(wide,arm(23,57,24,104,5,85),-4,0,.138,0,0,deg)
+def revolved(a):
+    b=a.copy();b[17]+=360;return b
+feint=pose(guard,arm(131,17,41,16,84),3,-33,.086)
+switch=pose(arm(-17,51,18,91,-23),guard,-16,29,.193)
+chase=pose(trail,arm(-31,16,28,149,-13),-28,-16,.18,step=.34)
+# Arc notation: each row stores a coiled guard, full extension and exit.
+# Cut through the target, then reuse the exit as the following windup.
+def sidepose(side,weapon,off,lean,yaw,sink,step=.24,roll=0):
+    s=1 if side=='R' else -1
+    return pose(*([off,weapon] if s==1 else [weapon,off]),lean,yaw*s,sink,s*.044,s*step,roll=s*roll)
+def arc(side,kind):
+    def sword(a,b,c,x,y,z=0):return arm(a,b,c,x,y,z)
+    # In each strike the attacking shoulder comes forward as the feet exchange load.
+    sweep=(sword(39,49,31,101,6,82),sword(86,8,10,1,2,84),sword(54,-34,18,-86,-8,92))
+    rise=(sword(-21,34,28,87,-32,26),sword(62,4,20,-3,6,35),sword(112,-24,21,-63,58,47))
+    fall=(sword(114,33,37,77,62,-33),sword(91,7,8,3,-9,-36),sword(42,-31,18,-74,-33,-46))
+    pierce=(sword(-24,14,78,-16,6),sword(108,0,3,-4,4),sword(77,-8,14,-21,3))
+    lowcut=(sword(19,41,37,91,-7,82),sword(62,12,12,4,-19,79),sword(39,-23,21,-64,-27,83))
+    crown=(sword(141,12,22,14,85),sword(104,5,3,-8,-14),sword(36,6,18,-8,-32))
+    a,b,c=dict(rise=rise,fall=fall,level=sweep,thrust=pierce,low=lowcut,cleave=crown)[kind]
+    return [sidepose(side,a,lead,-9 if kind!='cleave' else 8,-33,.158,roll=-7),
+            sidepose(side,b,trail,-22 if kind in ('low','thrust') else -13,9,.254 if kind=='low' else .156,.31,7),
+            sidepose(side,c,ready,-14,34,.17,.23,6)]
+def cutset(k,beats,T,phase=1,curve=None,entry=None,finish=None,**kw):
+    frames={0:entry if entry is not None else (pred if phase==2 else combat)}
+    hits=[];last=0
+    for i,(t,hand,kind) in enumerate(beats):
+        a,b,c=arc(hand,kind) if hand!='LR' else (pose(wide,wide,-7,0,.19),xhit,release)
+        frames[t-2]=a;frames[t]=b;frames[t+2]=c
+        if not i and t>=8:frames[t-5]=a*.93+frames[0]*.07
+        hits.append(hit(t,hand,kind,last+1 if i else 0,tail=2))
+        last=t
+    frames[T]=finish if finish is not None else (pred if phase==2 else combat)
+    if curve is None:
+        curve=[[0,0,0]]
+        dz=0
+        for t,_,kind in beats:
+            curve.extend([[t-2,0,dz],[t,0,dz-(1.94 if kind=='thrust' else .86)]])
+            dz=round(curve[-1][2],3)
+        curve.append([T,0,dz])
+    attack(k,sorted(frames.items()),hits,curve,phase=[phase],swordplay=True,**kw)
+for k,t,side,style in [('right_draw',9,'R','fall'),('left_return',8,'L','rise'),('overhead',12,'R','cleave'),('needle',8,'R','thrust'),('low_reap',10,'L','low'),('left_descending',9,'L','fall'),('right_rising',9,'R','rise')]:
+    cutset(k,[(t,side,style)],t+(14 if style=='cleave' else 10),finish=loadL if side=='R' else loadR)
+for side,s in [('left',-1),('right',1)]:
+    cutset('flank_'+side,[(9,side[0].upper(),'level')],20,curve=[[0,0,0],[5,0,0],[9,1.19*s,-1.13],[20,1.19*s,-1.13]])
+cutset('alternating_pair',[(9,'L','fall'),(16,'R','rise')],27,finish=loadL)
+cutset('advancing_cuts',[(8,'R','level'),(15,'L','rise'),(22,'R','thrust')],33,finish=crossed)
+cutset('retreating_cuts',[(10,'L','low'),(18,'R','fall')],29,curve=[[0,0,0],[8,0,1.37],[11,0,1.14],[16,0,2.85],[18,0,2.26],[29,0,2.26]],finish=behind)
+cutset('backstep_counter',[(11,'R','thrust'),(18,'L','fall')],28,curve=[[0,0,0],[5,0,1.83],[8,0,1.83],[11,0,-1.53],[18,0,-2.28],[28,0,-2.28]],entry=block)
+cutset('paired_finish',[(10,'LR','scissors')],23,entry=loadL,finish=block)
+cutset('delayed_edge',[(16,'L','cleave')],28,entry=block,markers=dict(pause=5,resume=11))
+cutset('phase_two_rend',[(6,'R','level'),(11,'L','rise'),(16,'R','fall'),(22,'LR','scissors')],29,2)
+cutset('phase_two_barrage',[(6,'L','low'),(11,'R','level'),(17,'L','thrust'),(23,'R','rise'),(29,'L','fall'),(36,'R','cleave')],43,2,finish=chase)
+cutset('phase_two_finish',[(7,'L','rise'),(12,'R','level'),(17,'L','fall'),(23,'LR','scissors')],29,2,entry=chase)
+reverse=pose(arm(16,32,57,157,-11,165),guard,-14,23,.198,step=-.24)
+seq('reverse_grip',(0,combat),(3,pose(arm(53,47,32,91,19,83),lead)),(7,reverse),swordplay=True,allowed_next=['reverse_turn'])
+attack('reverse_turn',[(0,reverse),(5,pose(arm(55,28,26,132,15,141),cross,-11,26,.157,spin=39)),(10,pose(arm(64,11,12,150,5,152),trail,-12,27,.187,spin=-146)),(13,wheel(-235)),(18,wheel(-360)),(21,pose(lead,high,-13,-24,.157,spin=-360)),(26,pose(spin=-360))],[hit(10,'L','reverse')],swordplay=True,phase=[1],markers=dict(turn=[5,18]))
+attack('twin_crimson',[(0,combat),(11,crossed),(16,crossed),(23,retreat),(28,retreat),(32,rush),(34,xhit),(38,release),(46,release),(58,combat)],
+       [hit(34,'LR','cross',0,'red',9)],[[0,0,0],[16,0,0],[24,0,.87],[28,0,.87],[34,0,-2.32],[38,0,-2.61],[58,0,-2.61]],
+       markers=dict(cross=11,backward_step=16,plant=24,lunge=28,impact=34,recovery=43))
 def stalking(t):
     if t>=32:return {s:(-.146*s,0,0) for s in [-1,1]}
     return {s:(s*.254*math.cos(math.tau*t/32),0,.119*max(0,s*math.sin(math.tau*t/32))**2) for s in [-1,1]}
@@ -194,17 +243,10 @@ seq('deflect_left',(0,block),(3,pose(wide,cross,-6,-25,.152,roll=-9)),(7,counter
 seq('deflect_right',(0,block),(3,pose(guard,wide,-13,28,.145,roll=11)),(7,counter),markers=dict(clash=1),allowed_next=['rejection_counter'])
 attack('rejection_counter',[(0,counter),(4,decap),(8,endR),(18,combat)],[hit(4,'R','riposte',0,'gold')])
 seq('rejection_exit',(0,block),(6,pose(low,guard,-4,11,.123)),(14,combat))
-windup=pose(guard,trail,-17,-46,.194,spin=-33)
-def wheel(deg):return pose(wide,arm(23,57,24,104,5,85),-4,0,.138,0,0,deg)
-def revolved(a):
-    b=a.copy();b[17]+=360;return b
 attack('deaths_embrace',[(0,combat),(13,windup),(18,wheel(0)),(24,wheel(139)),(29,wheel(270)),(34,wheel(360)),(41,revolved(endR)),(51,revolved(combat))],
        [hit(24,'LR','rotation',0,'gold',11)],markers=dict(extension=18,sweep=[18,34]),coverage_degrees=360)
-feint=pose(guard,arm(131,17,41,16,84),3,-33,.086)
-switch=pose(arm(-17,51,18,91,-23),guard,-16,29,.193)
 attack('false_judgement',[(0,combat),(11,feint),(14,feint),(17,switch),(21,switch),(27,slashL),(31,endL),(43,combat)],
        [hit(27,'L','reversal',17)],markers=dict(false_anticipation=0,cancel=14,real_transition=17))
-chase=pose(trail,arm(-31,16,28,149,-13),-28,-16,.18,step=.34)
 attack('crimson_pursuit',[(0,combat),(5,pred),(9,chase),(14,pose(trail,trail,-24,16,.169,step=-.333)),(19,chase),(23,behind),(28,slashR),(32,endR),(41,combat)],
        [hit(28,'R','closing',19)],[[0,0,0],[5,0,-.25],[12,0,-2.37],[23,0,-6.41],[28,0,-7.13],[41,0,-7.13]],markers=dict(accelerate=1,close=23))
 score['crimson_pursuit']['allowed_next']+=['left_return','deaths_embrace']
@@ -235,8 +277,6 @@ gait('phase_two_advance',16,5.85,-23,.43,.216,phase=2)
 gait('phase_two_sprint',12,9.9,-32,.513,.304,phase=2)
 seq('phase_two_entry',(0,pred),(4,pose(trail,high,-16,-32,.184)),(9,loadR),phase=[2],allowed_next=['right_draw@9','alternating_pair@15'])
 seq('phase_two_reset',(0,endL),(5,pose(guard,trail,-19,19,.219)),(12,pred),phase=[2])
-attack('phase_two_rend',[(0,pred),(5,behind),(9,decap),(12,pose(high,follow,-12,29,.175)),(17,slashL),(20,endL),(26,pred)],
-       [hit(9,'R','cut',0),hit(17,'L','cut',10)],phase=[2])
 # Each phase has a successful blade catch and a different answer to losing a bind.
 # The defender has no hit frames here. Any counter is a separate warned strike.
 def defend(k,phase,frames,side,t,turn):
