@@ -20,8 +20,6 @@ public abstract class HighEthereal extends EntityMob implements Parry.Reaction {
     }
     protected void entityInit(){super.entityInit();dataManager.register(STATE,"");}
     public boolean isNonBoss(){return bar==null;}
-    public void addTrackingPlayer(EntityPlayerMP p){super.addTrackingPlayer(p);if(bar!=null)bar.addPlayer(p);}
-    public void removeTrackingPlayer(EntityPlayerMP p){super.removeTrackingPlayer(p);if(bar!=null)bar.removePlayer(p);}
     public void writeEntityToNBT(NBTTagCompound n){super.writeEntityToNBT(n);plan.save(n);}
     public void readEntityFromNBT(NBTTagCompound n){super.readEntityFromNBT(n);plan.load(n);}
     public Parry.Cue cue(){Strike a=plan.attacks.get(plan.action);return a==null?Parry.Cue.BLUE:a.cue;}

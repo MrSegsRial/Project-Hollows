@@ -14,7 +14,7 @@ import static org.lwjgl.opengl.GL11.*;
 
 public final class HollowRenderer extends ProjectHollow.Proxy {
     @Override public void system(hollow.SystemProfile p,boolean welcome){SystemClient.receive(p,welcome);}
-    public void models() { SystemClient.init(); net.minecraftforge.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(Portal.class,GateRender::new); LegionRender.install(); JudgeRender.install(); DodgeClient.init(); MinecraftForge.EVENT_BUS.register(this); }
+    public void models() { SystemClient.init(); BossHud.init(); net.minecraftforge.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(Portal.class,GateRender::new); LegionRender.install(); JudgeRender.install(); DodgeClient.init(); MinecraftForge.EVENT_BUS.register(this); }
     public void defense(int k,int t,int w){Minecraft.getMinecraft().addScheduledTask(()->DodgeClient.signal(k,t,w));}
     public void slowed(int[] ids,int tint){DodgeClient.receive(ids,tint);}
     @SubscribeEvent public void sky(RenderWorldLastEvent e){

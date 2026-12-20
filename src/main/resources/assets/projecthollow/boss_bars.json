@@ -1,0 +1,110 @@
+{
+  "annaza": {
+    "fill": "#bc1238",
+    "frame": "#ffd6be",
+    "width": 226,
+    "height": 5,
+    "facets": 1,
+    "animated": true,
+    "texture": ""
+  },
+  "goblin_champion": {
+    "fill": "#da8b23",
+    "frame": "#ffeaab",
+    "width": 184,
+    "height": 6,
+    "facets": 2,
+    "animated": true,
+    "texture": ""
+  },
+  "goblin_chieftain": {
+    "fill": "#9eb344",
+    "frame": "#d6ff7c",
+    "width": 190,
+    "height": 7,
+    "facets": 3,
+    "animated": true,
+    "texture": ""
+  },
+  "goblin_king": {
+    "fill": "#f9c239",
+    "frame": "#fff4d1",
+    "width": 226,
+    "height": 5,
+    "facets": 1,
+    "animated": true,
+    "texture": ""
+  },
+  "goblin_veteran": {
+    "fill": "#b34322",
+    "frame": "#f2a463",
+    "width": 178,
+    "height": 6,
+    "facets": 2,
+    "animated": true,
+    "texture": ""
+  },
+  "goblin_warrior": {
+    "fill": "#8b6342",
+    "frame": "#d5ae70",
+    "width": 184,
+    "height": 7,
+    "facets": 3,
+    "animated": false,
+    "texture": ""
+  },
+  "dead_commander": {
+    "fill": "#36868a",
+    "frame": "#96f4ed",
+    "width": 190,
+    "height": 5,
+    "facets": 1,
+    "animated": true,
+    "texture": ""
+  },
+  "forgotten_executioner": {
+    "fill": "#982848",
+    "frame": "#ff905b",
+    "width": 196,
+    "height": 6,
+    "facets": 2,
+    "animated": true,
+    "texture": ""
+  },
+  "gravekeeper": {
+    "fill": "#91aa63",
+    "frame": "#d6c992",
+    "width": 178,
+    "height": 7,
+    "facets": 3,
+    "animated": true,
+    "texture": ""
+  },
+  "mage_marrow": {
+    "fill": "#985fea",
+    "frame": "#e4baff",
+    "width": 184,
+    "height": 5,
+    "facets": 1,
+    "animated": true,
+    "texture": ""
+  },
+  "rotten_warden": {
+    "fill": "#447441",
+    "frame": "#c3d877",
+    "width": 190,
+    "height": 6,
+    "facets": 2,
+    "animated": true,
+    "texture": ""
+  },
+  "unyielding_king": {
+    "fill": "#168fea",
+    "frame": "#9bfaff",
+    "width": 226,
+    "height": 7,
+    "facets": 3,
+    "animated": true,
+    "texture": ""
+  }
+}
