@@ -1,5 +1,7 @@
 # Annaza, The Death Judge
 
+**Current procedural fire** · [Renderer handoff](FLOW.md) · [Ignition comparison](previews/ignition.mp4) · [Encounter film](previews/encounter.mp4)
+
 [Combined combat preview](previews/ascension.mp4) · [Eight frames](previews/ascension.jpg) · [v0.0.6 migration](MIGRATION.md) · [Validation](VALIDATION.md)
 
 ![Annaza in both phases](previews/phases.png)
