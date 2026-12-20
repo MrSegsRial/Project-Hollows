@@ -92,8 +92,8 @@ def clip(k,T,keys=None,hits=(),events=None):
  loop=keys is None;start=0 if loop else 2
  c=clips[k]=dict(ticks=T,loop=loop,physical=sorted(set(a for a,n in hits)),events=events or {})
  if k in actions:
-  ts=c['physical'] or list(events.values())
-  c.update(telegraph=[0,min(ts)-2],windows=[dict(ticks=[a,a+2],socket=n) for a,n in hits],recovery=[max(ts)+2,T])
+  ts=c['physical']+list((events or {}).values())
+  c.update(telegraph=[0,(events or {}).get('release',min(ts))-2 if k in ('shoot','bolt') else min(ts)-2],windows=[dict(ticks=[a,a+2],socket=n) for a,n in hits],recovery=[max(ts)+2,T])
   assert all(n in bones for a,n in hits) and max(ts)+2<T
  tracks={}
  for t in range(start,T+1):
@@ -109,7 +109,14 @@ def clip(k,T,keys=None,hits=(),events=None):
    elif k=='idle':a+=10;b+=3*q;e+=9
    else:a-=5*q;e+=6*s
   rot=dict(body=[x,y,0],head=[-x*.65,-y*.65,9 if not i else 0],arm_r=[a,0,6],hand_r=[b,-y*.65 if i in (2,3,4) else 0,0],arm_l=[e,j,-6],hand_l=[f,0,0],leg_r=[g,0,0],leg_l=[-g,0,0])
-  if i in (1,5):rot['hand_r'][0]=-x+b
+  if i in (1,5):
+   rot['hand_r'][0]=-x-a if loop else -x+b
+   rot['arm_r'][2]=0
+  if i==4 and k in ('parry','counter'):
+   rot['hand_r'][1]-=56*min(1,(t-2)/4,max(0,(13-t)/3))
+  if i==3 and loop:
+   rot['hand_l'][1]=-24;rot['hand_r'][1]=19
+  if i in (2,4) and k=='idle':rot['hand_r'][0]-=9
   if k=='death':
    angle,h=interp([(2,(0,0)),(8,(-14,0)),(20,(-90,3)),(26,(-90,3))],t)
    rot['root']=[angle,0,0]

@@ -1,0 +1,56 @@
+{
+  "bone_mage": {
+    "rank": "D+",
+    "geometry": "assets/projecthollow/geo/bone_mage.geo.json",
+    "texture": "assets/projecthollow/textures/entity/bone_mage.png",
+    "animation": "assets/projecthollow/animations/bone_mage.animation.json",
+    "combat": "bone_mage.json",
+    "clips": 11,
+    "triangles": 384
+  },
+  "grave_stalker": {
+    "rank": "E+",
+    "geometry": "assets/projecthollow/geo/grave_stalker.geo.json",
+    "texture": "assets/projecthollow/textures/entity/grave_stalker.png",
+    "animation": "assets/projecthollow/animations/grave_stalker.animation.json",
+    "combat": "grave_stalker.json",
+    "clips": 11,
+    "triangles": 384
+  },
+  "restless_soldier": {
+    "rank": "E",
+    "geometry": "assets/projecthollow/geo/restless_soldier.geo.json",
+    "texture": "assets/projecthollow/textures/entity/restless_soldier.png",
+    "animation": "assets/projecthollow/animations/restless_soldier.animation.json",
+    "combat": "restless_soldier.json",
+    "clips": 11,
+    "triangles": 288
+  },
+  "rotwalker": {
+    "rank": "F",
+    "geometry": "assets/projecthollow/geo/rotwalker.geo.json",
+    "texture": "assets/projecthollow/textures/entity/rotwalker.png",
+    "animation": "assets/projecthollow/animations/rotwalker.animation.json",
+    "combat": "rotwalker.json",
+    "clips": 9,
+    "triangles": 264
+  },
+  "skeleton_archer": {
+    "rank": "F+",
+    "geometry": "assets/projecthollow/geo/skeleton_archer.geo.json",
+    "texture": "assets/projecthollow/textures/entity/skeleton_archer.png",
+    "animation": "assets/projecthollow/animations/skeleton_archer.animation.json",
+    "combat": "skeleton_archer.json",
+    "clips": 9,
+    "triangles": 336
+  },
+  "undead_knight": {
+    "rank": "D",
+    "geometry": "assets/projecthollow/geo/undead_knight.geo.json",
+    "texture": "assets/projecthollow/textures/entity/undead_knight.png",
+    "animation": "assets/projecthollow/animations/undead_knight.animation.json",
+    "combat": "undead_knight.json",
+    "clips": 12,
+    "triangles": 468
+  }
+}
