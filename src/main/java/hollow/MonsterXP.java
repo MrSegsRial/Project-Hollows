@@ -23,6 +23,7 @@ public final class MonsterXP {
         window=cfg.getInt("participationTicks","system",600,1,72000,"Max ticks since last damage");
         minimum=cfg.getFloat("minimumDamage","system",1,.01f,100000,"Minimum total HP damage");
         entry(cfg,"projecthollow:annaza",4000);
+        for(Roster r:Roster.all)entry(cfg,"projecthollow:"+r.id,r.xp);
         entry(cfg,"minecraft:zombie",25);
         entry(cfg,"minecraft:skeleton",30);
         entry(cfg,"minecraft:creeper",35);

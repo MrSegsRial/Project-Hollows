@@ -11,7 +11,7 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(modid="projecthollow",name="Project: Ascension",version="0.0.8",acceptableRemoteVersions="[0.0.8]",acceptedMinecraftVersions="[1.12.2]")
+@Mod(dependencies="required-after:geckolib3",modid="projecthollow",name="Project: Ascension",version="0.0.8",acceptableRemoteVersions="[0.0.8]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
     public static class Proxy {
@@ -36,6 +36,8 @@ public final class ProjectHollow {
             cfg.save();
         }
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","annaza"),Annaza.class,"projecthollow.annaza",2,this,128,1,true);
+        software.bernie.geckolib3.GeckoLib.initialize();
+        Roster.register(this,cfg);
         PlayerSystem.init(cfg);
         proxy.models();
         channel.registerMessage(Parry.class,Parry.class,7,Side.SERVER);

@@ -6,6 +6,7 @@ buildscript {
     dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.197' }
 }
 apply plugin: 'net.minecraftforge.gradle'
+repositories { maven { url "https://api.modrinth.com/maven" } }
 version = '0.0.8'
 group = 'projecthollow'
 archivesBaseName = 'projecthollow'
@@ -19,6 +20,7 @@ minecraft {
 }
 dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
+    implementation fg.deobf("maven.modrinth:geckolib:PePYVhnE")
     testImplementation 'junit:junit:4.13.2'
 }
 jar { manifest { attributes("Implementation-Title": "Project: Ascension", "Implementation-Version": project.version) } }
