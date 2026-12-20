@@ -13,6 +13,32 @@ import hollow.Dungeon.Run;
 /** One bounded construction queue per Overworld. Only waiting players advance it. */
 final class Depths {
     final Map<Long,Set<UUID>> queue=new LinkedHashMap<>();
+    // Retire only derived runtime state. Forge unloads the terrain and entities.
+    final Map<Long,Long> leases=new HashMap<>();
+    void touch(Run r,HollowManager data){
+        if(r.layout!=null)leases.put(r.id,data.world.getTotalWorldTime()+20L*HollowConfig.idleSeconds);
+    }
+    void retire(HollowManager data){
+        long now=data.world.getTotalWorldTime();
+        if(now%100!=0||leases.isEmpty())return;
+        WorldServer dim=net.minecraftforge.common.DimensionManager.getWorld(HollowConfig.dungeonDimension);
+        for(Iterator<Map.Entry<Long,Long>> it=leases.entrySet().iterator();it.hasNext();){
+            Map.Entry<Long,Long> lease=it.next();
+            if(lease.getValue()>now||queue.containsKey(lease.getKey()))continue;
+            Run r=data.runs.get(lease.getKey());
+            if(dim!=null){
+                boolean occupied=false;
+                for(net.minecraft.entity.player.EntityPlayer p:dim.playerEntities)if(Portal.current(p)==r.id)occupied=true;
+                if(occupied||!r.active.isEmpty()&&r.active.stream().anyMatch(id->dim.getEntityFromUuid(id)!=null))continue;
+            }
+            if(r.layout!=null){
+                r.archived=HollowManager.gson.toJson(r.layout);
+                r.layout=null;
+                data.markDirty();
+            }
+            it.remove();break;
+        }
+    }
     List<Tile> columns;
     long building;
     void request(Run r,EntityPlayerMP p,HollowManager data){
@@ -40,10 +66,12 @@ final class Depths {
             for(Node n:main)if(n.enemies.isEmpty())n.role=JUNCTION;
             data.markDirty();
         }
+        touch(r,data);
         if(queue.computeIfAbsent(r.id,id->new LinkedHashSet<>()).add(p.getUniqueID()))
             p.sendStatusMessage(new TextComponentString("Opening Gate • Stay close while the dungeon forms"),true);
     }
     void tick(HollowManager data){
+        retire(data);
         if(queue.isEmpty())return;
         long id=queue.keySet().iterator().next();
         Run r=data.runs.get(id);

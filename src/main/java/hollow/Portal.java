@@ -84,6 +84,7 @@ public class Portal extends Entity {
             }
         }else{
             if(p.world.getDifficulty()==EnumDifficulty.PEACEFUL||p.dimension!=0||r.stage==4||p.getDistanceSqToCenter(BlockPos.fromLong(r.gate))>36)return;
+            r.resume();m.depths.touch(r,m);
             if(!r.built){m.depths.request(r,p,m);return;}
             r.returns.put(p.getUniqueID(),p.getPosition().toLong());m.markDirty();dest=r.at(0,0);
         }
@@ -112,6 +113,7 @@ public class Portal extends Entity {
         if(mob.instance==0||mob.getHealth()>0)return;
         WorldServer w=(WorldServer)mob.world;
         HollowManager m=manager(w);Dungeon.Run r=m.runs.get(mob.instance);
+        if(r!=null)r.resume();
         if(r!=null&&r.layout!=null){Depths.died(r,mob,w,m);return;}
         if(r==null||!r.defeated(mob.getUniqueID()))return;
         m.markDirty();

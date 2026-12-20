@@ -13,9 +13,21 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-/** One scaled HUD stack above the hotbar. Leaves Forge's boss overlay alone. */
+/** One scaled HUD stack below vanilla bars. Leaves Forge's boss overlay alone. */
 @Mod.EventBusSubscriber(modid="projecthollow",value=Side.CLIENT)
 public final class BossHud extends Gui {
+    static int top=16;
+    static GateStatus gate;
+    static long expires;
+    static void receive(GateStatus packet){
+        gate=packet;expires=System.nanoTime()+1800000000L;
+    }
+    @SubscribeEvent public static void start(RenderGameOverlayEvent.Pre event){
+        if(event.getType()==RenderGameOverlayEvent.ElementType.ALL)top=16;
+    }
+    @SubscribeEvent public static void vanilla(RenderGameOverlayEvent.BossInfo event){
+        top=Math.max(top,event.getY()+event.getIncrement()+6);
+    }
     static class Theme {
         int width,height,facets;
         String fill,frame,texture;
@@ -61,7 +73,15 @@ public final class BossHud extends Gui {
         if(event.getType()!=RenderGameOverlayEvent.ElementType.ALL)return;
         Minecraft mc=Minecraft.getMinecraft();
         if(mc.player==null||mc.gameSettings.hideGUI)return;
-        int center=event.getResolution().getScaledWidth()/2,y=event.getResolution().getScaledHeight()-65;
+        int center=event.getResolution().getScaledWidth()/2,y=top;
+        if(gate!=null&&gate.dimension==mc.player.dimension&&System.nanoTime()<expires){
+            int w=Math.min(center-8,Math.max(104,mc.fontRenderer.getStringWidth(gate.label)/2+6));
+            drawRect(center-w,y-12,center+w,y+5,0xd008101d);
+            drawRect(center-w,y-1,center+w,y+4,0xff255066);
+            drawRect(center-w,y-1,center-w+Math.round(2*w*gate.progress),y+4,0xff4aebff);
+            mc.fontRenderer.drawStringWithShadow(gate.label,center-mc.fontRenderer.getStringWidth(gate.label)/2,y-11,0xffbdffff);
+            y+=23;
+        }
         for(Entity entity:mc.world.loadedEntityList){
             boolean judge=entity instanceof Annaza;
             if(!judge&&(!(entity instanceof Raider)||!((Raider)entity).spec.boss))continue;
@@ -100,8 +120,8 @@ public final class BossHud extends Gui {
             }
             mc.fontRenderer.drawStringWithShadow(meter.title,center-mc.fontRenderer.getStringWidth(meter.title)/2,y-12,theme.edge);
             GlStateManager.color(1,1,1,1);
-            y-=h+18;
-            if(y<16)break;
+            y+=h+18;
+            if(y>event.getResolution().getScaledHeight()-70)break;
         }
     }
 }

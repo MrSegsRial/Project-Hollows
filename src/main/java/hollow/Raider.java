@@ -94,6 +94,7 @@ public class Raider extends EntityMob implements IAnimatable,Parry.Reaction {
         if(instance!=0){
             if(world.getClosestPlayerToEntity(this,60)==null)return;
             Dungeon.Run r=Portal.manager((net.minecraft.world.WorldServer)world).runs.get(instance);
+            if(r!=null)r.resume();
             if(r!=null&&r.layout!=null){
                 Layout.Node n=r.layout.nodes.get(room);
                 if(n.cleared||r.stage==4){setDead();return;}

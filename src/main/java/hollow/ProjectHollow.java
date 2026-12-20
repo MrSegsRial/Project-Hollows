@@ -15,6 +15,7 @@ import net.minecraftforge.fml.relauncher.Side;
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
     public static class Proxy {
+        public void gate(GateStatus m){}
         public void models() {}
         public void system(SystemProfile profile,boolean welcome) {}
         public void slowed(int[] ids,int tint){}
@@ -43,6 +44,7 @@ public final class ProjectHollow {
         Artifacts.configure(event.getModConfigurationDirectory());
         Loot.init(cfg);
         proxy.models();
+        channel.registerMessage(GateStatus.class,GateStatus.class,11,Side.CLIENT);
         channel.registerMessage(Parry.class,Parry.class,7,Side.SERVER);
         channel.registerMessage(PacketDefense.class,PacketDefense.class,8,Side.CLIENT);
         channel.registerMessage(Dilation.class,Dilation.class,6,Side.CLIENT);
@@ -54,7 +56,13 @@ public final class ProjectHollow {
     }
 
     @SubscribeEvent public static void tick(TickEvent.WorldTickEvent event) {
-        if(event.side==Side.SERVER&&event.phase==TickEvent.Phase.END&&event.world.provider.getDimension()==HollowConfig.dungeonDimension&&event.world.getTotalWorldTime()%5==0){
+        if(event.side!=Side.SERVER||event.phase!=TickEvent.Phase.END)return;
+        int dim=event.world.provider.getDimension();
+        if((dim==0||dim==HollowConfig.dungeonDimension)&&event.world.getTotalWorldTime()%20==0){
+            WorldServer world=(WorldServer)event.world;
+            GateStatus.update(world,Portal.manager(world));
+        }
+        if(event.world.provider.getDimension()==HollowConfig.dungeonDimension&&event.world.getTotalWorldTime()%5==0){
             HollowManager data=Portal.manager((WorldServer)event.world);
             for(net.minecraft.entity.player.EntityPlayer p:event.world.playerEntities){Dungeon.Run run=data.runs.get(Portal.current(p));if(run!=null)run.visit((EntityPlayerMP)p,data);}
         }

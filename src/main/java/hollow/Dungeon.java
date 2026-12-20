@@ -23,7 +23,15 @@ public class Dungeon extends WorldProviderSurface {
     static class Run {
         long id,gate,elapsed;
         int cursor;
+        transient long lastClock=-1;
         Layout layout;
+        String archived;
+        void resume(){
+            if(archived!=null){
+                layout=HollowManager.gson.fromJson(archived,Layout.class);
+                archived=null;
+            }
+        }
         Map<UUID,Integer> guards=new HashMap<>();
         Map<UUID,Long> returns=new HashMap<>();
         Run(){} // Gson defaults for legacy saves
@@ -56,6 +64,7 @@ public class Dungeon extends WorldProviderSurface {
             for(int x=-2;x<=2;x++)for(int y=0;y<7;y++)w.setBlockState(at(x,23).up(y),block.getDefaultState(),2);
         }
         void visit(EntityPlayerMP p,HollowManager m){
+            if(archived!=null)resume();
             if(layout!=null){Depths.visit(this,p,m);return;}
             WorldServer w=p.getServerWorld();
             int x=p.getPosition().getX()-center(id),z=p.getPosition().getZ()-row(id);
