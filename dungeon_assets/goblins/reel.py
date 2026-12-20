@@ -2,7 +2,7 @@ import bpy as b,json,subprocess
 from pathlib import Path
 d=Path(b.data.filepath).parent;s=b.context.scene
 clips=json.load(open(d/'combat.json'))['clips']
-s.render.resolution_x=s.render.resolution_y=288;s.cycles.samples=3;s.render.use_persistent_data=True
+s.render.resolution_x=s.render.resolution_y=272;s.cycles.samples=2;s.render.use_persistent_data=True
 s.camera.data.ortho_scale*=1.12
 s.camera.location.x=-1.8*s.camera.location.x
 from mathutils import Vector

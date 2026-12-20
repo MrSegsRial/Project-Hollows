@@ -6,7 +6,7 @@ for j in range(5):
  tube(hip,[(x-.021,-.19+abs(x)*.33,[.348,.293,.317,.37,.33][j],.009,.009),(x,-.196+abs(x)*.3,.41,.051,.017),(x,-.145+abs(x)*.25,.544,.04,.025)],9 if j%2 else 5,4)
 if R=='fighter':
  # battered open sallet with rear neck guard
- tube(head,[(0,-.106,1.234,.218,.198),(0,-.106,1.256,.227,.21),(0,-.087,1.37,.166,.164),(0,-.079,1.406,.061,.097)],6,10,7)
+ tube(head,[(0,-.106,1.234,.196,.198),(0,-.106,1.256,.206,.21),(0,-.087,1.369,.192,.178)],8,10,6)
  for s in [-1,1]:
   rod(head,(s*.159,-.244,1.239),(s*.191,-.209,1.086),.025,6,.018,4)
  spike("upper_l",(-.25,-.027,.932),(-.33,-.019,1.056),.035,7)
@@ -23,7 +23,7 @@ if R=='fighter':
 def fit(v,n):
  x,y,z=v
  if n in ['head','jaw'] or n.startswith('ear'):
-  return V((x*.79,(y+.11)*.9-.155,.94+(z-.94)*.855+.085))
+  return V((x*.85,(y+.11)*.9-.155,.94+(z-.94)*.855+.085))
  return V((x*1.07,y,z+.097*min(1,max(0,(z-.08)/.38))))
 verts[:]=[fit(v,max(w,key=w.get)) for v,w in zip(verts,weights)]
 for n,(p,a,z) in bones.copy().items():bones[n]=p,fit(a/size,n)*size,fit(z/size,n)*size

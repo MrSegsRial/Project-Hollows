@@ -9,7 +9,7 @@ for n in bones:
  for i,w in enumerate(weights):
   if n in w:g.add([i],w[n],'REPLACE')
 b.ops.object.mode_set(mode='EDIT');b.ops.mesh.select_all(action='SELECT');b.ops.mesh.normals_make_consistent(inside=False)
-b.ops.uv.smart_project(angle_limit=1.2,island_margin=.0028,margin_method='FRACTION')
+b.ops.uv.smart_project(angle_limit=1.2,island_margin=.005,margin_method='FRACTION')
 b.ops.object.mode_set(mode='OBJECT')
 uv=mesh.uv_layers.active.data
 json.dump([palette,[(c,[tuple(uv[j].uv) for j in p.loop_indices]) for p,c in zip(mesh.polygons,colors)]],open('islands.json','w'))
@@ -19,12 +19,12 @@ img=b.data.images.load(str(D/'hide.png'));img.pack()
 for name,r,m,e in [('Hide',.71,0,0),('Hammered',.34,.65,0),('Flame',.38,.05,1.64)]:
  a=b.data.materials.new(name);a.use_nodes=True;mesh.materials.append(a)
  bs=a.node_tree.nodes['Principled BSDF'].inputs
- node=a.node_tree.nodes.new('ShaderNodeTexImage');node.image=img
+ node=a.node_tree.nodes.new('ShaderNodeTexImage');node.image=img;node.interpolation="Closest"
  a.node_tree.links.new(node.outputs[0],bs['Base Color']);bs['Metallic'].default_value=m;bs['Roughness'].default_value=r
  if e:a.node_tree.links.new(node.outputs[0],bs['Emission Color']);bs['Emission Strength'].default_value=e
 for p,c in zip(mesh.polygons,colors):
  p.material_index=1 if c in [6,7,8] else 2 if c in [3,11] else 0
- p.use_smooth=c==0
+ p.use_smooth=False
 S=b.context.scene
 rig=b.data.objects.new('Tribe',b.data.armatures.new('Tribe'));S.collection.objects.link(rig);active(rig)
 b.ops.object.mode_set(mode='EDIT')
@@ -51,6 +51,12 @@ def clip(k,T,func,loop=False,hits=[],events={},recover=None):
     p.location=r.inverted()@(V(state.get('pull',(0,0,0)))*size);p.keyframe_insert('location',frame=at+t)
    if n=='pelvis':
     p.location=r.inverted()@(V(state.get('move',(0,0,0)))*size);p.keyframe_insert('location',frame=at+t)
+  if R=="archer" and k=="attack":
+   S.frame_set(at+t);b.context.view_layer.update()
+   nock=rig.pose.bones["socket_string"];target=rig.pose.bones["socket_weapon_r"].head.copy()
+   w=min(1,t/7,max(0,(19-t)))
+   transform=nock.matrix.copy();transform.translation=nock.head.lerp(target,w)
+   nock.matrix=transform;nock.keyframe_insert("location",frame=at+t)
  at+=T+1
 def gait(t,T,speed):
  a=t*pi*2/T;v=sin(a);q=cos(a)
@@ -89,7 +95,7 @@ tri=sum(len(p.vertices)-2 for p in mesh.polygons)
 print('COUNT',tri,len(bones),flush=True)
 meta=dict(id='goblin_'+R,rank=rank,scale=size,triangles=tri,bones=len(bones),fps=20,clips=clips,sockets=[k for k in bones if k.startswith(('tip','socket'))])
 json.dump(meta,open('combat.json','w'),indent=2)
-S.render.engine='CYCLES';S.cycles.samples=8;S.cycles.use_denoising=False;S.cycles.max_bounces=1
+S.render.engine='CYCLES';S.cycles.samples=10;S.cycles.use_denoising=False;S.cycles.max_bounces=1
 S.render.resolution_x=S.render.resolution_y=480;S.render.resolution_percentage=100
 S.world=b.data.worlds.new('Ash');S.world.color=(.042,.033,.055)
 S.view_settings.look='AgX - Medium High Contrast'

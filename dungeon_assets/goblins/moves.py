@@ -10,7 +10,7 @@ if R=='assassin':
 if R=='archer':
  def draw(d):
   p=pose(0,0,-36+34*d,-71,0,.03)
-  p.update(upper_l=(-71,-14,0),elbow_l=(12,0,0),hand_l=(59,14,0),upper_r=(-36+46*d,27,0),elbow_r=(-13-32*d,0,-33),pull=d)
+  p.update(upper_l=(-71,-14,27),elbow_l=(12,0,0),hand_l=(59,14,0),upper_r=(-54+41*d,34,-21),elbow_r=(-6-34*d,0,-43),pull=d)
   return p
  def arch(d):
   a=draw(d);a['pull']=(0,.312*d,0);return a
