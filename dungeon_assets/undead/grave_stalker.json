@@ -1,0 +1,184 @@
+{
+  "id": "grave_stalker",
+  "rank": "E+",
+  "fps": 20,
+  "blend_ticks": 2,
+  "triangles": 384,
+  "bones": 15,
+  "atlas": 64,
+  "sockets": [
+    "socket_core",
+    "socket_weapon",
+    "socket_offhand",
+    "socket_right",
+    "socket_left"
+  ],
+  "clips": {
+    "idle": {
+      "ticks": 44,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "ticks": 17,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "ticks": 11,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "ticks": 26,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "ticks": 14,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "lunge": {
+      "ticks": 20,
+      "loop": false,
+      "physical": [
+        10
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        8
+      ],
+      "windows": [
+        {
+          "ticks": [
+            10,
+            12
+          ],
+          "socket": "socket_right"
+        }
+      ],
+      "recovery": [
+        12,
+        20
+      ]
+    },
+    "crosscut": {
+      "ticks": 23,
+      "loop": false,
+      "physical": [
+        9,
+        15
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        7
+      ],
+      "windows": [
+        {
+          "ticks": [
+            9,
+            11
+          ],
+          "socket": "socket_left"
+        },
+        {
+          "ticks": [
+            15,
+            17
+          ],
+          "socket": "socket_right"
+        }
+      ],
+      "recovery": [
+        17,
+        23
+      ]
+    },
+    "flurry": {
+      "ticks": 34,
+      "loop": false,
+      "physical": [
+        8,
+        14,
+        22
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        6
+      ],
+      "windows": [
+        {
+          "ticks": [
+            8,
+            10
+          ],
+          "socket": "socket_right"
+        },
+        {
+          "ticks": [
+            14,
+            16
+          ],
+          "socket": "socket_left"
+        },
+        {
+          "ticks": [
+            22,
+            24
+          ],
+          "socket": "socket_right"
+        },
+        {
+          "ticks": [
+            22,
+            24
+          ],
+          "socket": "socket_left"
+        }
+      ],
+      "recovery": [
+        24,
+        34
+      ]
+    },
+    "evade": {
+      "ticks": 16,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "step": 5,
+        "plant": 10
+      },
+      "telegraph": [
+        0,
+        3
+      ],
+      "windows": [],
+      "recovery": [
+        12,
+        16
+      ]
+    }
+  }
+}
