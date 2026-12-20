@@ -1,0 +1,21 @@
+PICK 0 0 STATUS cancelled=false xy=-141.00003820686848,-65.00228222313706 scale=1
+BACK 0 true HOME fixed=true
+PICK 1 0 STATUS cancelled=false xy=-141.00009970394115,-68.84858970213644 scale=2
+BACK 1 true HOME fixed=true
+PICK 2 0 STATUS cancelled=false xy=-140.99994552821067,-65.63519993742518 scale=3
+BACK 2 true HOME fixed=true
+PICK 3 0 STATUS cancelled=false xy=-141.00002059378622,-67.6136164457011 scale=1
+BACK 3 true HOME fixed=true
+PICK 4 0 STATUS cancelled=false xy=-141.00007863724719,-67.22543153314598 scale=2
+BACK 4 true HOME fixed=true
+PICK 5 0 STATUS cancelled=false xy=-140.99989583670916,-65.91846520300993 scale=3
+BACK 5 true HOME fixed=true
+PICK 6 0 STATUS cancelled=false xy=-140.99997648941837,-68.72566986754335 scale=1
+BACK 6 true HOME fixed=true
+PICK 7 0 STATUS cancelled=false xy=-141.0000566486234,-65.01155763443994 scale=2
+BACK 7 true HOME fixed=true
+PICK 8 0 STATUS cancelled=false xy=-140.99996460250392,-68.86378100300504 scale=3
+BACK 8 true HOME fixed=true
+ATTACK STATUS cancelled=false target=EntityCow['Cow'/19706, l='MpServer', x=500.04, y=5.18, z=-1222.48]
+DAMAGE 9.0/10.0
+WALK fixed=true distance=1.349999999999922
