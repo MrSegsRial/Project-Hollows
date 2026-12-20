@@ -65,6 +65,32 @@ def paint(i,e):
  if g in ('crack','chip') and not elite:
   d.line((x-2,y-4,x,y,x-2,y+3),base[0],2)
   d.rectangle((x-2,y-4,x+1,y-2),(0,0,0,0))
+ elif high and i in (102,108,112,125,136,140):
+  for r,c in [(9,0),(8,4),(7,1),(6,3)]:
+   h=r-3 if i in (102,108,125) else r
+   d.ellipse((x-r,y-h,x+r,y+h),gem[c])
+  if i in (112,136):
+   d.ellipse((x-4,y-5,x+6,y+5),base[0])
+   star(x+2,y-1,gem)
+  else:
+   d.polygon([(x,y-5),(x+2,y),(x,y+5),(x-2,y)],base[0])
+   d.point((x-1,y-2),gem[5])
+ elif high and i in (109,111,127,133,138):
+  for r,c in [(8,0),(7,3),(5,4),(3,5)]:
+   d.polygon([(x-r,y+2),(x-r,y-5),(x-r//2,y-1),(x+1,y-r-2),(x+2,y-2),(x+r,y-6),(x+r-1,y+3),(x,y+r)],gem[c])
+ elif high and i in (103,119,120,124,128,137,139):
+  for r,c in [(10,0),(9,3),(7,5)]:
+   d.polygon([(x,y-r),(x+2,y-2),(x+r-2,y),(x+2,y+2),(x,y+r+2),(x-2,y+2),(x-r+2,y),(x-2,y-2)],gem[c])
+  stone(x,y,2,base)
+ elif high and i in (105,114,117,123,130,134):
+  stroke([(6,21),(18,10),(26,2)],4,gem)
+  stroke([(8,13),(16,21)],2,pal('e5a546'))
+  d.line((13,15,25,3),gem[5],1)
+ elif high and i in (104,118,129,141):
+  for r,c in [(8,0),(7,4),(6,1),(5,3)]:
+   d.polygon([(x-r,y-3),(x-r+3,y-r),(x+r-3,y-r),(x+r,y-3),(x,y+r+2)],(base if c==4 else gem)[c])
+  d.line((x-4,y-3,x,y+5,x+4,y-3,x-4,y-3),gem[4])
+  star(x-3,y-3,gem)
  elif g!='plain':
   if i>=10:stone(x,y,6 if high else 5 if elite else 4,gem)
   for code in glyphs[g].split('/'):
