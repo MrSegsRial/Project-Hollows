@@ -1,0 +1,135 @@
+{
+  "id": "bone_mage",
+  "rank": "D+",
+  "fps": 20,
+  "blend_ticks": 2,
+  "triangles": 384,
+  "bones": 16,
+  "atlas": 128,
+  "sockets": [
+    "socket_core",
+    "socket_weapon",
+    "socket_offhand",
+    "socket_element",
+    "socket_projectile",
+    "socket_ground"
+  ],
+  "clips": {
+    "idle": {
+      "ticks": 44,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "ticks": 32,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "ticks": 22,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "ticks": 26,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "ticks": 14,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "bolt": {
+      "ticks": 29,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "charge": 8,
+        "release": 17
+      },
+      "telegraph": [
+        0,
+        6
+      ],
+      "windows": [],
+      "recovery": [
+        19,
+        29
+      ]
+    },
+    "grave_wave": {
+      "ticks": 40,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "mark": 12,
+        "pulse": 23
+      },
+      "telegraph": [
+        0,
+        10
+      ],
+      "windows": [],
+      "recovery": [
+        25,
+        40
+      ]
+    },
+    "ward": {
+      "ticks": 37,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "target": 9,
+        "support": 18,
+        "fade": 26
+      },
+      "telegraph": [
+        0,
+        7
+      ],
+      "windows": [],
+      "recovery": [
+        28,
+        37
+      ]
+    },
+    "summon": {
+      "ticks": 51,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "seal": 11,
+        "raise_dead": 31,
+        "fade": 39
+      },
+      "telegraph": [
+        0,
+        9
+      ],
+      "windows": [],
+      "recovery": [
+        41,
+        51
+      ]
+    }
+  }
+}
