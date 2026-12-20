@@ -1,0 +1,108 @@
+{
+  "id": "goblin_archer",
+  "rank": "F+",
+  "scale": 0.97,
+  "triangles": 3078,
+  "bones": 23,
+  "fps": 20,
+  "clips": {
+    "idle": {
+      "first": 1,
+      "ticks": 40,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "first": 42,
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "first": 67,
+      "ticks": 14,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "first": 82,
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "first": 107,
+      "ticks": 12,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "heavy_stagger": {
+      "first": 120,
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "first": 143,
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "first": 170,
+      "ticks": 20,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "attack": {
+      "first": 191,
+      "ticks": 31,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "aim": 7,
+        "draw": 15,
+        "release": 19
+      },
+      "telegraph": [
+        0,
+        5
+      ],
+      "recovery": [
+        22,
+        31
+      ]
+    },
+    "reposition": {
+      "first": 223,
+      "ticks": 18,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "step": 7
+      },
+      "telegraph": [
+        0,
+        5
+      ],
+      "recovery": [
+        12,
+        18
+      ]
+    }
+  },
+  "sockets": [
+    "socket_core",
+    "socket_weapon_r",
+    "socket_weapon_l",
+    "socket_string"
+  ]
+}
