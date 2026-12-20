@@ -7,6 +7,8 @@ s.camera.data.ortho_scale*=1.12
 s.camera.location.x=-1.8*s.camera.location.x
 from mathutils import Vector
 s.camera.rotation_euler=(Vector((0,0,.74))*s.camera.data.ortho_scale/2.072-s.camera.location).to_track_quat('-Z','Y').to_euler()
+exec((d.parent/"diffuse.py").read_text())
+if d.name in ("chieftain","shaman"):s.camera.data.ortho_scale*=1.29
 i=0
 for k,c in clips.items():
  if k in ('spawn','stagger','heavy_stagger','death','combat'):continue
