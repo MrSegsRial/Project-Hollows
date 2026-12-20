@@ -6,8 +6,8 @@ D=Path(__file__).parent
 os.chdir(D)
 b.ops.wm.read_factory_settings(use_empty=True)
 S=b.context.scene
-S.world=b.data.worlds.new('Dusk');S.world.color=(.10,.10,.16)
-S.render.engine='CYCLES';S.cycles.samples=5;S.cycles.use_denoising=False;S.cycles.max_bounces=2
+S.world=b.data.worlds.new('Dusk');S.world.color=(.055,.052,.084)
+S.render.engine='CYCLES';S.cycles.samples=16;S.cycles.use_denoising=False;S.cycles.max_bounces=2
 S.render.resolution_x=S.render.resolution_y=640;S.render.resolution_percentage=100
 S.render.fps=20;S.frame_start=1;S.frame_end=81
 S.view_settings.look='AgX - Medium High Contrast'
@@ -17,7 +17,7 @@ def mat(name,c,r,m,e=0):
  p['Base Color'].default_value=(*c,1);p['Roughness'].default_value=r;p['Metallic'].default_value=m
  p['Emission Color'].default_value=(*c,1);p['Emission Strength'].default_value=e
  return a
-mats=[mat(*x) for x in [('Sinew',(.012,.006,.025),.55,.12),('Onyx',(.024,.021,.049),.29,.56),('Slate',(.085,.072,.138),.31,.69),('Amethyst',(.145,.022,.35),.21,.44),('Flux',(.39,.008,1),.24,.15,3),('Ion',(.036,.85,1),.25,.18,4),('Pearl',(.33,.31,.46),.28,.55)]]
+mats=[mat(*x) for x in [('Sinew',(.012,.006,.025),.55,.12),('Onyx',(.024,.021,.049),.29,.56),('Slate',(.085,.072,.138),.31,.69),('Amethyst',(.26,.016,.52),.21,.44),('Flux',(.34,.002,1),.24,.15,1.8),('Ion',(.036,.85,1),.25,.18,4),('Pearl',(.33,.31,.46),.28,.55)]]
 bones={}
 def bone(n,p,x,y):bones[n]=(p,V(x),V(y));return n
 root=bone('root',None,(0,0,0),(0,0,.2))
@@ -98,9 +98,11 @@ def build():
   B(head,(.113,-.314,2.167),(.181,-.13,2.27),.038,2)
   for j in range(3):
    z=1.44+j*.117
-   B(ch if j else sp,(.046,-.19-j*.035,z-.066),(.256+j*.056,-.024,z+.148),.077,1,.85,2,.034)
-  B(ch,(.102,-.303,1.915),(.47,-.139,2.033),.11,1,.88,2,.034)
-  B(ch,(.145,-.325,1.859),(.408,-.19,1.953),.015,4,.72,4)
+   B(ch if j else sp,(.046,-.215-j*.036,z-.066),(.256+j*.056,-.024,z+.148),.077,1,.85,2,.034)
+  B(ch,(.102,-.341,1.915),(.47,-.139,2.033),.11,1,.88,2,.034)
+  B(ch,(.145,-.36,1.859),(.408,-.243,1.953),.015,4,.72,4)
+  B(ch,(.12,-.275,1.675),(.303,-.219,1.804),.019,4,.48,3)
+  B(ch,(.085,-.237,1.557),(.259,-.189,1.683),.012,3,.6,4)
   B(ch,(.127,.098,1.69),(.393,.24,2.198),.135,1,.8,2)
   B(pel,(.176,0,1.271),(.354,.052,.91),.104,1,1.35,2)
   cl=J('clavicle',ch,(.084,-.062,1.95),(.428,-.05,1.924))
@@ -166,6 +168,9 @@ for low in (False,True):
  b.ops.object.mode_set(mode='OBJECT')
  models.append(ob)
  print(ob.name,len(ob.data.vertices),sum(len(p.vertices)-2 for p in ob.data.polygons),flush=True)
+for s,L in [(-1,".L"),(1,".R")]:
+ bone("socket_weapon"+L,"palm"+L,(s*.81,-.303,.759),(s*.81,-.405,.759))
+ bone("socket_element"+L,"forearm"+L,(s*1.032,.177,1.694),(s*1.032,.177,1.794))
 rig=b.data.objects.new('Petra',b.data.armatures.new('Carapace'));S.collection.objects.link(rig);select(rig)
 b.ops.object.mode_set(mode='EDIT')
 for n,(p,a,z) in bones.items():
@@ -179,14 +184,14 @@ for n,p in rig.pose.bones.items():
  group='Hand' if n.startswith(('digit','thumb','hook')) else 'Shell' if n.startswith(('pauldron','socket')) else 'Body'
  col=rig.data.collections.get(group) or rig.data.collections.new(group);col.assign(p.bone)
  p.bone.color.palette={'Hand':'THEME04','Shell':'THEME09','Body':'THEME03'}[group]
-for t,h,tw,wind,strike,hurt in [(1,0,0,0,0,0),(21,1,0,0,0,0),(41,0,0,0,0,0),(48,0,32,1,0,0),(52,0,-29,0,1,0),(56,0,-35,0,.83,0),(61,0,0,0,0,0),(65,0,19,0,0,1),(71,0,9,0,0,.46),(81,0,0,0,0,0)]:
+for t,h,tw,wind,strike,hurt in [(1,0,0,0,0,0),(21,1,0,0,0,0),(41,0,0,0,0,0),(48,0,32,1,0,0),(52,0,-17,0,1,0),(56,0,-26,0,.83,0),(61,0,0,0,0,0),(65,0,19,0,0,1),(71,0,9,0,0,.46),(81,0,0,0,0,0)]:
  for n,p in rig.pose.bones.items():
   s=1 if n.endswith('.R') else -1
   x,y,z=0,0,0
   if n=='thorax':x=2*h+7*wind+13*strike-22*hurt;z=tw
   if n=='spine':x=3+4*strike-8*hurt;y=12*hurt
   if n=='mask':x=3*h-8*strike+22*hurt;z=-tw*.57
-  if n.startswith('upper'):x=2*h+(-119*strike+42*wind if s>0 else 26*strike-36*wind)+23*hurt;y=-s*(27*wind+16*hurt)
+  if n.startswith('upper'):x=2*h+(-82*strike+42*wind if s>0 else 26*strike-36*wind)+23*hurt;y=-s*(27*wind+16*hurt)
   if n.startswith('forearm'):x=-21*wind-7*h-16*hurt
   if n.startswith('pauldron'):y=-s*(9*wind+4*h+11*hurt)
   if n.startswith(('hook','digit')):x=17*wind+7*h-13*strike
@@ -198,11 +203,11 @@ for i,n in [(1,'Idle'),(41,'Attack'),(52,'Reach'),(61,'Stagger'),(81,'Recover')]
 S.frame_set(1)
 def aim(o,x):o.rotation_euler=(V((0,0,1.26))-V(x)).to_track_quat('-Z','Y').to_euler();o.location=x
 def light(x,p,c,size):
- b.ops.object.light_add(type='AREA',location=x);a=b.context.object;a.data.energy=p;a.data.color=c;a.data.shape='DISK';a.data.size=size;aim(a,x)
+ b.ops.object.light_add(type='AREA',location=x);a=b.context.object;a.data.energy=p;a.data.color=c;a.data.shape='DISK';a.data.size=size*.38;a.data.use_shadow=False;aim(a,x)
 light((-3,-4,5),490,(.88,.91,1),3)
 light((3,1,3),630,(.31,.64,1),2)
 light((-2,2,3),520,(.64,.23,1),2)
-light((2,-4,1),182,(.76,.56,1),2)
+light((2,-4,1),285,(.76,.56,1),2)
 b.ops.object.camera_add();cam=S.camera=b.context.object;cam.data.type='ORTHO';cam.data.ortho_scale=3
 aim(cam,(2,-7,2))
 models[1].hide_render=True;models[1].hide_set(True)
@@ -212,3 +217,10 @@ def shot(path):
  S.render.filepath=path+'.png';b.ops.render.render(write_still=True)
 shot('idle')
 for t,name in [(52,'attack'),(65,'stagger')]:S.frame_set(t);shot(name)
+S.frame_set(1)
+for i,ob in enumerate(models):
+ for o in models:o.hide_set(o!=ob);o.hide_render=o!=ob
+ select(rig);ob.select_set(True)
+ b.ops.export_scene.gltf(filepath=str(D/(ob.name+'.glb')),use_selection=True,export_format='GLB',export_animation_mode='SCENE',export_force_sampling=True)
+ print('STATS',ob.name,len(rig.data.bones),ob.dimensions[:],flush=True)
+ if i:shot('reserve')
