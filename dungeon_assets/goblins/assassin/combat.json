@@ -1,0 +1,128 @@
+{
+  "id": "goblin_assassin",
+  "rank": "E",
+  "scale": 0.99,
+  "triangles": 2902,
+  "bones": 24,
+  "fps": 20,
+  "clips": {
+    "idle": {
+      "first": 1,
+      "ticks": 40,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "first": 42,
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "first": 67,
+      "ticks": 14,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "first": 82,
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "first": 107,
+      "ticks": 12,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "heavy_stagger": {
+      "first": 120,
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "first": 143,
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "first": 170,
+      "ticks": 20,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "attack": {
+      "first": 191,
+      "ticks": 18,
+      "loop": false,
+      "physical": [
+        9
+      ],
+      "events": {
+        "dash": 6
+      },
+      "telegraph": [
+        0,
+        7
+      ],
+      "recovery": [
+        12,
+        18
+      ]
+    },
+    "flurry": {
+      "first": 210,
+      "ticks": 23,
+      "loop": false,
+      "physical": [
+        6,
+        11,
+        16
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        4
+      ],
+      "recovery": [
+        18,
+        23
+      ]
+    },
+    "evade": {
+      "first": 234,
+      "ticks": 14,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "sidestep": 5
+      },
+      "telegraph": [
+        0,
+        3
+      ],
+      "recovery": [
+        9,
+        14
+      ]
+    }
+  },
+  "sockets": [
+    "socket_core",
+    "socket_weapon_r",
+    "socket_weapon_l",
+    "tip_r",
+    "tip_l"
+  ]
+}
