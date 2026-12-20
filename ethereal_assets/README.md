@@ -14,6 +14,7 @@ Left to right, the second row shows attack, charge, lunge, slam and flight. Each
 ![Annaza](black_death/annaza/previews/phases.png)
 
 [Boss import guide](black_death/annaza/) · [Combat timing](black_death/annaza/TIMING.md)
+[Crimson Ascension preview](black_death/annaza/previews/ascension.mp4) · [Gameplay migration](black_death/annaza/MIGRATION.md)
 
 ## Nilak
 

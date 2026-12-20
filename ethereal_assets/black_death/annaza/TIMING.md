@@ -129,7 +129,7 @@ The final column uses sound event suffixes and absolute local ticks. The phase c
 | phase_two_rend | 29 | no | 2 | silk @ 3, cut_r @ 6, silk @ 8, cut_l @ 11, silk @ 13, cut_r @ 16, silk @ 19, cut_r @ 22 |
 | phase_two_barrage | 43 | no | 2 | silk @ 3, cut_l @ 6, silk @ 8, cut_r @ 11, snap @ 14, pierce @ 17, silk @ 20, cut_r @ 23, silk @ 26, cut_l @ 29, furnace @ 33, cut_r @ 36 |
 | phase_two_finish | 29 | no | 2 | silk @ 4, cut_l @ 7, silk @ 9, cut_r @ 12, silk @ 14, cut_l @ 17, silk @ 20, cut_r @ 23 |
-| reverse_grip | 7 | no | 1, 2 | — |
+| reverse_grip | 7 | no | 1 | — |
 | reverse_turn | 26 | no | 1 | swing @ 7, cut_l @ 10 |
 | twin_crimson | 31 | no | 1, 2 | guard @ 5, kindle @ 6, charge @ 8, retreat @ 8, launch @ 14, furnace @ 15, cross @ 18, crucible @ 19 |
 | execution | 43 | no | 1 | vanish @ 8, appear @ 23, snap @ 29, sever @ 32 |
@@ -140,12 +140,12 @@ The final column uses sound event suffixes and absolute local ticks. The phase c
 | execution_left_ii | 28 | no | 2 | vanish @ 3, appear @ 14, snap @ 18, sever @ 21 |
 | execution_right_ii | 28 | no | 2 | vanish @ 3, appear @ 14, snap @ 18, sever @ 21 |
 | execution_front_ii | 28 | no | 2 | vanish @ 3, appear @ 14, snap @ 18, sever @ 21 |
-| rejection | 7 | no | 1, 2 | guard @ 6 |
-| rejection_hold | 20 | yes | 1, 2 | — |
-| deflect_left | 6 | no | 1, 2 | clash @ 1, firebind @ 1 |
-| deflect_right | 6 | no | 1, 2 | clash @ 1, firebind @ 1 |
+| rejection | 7 | no | 1 | guard @ 6 |
+| rejection_hold | 20 | yes | 1 | — |
+| deflect_left | 6 | no | 1 | clash @ 1, firebind @ 1 |
+| deflect_right | 6 | no | 1 | clash @ 1, firebind @ 1 |
 | rejection_counter | 15 | no | 1 | snap @ 2, pierce @ 5 |
-| rejection_exit | 9 | no | 1, 2 | — |
+| rejection_exit | 9 | no | 1 | — |
 | rejection_ii | 5 | no | 2 | — |
 | redirection_ii | 4 | no | 2 | firebind @ 1 |
 | rejection_counter_ii | 27 | no | 2 | silk @ 2, cut_l @ 5, silk @ 7, cut_r @ 10, silk @ 12, cut_l @ 15, silk @ 18, cut_r @ 21 |

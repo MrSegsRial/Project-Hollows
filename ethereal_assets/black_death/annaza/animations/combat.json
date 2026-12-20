@@ -1029,7 +1029,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            8,
+            9
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -1161,7 +1166,12 @@
           "style": "rise",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            7,
+            8
+          ],
+          "deflect_pose": "parried_left"
         }
       ],
       "root_curve": [
@@ -1293,7 +1303,12 @@
           "style": "cleave",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            11,
+            12
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -1425,7 +1440,12 @@
           "style": "thrust",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            7,
+            8
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -1557,7 +1577,12 @@
           "style": "low",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            9,
+            10
+          ],
+          "deflect_pose": "parried_left"
         }
       ],
       "root_curve": [
@@ -1689,7 +1714,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            8,
+            9
+          ],
+          "deflect_pose": "parried_left"
         }
       ],
       "root_curve": [
@@ -1821,7 +1851,12 @@
           "style": "rise",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            8,
+            9
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -1953,7 +1988,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            8,
+            9
+          ],
+          "deflect_pose": "parried_left"
         }
       ],
       "root_curve": [
@@ -2085,7 +2125,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            8,
+            9
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -2217,7 +2262,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            8,
+            9
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 10,
@@ -2230,7 +2280,12 @@
           "style": "rise",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            15,
+            16
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -2429,7 +2484,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            7,
+            8
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 9,
@@ -2442,7 +2502,12 @@
           "style": "rise",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            14,
+            15
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 16,
@@ -2455,7 +2520,12 @@
           "style": "thrust",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            21,
+            22
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -2723,7 +2793,12 @@
           "style": "low",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            9,
+            10
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 11,
@@ -2736,7 +2811,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            17,
+            18
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -2935,7 +3015,12 @@
           "style": "thrust",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            10,
+            11
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 12,
@@ -2948,7 +3033,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            17,
+            18
+          ],
+          "deflect_pose": "parried_left"
         }
       ],
       "root_curve": [
@@ -3149,7 +3239,12 @@
           "style": "scissors",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            9,
+            10
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -3338,7 +3433,12 @@
           "style": "cleave",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            15,
+            16
+          ],
+          "deflect_pose": "parried_left"
         }
       ],
       "root_curve": [
@@ -3470,7 +3570,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            5,
+            6
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 7,
@@ -3483,7 +3588,12 @@
           "style": "rise",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            10,
+            11
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 12,
@@ -3496,7 +3606,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            15,
+            16
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 17,
@@ -3509,7 +3624,12 @@
           "style": "scissors",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            21,
+            22
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -3890,7 +4010,12 @@
           "style": "low",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            5,
+            6
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 7,
@@ -3903,7 +4028,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            10,
+            11
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 12,
@@ -3916,7 +4046,12 @@
           "style": "thrust",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            16,
+            17
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 18,
@@ -3929,7 +4064,12 @@
           "style": "rise",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            22,
+            23
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 24,
@@ -3942,7 +4082,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            28,
+            29
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 30,
@@ -3955,7 +4100,12 @@
           "style": "cleave",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            35,
+            36
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -4419,7 +4569,12 @@
           "style": "rise",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            6,
+            7
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 8,
@@ -4432,7 +4587,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            11,
+            12
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 13,
@@ -4445,7 +4605,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            16,
+            17
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 18,
@@ -4458,7 +4623,12 @@
           "style": "scissors",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            22,
+            23
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -4824,8 +4994,7 @@
     "reverse_grip": {
       "duration": 7,
       "phase": [
-        1,
-        2
+        1
       ],
       "swordplay": true,
       "allowed_next": [
@@ -4876,7 +5045,12 @@
           "style": "reverse",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            9,
+            10
+          ],
+          "deflect_pose": "parried_left"
         }
       ],
       "root_curve": [
@@ -5029,7 +5203,12 @@
           "style": "cross",
           "parryable": false,
           "fatal": true,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            17,
+            18
+          ],
+          "deflect_pose": null
         }
       ],
       "root_curve": [
@@ -5363,7 +5542,12 @@
           "style": "execution",
           "parryable": false,
           "fatal": true,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            31,
+            32
+          ],
+          "deflect_pose": null
         }
       ],
       "root_curve": [
@@ -5602,7 +5786,12 @@
           "style": "execution",
           "parryable": false,
           "fatal": true,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            31,
+            32
+          ],
+          "deflect_pose": null
         }
       ],
       "root_curve": [
@@ -5841,7 +6030,12 @@
           "style": "execution",
           "parryable": false,
           "fatal": true,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            31,
+            32
+          ],
+          "deflect_pose": null
         }
       ],
       "root_curve": [
@@ -6080,7 +6274,12 @@
           "style": "execution",
           "parryable": false,
           "fatal": true,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            31,
+            32
+          ],
+          "deflect_pose": null
         }
       ],
       "root_curve": [
@@ -6319,7 +6518,12 @@
           "style": "execution",
           "parryable": false,
           "fatal": true,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            20,
+            21
+          ],
+          "deflect_pose": null
         }
       ],
       "root_curve": [
@@ -6557,7 +6761,12 @@
           "style": "execution",
           "parryable": false,
           "fatal": true,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            20,
+            21
+          ],
+          "deflect_pose": null
         }
       ],
       "root_curve": [
@@ -6795,7 +7004,12 @@
           "style": "execution",
           "parryable": false,
           "fatal": true,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            20,
+            21
+          ],
+          "deflect_pose": null
         }
       ],
       "root_curve": [
@@ -7033,7 +7247,12 @@
           "style": "execution",
           "parryable": false,
           "fatal": true,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            20,
+            21
+          ],
+          "deflect_pose": null
         }
       ],
       "root_curve": [
@@ -7239,8 +7458,7 @@
     "rejection": {
       "duration": 7,
       "phase": [
-        1,
-        2
+        1
       ],
       "allowed_next": [
         "rejection_hold"
@@ -7273,8 +7491,7 @@
     "rejection_hold": {
       "duration": 20,
       "phase": [
-        1,
-        2
+        1
       ],
       "defensive_window": [
         0,
@@ -7309,8 +7526,7 @@
     "deflect_left": {
       "duration": 6,
       "phase": [
-        1,
-        2
+        1
       ],
       "markers": {
         "clash": 1,
@@ -7418,8 +7634,7 @@
     "deflect_right": {
       "duration": 6,
       "phase": [
-        1,
-        2
+        1
       ],
       "markers": {
         "clash": 1,
@@ -7542,7 +7757,12 @@
           "style": "thrust",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            4,
+            5
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -7659,8 +7879,7 @@
     "rejection_exit": {
       "duration": 9,
       "phase": [
-        1,
-        2
+        1
       ],
       "id": "rejection_exit",
       "loop": false,
@@ -7835,7 +8054,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            4,
+            5
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 6,
@@ -7848,7 +8072,12 @@
           "style": "rise",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            9,
+            10
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 11,
@@ -7861,7 +8090,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            14,
+            15
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 16,
@@ -7874,7 +8108,12 @@
           "style": "scissors",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            20,
+            21
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -8278,7 +8517,12 @@
           "style": "rotation",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            10,
+            15
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 14,
@@ -8291,7 +8535,12 @@
           "style": "rotation",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            16,
+            21
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -8404,62 +8653,32 @@
         {
           "effect": "turn",
           "tick": 10,
-          "end": 21,
+          "end": 15,
           "anchor": "swordL",
           "beat": 0
         },
         {
           "effect": "ascended",
           "tick": 10,
-          "end": 21,
+          "end": 15,
           "anchor": "swordL",
-          "phase": 2,
-          "beat": 0
-        },
-        {
-          "effect": "turn",
-          "tick": 10,
-          "end": 21,
-          "anchor": "swordR",
-          "beat": 0
-        },
-        {
-          "effect": "ascended",
-          "tick": 10,
-          "end": 21,
-          "anchor": "swordR",
           "phase": 2,
           "beat": 0
         },
         {
           "effect": "turn",
           "tick": 10,
-          "end": 21,
-          "anchor": "swordL",
-          "beat": 1
+          "end": 15,
+          "anchor": "swordR",
+          "beat": 0
         },
         {
           "effect": "ascended",
           "tick": 10,
-          "end": 21,
-          "anchor": "swordL",
-          "phase": 2,
-          "beat": 1
-        },
-        {
-          "effect": "turn",
-          "tick": 10,
-          "end": 21,
-          "anchor": "swordR",
-          "beat": 1
-        },
-        {
-          "effect": "ascended",
-          "tick": 10,
-          "end": 21,
+          "end": 15,
           "anchor": "swordR",
           "phase": 2,
-          "beat": 1
+          "beat": 0
         },
         {
           "effect": "impact",
@@ -8514,6 +8733,36 @@
           "tick": 14,
           "end": 16,
           "anchor": "swordR"
+        },
+        {
+          "effect": "turn",
+          "tick": 16,
+          "end": 21,
+          "anchor": "swordL",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 16,
+          "end": 21,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "turn",
+          "tick": 16,
+          "end": 21,
+          "anchor": "swordR",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 16,
+          "end": 21,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 1
         },
         {
           "effect": "impact",
@@ -8603,7 +8852,12 @@
           "style": "reversal",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            16,
+            17
+          ],
+          "deflect_pose": "parried_left"
         }
       ],
       "root_curve": [
@@ -8762,7 +9016,12 @@
           "style": "closing",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            16,
+            17
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -9039,7 +9298,12 @@
           "style": "closing",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            11,
+            12
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 13,
@@ -9052,7 +9316,12 @@
           "style": "chain",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            17,
+            18
+          ],
+          "deflect_pose": "verdict_bind_1"
         },
         {
           "anticipation": 19,
@@ -9065,7 +9334,12 @@
           "style": "chain",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            23,
+            24
+          ],
+          "deflect_pose": "verdict_bind_2"
         },
         {
           "anticipation": 25,
@@ -9078,7 +9352,12 @@
           "style": "chain",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            29,
+            30
+          ],
+          "deflect_pose": "verdict_bind_3"
         },
         {
           "anticipation": 31,
@@ -9091,7 +9370,12 @@
           "style": "chain",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            35,
+            36
+          ],
+          "deflect_pose": "verdict_bind_4"
         },
         {
           "anticipation": 39,
@@ -9104,7 +9388,12 @@
           "style": "rotation",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            42,
+            50
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 60,
@@ -9117,7 +9406,12 @@
           "style": "execution",
           "parryable": false,
           "fatal": true,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            66,
+            67
+          ],
+          "deflect_pose": null
         },
         {
           "anticipation": 70,
@@ -9130,7 +9424,12 @@
           "style": "cross",
           "parryable": false,
           "fatal": true,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            85,
+            86
+          ],
+          "deflect_pose": null
         }
       ],
       "root_curve": [
@@ -10074,7 +10373,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            8,
+            9
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -10238,7 +10542,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            9,
+            10
+          ],
+          "deflect_pose": "parried_left"
         }
       ],
       "root_curve": [
@@ -10402,7 +10711,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            10,
+            11
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -10566,7 +10880,12 @@
           "style": "rise",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            8,
+            9
+          ],
+          "deflect_pose": "parried_left"
         }
       ],
       "root_curve": [
@@ -10790,7 +11109,12 @@
           "style": "rise",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            5,
+            6
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 7,
@@ -10803,7 +11127,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            11,
+            12
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 13,
@@ -10816,7 +11145,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            17,
+            18
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 19,
@@ -10829,7 +11163,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            23,
+            24
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -11249,7 +11588,9 @@
       "allowed_next": [
         "backstep",
         "crimson_crescent",
-        "phase_two_idle"
+        "phase_two_idle",
+        "crimson_crescent_ii",
+        "phase_two_reset"
       ],
       "id": "hellfire_dominion",
       "loop": false,
@@ -11464,7 +11805,12 @@
           "style": "thrust",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            6,
+            7
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 8,
@@ -11477,7 +11823,12 @@
           "style": "rise",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            13,
+            14
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 15,
@@ -11490,7 +11841,12 @@
           "style": "fall",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            20,
+            21
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 22,
@@ -11503,7 +11859,12 @@
           "style": "level",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            27,
+            28
+          ],
+          "deflect_pose": "parried_left"
         },
         {
           "anticipation": 29,
@@ -11516,7 +11877,12 @@
           "style": "thrust",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            34,
+            35
+          ],
+          "deflect_pose": "parried"
         },
         {
           "anticipation": 36,
@@ -11529,7 +11895,12 @@
           "style": "scissors",
           "parryable": true,
           "fatal": false,
-          "dodgeable": true
+          "dodgeable": true,
+          "sample_interval": [
+            41,
+            42
+          ],
+          "deflect_pose": "parried"
         }
       ],
       "root_curve": [
@@ -12226,7 +12597,34 @@
       "recovery_interval": [
         42,
         49
-      ]
+      ],
+      "section_routes": {
+        "forward": [
+          "left",
+          "withdraw"
+        ],
+        "left": [
+          "right",
+          "withdraw"
+        ],
+        "right": [
+          "turn",
+          "finish"
+        ],
+        "turn": [
+          "withdraw",
+          "finish"
+        ],
+        "withdraw": [
+          "reengage"
+        ],
+        "reengage": [
+          "finish"
+        ],
+        "finish": [
+          "exit"
+        ]
+      }
     },
     "burning_judgement": {
       "duration": 10,

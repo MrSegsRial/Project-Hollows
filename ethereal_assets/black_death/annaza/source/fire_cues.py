@@ -87,3 +87,26 @@ def decorate(k,m):
         emit('telegraph',p['warning'],ring=j,lifetime_ticks=p['eruption']-p['warning'])
         for effect,offset in [('column',0),('armor_smoke',3),('cinder',7)]:emit(effect,p['eruption']+offset,ring=j)
     events.sort(key=lambda e:e['tick'])
+    if k in ('rejection','rejection_hold','rejection_exit','deflect_left','deflect_right','reverse_grip'):
+        m['phase']=[1]
+    if k=='hellfire_dominion':
+        m['allowed_next']+=['crimson_crescent_ii','phase_two_reset']
+    if k=='ashen_dance':
+        m['section_routes']={'forward':['left','withdraw'],'left':['right','withdraw'],
+            'right':['turn','finish'],'turn':['withdraw','finish'],'withdraw':['reengage'],
+            'reengage':['finish'],'finish':['exit']}
+    for h in hits:
+        t=h['impact']
+        h['sample_interval']=[t-1,t]
+        if h['style']=='rotation':
+            h['sample_interval']=[10,15] if t==13 else [16,21] if t==19 else [42,50]
+        h['deflect_pose']=None
+        if h['parryable']:
+            if k=='final_verdict' and t in (18,24,30,36):
+                h['deflect_pose']='verdict_bind_'+str(1+(t-18)//6)
+            else:h['deflect_pose']='parried_left' if h['blades']=='L' else 'parried'
+    if k=='deaths_embrace':
+        for e in events:
+            if e.get('beat')==0 and e['effect'] in ('turn','ascended'):e['end']=15
+            if e.get('beat')==1 and e['effect'] in ('turn','ascended'):e['tick']=16
+    events.sort(key=lambda e:e['tick'])
