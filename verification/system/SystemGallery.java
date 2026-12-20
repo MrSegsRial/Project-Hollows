@@ -1,4 +1,5 @@
 package hollow.client;
+import hollow.PlayerSystem;
 
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.world.*;
@@ -31,7 +32,7 @@ public class SystemGallery {
     static void aim(double x,double y){
         double yaw=Math.atan(x*plane.unit);
         mc.player.rotationYaw=anchorYaw+(float)Math.toDegrees(yaw);
-        mc.player.rotationPitch=anchorPitch+(float)Math.toDegrees(Math.atan(y*plane.unit*Math.cos(yaw)));
+        mc.player.rotationPitch=(float)Math.toDegrees(Math.atan(y*plane.unit*Math.cos(yaw)));
     }
     static EntityPlayerMP player(){return mc.getIntegratedServer().getPlayerList().getPlayers().get(0);}
     @SubscribeEvent public static void run(TickEvent.ClientTickEvent e){
@@ -59,7 +60,7 @@ public class SystemGallery {
         if(tick==40 || tick==361)mc.getIntegratedServer().addScheduledTask(()->player().onKillCommand());
         if(tick==42 && page==null){if(frame++%20==0)System.out.println("PHWAIT "+(profile==null?"null":profile.awake)+" "+mc.inGameHasFocus+" "+mc.player.isEntityAlive()); if(frame>200)mc.shutdown();tick--;return;}
         if(tick==42){mc.ingameGUI.getChatGUI().clearChatMessages(false);System.out.println("PHNOTICE "+page);}
-        if(tick==70)mc.getIntegratedServer().addScheduledTask(()->{
+        if(tick==70)mc.getIntegratedServer().addScheduledTask(()->{ PlayerSystem.grantXP(player(),170);
             EntityPlayerMP p=player();
             p.world.spawnEntity(new net.minecraft.entity.item.EntityXPOrb(p.world,p.posX,p.posY,p.posZ,170));
         });
@@ -68,7 +69,16 @@ public class SystemGallery {
         if(tick>=143 && tick<163)aim(-141*(tick-143)/19.,-67*(tick-143)/19.);
         if(tick>=193 && tick<216)aim(242*(tick-193)/22.,-90*(tick-193)/22.);
         if(tick==250 || tick==290)click(1);
-        if(tick==304)quality=0;
+        if(tick==304){
+            quality=0;
+            for(int pitch:new int[]{-90,90,0}){
+                mc.player.rotationPitch=pitch;
+                page=null;
+                open(Page.HOME);
+                System.out.println("PHSIDE "+pitch+" "+anchorYaw);
+            }
+            page=null;
+        }
         if(tick==305 || tick==345)net.minecraft.client.settings.KeyBinding.onTick(key.getKeyCode());
         if(tick==355)System.out.println("PHAFTER "+page+" "+profile.level+" "+profile.points+" "+profile.stats[0]);
         if(tick==412){

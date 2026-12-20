@@ -43,10 +43,7 @@ public final class PlayerSystem extends CommandBase {
 
     // Forge copies the persisted subtag across respawns, including End returns.
     static SystemProfile load(EntityPlayerMP player){
-        SystemProfile p=SystemProfile.read(player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).getCompoundTag(KEY));
-        p.needed=SystemProfile.threshold(p.level);
-        if(p.xp>=p.needed)p.advance(p.xp);
-        return p;
+        return SystemProfile.restore(player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).getCompoundTag(KEY));
     }
 
     private static void publish(EntityPlayerMP player,SystemProfile data,boolean welcome){

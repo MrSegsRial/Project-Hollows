@@ -61,6 +61,14 @@ public final class SystemProfile {
         return n;
     }
 
+    // Only the server migrates persisted thresholds. Clients use the value in the snapshot.
+    static SystemProfile restore(NBTTagCompound n){
+        SystemProfile p=read(n);
+        p.needed=threshold(p.level);
+        if(p.xp>=p.needed)p.advance(p.xp);
+        return p;
+    }
+
     static SystemProfile read(NBTTagCompound n){
         SystemProfile p=new SystemProfile();
         if(n==null || !n.getBoolean("awake"))return p;
