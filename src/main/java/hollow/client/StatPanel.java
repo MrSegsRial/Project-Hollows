@@ -67,7 +67,8 @@ final class StatPanel {
         net.minecraft.nbt.NBTTagList list=v.getTagList(status?"effects":"detail"+focus,10);
         if(status){
             g.line("ACTIVE EFFECTS",0,-126,20,WHITE);
-            g.line(v.getInteger("buffs")+" buffs     /     "+v.getInteger("debuffs")+" debuffs",0,-101,17,BLUE);
+            int buffs=v.getInteger("buffs"),debuffs=v.getInteger("debuffs");
+            g.line(buffs+(buffs==1?" buff":" buffs")+"     /     "+debuffs+(debuffs==1?" debuff":" debuffs"),0,-101,17,BLUE);
             g.line("Equipment is listed under each attribute",0,-76,14,MUTED);
             if(list.tagCount()==0)g.line("No active effects",0,20,18,WHITE);
         }else{
