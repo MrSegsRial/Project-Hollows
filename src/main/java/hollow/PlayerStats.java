@@ -24,7 +24,7 @@ public final class PlayerStats {
     private final Attributes stats=new Attributes(rules);
     private long sent=-1;
     private double equipment=Double.NaN,capacity,reserve;
-    private boolean sync;
+    private boolean sync,gearDirty;
     static void configure(Configuration cfg){
         Path file=cfg.getConfigFile().toPath().resolveSibling("ascension-attributes.json");
         try(InputStream in=PlayerStats.class.getResourceAsStream("/ascension/attributes.json")){
@@ -34,6 +34,13 @@ public final class PlayerStats {
                 if(!rules.ids().containsAll(new Attributes.Rules(reader).ids()))throw new IllegalArgumentException("Missing core stat");
             }
         }catch(IOException ex){throw new IllegalStateException(file.toString(),ex);}
+    }
+    /** Opt-in attackers use the same single-pass event pipeline as player weapons.
+     * Bind only on the server thread. Monster defense stays with the existing renderer-independent combat plan. */
+    private static final Map<net.minecraft.entity.EntityLivingBase,Attributes> attackers=new WeakHashMap<>();
+    public static void bindAttacker(net.minecraft.entity.EntityLivingBase mob,Attributes stats){
+        if(mob instanceof EntityPlayer||mob.world.isRemote)throw new IllegalArgumentException("server mobs only");
+        if(stats==null)attackers.remove(mob);else attackers.put(mob,stats);
     }
     public static Attributes create(){return new Attributes(rules);}
     private static PlayerStats state(EntityPlayerMP p){
@@ -112,7 +119,7 @@ public final class PlayerStats {
         if(!p.isEntityAlive())return;
         PlayerStats s=state(p);
         s.stats.expire(p.world.getTotalWorldTime());
-        if(p.ticksExisted%10==0)s.armor(p);
+        if(s.gearDirty||p.ticksExisted%10==0){s.armor(p);s.gearDirty=false;}
         if(p.ticksExisted%20==0&&p.world.getGameRules().getBoolean("naturalRegeneration")){
             float heal=(float)s.stats.get("health_regen");
             if(heal>0&&(p.getHealth()<p.getMaxHealth()||s.reserve<s.capacity))p.heal(heal);
@@ -120,7 +127,7 @@ public final class PlayerStats {
         if(s.sync||s.sent!=s.stats.version())PlayerSystem.publish(p,PlayerSystem.load(p),false);
     }
     @SubscribeEvent public static void gear(LivingEquipmentChangeEvent e){
-        if(player(e.getEntityLiving()))state((EntityPlayerMP)e.getEntityLiving()).armor((EntityPlayerMP)e.getEntityLiving());
+        if(player(e.getEntityLiving()))state((EntityPlayerMP)e.getEntityLiving()).gearDirty=true;
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void heal(LivingHealEvent e){
@@ -138,6 +145,13 @@ public final class PlayerStats {
         double used=Math.min(s.reserve,e.getAmount());
         if(used>0){s.setReserve(p,s.reserve-used);e.setAmount((float)(e.getAmount()-used));}
     }
+    @SubscribeEvent(priority=EventPriority.LOWEST)
+    public static void death(LivingDeathEvent e){
+        if(player(e.getEntityLiving())){
+            EntityPlayerMP p=(EntityPlayerMP)e.getEntityLiving();
+            state(p).setReserve(p,0);
+        }
+    }
     @SubscribeEvent public static void crit(CriticalHitEvent e){
         if(player(e.getEntityPlayer())&&e.isVanillaCritical())e.setResult(Event.Result.DENY);
     }
@@ -149,7 +163,15 @@ public final class PlayerStats {
         if(!magic&&src.isUnblockable())return;
         Attributes a=player(src.getTrueSource())?of((EntityPlayerMP)src.getTrueSource()):null;
         Attributes d=player(e.getEntityLiving())?of((EntityPlayerMP)e.getEntityLiving()):null;
+        if(a==null&&src.getTrueSource() instanceof net.minecraft.entity.EntityLivingBase){
+            a=attackers.get(src.getTrueSource());
+            if(a!=null)a.expire(e.getEntityLiving().world.getTotalWorldTime());
+        }
         if(a==null&&d==null)return;
+        if(d!=null){
+            EntityPlayerMP target=(EntityPlayerMP)e.getEntityLiving();
+            state(target).armor(target);
+        }
         e.setAmount((float)Attributes.damage(Math.min(1e12,e.getAmount()),magic,a,d,e.getEntityLiving().getRNG().nextDouble()));
     }
 }

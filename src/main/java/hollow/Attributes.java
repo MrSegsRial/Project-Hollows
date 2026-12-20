@@ -6,7 +6,7 @@ import java.util.*;
 
 /** One immutable ordered rule set per server. Instances belong to one combatant. */
 public final class Attributes {
-    public static final String[] PRIMARY={"STR","AGI","VIT","END","INT","PER"};
+    private static final String[] PRIMARY={"STR","AGI","VIT","END","INT","PER"};
     public enum Source { EQUIPMENT, BUFF, DEBUFF, SKILL, TITLE, CONSUMABLE, ENGINE }
     public enum Op { FLAT, PERCENT, MULTIPLY }
     public static final class Rule {

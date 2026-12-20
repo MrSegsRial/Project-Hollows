@@ -63,6 +63,7 @@ public final class PlayerSystem extends CommandBase {
         if(!(player instanceof EntityPlayerMP) || player instanceof FakePlayer)return;
         EntityPlayerMP owner=(EntityPlayerMP)player;
         SystemProfile data=load(owner);
+        if(death)PlayerStats.persistent(owner).removeTag("AscensionReserve");
         publish(owner,data,death && data.awaken());
         PacketDefense.send(owner,0,Dash.remaining(owner),0);
     }
@@ -140,7 +141,12 @@ public final class PlayerSystem extends CommandBase {
         EntityPlayerMP player=getPlayer(server,s,args[0]);
         SystemProfile p=load(player);
         if(args.length==2&&args[1].equals("inspect")){
-            s.sendMessage(new TextComponentString(player.getName()+" "+p.save()+" armor="+PlayerStats.of(player).get("armor")));
+            Attributes stats=PlayerStats.of(player);
+            s.sendMessage(new TextComponentString(player.getName()+" "+p.save()));
+            for(String id:PlayerStats.rules.ids()){
+                Attributes.Value v=stats.value(id);
+                s.sendMessage(new TextComponentString(id+" "+v.total+" (base "+v.base+", flat "+v.flat+", pct "+v.percent+", x"+v.factor+")"));
+            }
             return;
         }
         if(!p.awake)throw new CommandException("System locked");
