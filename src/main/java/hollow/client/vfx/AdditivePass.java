@@ -20,7 +20,7 @@ public final class AdditivePass {
         int unit=glGetInteger(GL13.GL_ACTIVE_TEXTURE);
         int mode=glGetInteger(GL_MATRIX_MODE);
         boolean shader=enabled&&effect.ready();
-        glPushAttrib(GL_ENABLE_BIT|GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT|GL_CURRENT_BIT|GL_TEXTURE_BIT);
+        glPushAttrib(GL_ENABLE_BIT|GL_LIGHTING_BIT|GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT|GL_CURRENT_BIT|GL_TEXTURE_BIT);
         glMatrixMode(GL_MODELVIEW);
         glPushMatrix();
         try{
@@ -30,6 +30,7 @@ public final class AdditivePass {
             OpenGlHelper.setActiveTexture(OpenGlHelper.defaultTexUnit);
             glDisable(GL_TEXTURE_2D);
             glDisable(GL_LIGHTING);
+            glShadeModel(GL_SMOOTH);
             glDisable(GL_ALPHA_TEST);
             glDisable(GL_CULL_FACE);
             glEnable(GL_BLEND);
