@@ -1,5 +1,7 @@
 {
  "version":2,"program":"flow","optional_post":"distort","blend":["SRC_ALPHA","ONE"],
+ "verdict":[0.69,0.76,0.86,0.96,1.04,1.18,1.25,1.54],
+ "peaks":{"cross":1.28,"rotation":1.07,"execution":1.21,"thrust":0.73,"fall":0.98,"rise":0.91},
  "clock":"poseTime","historyStep":0.5,
  "channels":["heat","flex","seed","opacity"],
  "quality_station_flank_spark_trailRows":{"LOW":[16,2,4,6],"HIGH":[48,4,12,12],"ULTRA":[96,6,24,20]},

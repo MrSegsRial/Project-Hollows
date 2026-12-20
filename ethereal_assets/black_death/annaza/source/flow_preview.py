@@ -79,9 +79,11 @@ def render(k,t,q=1,az=-25,span=6,bright=False,close=False,legacy=False):
     global hidden,daylight
     daylight=bright
     hidden=k=='final_verdict' and 54<=t<60
-    cy=1.55
+    cy=2.4 if k=="hellfire_dominion" else 1.55
     cam=Rotation.from_euler('yx',[az,elev],degrees=True).as_matrix()
     center=sample(k,t,1)[1] if close else np.array([0,cy,0])
+    if az==0 and k in ("final_verdict","twin_crimson"):
+        p=A[k]["projectiles"][0];center[2]-=max(0,t-p["release"])*p["speed_blocks_per_tick"]
     if close:bg=Image.new('RGB',(N,N),(19,13,23))
     else:bg=frame(str(D),'',k,t,A[k]['phase']==[2],N,az,cy,span)
     mat=np.eye(4)
