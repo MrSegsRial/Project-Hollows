@@ -22,7 +22,7 @@ if R=='shaman':
  action('attack',32,[(0,rest),(13,high),(18,high),(20,cast),(32,rest)],[],{'projectile':20},23)
  action('ward',40,[(0,rest),(11,pose(29,0,5,-4,-15,.103)),(22,high),(32,high),(40,rest)],[],{'support':22},32)
 if chief:
- high=pose(-15,22,-125,-61,96,.04);slam=pose(32,-13,-5,-31,39,.099)
+ high=pose(-15,22,-125,-61,96,.04);slam=pose(32,-13,-5,-31,85,.099)
  action('attack',39,[(0,rest),(14,high),(18,high),(22,slam),(27,slam),(39,rest)],[22],{'ground':22},27)
  action('cleave',46,[(0,rest),(10,high),(15,cut),(23,pose(5,-32,-42,31,97)),(29,pose(16,34,-24,0,85)),(46,rest)],[15,29],{},33)
  action('command',34,[(0,rest),(12,pose(-12,18,8,-156,9)),(17,pose(-13,19,-3,-146,11)),(21,pose(19,-16,11,-85,7)),(34,rest)],[],{'rally':17},23)

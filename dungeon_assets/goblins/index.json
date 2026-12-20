@@ -1,0 +1,68 @@
+[
+  {
+    "role": "scout",
+    "rank": "F",
+    "triangles": 1232,
+    "bones": 23,
+    "clips": 10,
+    "vertices": 2464,
+    "glb_bytes": 638268,
+    "geometry_bytes": 125664,
+    "manifest": "scout/combat.json"
+  },
+  {
+    "role": "fighter",
+    "rank": "F+",
+    "triangles": 1488,
+    "bones": 23,
+    "clips": 11,
+    "vertices": 2976,
+    "glb_bytes": 666516,
+    "geometry_bytes": 151776,
+    "manifest": "fighter/combat.json"
+  },
+  {
+    "role": "archer",
+    "rank": "F+",
+    "triangles": 1364,
+    "bones": 23,
+    "clips": 10,
+    "vertices": 2728,
+    "glb_bytes": 651636,
+    "geometry_bytes": 139128,
+    "manifest": "archer/combat.json"
+  },
+  {
+    "role": "assassin",
+    "rank": "E",
+    "triangles": 1340,
+    "bones": 24,
+    "clips": 11,
+    "vertices": 2680,
+    "glb_bytes": 648756,
+    "geometry_bytes": 136680,
+    "manifest": "assassin/combat.json"
+  },
+  {
+    "role": "shaman",
+    "rank": "E+",
+    "triangles": 1328,
+    "bones": 23,
+    "clips": 10,
+    "vertices": 2656,
+    "glb_bytes": 659432,
+    "geometry_bytes": 135456,
+    "manifest": "shaman/combat.json"
+  },
+  {
+    "role": "chieftain",
+    "rank": "D\u2013E+",
+    "triangles": 1504,
+    "bones": 23,
+    "clips": 11,
+    "vertices": 3008,
+    "glb_bytes": 691128,
+    "geometry_bytes": 153408,
+    "manifest": "chieftain/combat.json"
+  }
+]
