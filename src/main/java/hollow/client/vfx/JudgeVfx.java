@@ -25,6 +25,7 @@ public final class JudgeVfx {
     }
 
     static final class Cursor {
+        int serial;
         String action;
         int tick;
         int advance(String name,int now){
@@ -36,6 +37,8 @@ public final class JudgeVfx {
     }
 
     public static final class Frame {
+        public final Annaza actor;
+        public float yaw,partial;
         public final UUID id;
         public final String action,pose;
         public final boolean second;
@@ -47,7 +50,9 @@ public final class JudgeVfx {
         private Set<JudgeRig.Fx> replaced;
 
         Frame(Annaza e,Skeleton rig,float[][] joints,float time,Cursor cursor){
+            actor=e;
             id=e.getUniqueID();
+            if(cursor.serial!=e.sequence()){cursor.action=null;cursor.serial=e.sequence();}
             action=e.currentAction();
             pose=e.pose();
             tick=e.localTick();
@@ -77,6 +82,7 @@ public final class JudgeVfx {
         final float[][] joints;
         final float time;
         Frame frame;
+        float yaw,partial;
         Attempt(Annaza e,Skeleton rig,float[][] joints,float time){
             entity=e;
             this.rig=rig;
@@ -85,13 +91,18 @@ public final class JudgeVfx {
         }
         public void render(VfxProgram active){
             frame=new Frame(entity,rig,joints,time,clocks.computeIfAbsent(entity,key->new Cursor()));
+            frame.yaw=yaw;frame.partial=entity.updateBlocked?0:partial;
             layer.draw(frame,active);
         }
     }
 
     public static Set<JudgeRig.Fx> render(Annaza e,Skeleton rig,float[][] joints,float time){
+        return render(e,rig,joints,time,e.rotationYaw,0);
+    }
+    public static Set<JudgeRig.Fx> render(Annaza e,Skeleton rig,float[][] joints,float time,float yaw,float partial){
         if(layer==null)return Collections.emptySet();
         Attempt attempt=new Attempt(e,rig,joints,time);
+        attempt.yaw=yaw;attempt.partial=partial;
         try{
             AdditivePass.draw(program,program!=null&&HollowConfig.vfxShaders,attempt);
         }catch(RuntimeException ex){
