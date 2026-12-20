@@ -1,6 +1,6 @@
 # The System · Phase 1.1
 
-Install the same 0.0.8 JAR on both sides using Forge 14.23.5.2860, Minecraft 1.12.2 and Java 8. See [installation](INSTALL.md).
+Install the same 0.0.9 JAR on both sides using Forge 14.23.5.2860, Minecraft 1.12.2 and Java 8. See [installation](INSTALL.md).
 
 ## Play
 
@@ -8,7 +8,7 @@ After your first death, respawn and aim at **Enter**. **K** toggles the System. 
 
 **Left click selects and attacks at the same time.** Minecraft still processes both press and release, even over a button. A target or block within normal reach can be hit while navigating. Right click goes back or closes the root. The server still validates damage and stat allocation. A solid block between the camera and button prevents selection.
 
-Status shows level, XP, available points and six attributes. Aim at a stat label for details. Stage points with plus and minus, then confirm or cancel. See [Attributes](ATTRIBUTES.md) for combat and migration. Settings saves Low, High or Ultra locally in `config/hollow-system-client.cfg`. Skills, Quests, Titles and Inventory are placeholders. Use the normal inventory key for Minecraft items.
+Status shows your six primary attributes, derived values, remaining points and active effects. Aim at + or − to stage changes, then confirm. Select the stat name for its breakdown. Inventory opens the player inventory with [six artifact sockets](ARTIFACTS.md). See [attribute rules](ATTRIBUTES.md) for formulas. Settings saves Low, High or Ultra locally. Skills, Quests and Titles are placeholders.
 
 ## State and protocol
 
@@ -72,7 +72,7 @@ In the 1.1 gallery, [eye-level placement](docs/system/side.png) left the center 
 
 ## World-space verification
 
-The following checks were recorded on the 0.0.7 baseline. The hologram implementation carries over. Both sides now require 0.0.8.
+The following checks were recorded on the 0.0.7 baseline. The hologram implementation carries over. Both sides now require 0.0.9.
 
 In an integrated Forge world at 1152×810, the gallery opened the panel nine times. Each camera ran GUI scales 1, 2 and 3 paired with Left/Low, Center/High and Right/Ultra respectively. Every run picked Status and returned to Home with the same anchor. The harness posted a Forge left press and forwarded an uncancelled press to the vanilla attack binding. Status opened and the server's target went from 10 to 9 HP. Moving the player one block toward the panel reduced the ray distance from 2.35 to 1.35 blocks. This was automated input on software GL. No hardware frame-rate claim is implied.
 

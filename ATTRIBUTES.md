@@ -1,6 +1,4 @@
-# Ascension attributes • Codex 1 handoff
-
-Feature baseline c67c8df on the independent feature/ascension-attributes branch. The original PlayerSystem, SystemProfile, MonsterXP, hologram, Dash and PacketDefense remain the owners of progression, interaction and movement. No parallel capability or boss edits. Test on a world copy. Use matching client and server builds. This feature advertises 0.0.8-attributes to keep incompatible snapshots away from the original 0.0.8 protocol. Coordinate the next release identifier before integration.
+# Ascension attributes · 0.0.9
 
 ## Player and admin
 

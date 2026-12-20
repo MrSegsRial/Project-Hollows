@@ -1,44 +1,42 @@
-# 0.0.8 verification report
+# Into the Depths · 0.0.9 verification
 
-This is a multiplayer release candidate. [Server and mesh evidence](verification/age/results.txt) · [LOW, GUI scale 1](docs/age/gate-low.png) · [ULTRA, GUI scale 2](docs/age/bosses-ultra.png)
+## Build and coverage
 
-## What ran
+The release starts at 0.0.8 candidate d039069 and integrates feature/artifact-catalog at 33ccf4d. The offline clean Gradle build ran reobfJar with Java 8u514 and Forge 14.23.5.2860 for Minecraft 1.12.2. **36 tests passed, zero failed or skipped**. The JAR passed its ZIP CRC check and contains 142 artifact item textures. No probe or screenshot classes are packaged.
 
-* Java 8u514, Forge 14.23.5.2860, Minecraft 1.12.2, GeckoLib PePYVhnE. Offline clean Gradle build including reobfJar, 25 tests passed, zero skipped. Archive CRC check passed. No AgeProbe or RecoveryProbe class in the shipped JAR.
-* Final JAR on a loopback dedicated server with the saved test world. All 22 dungeon IDs and Annaza summoned successfully. Server accepted the E Ashjaw Gate command, restored both completed dungeons and the active Undead pack, and reported the completed sanctuary with Annaza spawned. A console appender error during batched commands dropped some terminal lines. The server's latest.log recorded all 23 successes. Forge also logged a Maven directory warning with the test classpath.
-* Removal audit against 932d8bb. The active source no longer schedules Hollow simulation or registers the old species, crystals or conversion handlers. The projecthollow namespace, sanctuary data and System player keys remain. Annaza.java is unchanged. Two-pass sanctuary generation reached 29,282 of 29,282 and spawned Annaza. No full two-phase replay on this version.
-* Unit tests covered 1,200 encounter plans, all Gate ranks and bosses, pack budgets, route coordinates, saved run round trips, duplicate final death rejection, 12 unique boss themes, roster resources, attack markers, XP and System progression. Geometry tests are independent of GPU rendering.
+* LayoutTest generated 32 seeds per rank and family, covering 384 plans. Each group contained more than five distinct paths and both presence and absence of treasure. Checks covered repeatable serialized plans, disjoint room footprints, parent connection sockets, flood-fill reachability of every floor tile with half-block steps, boss accessibility and saved column ordering. A separate NBT round trip retained the reward flag, return point, timer and active UUID. All-rank coverage is at plan level. The flood fill excludes decorations, enemies and temporary closed bars.
+* DungeonTest checked 1,200 encounter budgets and boss selections. Loot bounds were sampled across all six ranks. The artifact test exercised 32 ordinary rolls per design, forced flawless rolls, malformed penalties and NBT serialization. The six-slot migration test checks the four legacy return items. Tests also cover the attribute engine, progression, effects and shared XP.
+* `python -B artifacts/verify.py` matched every catalog definition, model and texture and confirmed 142 distinct alpha masks. The only resource change from 33ccf4d was mcmod.info. The shipped catalog, names and balance data match the feature branch.
 
-## Two-client dungeon test
+## Two-client dedicated sessions
 
-On a fresh flat Normal world, two ordinary Forge clients joined the instrumented dedicated server. The test selected a natural Gate where available. It created the F+ Undead entrance because the initial natural rolls were Ashjaw. It selected a naturally generated F Ashjaw Gate for the second run.
+A local Forge server on Normal difficulty hosted two real Forge clients with GeckoLib PePYVhnE. The clients used software OpenGL with LOW and ULTRA settings. Test-only classes in [verification/depths](verification/depths) drove Minecraft inventory clicks, captured the framebuffer and advanced the scenarios. [First session](verification/depths/first.txt) · [After restart](verification/depths/restart.txt)
 
-The [test harness](verification/age/hollow/AgeProbe.java) positioned the players, invoked the portal's main-hand interaction, moved them to encounter triggers and applied server player damage. It awakened the profiles and prevented incoming damage to isolate progression. It did not simulate manual swordplay or natural exploration.
+Both clients opened the survival inventory, moved six server-created stacks through the cursor into slots 46–51, removed slot 51 and re-equipped it. The server recorded six → five → six equipped items. Two +3 STR rings produced 16 Strength from 10. Equipped items survived a forced death and client respawn, travel in both directions, disconnect, server restart and reconnection. Both players restored six rings, 52 inventory slots including vanilla and Strength 16. The test used ordinary pickup clicks. Shift-click routing, every creative-mode interaction and conflicting inventory mods were not exhaustively tested.
 
-| Run | Pack | Boss | Result |
+| E Gate | Family | Boss | Collected artifact |
 |---|---|---|---|
-| Undead #3 | Four enemies, 20 XP each player | Rotten Warden, 225 XP split 112 and 113 | One diamond item entity, both players back in dimension 0 |
-| Ashjaw #1 | One enemy, 14 XP each player | Goblin Warrior, 35 XP split 17 and 18 | One diamond item entity, both players back in dimension 0 |
+| 5 | Ashjaw | Goblin King | Ring of Small Courage |
+| 6 | Hollowborn | Unyielding King | Tarnished Silver Ring |
+| 7 | Ashjaw | Goblin King | Wolf Fang Ring |
+| 8 | Hollowborn | Dead Commander | Wolf Fang Ring |
 
-Both profiles reached level 2 with three points. Both runs retained stage 4 through restart. These runs preceded the last block protection, summon and targeting changes. The final JAR startup and summon checks were separate.
+Each run logged incremental builds, encounter activation, one boss-room artifact pickup, one three-diamond stack and both players returning to distinct coordinates in dimension 0. The second pair included side rooms and the ambient-light adjustment. All four runs reported stage 4 with zero active enemies. The test harness invoked travel and placed players in rooms, protected them from ordinary incoming damage, used server player damage to finish encounters and invoked item collision for pickup. The checks exercise multiplayer state and loot. They do not measure the difficulty or prove every route by manually walking it.
 
-The [recovery test](verification/recovery/hollow/RecoveryProbe.java) forced a death inside Gate #7 and processed a respawn request. The player returned to dimension 0 with 20 HP, level 2, 65 XP and three points, re-entered, disconnected and triggered dimension unload. The same account reconnected to dimension 88 with the same two saved enemy UUIDs, then retreated to dimension 0. The final uninstrumented server recovered stage 1 with two remaining after restart.
+## Captures
 
-## Rendering
+[Six equipped slots](docs/depths/inventory.png) · [Strength breakdown](docs/depths/strength.png) · [Derived breakdown](docs/depths/derived.png)
 
-HIGH and ULTRA linked the Legion GLSL program. LOW ran with shaders disabled. Two bosses and an animated Gate rendered on software OpenGL. The two screenshots cover different GUI scales. The final night-lightmap adjustment compiled but was not recaptured. No physical N4020 test or GPU frame-time benchmark was available.
+[Tribal pit](docs/depths/pit.png) · [Great hall](docs/depths/ashjaw.png) · [Legion nave](docs/depths/nave.png) · [Mausoleum](docs/depths/legion.png)
 
-The Java mesh sweep used a synthetic pose at quarter-tick intervals over all 33 actions with 155 cues. Each quality sampled 5,744 frames. CPU timings include test instrumentation and JVM warm-up. They are single-run measurements without GL submission.
+The 1000×650 captures use GUI scale 2. Both boss screenshots show separate top rows for Gate coordinates, rank, elapsed time and boss health. The timer measures occupied play time and has no forced deadline.
 
-| Detail | Peak vertices | Total vertices | Mean CPU µs/sample |
-|---|---:|---:|---:|
-| LOW | 624 | 947,520 | 15.70 |
-| HIGH | 1,200 | 1,831,104 | 12.10 |
-| ULTRA | 1,968 | 3,009,216 | 19.45 |
+## Limits and reproduction
 
-## Open checks and limits
+No physical Intel N4020, 4 GB load trial, long-term multiplayer stress test, full legacy-world migration or real-time crash during a loot write was tested. Idle cleanup frees construction buffers and archives parsed layouts, leaving persistent region files for Forge to unload. It does not reclaim disk space. The idle archive was round-tripped in a test. A live five-minute timeout with another party present was not exercised.
 
-* Manual combat balance, individual hit arcs, phase changes, stagger, all 155 effects in live combat and larger multiplayer groups still need playtesting. Server socket sweeps use expanded player boxes. Spells use host arrow, support and radial damage logic. Some authored effects, including barrier behavior and moving ground waves, are approximations.
-* Dungeons share a fixed connected room plan with family-specific materials, details and optional treasure. There is no automatic reclamation of abandoned cells. Extreme terrain, modded teleportation, server crashes mid-save and modified world borders were not tested.
-* Use fresh worlds. The existing System world panel and combat input were tested on the 0.0.7 baseline. Only its key category changed in SystemClient. The full camera matrix and migration of populated 0.0.7 worlds were not repeated here. W-Engines retain the existing power-source interfaces. The baseline did not include a playable equipment system.
-* Verification classes are opt-in source sets for disposable worlds. For a repeat run, include only verification/age or verification/recovery in the server's main Java source set through a temporary Gradle init script. Use two test clients for AgeProbe and a client named Observer for RecoveryProbe. Restart Observer after its scripted disconnection. Clean and rebuild without the extra source set before distribution.
+For reproduction, use a disposable local flat world and Java 8. Temporarily add verification/depths as a main Java source directory via a Gradle init script for both test clients and server. Connect two test accounts with empty inventories and let both families complete. Restart on the same world for the recovery path. This harness changes inventories, forces a death, moves players and kills monsters. Keep it off public servers. Run a clean build without the init script for distribution.
+
+## Final uninstrumented check
+
+After the scenario runs, the final build also restored idle leases on load and cleared leftover optional guard references at completion. The same clean reobfuscated JAR was installed on server and both clients. Both logged in together. The server restored four completed Gates with no active enemies and two level 3 profiles, each with Strength 16. [Console query results](verification/depths/clean.txt). Test startup used a cached Forge classpath and local offline accounts. Forge logged its Maven path warning, offline skin lookup failures and a console appender error during batched commands. The dedicated server log retained the query results. No test controls are in the release.

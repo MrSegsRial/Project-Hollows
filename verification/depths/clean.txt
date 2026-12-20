@@ -1,0 +1,12 @@
+Observer joined the game
+#5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=4 remaining=0 boss=goblin_king
+#6 E Undead BlockPos{x=160, y=4, z=110} stage=4 remaining=0 boss=unyielding_king
+#7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=4 remaining=0 boss=goblin_king
+#8 E Undead BlockPos{x=340, y=4, z=110} stage=4 remaining=0 boss=dead_commander
+There are 1/20 players online:
+Observer {level:3,stats:[I;0,0,0,0,0,0],xp:474,awake:1b,title:"",class:"",required:612,points:10,revision:30L}
+STR 16.0 (base 10.0, flat 6.0, pct 0.0, x1.0)
+Fighter joined the game
+Fighter {level:3,stats:[I;0,0,0,0,0,0],xp:473,awake:1b,title:"",class:"",required:612,points:10,revision:30L}
+STR 16.0 (base 10.0, flat 6.0, pct 0.0, x1.0)
+There are 2/20 players online:

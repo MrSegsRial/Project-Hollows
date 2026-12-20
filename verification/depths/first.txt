@@ -1,0 +1,119 @@
+Unloading dimension 88
+DEPTH 10 Observer rings=0 STR=10.0 rev=1
+DEPTH 10 Fighter rings=0 STR=10.0 rev=1
+DEPTH 20 Observer rings=0 STR=10.0 rev=1
+DEPTH 20 Fighter rings=0 STR=10.0 rev=1
+DEPTH 30 Observer rings=3 STR=16.0 rev=4
+DEPTH 30 Fighter rings=0 STR=10.0 rev=1
+DEPTH 40 Observer rings=5 STR=16.0 rev=6
+DEPTH 40 Fighter rings=0 STR=10.0 rev=1
+DEPTH 50 Observer rings=6 STR=16.0 rev=7
+DEPTH 50 Fighter rings=0 STR=10.0 rev=1
+DEPTH 60 Observer rings=6 STR=16.0 rev=7
+DEPTH 60 Fighter rings=1 STR=10.0 rev=2
+DEPTH 70 Observer rings=5 STR=16.0 rev=8
+DEPTH 70 Fighter rings=1 STR=10.0 rev=2
+DEPTH 80 Observer rings=5 STR=16.0 rev=8
+DEPTH 80 Fighter rings=4 STR=16.0 rev=5
+DEPTH 90 Observer rings=6 STR=16.0 rev=9
+DEPTH 90 Fighter rings=6 STR=16.0 rev=7
+DEPTH 100 Observer rings=6 STR=16.0 rev=9
+DEPTH 100 Fighter rings=6 STR=16.0 rev=7
+DEPTH 110 Observer rings=6 STR=16.0 rev=9
+DEPTH 110 Fighter rings=6 STR=16.0 rev=7
+DEPTH 120 Observer rings=6 STR=16.0 rev=9
+DEPTH 120 Fighter rings=5 STR=16.0 rev=8
+DEPTH 130 Observer rings=6 STR=16.0 rev=9
+DEPTH 130 Fighter rings=6 STR=16.0 rev=9
+DEPTH 140 Observer rings=6 STR=16.0 rev=9
+DEPTH 140 Fighter rings=6 STR=16.0 rev=9
+DEPTH 150 Observer rings=6 STR=16.0 rev=9
+DEPTH 150 Fighter rings=6 STR=16.0 rev=9
+DEPTH 160 Observer rings=6 STR=16.0 rev=9
+DEPTH 160 Fighter rings=6 STR=16.0 rev=9
+DEPTH 170 Observer rings=6 STR=16.0 rev=9
+DEPTH 170 Fighter rings=6 STR=16.0 rev=9
+DEPTH 180 Observer rings=6 STR=16.0 rev=9
+DEPTH 180 Fighter rings=6 STR=16.0 rev=9
+Observer fell out of the world
+DEPTH 190 Fighter rings=6 STR=16.0 rev=9
+DEPTH 190 Observer rings=6 STR=16.0 rev=9
+DEPTH 200 Fighter rings=6 STR=16.0 rev=9
+DEPTH 200 Observer rings=6 STR=16.0 rev=9
+DEPTH 210 Fighter rings=6 STR=16.0 rev=9
+DEPTH 210 Observer rings=6 STR=16.0 rev=9
+DEPTH 220 Fighter rings=6 STR=16.0 rev=9
+DEPTH 220 Observer rings=6 STR=16.0 rev=9
+DEPTH created #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=0 remaining=0 boss=goblin_king
+DEPTH build 394 #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=0 remaining=0 boss=goblin_king
+DEPTH build 2097 #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=0 remaining=0 boss=goblin_king
+DEPTH visit 0 LODGE 88 rings=6
+DEPTH visit 0 LODGE 88 rings=6
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=0 remaining=0 boss=goblin_king
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=0 remaining=0 boss=goblin_king
+DEPTH visit 1 PIT 88 rings=6
+DEPTH visit 1 PIT 88 rings=6
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=1 remaining=0 boss=goblin_king
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=1 remaining=0 boss=goblin_king
+DEPTH visit 2 LODGE 88 rings=6
+DEPTH visit 2 LODGE 88 rings=6
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=1 remaining=0 boss=goblin_king
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=1 remaining=0 boss=goblin_king
+DEPTH visit 3 PIT 88 rings=6
+DEPTH visit 3 PIT 88 rings=6
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH visit 4 LODGE 88 rings=6
+DEPTH visit 4 LODGE 88 rings=6
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH visit 5 GREAT_HALL 88 rings=6
+DEPTH visit 5 GREAT_HALL 88 rings=6
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=4 remaining=0 boss=goblin_king
+DEPTH drop 1xitem.projecthollow.artifact_ring_of_small_courage@0
+DEPTH pickup true
+DEPTH drop 3xitem.diamond@0
+DEPTH pickup true
+DEPTH fight #5 E Ashjaw BlockPos{x=100, y=4, z=110} stage=4 remaining=0 boss=goblin_king
+DEPTH exit from 88 rings=6
+DEPTH return 0 BlockPos{x=100, y=4, z=107} rings=6
+DEPTH exit from 88 rings=6
+DEPTH return 0 BlockPos{x=101, y=4, z=107} rings=6
+DEPTH created #6 E Undead BlockPos{x=160, y=4, z=110} stage=0 remaining=0 boss=unyielding_king
+Unloading dimension 88
+DEPTH build 30 #6 E Undead BlockPos{x=160, y=4, z=110} stage=0 remaining=0 boss=unyielding_king
+DEPTH build 1877 #6 E Undead BlockPos{x=160, y=4, z=110} stage=0 remaining=0 boss=unyielding_king
+DEPTH visit 0 VESTIBULE 88 rings=6
+DEPTH visit 0 VESTIBULE 88 rings=6
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=0 remaining=0 boss=unyielding_king
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=0 remaining=0 boss=unyielding_king
+DEPTH visit 1 NAVE 88 rings=6
+DEPTH visit 1 NAVE 88 rings=6
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=1 remaining=0 boss=unyielding_king
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=1 remaining=0 boss=unyielding_king
+DEPTH visit 2 VESTIBULE 88 rings=6
+DEPTH visit 2 VESTIBULE 88 rings=6
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=1 remaining=0 boss=unyielding_king
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=1 remaining=0 boss=unyielding_king
+DEPTH visit 3 NAVE 88 rings=6
+DEPTH visit 3 NAVE 88 rings=6
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=2 remaining=0 boss=unyielding_king
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=2 remaining=0 boss=unyielding_king
+DEPTH visit 4 VESTIBULE 88 rings=6
+DEPTH visit 4 VESTIBULE 88 rings=6
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=2 remaining=0 boss=unyielding_king
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=2 remaining=0 boss=unyielding_king
+DEPTH visit 5 MAUSOLEUM 88 rings=6
+DEPTH visit 5 MAUSOLEUM 88 rings=6
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=4 remaining=0 boss=unyielding_king
+DEPTH drop 1xitem.projecthollow.artifact_tarnished_silver_ring@0
+DEPTH pickup true
+DEPTH drop 3xitem.diamond@0
+DEPTH pickup true
+DEPTH fight #6 E Undead BlockPos{x=160, y=4, z=110} stage=4 remaining=0 boss=unyielding_king
+DEPTH exit from 88 rings=6
+DEPTH return 0 BlockPos{x=160, y=4, z=107} rings=6
+DEPTH exit from 88 rings=6
+DEPTH return 0 BlockPos{x=161, y=4, z=107} rings=6
+DEPTH DONE
+Unloading dimension 88

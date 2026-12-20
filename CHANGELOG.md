@@ -1,5 +1,12 @@
 # Project: Ascension changelog
 
+## 0.0.9 — Into the Depths
+
+* Replaced the fixed plan for new Gates with saved, seeded room graphs, rising and descending connectors, optional elites and caches, and separate Ashjaw and Hollowborn architecture. Construction advances across ticks.
+* Integrated the six-attribute framework and 142 original ring designs. Added equipment sockets to the survival inventory. The hologram retains allocation, modifier sources, derived values and timed effects.
+* Added configurable, rank-limited room and completion drops, per-player return positions and idle layout retirement. Raised boss meters beneath the Gate's coordinates, rank, elapsed time and clear progress.
+* Existing constructed 0.0.8 dungeons keep their prior encounter rules. Back up player data before the one-way stat migration.
+
 ## 0.0.8 — The Age of Ascension
 
 * Replaced the Hollow ecosystem with six ranks of naturally generated Gates and persistent multiplayer encounters in a separate dimension. Removed ordinary Ethereals, Ether conversion, crystals and associated runtime systems.
