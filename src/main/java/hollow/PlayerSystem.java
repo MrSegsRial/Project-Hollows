@@ -64,6 +64,7 @@ public final class PlayerSystem extends CommandBase {
         EntityPlayerMP owner=(EntityPlayerMP)player;
         SystemProfile data=load(owner);
         publish(owner,data,death && data.awaken());
+        PacketDefense.send(owner,0,Dash.remaining(owner),0);
     }
     @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e){sync(e.player,false);}
     @SubscribeEvent public static void changed(PlayerEvent.PlayerChangedDimensionEvent e){sync(e.player,false);}

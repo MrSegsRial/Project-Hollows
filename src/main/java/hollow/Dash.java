@@ -44,17 +44,22 @@ public class Dash implements IMessage,IMessageHandler<Dash,IMessage> {
         double u=(double)t/n;
         return u*u*(3-2*u);
     }
+    static int remaining(EntityPlayerMP p){
+        long end=PlayerStats.persistent(p).getLong("AscensionDashUntil");
+        return (int)Math.min(60000,Math.max(0,end-p.world.getTotalWorldTime()));
+    }
     static void begin(EntityPlayerMP p,int f,int s){
         if(Math.abs(f)>1||Math.abs(s)>1||!valid(p))return;
         Dash d=states.computeIfAbsent(p,k->new Dash());
-        if(d.cooldown>0||d.active||Parry.guarding(p))return;
+        if(remaining(p)>0||d.active||Parry.guarding(p))return;
         if(p.isActiveItemStackBlocking())p.stopActiveHand();
         double a=angle(p.rotationYaw,f,s),dist=HollowConfig.dashDistance;
         d.x=-Math.sin(a)*dist; d.z=Math.cos(a)*dist;
         d.duration=Math.max(1,(int)Math.round(20*dist/HollowConfig.dashSpeed));
         d.age=0; d.dimension=p.dimension; d.active=true; d.moved=d.perfect=false;
-        d.cooldown=HollowConfig.dashCooldown;
-        PacketDefense.send(p,0,Math.max(d.duration,d.cooldown),Math.min(d.duration,HollowConfig.dashProtection));
+        d.cooldown=PlayerStats.of(p).dashTicks();
+        PlayerStats.persistent(p).setLong("AscensionDashUntil",p.world.getTotalWorldTime()+d.cooldown);
+        PacketDefense.send(p,0,d.cooldown,Math.min(d.duration,HollowConfig.dashProtection));
         p.world.playSound(null,p.posX,p.posY,p.posZ,net.minecraft.init.SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP,SoundCategory.PLAYERS,.4f,1.5f);
     }
     // PlayerTick runs inside NetHandlerPlayServer's position save/restore.

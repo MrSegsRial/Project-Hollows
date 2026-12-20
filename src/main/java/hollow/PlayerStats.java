@@ -54,7 +54,7 @@ public final class PlayerStats {
         AttributeModifier old=slot.getModifier(id);
         if(old!=null&&old.getAmount()==amount)return;
         if(old!=null)slot.removeModifier(old);
-        if(amount!=0)slot.applyModifier(new AttributeModifier(id,"Ascension",amount,op).setSaved(false));
+        if(amount!=0)slot.applyModifier(new AttributeModifier(id,"Ascension",amount,op).setSaved(id.equals(HP)));
     }
     // Reconstruct the unclamped vanilla armor expression, excluding our suppression.
     private void armor(EntityPlayerMP p){

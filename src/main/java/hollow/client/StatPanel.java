@@ -27,11 +27,14 @@ final class StatPanel {
         else if(id>=20)focus=id-20;
     }
     private static String num(double v){
-        return String.valueOf(Math.round(v*100)/100.);
+        if(Math.abs(v)>=100000)return Math.round(v/1000.)+"k";
+        if(v==Math.rint(v))return Long.toString((long)v);
+        return String.valueOf(Math.round(v*1000)/1000.);
     }
     void draw(SystemProfile p,Ink g){
         NBTTagCompound v=p.view;
         g.line("LEVEL "+p.level+"    /    "+(p.points-sum())+" POINTS LEFT", -126,-120,16,BLUE);
+        g.line(p.xp+" / "+p.needed+" XP",-126,-103,12,MUTED);
         g.button(14,56,-135,210,"DERIVED   "+(page+1)+"  >",false);
         for(int i=0;i<6;i++){
             int y=-83+i*29;

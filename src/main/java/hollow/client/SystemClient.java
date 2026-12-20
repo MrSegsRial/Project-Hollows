@@ -65,7 +65,6 @@ public final class SystemClient {
             }
             if(profile==null||profile.revision!=p.revision)Hologram.stats.cancel();
             profile=p;
-            Hologram.refresh(p);
         });
     }
 

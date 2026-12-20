@@ -1,6 +1,5 @@
 package hollow.client;
 
-import hollow.SystemProfile;
 import hollow.client.vfx.DynamicStrip;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -12,11 +11,8 @@ import static org.lwjgl.opengl.GL11.*;
 final class Hologram {
     static final int ICE=0xeaffff,BLUE=0x56dfff,MUTED=0x89bede,RED=0xff5970;
     private static final String[] names={"STATUS","SKILLS","QUESTS","TITLES","INVENTORY","SETTINGS"};
-    private static final String[] attributes={"Strength","Agility","Vitality","Intelligence","Perception"};
     private static final String[] opening={"Next opening: Left","Next opening: Center","Next opening: Right"};
     private static final String[] modes={"LOW","HIGH","ULTRA"};
-    private static final String[] values=new String[5];
-    private static String level,progress,points,identity;
     private static final int[] advance=new int[128];
     private static DynamicTexture atlas;
     private static float opacity;
@@ -44,13 +40,6 @@ final class Hologram {
         atlas.setBlurMipmap(true,false);
     }
 
-    static void refresh(SystemProfile p){
-        level="LEVEL   "+p.level;
-        progress=p.xp+"  /  "+p.needed+" XP";
-        points="Available points    "+p.points;
-        identity="Class   "+(p.profession.isEmpty()?"None":p.profession)+"     /     Title   "+(p.title.isEmpty()?"None":p.title);
-        for(int i=0;i<5;i++)values[i]=Integer.toString(p.stats[i]);
-    }
 
     private static void color(int rgb,double a){
         glColor4d((rgb>>16&255)/255.,(rgb>>8&255)/255.,(rgb&255)/255.,a*opacity);
@@ -146,6 +135,7 @@ final class Hologram {
                 rect(side*325,y-24,-side*10,48,BLUE,.14);
             }
         }
+        if(page==Page.STATUS)return;
         rect(-265,-121,530,1.5,BLUE,.6);
         rect(-265,146,530,1.4,BLUE,.55);
         rect(-42,-122,84,3,ICE,.95);
