@@ -11,7 +11,7 @@ public final class LegionFx {
  public static final class V {
   public final double x,y,z;
   public V(double x,double y,double z){this.x=x;this.y=y;this.z=z;}
-  V plus(double a,double b,double c){return new V(x+a,y+b,z+c);}
+  public V plus(double a,double b,double c){return new V(x+a,y+b,z+c);}
   V mix(V b,double u){return plus((b.x-x)*u,(b.y-y)*u,(b.z-z)*u);}
  }
  public interface Pose {
