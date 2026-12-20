@@ -12,6 +12,13 @@ import net.minecraft.init.Items;
 /** A flat, empty dimension. Only player visits create cells, 512 blocks apart. */
 public class Dungeon extends WorldProviderSurface {
     static DimensionType type;
+    // Chunks at the edge of a small cell may lack the neighbors required for
+    // vanilla block-light propagation. Keep a dim ambient floor in this dimension.
+    @Override protected void generateLightBrightnessTable(){
+        super.generateLightBrightnessTable();
+        for(int i=0;i<lightBrightnessTable.length;i++)
+            lightBrightnessTable[i]=.27f+.73f*lightBrightnessTable[i];
+    }
     public DimensionType getDimensionType(){return type;}
     public int getRespawnDimension(EntityPlayerMP player){return 0;}
     public boolean canRespawnHere(){return false;}

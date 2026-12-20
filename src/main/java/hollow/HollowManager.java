@@ -22,7 +22,10 @@ public final class HollowManager extends WorldSavedData {
             m=new HollowManager(KEY);
             storage.setData(KEY,m);
         }
-        m.world=world;
+        if(m.world==null){
+            m.world=world;
+            for(Dungeon.Run r:m.runs.values())m.depths.touch(r,m);
+        }
         return m;
     }
     public void readFromNBT(NBTTagCompound tag){

@@ -62,13 +62,13 @@ public final class ProjectHollow {
             WorldServer world=(WorldServer)event.world;
             GateStatus.update(world,Portal.manager(world));
         }
-        if(event.world.provider.getDimension()==HollowConfig.dungeonDimension&&event.world.getTotalWorldTime()%5==0){
+        if(dim==HollowConfig.dungeonDimension&&event.world.getTotalWorldTime()%5==0){
             HollowManager data=Portal.manager((WorldServer)event.world);
             for(net.minecraft.entity.player.EntityPlayer p:event.world.playerEntities){Dungeon.Run run=data.runs.get(Portal.current(p));if(run!=null)run.visit((EntityPlayerMP)p,data);}
         }
-        if (event.side!=Side.SERVER || event.phase!=TickEvent.Phase.END || event.world.provider.getDimension()!=0) return;
-        WorldServer w=(WorldServer)event.world;
-        HollowManager.get(w).depths.tick(HollowManager.get(w));
-        for(Sanctuary site:HollowManager.get(w).palaces.values())site.tick(HollowManager.get(w));
+        if(dim!=0)return;
+        HollowManager data=HollowManager.get((WorldServer)event.world);
+        data.depths.tick(data);
+        for(Sanctuary site:data.palaces.values())site.tick(data);
     }
 }

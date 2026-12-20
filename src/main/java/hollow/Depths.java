@@ -97,6 +97,7 @@ final class Depths {
         data.markDirty();
         if(r.cursor<columns.size())return;
         seal(world,r,IRON_BARS);
+        world.getChunk(r.at(0,-2));
         Portal.spawn(world,r.at(0,-2),r,true);
         r.built=true;
         queue.remove(id);columns=null;
@@ -119,13 +120,37 @@ final class Depths {
         int roof=n==null?5:r.ash?7+hash%3:Math.max(6,10-u/2);
         Block floor=r.ash?(hash%4==0?COBBLESTONE:DIRT):u==2?QUARTZ_BLOCK:STONEBRICK;
         if(n!=null&&n.style==Style.LODGE)floor=PLANKS;
+        if(n!=null&&r.ash&&n.role==BOSS&&u*u+v*v<45)floor=HARDENED_CLAY;
+        if(n!=null&&!r.ash&&(v==2||v%5==0&&u==0))floor=QUARTZ_BLOCK;
+        if(n==null&&((t.x+t.z)%7==0))floor=r.ash?LOG:QUARTZ_BLOCK;
         if(n!=null&&n.role==BOSS&&Math.abs(u*u+v*v-49)<7)floor=r.ash?RED_SANDSTONE:SEA_LANTERN;
         put(w,p.down(),floor);
         if(t.slab)put(w,p,STONE_SLAB);
         put(w,p.up(roof),hash%15==0?(r.ash?GLOWSTONE:SEA_LANTERN):r.ash?STONE:STONEBRICK);
         // A solid backing seals the gaps above stepped vaults and uneven rock.
         for(int y=roof+1;y<=10;y++)put(w,p.up(y),r.ash?STONE:STONEBRICK);
-        if(n==null)return;
+        if(n==null){
+            if(hash%9==0)put(w,p.up(4),r.ash?GLOWSTONE:SEA_LANTERN);
+            return;
+        }
+        if(r.ash){
+            if(v==3&&u<=n.w-3)put(w,p.up(5),LOG);
+            if(u==n.w-3&&v<3)put(w,p.up(5),PLANKS);
+            if(n.role==BOSS&&v==6&&u<4){
+                put(w,p.up(6),LOG);
+                if(u>1)for(int y=4;y<6;y++)w.setBlockState(p.up(y),WOOL.getStateFromMeta(14),18);
+            }
+            if(n.role==BOSS&&u==5&&v==5){
+                for(int y=0;y<5;y++)put(w,p.up(y),y%2==0?LOG:RED_SANDSTONE);
+                put(w,p.up(5),GLOWSTONE);put(w,p.up(6),OAK_FENCE);
+            }
+        }else{
+            if(v%4==3&&u<n.w-3){
+                int rise=Math.max(5,8-u/2);
+                for(int y=rise;y<roof;y++)put(w,p.up(y),y==rise?QUARTZ_BLOCK:NETHER_BRICK);
+            }
+            if(u==3&&v%4==0)put(w,p.down(),SEA_LANTERN);
+        }
         if(u==0&&v==0)put(w,p.up(roof-1),r.ash?GLOWSTONE:SEA_LANTERN);
         if(u<4||v<3)return;
         if(r.ash){
@@ -201,6 +226,8 @@ final class Depths {
         Loot.reward(r,n,w,center);
         if(n.role==BOSS){
             r.stage=4;
+            // Any unfinished optional room is retired with the cleared cell.
+            r.guards.clear();r.active.clear();
             Portal.spawn(w,center.south(3),r,true);
             mob.entityDropItem(new net.minecraft.item.ItemStack(net.minecraft.init.Items.DIAMOND,HollowConfig.lootBase+r.rank),.5f);
         }else if(r.stage<2){
