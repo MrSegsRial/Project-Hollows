@@ -125,7 +125,36 @@ def adjust(role,k,t,rot):
   rot['crown']=[0,0,0]
   if k=='phase_transition':
    lift=math.sin(math.pi*(t-2)/48)**2
-   rot['crown']=[-12*lift,360*lift,0]
+   rot['crown']=[-12*lift,360*(t-2)/48,0]
    rot['arm_l'][2]=-6-55*lift
   if k in ('execution','onslaught','reversal'):
    rot['mantle'][0]-=14*math.sin(math.pi*(t-2)/(moves[role][k][0]-2))
+
+def regalia(add,bone,W):
+ bone('mantle','body',[0,15,2])
+ bone('crown','head',[0,22,-1.5])
+ bone('socket_crown','crown',[0,27,-5])
+ bone('socket_ring','root',[0,0,0])
+ add('mantle',[-5,3,2],[10,12,1],'uvv',['RQQQQQQQQR','QvvvvvvvvQ','RuvvwwvvuR','RuvQvvQvuR','RuvQvvQvuR','RuvvQQvvuR','RuvvQQvvuR','RuvQvvQvuR','RuvvQQvvuR','QuvvvvvvuQ','uQvvvvvvQu','uuQQQQQQuu'])
+ add('crown',[-5,20,-5.5],[10,3,8],'RQPPQ',['QPPPPPPPPQ','RQRQSSQRQR','QPPPPPPPPQ'])
+ add('crown',[-1,21,-6],[2,3,1],'SD',['SS','DD','SS'])
+ add('crown',[-1,23,-5.5],[2,5,2],'PQ',['YY','PP','QP','SQ','QQ'])
+ add('body',[-2,10,-3],[4,5,1],'KJ',['QPPQ','QSSQ','SDDS','QSSQ','RQQR'])
+ add('body',[-2,4,-3.1],[4,6,1],'uv',['QPPQ','RvvR','uQQu','uQQu','vwwv','uPPu'])
+ for s,l in [(-1,'r'),(1,'l')]:
+  add('crown',[4*s-1,23,-5.5],[2,4,2],'QP')
+  add('crown',[4*s-1,23,.5],[2,3,2],'RQ')
+  add('crown',[5.5*s-.5,23,-4.5],[1,3,1],'PY')
+  add('head',[2*s-.5,16,-5.4],[1,2,1],'FY')
+  add('arm_'+l,[6*s-3,13,-3],[6,3,6],'KJR',['RQPPQR','JKSSKJ','QRRRRQ'])
+  add('arm_'+l,[8*s-1,16,-1.5],[2,3,2],'QP')
+  add('hand_'+l,[5*s-2,7,-2],[4,3,4],'JRQ',['QPPQ','JSSJ','RQQR'])
+  add('leg_'+l,[1.65*s-1.5,0,-2.5],[3,2,4],'IJQ',['RQR','III'])
+  add('mantle',[4*s-1,2,2.1],[2,7,1],'RQ')
+  add(W,[-6,7+s*3-1,-21],[2,3,6],'KGQ',['QKKKJQ','RJKJKR','QKKKJQ'])
+  add(W,[-6.5,7+s*5-1,-22],[3,2,8],'RQ',['QPPPPPPQ','RQQQQQQR'])
+  add(W,[-6,7+s*6,-21],[2,1,6],'GH')
+ add(W,[-6.5,5.5,-19],[3,4,4],'QS',['QPQ','SDS','SDS','QPQ'])
+ add(W,[-7,6,-20],[4,3,3],'SD',['QPQQ','SDDS','QPQQ'])
+ for z in [-8,-12]:
+  add(W,[-6.5,5.5,z],[3,4,1],'PQ')

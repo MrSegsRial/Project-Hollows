@@ -1,0 +1,297 @@
+{
+  "id": "goblin_king",
+  "rank": "D",
+  "fps": 20,
+  "blend_ticks": 2,
+  "clips": {
+    "idle": {
+      "ticks": 40,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "ticks": 14,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "ticks": 12,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "heavy_stagger": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "ticks": 20,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "attack": {
+      "ticks": 34,
+      "loop": false,
+      "physical": [
+        18
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        16
+      ],
+      "recovery": [
+        22,
+        34
+      ],
+      "contacts": [
+        {
+          "tick": 18,
+          "pose": "cut",
+          "socket": "socket_element"
+        }
+      ]
+    },
+    "edict": {
+      "ticks": 56,
+      "loop": false,
+      "physical": [
+        15,
+        28,
+        41
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        13
+      ],
+      "recovery": [
+        45,
+        56
+      ],
+      "contacts": [
+        {
+          "tick": 15,
+          "pose": "cut",
+          "socket": "socket_element"
+        },
+        {
+          "tick": 28,
+          "pose": "back",
+          "socket": "socket_element"
+        },
+        {
+          "tick": 41,
+          "pose": "slam",
+          "socket": "socket_element"
+        }
+      ]
+    },
+    "bulwark": {
+      "ticks": 28,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "guard": 7,
+        "release": 19
+      },
+      "telegraph": [
+        0,
+        6
+      ],
+      "recovery": [
+        19,
+        28
+      ],
+      "contacts": []
+    },
+    "quake": {
+      "ticks": 46,
+      "loop": false,
+      "physical": [
+        26
+      ],
+      "events": {
+        "ground": 26,
+        "ring": 30
+      },
+      "telegraph": [
+        0,
+        24
+      ],
+      "recovery": [
+        30,
+        46
+      ],
+      "contacts": [
+        {
+          "tick": 26,
+          "pose": "slam",
+          "socket": "socket_element"
+        }
+      ]
+    },
+    "phase_transition": {
+      "ticks": 50,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "crown": 16,
+        "roar": 28,
+        "phase_two": 46
+      },
+      "telegraph": [
+        0,
+        15
+      ],
+      "recovery": [
+        46,
+        50
+      ],
+      "contacts": []
+    },
+    "onslaught": {
+      "ticks": 62,
+      "loop": false,
+      "physical": [
+        11,
+        20,
+        29,
+        38,
+        49
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        9
+      ],
+      "recovery": [
+        53,
+        62
+      ],
+      "contacts": [
+        {
+          "tick": 11,
+          "pose": "thrust",
+          "socket": "socket_element"
+        },
+        {
+          "tick": 20,
+          "pose": "cut",
+          "socket": "socket_element"
+        },
+        {
+          "tick": 29,
+          "pose": "back",
+          "socket": "socket_element"
+        },
+        {
+          "tick": 38,
+          "pose": "cut",
+          "socket": "socket_element"
+        },
+        {
+          "tick": 49,
+          "pose": "slam",
+          "socket": "socket_element"
+        }
+      ]
+    },
+    "reversal": {
+      "ticks": 32,
+      "loop": false,
+      "physical": [
+        17
+      ],
+      "events": {
+        "guard": 5,
+        "release": 10
+      },
+      "telegraph": [
+        0,
+        15
+      ],
+      "recovery": [
+        21,
+        32
+      ],
+      "contacts": [
+        {
+          "tick": 17,
+          "pose": "back",
+          "socket": "socket_element"
+        }
+      ]
+    },
+    "execution": {
+      "ticks": 86,
+      "loop": false,
+      "physical": [
+        18,
+        30,
+        43,
+        66
+      ],
+      "events": {
+        "mark": 9,
+        "lift": 51,
+        "ground": 66,
+        "ring": 70,
+        "outer_ring": 76
+      },
+      "telegraph": [
+        0,
+        16
+      ],
+      "recovery": [
+        70,
+        86
+      ],
+      "contacts": [
+        {
+          "tick": 18,
+          "pose": "cut",
+          "socket": "socket_element"
+        },
+        {
+          "tick": 30,
+          "pose": "back",
+          "socket": "socket_element"
+        },
+        {
+          "tick": 43,
+          "pose": "thrust",
+          "socket": "socket_element"
+        },
+        {
+          "tick": 66,
+          "pose": "slam",
+          "socket": "socket_element"
+        }
+      ]
+    }
+  }
+}

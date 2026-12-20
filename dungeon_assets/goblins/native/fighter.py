@@ -130,6 +130,7 @@ for k,c in clips.items():
  for t in range(start,T+1):
   key=f'{(t-start)/20:g}'
   rot,d=values(k,t,T)
+  if role=='king' and k=='phase_transition':tracks.setdefault('crown',{}).setdefault('position',{})[key]=[0,round(5*math.sin(math.pi*(t-2)/48)**2,4),0]
   for n,v in rot.items():tracks.setdefault(n,{}).setdefault('rotation',{})[key]=[round(x,3) for x in v]
   tracks.setdefault('root',{}).setdefault('position',{})[key]=[0,round(d,4),0]
  for n in tracks:
