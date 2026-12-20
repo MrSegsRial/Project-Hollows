@@ -1,0 +1,105 @@
+package hollow;
+import java.util.*;
+import net.minecraft.entity.*;
+import net.minecraft.entity.player.*;
+import net.minecraft.network.datasync.*;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.*;
+import net.minecraft.util.math.*;
+import net.minecraft.world.*;
+import net.minecraftforge.common.DimensionManager;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.fml.common.*;
+import net.minecraftforge.fml.common.eventhandler.*;
+import net.minecraftforge.fml.common.registry.*;
+
+@Mod.EventBusSubscriber(modid="projecthollow")
+public class Portal extends Entity {
+    static final DataParameter<String> LABEL=EntityDataManager.createKey(Portal.class,DataSerializers.STRING);
+    long id;
+    boolean exit;
+    public Portal(World w){super(w);setSize(2,3);noClip=true;}
+    protected void entityInit(){dataManager.register(LABEL,"");}
+    public String label(){return dataManager.get(LABEL);}
+    protected void writeEntityToNBT(NBTTagCompound n){n.setLong("Run",id);n.setBoolean("Exit",exit);n.setString("Label",label());}
+    protected void readEntityFromNBT(NBTTagCompound n){id=n.getLong("Run");exit=n.getBoolean("Exit");dataManager.set(LABEL,n.getString("Label"));}
+    public boolean canBeCollidedWith(){return true;}
+    public void onUpdate(){
+        if(!world.isRemote&&ticksExisted%40==0){
+            Dungeon.Run r=manager((WorldServer)world).runs.get(id);
+            if(r==null||!exit&&r.stage==4)setDead();
+        }
+    }
+    static HollowManager manager(WorldServer w){return HollowManager.get(w.getMinecraftServer().getWorld(0));}
+    static void register(Object mod){
+        int dim=HollowConfig.dungeonDimension;
+        Dungeon.type=DimensionType.register("Ascension","_ascension",dim,Dungeon.class,false);
+        DimensionManager.registerDimension(dim,Dungeon.type);
+        EntityRegistry.registerModEntity(new ResourceLocation("projecthollow","gate"),Portal.class,"projecthollow.gate",3,mod,96,20,false);
+        GameRegistry.registerWorldGenerator((random,x,z,w,g,p)->{
+            if(w.provider.getDimension()!=0||w.isRemote)return;
+            if(random.nextInt(HollowConfig.gateFrequency)!=0)return;
+            BlockPos pos=w.getHeight(new BlockPos(x*16+8,0,z*16+8));
+            if(w.getBlockState(pos.down()).isTopSolid()&&w.isAirBlock(pos)&&w.isAirBlock(pos.up(2)))
+                create((WorldServer)w,pos,random.nextInt(6),random.nextBoolean());
+        },100);
+    }
+    static Dungeon.Run create(WorldServer w,BlockPos p,int tier,boolean ash){
+        HollowManager m=manager(w);
+        Dungeon.Run r=new Dungeon.Run(m.runs.size()+1L,p,tier,ash,w.rand);
+        m.runs.put(r.id,r);m.markDirty();spawn(w,p,r,false);return r;
+    }
+    static void spawn(WorldServer w,BlockPos pos,Dungeon.Run r,boolean exit){
+        Portal gate=new Portal(w);gate.id=r.id;gate.exit=exit;
+        gate.setPosition(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
+        gate.dataManager.set(LABEL,exit?(r.stage==4?"CLEARED • EXIT":"RETREAT"):Dungeon.RANK[r.rank]+" • "+(r.ash?"ASHJAW":"UNDEAD"));
+        w.spawnEntity(gate);
+    }
+    public boolean processInitialInteract(EntityPlayer player,EnumHand hand){
+        if(!world.isRemote&&hand==EnumHand.MAIN_HAND)travel((EntityPlayerMP)player,id,exit);
+        return true;
+    }
+    static void travel(EntityPlayerMP p,long id,boolean exit){
+        HollowManager m=manager(p.getServerWorld());
+        Dungeon.Run r=m.runs.get(id);
+        if(r==null||!p.isEntityAlive()||p.isRiding()||p.isBeingRidden())return;
+        BlockPos dest;
+        int dim=HollowConfig.dungeonDimension;
+        if(exit){
+            if(p.dimension!=dim||current(p)!=id)return;
+            dim=0;
+            BlockPos root=BlockPos.fromLong(r.gate);
+            m.world.getChunk(root);
+            dest=null;
+            for(BlockPos q:BlockPos.getAllInBox(root.add(-3,-1,-3),root.add(3,2,3)))
+                if(m.world.getBlockState(q.down()).isTopSolid()&&m.world.isAirBlock(q)&&m.world.isAirBlock(q.up())){dest=q;break;}
+            if(dest==null)dest=m.world.getTopSolidOrLiquidBlock(m.world.getSpawnPoint());
+        }else{
+            if(p.world.getDifficulty()==EnumDifficulty.PEACEFUL||p.dimension!=0||r.stage==4||p.getDistanceSqToCenter(BlockPos.fromLong(r.gate))>36)return;
+            WorldServer dungeon=p.getServer().getWorld(dim);
+            r.build(dungeon);m.markDirty();dest=r.at(0,0);
+        }
+        final BlockPos to=dest;
+        p.changeDimension(dim,(world,entity,yaw)->entity.setLocationAndAngles(to.getX()+.5,to.getY(),to.getZ()+.5,0,0));
+        p.connection.setPlayerLocation(to.getX()+.5,to.getY(),to.getZ()+.5,0,0);
+        p.fallDistance=0;
+    }
+    static long current(EntityPlayer p){return Math.round(p.posX/512);}
+    @SubscribeEvent public static void spawnCheck(net.minecraftforge.event.entity.living.LivingSpawnEvent.CheckSpawn e){
+        if(e.getWorld().provider.getDimension()==HollowConfig.dungeonDimension&&!(e.getEntityLiving() instanceof Raider))e.setResult(Event.Result.DENY);
+    }
+    @SubscribeEvent(receiveCanceled=true) public static void drops(LivingDropsEvent event){
+        if(!(event.getEntityLiving() instanceof Raider)||event.getEntityLiving().world.isRemote)return;
+        Raider mob=(Raider)event.getEntityLiving();
+        if(mob.instance==0||mob.getHealth()>0)return;
+        WorldServer w=(WorldServer)mob.world;
+        HollowManager m=manager(w);Dungeon.Run r=m.runs.get(mob.instance);
+        if(r==null||!r.defeated(mob.getUniqueID()))return;
+        m.markDirty();
+        if(r.stage==2)r.door(w,net.minecraft.init.Blocks.AIR);
+        if(r.stage==4){
+            spawn(w,r.at(0,38),r,true);
+            mob.entityDropItem(new net.minecraft.item.ItemStack(net.minecraft.init.Items.DIAMOND,HollowConfig.lootBase+r.rank),.5f);
+        }
+    }
+}

@@ -9,8 +9,22 @@ import net.minecraft.util.text.TextComponentString;
 public final class CommandHollow extends CommandBase {
     public String getName() { return "ascension"; }
     public int getRequiredPermissionLevel() { return 2; }
-    public String getUsage(ICommandSender s){return "/ascension encounter spawn annaza | status | inspect";}
+    public String getUsage(ICommandSender s){return "/ascension encounter spawn annaza | status | inspect; /ascension gate <rank> <ashjaw|undead> [x y z]; /ascension inspect <id>";}
     public void execute(MinecraftServer server,ICommandSender s,String[] args)throws CommandException{
+        HollowManager m=HollowManager.get(server.getWorld(0));
+        if(args.length==2&&args[0].equals("inspect")){
+            Dungeon.Run r=m.runs.get(parseLong(args[1],1,Long.MAX_VALUE));
+            if(r==null)throw new CommandException("Unknown Gate");
+            s.sendMessage(new TextComponentString(r.toString()));return;
+        }
+        if((args.length==3||args.length==6)&&args[0].equals("gate")&&s.getEntityWorld().provider.getDimension()==0){
+            int rank=Dungeon.rank(args[1]);
+            boolean ash=args[2].equalsIgnoreCase("ashjaw");
+            if(rank<0||!ash&&!args[2].equalsIgnoreCase("undead"))throw new WrongUsageException(getUsage(s));
+            BlockPos pos=args.length==6?parseBlockPos(s,args,3,false):s.getPosition().south(3);
+            m.world.getChunk(pos);
+            s.sendMessage(new TextComponentString(Portal.create(m.world,pos,rank,ash).toString()));return;
+        }
         if(args.length<2||!args[0].equals("encounter")||s.getEntityWorld().provider.getDimension()!=0)throw new WrongUsageException(getUsage(s));
         s.sendMessage(new TextComponentString(encounter(HollowManager.get(server.getWorld(0)),s,args)));
     }

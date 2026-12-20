@@ -91,6 +91,11 @@ public class Raider extends EntityMob implements IAnimatable,Parry.Reaction {
         }
     }
     protected void updateAITasks(){
+        if(instance!=0){
+            if(world.getClosestPlayerToEntity(this,60)==null)return;
+            if(Math.abs(posX-Dungeon.center(instance))>19||posY<63||posZ< -5||posZ>42)
+                setPositionAndUpdate(Dungeon.center(instance)+.5,64,room==0?16:34);
+        }
         cooldown--;stagger--;
         if(!clip().loop){
             dataManager.set(AGE,age()+1);

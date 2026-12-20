@@ -38,6 +38,7 @@ public final class ProjectHollow {
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(new net.minecraft.util.ResourceLocation("projecthollow","annaza"),Annaza.class,"projecthollow.annaza",2,this,128,1,true);
         software.bernie.geckolib3.GeckoLib.initialize();
         Roster.register(this,cfg);
+        Portal.register(this);
         PlayerSystem.init(cfg);
         proxy.models();
         channel.registerMessage(Parry.class,Parry.class,7,Side.SERVER);
@@ -51,6 +52,10 @@ public final class ProjectHollow {
     }
 
     @SubscribeEvent public static void tick(TickEvent.WorldTickEvent event) {
+        if(event.side==Side.SERVER&&event.phase==TickEvent.Phase.END&&event.world.provider.getDimension()==HollowConfig.dungeonDimension&&event.world.getTotalWorldTime()%5==0){
+            HollowManager data=Portal.manager((WorldServer)event.world);
+            for(net.minecraft.entity.player.EntityPlayer p:event.world.playerEntities){Dungeon.Run run=data.runs.get(Portal.current(p));if(run!=null)run.visit((EntityPlayerMP)p,data);}
+        }
         if (event.side!=Side.SERVER || event.phase!=TickEvent.Phase.END || event.world.provider.getDimension()!=0) return;
         WorldServer w=(WorldServer)event.world;
         for(Sanctuary site:HollowManager.get(w).palaces.values())site.tick(HollowManager.get(w));
