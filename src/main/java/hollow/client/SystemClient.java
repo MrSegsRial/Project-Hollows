@@ -63,6 +63,7 @@ public final class SystemClient {
                 pending=true;
                 delay=6;
             }
+            if(profile==null||profile.revision!=p.revision)Hologram.stats.cancel();
             profile=p;
             Hologram.refresh(p);
         });
@@ -75,6 +76,7 @@ public final class SystemClient {
             plane.anchored=false;
             dimension=mc.player.dimension;
         }
+        Hologram.stats.cancel();
         page=next;
         start=now();
         closing=0;
@@ -113,8 +115,11 @@ public final class SystemClient {
                 config.get("display","quality",1).set(index);
             }
             config.save();
-        }else if(page==Page.STATUS && profile.points>0)
-            PlayerSystem.Allocate.request(index,profile.revision);
+        }else if(page==Page.STATUS){
+            StatPanel panel=Hologram.stats;
+            if(index==13&&panel.sum()>0)PlayerSystem.Allocate.request(panel.pending,profile.revision);
+            else panel.select(index,profile);
+        }
     }
 
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){

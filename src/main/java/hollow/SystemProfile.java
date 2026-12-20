@@ -4,7 +4,7 @@ import net.minecraft.nbt.NBTTagCompound;
 
 /** Server-owned progression. Only the owner receives a snapshot. */
 public final class SystemProfile {
-    static int base=100,reward=3;
+    static int base=100,reward=5;
     static double exponent=1.65;
     static int threshold(int level){
         return (int)Math.max(1,Math.min(1000000000,StrictMath.floor(base*StrictMath.pow(level,exponent))));
@@ -14,7 +14,7 @@ public final class SystemProfile {
     public int level=1,xp,needed=base,points;
     public long revision;
     public String profession="",title="";
-    public final int[] stats=new int[5];
+    public final int[] stats=new int[6];
 
     boolean awaken(){
         if(awake)return false;
@@ -33,16 +33,30 @@ public final class SystemProfile {
     void advance(long total){
         while(total>=needed && level<LIMIT){
             total-=needed;
-            points+=reward;
+            points=(int)Math.min(1000000000L,(long)points+reward);
             needed=threshold(++level);
         }
         xp=level==LIMIT?0:(int)total;
     }
 
     boolean spend(int stat,long expected){
-        if(!awake || revision!=expected || stat<0 || stat>=stats.length || points<=0)return false;
-        stats[stat]++;
-        points--;
+        if(stat<0||stat>=6)return false;
+        int[] a=new int[6];a[stat]=1;
+        return allocate(a,expected,null);
+    }
+
+    public NBTTagCompound view=new NBTTagCompound();
+    boolean allocate(int[] batch,long expected,Attributes.Rules rules){
+        if(!awake||revision!=expected||batch==null||batch.length!=6)return false;
+        long sum=0;
+        for(int i=0;i<6;i++){
+            int cap=rules==null?10000000:rules.limit(i);
+            if(batch[i]<0||batch[i]>0&&(long)stats[i]+batch[i]>cap)return false;
+            sum+=batch[i];
+        }
+        if(sum<1||sum>points)return false;
+        for(int i=0;i<6;i++)stats[i]+=batch[i];
+        points-=(int)sum;
         revision++;
         return true;
     }
@@ -76,9 +90,9 @@ public final class SystemProfile {
         p.level=Math.max(1,Math.min(LIMIT,n.getInteger("level")));
         p.needed=Math.max(1,Math.min(1000000000,n.getInteger("required")));
         p.xp=Math.max(0,Math.min(p.needed-1,n.getInteger("xp")));
-        p.points=Math.max(0,Math.min(1000000,n.getInteger("points")));
+        p.points=Math.max(0,Math.min(1000000000,n.getInteger("points")));
         int[] a=n.getIntArray("stats");
-        for(int i=0;i<Math.min(a.length,p.stats.length);i++)p.stats[i]=Math.max(0,a[i]);
+        for(int i=0;i<Math.min(a.length,p.stats.length);i++)p.stats[a.length==5 && i>=3?i+1:i]=Math.min(10000000,Math.max(0,a[i]));
         p.revision=n.getLong("revision");
         p.profession=n.getString("class");
         p.title=n.getString("title");

@@ -37,7 +37,7 @@ public class MonsterXPTest {
         assertEquals(149,p.xp);
         assertTrue(p.grant(10000));
         assertTrue(p.level>5);
-        assertEquals((p.level-3)*3,p.points);
+        assertEquals((p.level-3)*5,p.points);
         assertEquals(p.save(),SystemProfile.restore(p.save()).save());
         assertEquals(1000000000,SystemProfile.threshold(Integer.MAX_VALUE));
     }

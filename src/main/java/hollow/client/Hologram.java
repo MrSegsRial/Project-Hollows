@@ -97,7 +97,7 @@ final class Hologram {
         frame(x,y,w,h,lit?2:1.2,lit?ICE:BLUE,lit?1:.6);
         rect(x,y,3,h,BLUE,lit?1:.45);
         if(hot)frame(x-4,y-4,w+8,h+8,1,BLUE,.65);
-        text(label,x+w*.5,y+h*.5,20,lit?ICE:0xbdeaff);
+        text(label,x+w*.5,y+h*.5,h==26?Math.min(16,w*1.5/Math.max(1,label.length())):20,lit?ICE:0xbdeaff);
     }
 
     private static void diamond(int x,int y,int r){
@@ -151,6 +151,13 @@ final class Hologram {
         rect(-42,-122,84,3,ICE,.95);
     }
 
+    static final StatPanel stats=new StatPanel();
+    static final StatPanel.Ink ink=new StatPanel.Ink(){
+        public void line(String s,int x,int y,int size,int rgb){text(s,x,y,size,rgb);}
+        public void button(int id,int x,int y,int w,String label,boolean on){
+            Hologram.button(id,x,y,w,26,label,on);
+        }
+    };
     private static void content(long age){
         boolean notice=page==Page.NOTICE;
         text(notice?"N O T I F I C A T I O N":page==Page.HOME?"S Y S T E M":page.name(),0,-162,31,ICE);
@@ -162,18 +169,7 @@ final class Hologram {
         }else if(page==Page.HOME){
             for(int i=0;i<6;i++)button(i,-265+(i%2)*282,-96+i/2*78,248,58,names[i],false);
         }else if(page==Page.STATUS){
-            text(level,-174,-72,26,ICE);
-            text(progress,-174,-34,17,BLUE);
-            rect(-254,-10,160,4,MUTED,.3);
-            rect(-254,-10,160.*profile.xp/profile.needed,4,BLUE,1);
-            text(points,-174,29,18,profile.points==0?MUTED:ICE);
-            text(identity,0,119,16,MUTED);
-            for(int i=0;i<5;i++){
-                int y=-90+43*i;
-                text(attributes[i],88,y,18,ICE);
-                text(values[i],183,y,19,BLUE);
-                if(profile.points>0)button(i,222,y-16,40,32,"+",false);
-            }
+            stats.draw(profile,ink);
         }else if(page==Page.SETTINGS){
             button(3,-150,85,300,44,opening[position.ordinal()],false);
             text("Visual quality",0,-59,23,ICE);

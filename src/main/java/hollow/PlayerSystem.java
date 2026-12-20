@@ -31,11 +31,12 @@ public final class PlayerSystem extends CommandBase {
     private static boolean orbXP;
     static void init(Configuration cfg){
         MonsterXP.configure(cfg);
+        PlayerStats.configure(cfg);
         orbXP=cfg.getBoolean("convertOrbs","system",false,"Copy collected orb XP into the System");
         SystemProfile.base=cfg.getInt("baseXP","system",100,1,1000000,"Initial XP threshold");
         double power=cfg.get("system","exponent",1.65).getDouble();
         SystemProfile.exponent=Double.isFinite(power)?Math.max(1,Math.min(4,power)):1.65;
-        SystemProfile.reward=cfg.getInt("points","system",3,1,100,"Points per level");
+        SystemProfile.reward=cfg.getInt("points","system",5,0,100,"Points per level");
         if(cfg.hasChanged())cfg.save();
         ProjectHollow.channel.registerMessage(Snapshot.class,Snapshot.class,9,Side.CLIENT);
         ProjectHollow.channel.registerMessage(Allocate.class,Allocate.class,10,Side.SERVER);
@@ -46,11 +47,12 @@ public final class PlayerSystem extends CommandBase {
         return SystemProfile.restore(player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).getCompoundTag(KEY));
     }
 
-    private static void publish(EntityPlayerMP player,SystemProfile data,boolean welcome){
+    static void publish(EntityPlayerMP player,SystemProfile data,boolean welcome){
         NBTTagCompound root=player.getEntityData();
         NBTTagCompound persisted=root.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
         persisted.setTag(KEY,data.save());
         root.setTag(EntityPlayer.PERSISTED_NBT_TAG,persisted);
+        PlayerStats.refresh(player,data);
         Snapshot packet=new Snapshot();
         packet.data=data;
         packet.welcome=welcome;
@@ -84,8 +86,8 @@ public final class PlayerSystem extends CommandBase {
     public static class Snapshot implements IMessage,IMessageHandler<Snapshot,IMessage>{
         SystemProfile data;
         boolean welcome;
-        public void toBytes(ByteBuf b){b.writeBoolean(welcome);ByteBufUtils.writeTag(b,data.save());}
-        public void fromBytes(ByteBuf b){welcome=b.readBoolean();data=SystemProfile.read(ByteBufUtils.readTag(b));}
+        public void toBytes(ByteBuf b){b.writeBoolean(welcome);ByteBufUtils.writeTag(b,data.save());ByteBufUtils.writeTag(b,data.view);}
+        public void fromBytes(ByteBuf b){welcome=b.readBoolean();data=SystemProfile.read(ByteBufUtils.readTag(b));data.view=ByteBufUtils.readTag(b);}
         public IMessage onMessage(Snapshot m,MessageContext ctx){
             ProjectHollow.proxy.system(m.data,m.welcome);
             return null;
@@ -93,22 +95,37 @@ public final class PlayerSystem extends CommandBase {
     }
 
     public static class Allocate implements IMessage,IMessageHandler<Allocate,IMessage>{
-        int index;
+        int[] batch;
         long revision;
-        public static void request(int index,long revision){
+        private static final java.util.Map<EntityPlayerMP,Long> last=new java.util.WeakHashMap<>();
+        public static void request(int[] points,long revision){
             Allocate m=new Allocate();
-            m.index=index;
-            m.revision=revision;
+            m.batch=points.clone();m.revision=revision;
             ProjectHollow.channel.sendToServer(m);
         }
-        public void toBytes(ByteBuf b){b.writeByte(index);b.writeLong(revision);}
-        public void fromBytes(ByteBuf b){index=b.readByte();revision=b.readLong();}
+        public void toBytes(ByteBuf b){b.writeLong(revision);for(int v:batch)b.writeInt(v);}
+        public void fromBytes(ByteBuf b){
+            batch=null;
+            if(b.readableBytes()!=32){b.skipBytes(b.readableBytes());return;}
+            revision=b.readLong();
+            int[] a=new int[6];
+            for(int i=0;i<6;i++)a[i]=b.readInt();
+            for(int v:a)if(v<0)return;
+            batch=a;
+        }
         public IMessage onMessage(Allocate m,MessageContext ctx){
+            if(m.batch==null)return null;
             EntityPlayerMP owner=ctx.getServerHandler().player;
+            synchronized(last){
+                long now=System.nanoTime();
+                Long old=last.get(owner);
+                if(old!=null&&now-old<100000000L)return null;
+                last.put(owner,now);
+            }
             owner.getServerWorld().addScheduledTask(()->{
-                if(!owner.isEntityAlive() || owner.connection.player!=owner || owner.hasDisconnected())return;
+                if(!owner.isEntityAlive()||owner.connection.player!=owner||owner.hasDisconnected())return;
                 SystemProfile p=load(owner);
-                if(p.spend(m.index,m.revision))publish(owner,p,false);
+                if(p.allocate(m.batch,m.revision,PlayerStats.rules))publish(owner,p,false);
             });
             return null;
         }
@@ -116,11 +133,25 @@ public final class PlayerSystem extends CommandBase {
 
     public String getName(){return "phsystem";}
     public int getRequiredPermissionLevel(){return 2;}
-    public String getUsage(ICommandSender s){return "/phsystem <player> inspect";}
+    public String getUsage(ICommandSender s){return "/phsystem <player> inspect|grant <points>|reset";}
     public void execute(MinecraftServer server,ICommandSender s,String[] args)throws CommandException{
-        if(args.length!=2 || !args[1].equals("inspect"))throw new WrongUsageException(getUsage(s));
+        if(args.length<2)throw new WrongUsageException(getUsage(s));
         EntityPlayerMP player=getPlayer(server,s,args[0]);
         SystemProfile p=load(player);
-        s.sendMessage(new TextComponentString(player.getName()+" "+p.save()));
+        if(args.length==2&&args[1].equals("inspect")){
+            s.sendMessage(new TextComponentString(player.getName()+" "+p.save()+" armor="+PlayerStats.of(player).get("armor")));
+            return;
+        }
+        if(!p.awake)throw new CommandException("System locked");
+        if(args.length==3&&args[1].equals("grant")){
+            int n=parseInt(args[2],1,1000000);
+            if((long)n+p.points+java.util.Arrays.stream(p.stats).sum()>1000000000L)throw new CommandException("Point limit");
+            p.points+=n;
+        }else if(args.length==2&&args[1].equals("reset")){
+            p.points=Math.addExact(p.points,java.util.Arrays.stream(p.stats).sum());
+            java.util.Arrays.fill(p.stats,0);
+        }else throw new WrongUsageException(getUsage(s));
+        p.revision++;publish(player,p,false);
+        s.sendMessage(new TextComponentString(player.getName()+" available points "+p.points));
     }
 }
