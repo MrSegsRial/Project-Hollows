@@ -1,0 +1,23 @@
+[03:45:55] [Client thread/INFO] [ProjectHollow/VFX]: Linked projecthollow:shaders/probe.vert and projecthollow:shaders/probe.frag
+[03:45:55] [Client thread/INFO] [ProjectHollow/VFX]: Diagnostic path SHADER
+java.io.IOException: projecthollow:shaders/broken.frag compile failed: 0:2(1): error: syntax error, unexpected NEW_IDENTIFIER
+[03:45:58] [Client thread/INFO] [STDOUT]: [hollow.Gallery:verify:52]: STATECHECK FIXED true [0, 33984, 5888, 0, 1, 1, 1, 0, 7424]
+[03:45:59] [Client thread/INFO] [ProjectHollow/VFX]: Diagnostic path FIXED
+[03:46:01] [Client thread/INFO] [STDOUT]: [hollow.Gallery:verify:52]: STATECHECK FIXED true [0, 33984, 5888, 0, 1, 1, 1, 0, 7424]
+[03:46:01] [Client thread/INFO] [STDOUT]: [hollow.Gallery:verify:52]: STATECHECK FIXED true [0, 33984, 5888, 0, 1, 1, 1, 0, 7424]
+[03:46:04] [Client thread/INFO] [ProjectHollow/VFX]: Linked projecthollow:shaders/probe.vert and projecthollow:shaders/probe.frag
+[03:46:04] [Client thread/INFO] [ProjectHollow/VFX]: Diagnostic path SHADER
+[03:46:05] [Client thread/INFO] [ProjectHollow/VFX]: Linked projecthollow:shaders/probe.vert and projecthollow:shaders/probe.frag
+[03:46:05] [Client thread/INFO] [STDOUT]: [hollow.Gallery:verify:52]: STATECHECK SHADER true [0, 33984, 5888, 0, 1, 1, 1, 0, 7424]
+[03:46:07] [Client thread/INFO] [minecraft/GuiNewChat]: [CHAT] VFX probe off
+[03:46:08] [Client thread/INFO] [minecraft/Minecraft]: Stopping!
+[03:46:04] [Client thread/INFO] [ProjectHollow/VFX]: Linked projecthollow:shaders/probe.vert and projecthollow:shaders/probe.frag
+[03:46:04] [Client thread/INFO] [ProjectHollow/VFX]: Diagnostic path SHADER
+[03:46:05] [Client thread/INFO] [ProjectHollow/VFX]: Linked projecthollow:shaders/probe.vert and projecthollow:shaders/probe.frag
+[03:46:05] [Client thread/INFO] [STDOUT]: [hollow.Gallery:verify:52]: STATECHECK SHADER true [0, 33984, 5888, 0, 1, 1, 1, 0, 7424]
+[03:46:07] [Client thread/INFO] [minecraft/GuiNewChat]: [CHAT] VFX probe off
+[03:46:08] [Client thread/INFO] [minecraft/Minecraft]: Stopping!
+Gradle build daemon disappeared unexpectedly (it may have been killed or may have crashed)
+[03:45:56] [Server thread/INFO] [minecraft/DedicatedServer]: Done (3.164s)! For help, type "help" or "?"
+[03:45:57] [Server thread/INFO] [minecraft/DedicatedServer]: World work 6 ticks | mean 6 us | peak 28 us | queued 0 | local attempts 0 | local changes 0
+BUILD SUCCESSFUL in 27s

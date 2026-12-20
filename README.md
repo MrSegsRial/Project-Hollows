@@ -1,5 +1,7 @@
 # Project Hollow 0.0.6 — The Death Judge
 
+[Crimson Ascension rendering foundation and client diagnostic](VFX.md)
+
 Minecraft 1.12.2 · Forge 14.23.5.2860 · Java 8 · Overworld
 
 [Mod JAR](downloads/projecthollow-0.0.6.jar) · [Source ZIP](downloads/projecthollow-0.0.6-source.zip) · [Configuration](CONFIG.md) · [Test results and limitations](TESTS.md) · [Heavy movement recording](docs/ethereals/heavy41.mp4) · [Original 0.0.4 combat recording](docs/ethereals/combat.mp4)
