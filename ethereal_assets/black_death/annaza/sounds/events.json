@@ -21,10 +21,6 @@
           0,
           14.0
         ],
-        "execution": [
-          1,
-          17
-        ],
         "turn_left": [
           4
         ],
@@ -85,16 +81,6 @@
         ],
         "accelerate": [
           5
-        ],
-        "crimson_pursuit": [
-          9,
-          15,
-          21
-        ],
-        "final_verdict": [
-          8,
-          14,
-          19
         ],
         "backstep": [
           4
@@ -169,7 +155,7 @@
           12
         ],
         "false_judgement": [
-          15
+          9
         ],
         "judgement_of_the_death_judge": [
           7
@@ -211,10 +197,10 @@
       "description": "Heel and drawn steel warning",
       "cues_ticks": {
         "twin_crimson": [
-          16
+          8
         ],
         "final_verdict": [
-          142
+          76
         ]
       },
       "volume": 0.46,
@@ -364,10 +350,31 @@
       "description": "Wind vacuum ending at disappearance",
       "cues_ticks": {
         "execution": [
-          27
+          8
+        ],
+        "execution_left": [
+          8
+        ],
+        "execution_right": [
+          8
+        ],
+        "execution_front": [
+          8
+        ],
+        "execution_ii": [
+          3
+        ],
+        "execution_left_ii": [
+          3
+        ],
+        "execution_right_ii": [
+          3
+        ],
+        "execution_front_ii": [
+          3
         ],
         "final_verdict": [
-          99
+          49
         ]
       },
       "volume": 0.49,
@@ -388,10 +395,31 @@
       "description": "Short return gust",
       "cues_ticks": {
         "execution": [
-          42
+          23
+        ],
+        "execution_left": [
+          23
+        ],
+        "execution_right": [
+          23
+        ],
+        "execution_front": [
+          23
+        ],
+        "execution_ii": [
+          14
+        ],
+        "execution_left_ii": [
+          14
+        ],
+        "execution_right_ii": [
+          14
+        ],
+        "execution_front_ii": [
+          14
         ],
         "final_verdict": [
-          114
+          60
         ]
       },
       "volume": 0.32,
@@ -412,7 +440,7 @@
       "description": "Accelerating pressure",
       "cues_ticks": {
         "crimson_pursuit": [
-          3
+          2
         ],
         "final_verdict": [
           4
@@ -436,50 +464,64 @@
       "description": "Cutting air",
       "cues_ticks": {
         "right_draw": [
-          10
+          6
         ],
         "left_return": [
-          8
-        ],
-        "overhead": [
-          15
-        ],
-        "needle": [
-          9
-        ],
-        "flank_left": [
-          10
-        ],
-        "flank_right": [
-          10
+          5
         ],
         "low_reap": [
-          13
+          7
+        ],
+        "left_descending": [
+          6
+        ],
+        "right_rising": [
+          6
+        ],
+        "flank_left": [
+          6
+        ],
+        "flank_right": [
+          6
         ],
         "alternating_pair": [
-          8,
-          18
+          6,
+          13
         ],
-        "twin_crimson": [
-          31
+        "advancing_cuts": [
+          5,
+          12
         ],
-        "deaths_embrace": [
-          21
+        "retreating_cuts": [
+          7,
+          15
+        ],
+        "backstep_counter": [
+          15
+        ],
+        "paired_finish": [
+          7
+        ],
+        "reverse_turn": [
+          7
         ],
         "false_judgement": [
-          24
+          14
         ],
         "crimson_pursuit": [
-          25
-        ],
-        "final_verdict": [
-          21,
-          87,
-          156
-        ],
-        "phase_two_rend": [
-          6,
           14
+        ],
+        "crimson_crescent": [
+          6
+        ],
+        "crimson_crescent_left": [
+          7
+        ],
+        "crimson_crescent_diagonal": [
+          8
+        ],
+        "crimson_crescent_rising": [
+          6
         ]
       },
       "volume": 0.38,
@@ -517,18 +559,51 @@
     "snap": {
       "description": "Short counter sweep",
       "cues_ticks": {
+        "needle": [
+          5
+        ],
+        "advancing_cuts": [
+          19
+        ],
+        "backstep_counter": [
+          8
+        ],
+        "phase_two_barrage": [
+          14
+        ],
         "execution": [
-          49
+          29
+        ],
+        "execution_left": [
+          29
+        ],
+        "execution_right": [
+          29
+        ],
+        "execution_front": [
+          29
+        ],
+        "execution_ii": [
+          18
+        ],
+        "execution_left_ii": [
+          18
+        ],
+        "execution_right_ii": [
+          18
+        ],
+        "execution_front_ii": [
+          18
         ],
         "rejection_counter": [
-          1
+          2
         ],
         "final_verdict": [
-          32,
-          43,
-          54,
-          65,
-          122
+          64
+        ],
+        "ashen_dance": [
+          4,
+          32
         ]
       },
       "volume": 0.34,
@@ -555,10 +630,7 @@
       "description": "Two passes of displaced air",
       "cues_ticks": {
         "deaths_embrace": [
-          18
-        ],
-        "final_verdict": [
-          83
+          7
         ]
       },
       "volume": 0.5,
@@ -579,7 +651,7 @@
       "description": "Aborted rising whistle",
       "cues_ticks": {
         "false_judgement": [
-          7
+          1
         ]
       },
       "volume": 0.37,
@@ -621,10 +693,7 @@
       "description": "Crimson pressure crest",
       "cues_ticks": {
         "twin_crimson": [
-          23
-        ],
-        "final_verdict": [
-          148
+          8
         ]
       },
       "volume": 0.38,
@@ -666,10 +735,7 @@
       "description": "Staggered twin metallic impacts",
       "cues_ticks": {
         "twin_crimson": [
-          34
-        ],
-        "final_verdict": [
-          159
+          18
         ]
       },
       "volume": 0.58,
@@ -689,15 +755,6 @@
     "clash": {
       "description": "Deflection and brittle spark",
       "cues_ticks": {
-        "parry_reaction": [
-          1
-        ],
-        "deflect_left": [
-          1
-        ],
-        "deflect_right": [
-          1
-        ],
         "parry": [
           5
         ],
@@ -727,6 +784,15 @@
         ],
         "verdict_bind_4": [
           0
+        ],
+        "parry_reaction": [
+          1
+        ],
+        "deflect_left": [
+          1
+        ],
+        "deflect_right": [
+          1
         ]
       },
       "volume": 0.52,
@@ -759,10 +825,28 @@
       "description": "Dry high slash after silence",
       "cues_ticks": {
         "execution": [
-          52
+          32
         ],
-        "final_verdict": [
-          125
+        "execution_left": [
+          32
+        ],
+        "execution_right": [
+          32
+        ],
+        "execution_front": [
+          32
+        ],
+        "execution_ii": [
+          21
+        ],
+        "execution_left_ii": [
+          21
+        ],
+        "execution_right_ii": [
+          21
+        ],
+        "execution_front_ii": [
+          21
         ]
       },
       "volume": 0.55,
@@ -783,23 +867,66 @@
       "description": "Short blade ring",
       "cues_ticks": {
         "left_return": [
-          11
+          8
+        ],
+        "low_reap": [
+          10
+        ],
+        "left_descending": [
+          9
         ],
         "flank_left": [
-          13
+          9
         ],
         "alternating_pair": [
-          11
+          9
         ],
-        "false_judgement": [
-          27
+        "advancing_cuts": [
+          15
         ],
-        "final_verdict": [
-          35,
-          57
+        "retreating_cuts": [
+          10
+        ],
+        "backstep_counter": [
+          18
+        ],
+        "delayed_edge": [
+          16
         ],
         "phase_two_rend": [
+          11
+        ],
+        "phase_two_barrage": [
+          6,
+          29
+        ],
+        "phase_two_finish": [
+          7,
           17
+        ],
+        "reverse_turn": [
+          10
+        ],
+        "rejection_counter_ii": [
+          5,
+          15
+        ],
+        "false_judgement": [
+          17
+        ],
+        "crimson_crescent_left": [
+          10
+        ],
+        "crimson_crescent_rising": [
+          9
+        ],
+        "crimson_crescent_ii": [
+          6,
+          18
+        ],
+        "ashen_dance": [
+          14,
+          28
         ]
       },
       "volume": 0.46,
@@ -832,33 +959,63 @@
       "description": "Long blade ring",
       "cues_ticks": {
         "right_draw": [
-          13
+          9
         ],
         "overhead": [
-          18
+          12
+        ],
+        "right_rising": [
+          9
         ],
         "flank_right": [
-          13
-        ],
-        "low_reap": [
-          16
+          9
         ],
         "alternating_pair": [
-          21
+          16
         ],
-        "rejection_counter": [
-          4
+        "advancing_cuts": [
+          8
         ],
-        "crimson_pursuit": [
-          28
+        "retreating_cuts": [
+          18
         ],
-        "final_verdict": [
-          24,
-          46,
-          68
+        "paired_finish": [
+          10
         ],
         "phase_two_rend": [
+          6,
+          16,
+          22
+        ],
+        "phase_two_barrage": [
+          11,
+          23,
+          36
+        ],
+        "phase_two_finish": [
+          12,
+          23
+        ],
+        "rejection_counter_ii": [
+          10,
+          21
+        ],
+        "crimson_pursuit": [
+          17
+        ],
+        "crimson_crescent": [
           9
+        ],
+        "crimson_crescent_diagonal": [
+          11
+        ],
+        "crimson_crescent_ii": [
+          12,
+          24
+        ],
+        "ashen_dance": [
+          21,
+          42
         ]
       },
       "volume": 0.47,
@@ -894,10 +1051,7 @@
           6
         ],
         "twin_crimson": [
-          11
-        ],
-        "final_verdict": [
-          137
+          5
         ]
       },
       "volume": 0.37,
@@ -918,13 +1072,14 @@
       "description": "Armor splits in three",
       "cues_ticks": {
         "deaths_embrace": [
-          24
-        ],
-        "final_verdict": [
-          90
+          13,
+          19
         ],
         "guard_break": [
           4
+        ],
+        "judgement_of_the_death_judge": [
+          21
         ]
       },
       "volume": 0.5,
@@ -951,7 +1106,23 @@
       "description": "Narrow tip impact",
       "cues_ticks": {
         "needle": [
-          12
+          8
+        ],
+        "advancing_cuts": [
+          22
+        ],
+        "backstep_counter": [
+          11
+        ],
+        "phase_two_barrage": [
+          17
+        ],
+        "rejection_counter": [
+          5
+        ],
+        "ashen_dance": [
+          7,
+          35
         ]
       },
       "volume": 0.46,
@@ -971,6 +1142,676 @@
           "seconds": 0.45,
           "peak_dbfs": -6.14,
           "peak_dbtp_4x": -6.12
+        }
+      ]
+    },
+    "silk": {
+      "description": "Fast edge whistle",
+      "cues_ticks": {
+        "phase_two_rend": [
+          3,
+          8,
+          13,
+          19
+        ],
+        "phase_two_barrage": [
+          3,
+          8,
+          20,
+          26
+        ],
+        "phase_two_finish": [
+          4,
+          9,
+          14,
+          20
+        ],
+        "rejection_counter_ii": [
+          2,
+          7,
+          12,
+          18
+        ],
+        "final_verdict": [
+          9,
+          15,
+          21,
+          27,
+          33
+        ],
+        "crimson_crescent_ii": [
+          3,
+          9,
+          15,
+          21
+        ],
+        "ashen_dance": [
+          11,
+          18,
+          25,
+          39
+        ]
+      },
+      "volume": 0.27,
+      "pitch": [
+        0.976,
+        1.024
+      ],
+      "takes": [
+        {
+          "file": "sounds/silk_1.ogg",
+          "seconds": 0.2,
+          "peak_dbfs": -8.21,
+          "peak_dbtp_4x": -8.2
+        },
+        {
+          "file": "sounds/silk_2.ogg",
+          "seconds": 0.2,
+          "peak_dbfs": -8.18,
+          "peak_dbtp_4x": -8.17
+        }
+      ]
+    },
+    "furnace": {
+      "description": "Broad fire cut",
+      "cues_ticks": {
+        "overhead": [
+          9
+        ],
+        "delayed_edge": [
+          13
+        ],
+        "phase_two_barrage": [
+          33
+        ],
+        "twin_crimson": [
+          15
+        ],
+        "deaths_embrace": [
+          10,
+          16
+        ],
+        "final_verdict": [
+          43,
+          83
+        ]
+      },
+      "volume": 0.36,
+      "pitch": [
+        0.976,
+        1.024
+      ],
+      "takes": [
+        {
+          "file": "sounds/furnace_1.ogg",
+          "seconds": 0.4,
+          "peak_dbfs": -9.9,
+          "peak_dbtp_4x": -9.89
+        },
+        {
+          "file": "sounds/furnace_2.ogg",
+          "seconds": 0.4,
+          "peak_dbfs": -9.98,
+          "peak_dbtp_4x": -9.97
+        }
+      ]
+    },
+    "kindle": {
+      "description": "Flame catches on steel",
+      "cues_ticks": {
+        "twin_crimson": [
+          6
+        ],
+        "final_verdict": [
+          75
+        ],
+        "hellfire_dominion": [
+          7
+        ],
+        "burning_judgement": [
+          3
+        ],
+        "judgement_of_the_death_judge": [
+          28
+        ]
+      },
+      "volume": 0.29,
+      "pitch": [
+        0.976,
+        1.024
+      ],
+      "takes": [
+        {
+          "file": "sounds/kindle_1.ogg",
+          "seconds": 0.35,
+          "peak_dbfs": -7.7,
+          "peak_dbtp_4x": -7.7
+        },
+        {
+          "file": "sounds/kindle_2.ogg",
+          "seconds": 0.35,
+          "peak_dbfs": -9.54,
+          "peak_dbtp_4x": -9.53
+        }
+      ]
+    },
+    "lunar": {
+      "description": "Doppler crescent",
+      "cues_ticks": {
+        "crimson_crescent": [
+          9
+        ],
+        "crimson_crescent_left": [
+          10
+        ],
+        "crimson_crescent_diagonal": [
+          11
+        ],
+        "crimson_crescent_rising": [
+          9
+        ],
+        "crimson_crescent_ii": [
+          6,
+          12,
+          18,
+          24
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        0.976,
+        1.024
+      ],
+      "takes": [
+        {
+          "file": "sounds/lunar_1.ogg",
+          "seconds": 0.5,
+          "peak_dbfs": -10.01,
+          "peak_dbtp_4x": -10.01
+        },
+        {
+          "file": "sounds/lunar_2.ogg",
+          "seconds": 0.5,
+          "peak_dbfs": -9.9,
+          "peak_dbtp_4x": -9.89
+        }
+      ]
+    },
+    "crucible": {
+      "description": "Cross launch double pressure front",
+      "cues_ticks": {
+        "twin_crimson": [
+          19
+        ],
+        "final_verdict": [
+          87
+        ]
+      },
+      "volume": 0.43,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/crucible_1.ogg",
+          "seconds": 0.7,
+          "peak_dbfs": -7.2,
+          "peak_dbtp_4x": -7.2
+        }
+      ]
+    },
+    "launch": {
+      "description": "Ground impulse",
+      "cues_ticks": {
+        "twin_crimson": [
+          14
+        ],
+        "crimson_pursuit": [
+          4
+        ],
+        "final_verdict": [
+          2,
+          82
+        ]
+      },
+      "volume": 0.39,
+      "pitch": [
+        0.976,
+        1.024
+      ],
+      "takes": [
+        {
+          "file": "sounds/launch_1.ogg",
+          "seconds": 0.35,
+          "peak_dbfs": -10.05,
+          "peak_dbtp_4x": -10.04
+        },
+        {
+          "file": "sounds/launch_2.ogg",
+          "seconds": 0.35,
+          "peak_dbfs": -9.67,
+          "peak_dbtp_4x": -9.65
+        }
+      ]
+    },
+    "vacuum": {
+      "description": "Air pulled behind a dash",
+      "cues_ticks": {
+        "ashen_dance": [
+          3,
+          11,
+          18,
+          25,
+          33,
+          40
+        ]
+      },
+      "volume": 0.28,
+      "pitch": [
+        0.976,
+        1.024
+      ],
+      "takes": [
+        {
+          "file": "sounds/vacuum_1.ogg",
+          "seconds": 0.25,
+          "peak_dbfs": -8.74,
+          "peak_dbtp_4x": -8.73
+        },
+        {
+          "file": "sounds/vacuum_2.ogg",
+          "seconds": 0.25,
+          "peak_dbfs": -8.24,
+          "peak_dbtp_4x": -8.24
+        }
+      ]
+    },
+    "spire": {
+      "description": "Vertical fire jet",
+      "cues_ticks": {
+        "hellfire_dominion": [
+          28,
+          33,
+          38
+        ]
+      },
+      "volume": 0.34,
+      "pitch": [
+        0.976,
+        1.024
+      ],
+      "takes": [
+        {
+          "file": "sounds/spire_1.ogg",
+          "seconds": 0.7,
+          "peak_dbfs": -7.34,
+          "peak_dbtp_4x": -7.33
+        },
+        {
+          "file": "sounds/spire_2.ogg",
+          "seconds": 0.7,
+          "peak_dbfs": -10.04,
+          "peak_dbtp_4x": -10.03
+        }
+      ]
+    },
+    "rift": {
+      "description": "Splitting stone",
+      "cues_ticks": {
+        "hellfire_dominion": [
+          15
+        ]
+      },
+      "volume": 0.42,
+      "pitch": [
+        0.976,
+        1.024
+      ],
+      "takes": [
+        {
+          "file": "sounds/rift_1.ogg",
+          "seconds": 0.75,
+          "peak_dbfs": -6.31,
+          "peak_dbtp_4x": -6.29
+        },
+        {
+          "file": "sounds/rift_2.ogg",
+          "seconds": 0.75,
+          "peak_dbfs": -6.59,
+          "peak_dbtp_4x": -6.55
+        }
+      ]
+    },
+    "embers": {
+      "description": "Burning wake",
+      "cues_ticks": {
+        "ashen_dance": [
+          4,
+          12,
+          19,
+          26,
+          34,
+          41
+        ],
+        "crimson_pursuit": [
+          7
+        ]
+      },
+      "volume": 0.15,
+      "pitch": [
+        0.976,
+        1.024
+      ],
+      "takes": [
+        {
+          "file": "sounds/embers_1.ogg",
+          "seconds": 0.45,
+          "peak_dbfs": -7.4,
+          "peak_dbtp_4x": -7.38
+        },
+        {
+          "file": "sounds/embers_2.ogg",
+          "seconds": 0.45,
+          "peak_dbfs": -8.24,
+          "peak_dbtp_4x": -8.24
+        }
+      ]
+    },
+    "steel": {
+      "description": "High guard ring",
+      "cues_ticks": {
+        "parry": [
+          5
+        ],
+        "parried": [
+          0
+        ],
+        "parried_left": [
+          0
+        ]
+      },
+      "volume": 0.29,
+      "pitch": [
+        0.976,
+        1.024
+      ],
+      "takes": [
+        {
+          "file": "sounds/steel_1.ogg",
+          "seconds": 0.35,
+          "peak_dbfs": -9.27,
+          "peak_dbtp_4x": -9.23
+        },
+        {
+          "file": "sounds/steel_2.ogg",
+          "seconds": 0.35,
+          "peak_dbfs": -8.57,
+          "peak_dbtp_4x": -8.52
+        }
+      ]
+    },
+    "firebind": {
+      "description": "Hot iron deflection",
+      "cues_ticks": {
+        "deflect_left": [
+          1
+        ],
+        "deflect_right": [
+          1
+        ],
+        "redirection_ii": [
+          1
+        ],
+        "phase_two_parry": [
+          3
+        ],
+        "phase_two_parried": [
+          0
+        ],
+        "phase_two_parried_left": [
+          0
+        ],
+        "verdict_bind_1": [
+          0
+        ],
+        "verdict_bind_2": [
+          0
+        ],
+        "verdict_bind_3": [
+          0
+        ],
+        "verdict_bind_4": [
+          0
+        ]
+      },
+      "volume": 0.35,
+      "pitch": [
+        0.976,
+        1.024
+      ],
+      "takes": [
+        {
+          "file": "sounds/firebind_1.ogg",
+          "seconds": 0.4,
+          "peak_dbfs": -8.1,
+          "peak_dbtp_4x": -8.09
+        },
+        {
+          "file": "sounds/firebind_2.ogg",
+          "seconds": 0.4,
+          "peak_dbfs": -8.02,
+          "peak_dbtp_4x": -8.0
+        }
+      ]
+    },
+    "ascension": {
+      "description": "Halo chord and mantle eruption",
+      "cues_ticks": {
+        "judgement_of_the_death_judge": [
+          42
+        ]
+      },
+      "volume": 0.51,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/ascension_1.ogg",
+          "seconds": 1.4,
+          "peak_dbfs": -8.38,
+          "peak_dbtp_4x": -8.38
+        }
+      ]
+    },
+    "sentence": {
+      "description": "Final cross detonation",
+      "cues_ticks": {
+        "final_verdict": [
+          86
+        ]
+      },
+      "volume": 0.49,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/sentence_1.ogg",
+          "seconds": 1.2,
+          "peak_dbfs": -8.15,
+          "peak_dbtp_4x": -8.14
+        }
+      ]
+    },
+    "beat_1": {
+      "description": "Verdict contact 1",
+      "cues_ticks": {
+        "final_verdict": [
+          12
+        ]
+      },
+      "volume": 0.37,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/beat_1_1.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -8.65,
+          "peak_dbtp_4x": -8.63
+        }
+      ]
+    },
+    "beat_2": {
+      "description": "Verdict contact 2",
+      "cues_ticks": {
+        "final_verdict": [
+          18
+        ]
+      },
+      "volume": 0.37,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/beat_2_1.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -7.55,
+          "peak_dbtp_4x": -7.53
+        }
+      ]
+    },
+    "beat_3": {
+      "description": "Verdict contact 3",
+      "cues_ticks": {
+        "final_verdict": [
+          24
+        ]
+      },
+      "volume": 0.37,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/beat_3_1.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -8.41,
+          "peak_dbtp_4x": -8.4
+        }
+      ]
+    },
+    "beat_4": {
+      "description": "Verdict contact 4",
+      "cues_ticks": {
+        "final_verdict": [
+          30
+        ]
+      },
+      "volume": 0.37,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/beat_4_1.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -8.39,
+          "peak_dbtp_4x": -8.37
+        }
+      ]
+    },
+    "beat_5": {
+      "description": "Verdict contact 5",
+      "cues_ticks": {
+        "final_verdict": [
+          36
+        ]
+      },
+      "volume": 0.37,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/beat_5_1.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -6.77,
+          "peak_dbtp_4x": -6.71
+        }
+      ]
+    },
+    "beat_6": {
+      "description": "Verdict contact 6",
+      "cues_ticks": {
+        "final_verdict": [
+          46
+        ]
+      },
+      "volume": 0.37,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/beat_6_1.ogg",
+          "seconds": 0.35,
+          "peak_dbfs": -7.42,
+          "peak_dbtp_4x": -7.4
+        }
+      ]
+    },
+    "beat_7": {
+      "description": "Verdict contact 7",
+      "cues_ticks": {
+        "final_verdict": [
+          67
+        ]
+      },
+      "volume": 0.37,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/beat_7_1.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -8.57,
+          "peak_dbtp_4x": -8.56
+        }
+      ]
+    },
+    "beat_8": {
+      "description": "Verdict contact 8",
+      "cues_ticks": {
+        "final_verdict": [
+          86
+        ]
+      },
+      "volume": 0.37,
+      "pitch": [
+        1,
+        1
+      ],
+      "takes": [
+        {
+          "file": "sounds/beat_8_1.ogg",
+          "seconds": 0.3,
+          "peak_dbfs": -7.01,
+          "peak_dbtp_4x": -7.01
         }
       ]
     }

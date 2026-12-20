@@ -719,10 +719,10 @@
       "loop": false,
       "sound_cues": {
         "swing": [
-          10
+          6
         ],
         "cut_r": [
-          13
+          9
         ]
       },
       "effects": [
@@ -792,10 +792,10 @@
       "loop": false,
       "sound_cues": {
         "swing": [
-          8
+          5
         ],
         "cut_l": [
-          11
+          8
         ]
       },
       "effects": [
@@ -864,11 +864,11 @@
       "id": "overhead",
       "loop": false,
       "sound_cues": {
-        "swing": [
-          15
-        ],
         "cut_r": [
-          18
+          12
+        ],
+        "furnace": [
+          9
         ]
       },
       "effects": [
@@ -937,11 +937,11 @@
       "id": "needle",
       "loop": false,
       "sound_cues": {
-        "swing": [
-          9
+        "snap": [
+          5
         ],
         "pierce": [
-          12
+          8
         ]
       },
       "effects": [
@@ -1011,10 +1011,10 @@
       "loop": false,
       "sound_cues": {
         "swing": [
-          13
+          7
         ],
-        "cut_r": [
-          16
+        "cut_l": [
+          10
         ]
       },
       "effects": [
@@ -1082,7 +1082,14 @@
       ],
       "id": "left_descending",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "swing": [
+          6
+        ],
+        "cut_l": [
+          9
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -1148,7 +1155,14 @@
       ],
       "id": "right_rising",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "swing": [
+          6
+        ],
+        "cut_r": [
+          9
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -1216,10 +1230,10 @@
       "loop": false,
       "sound_cues": {
         "swing": [
-          10
+          6
         ],
         "cut_l": [
-          13
+          9
         ]
       },
       "effects": [
@@ -1289,10 +1303,10 @@
       "loop": false,
       "sound_cues": {
         "swing": [
-          10
+          6
         ],
         "cut_r": [
-          13
+          9
         ]
       },
       "effects": [
@@ -1385,14 +1399,14 @@
       "loop": false,
       "sound_cues": {
         "swing": [
-          8,
-          18
+          6,
+          13
         ],
         "cut_l": [
-          11
+          9
         ],
         "cut_r": [
-          21
+          16
         ]
       },
       "effects": [
@@ -1514,7 +1528,24 @@
       ],
       "id": "advancing_cuts",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "swing": [
+          5,
+          12
+        ],
+        "snap": [
+          19
+        ],
+        "cut_l": [
+          15
+        ],
+        "cut_r": [
+          8
+        ],
+        "pierce": [
+          22
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -1619,7 +1650,18 @@
       ],
       "id": "retreating_cuts",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "swing": [
+          7,
+          15
+        ],
+        "cut_l": [
+          10
+        ],
+        "cut_r": [
+          18
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -1716,7 +1758,20 @@
       ],
       "id": "backstep_counter",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "swing": [
+          15
+        ],
+        "snap": [
+          8
+        ],
+        "cut_l": [
+          18
+        ],
+        "pierce": [
+          11
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -1790,7 +1845,14 @@
       ],
       "id": "paired_finish",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "swing": [
+          7
+        ],
+        "cut_r": [
+          10
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -1868,7 +1930,14 @@
       ],
       "id": "delayed_edge",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "cut_l": [
+          16
+        ],
+        "furnace": [
+          13
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -2003,15 +2072,19 @@
       "id": "phase_two_rend",
       "loop": false,
       "sound_cues": {
-        "swing": [
-          6,
-          14
-        ],
         "cut_l": [
-          17
+          11
         ],
         "cut_r": [
-          9
+          6,
+          16,
+          22
+        ],
+        "silk": [
+          3,
+          8,
+          13,
+          19
         ]
       },
       "effects": [
@@ -2226,7 +2299,32 @@
       ],
       "id": "phase_two_barrage",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "snap": [
+          14
+        ],
+        "cut_l": [
+          6,
+          29
+        ],
+        "cut_r": [
+          11,
+          23,
+          36
+        ],
+        "pierce": [
+          17
+        ],
+        "silk": [
+          3,
+          8,
+          20,
+          26
+        ],
+        "furnace": [
+          33
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -2401,7 +2499,22 @@
       ],
       "id": "phase_two_finish",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "cut_l": [
+          7,
+          17
+        ],
+        "cut_r": [
+          12,
+          23
+        ],
+        "silk": [
+          4,
+          9,
+          14,
+          20
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -2511,7 +2624,14 @@
       ],
       "id": "reverse_turn",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "swing": [
+          7
+        ],
+        "cut_l": [
+          10
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -2622,19 +2742,28 @@
       "loop": false,
       "sound_cues": {
         "retreat": [
-          16
-        ],
-        "swing": [
-          31
+          8
         ],
         "charge": [
-          23
+          8
         ],
         "cross": [
-          34
+          18
         ],
         "guard": [
-          11
+          5
+        ],
+        "furnace": [
+          15
+        ],
+        "kindle": [
+          6
+        ],
+        "crucible": [
+          19
+        ],
+        "launch": [
+          14
         ]
       },
       "effects": [
@@ -2751,21 +2880,17 @@
       "id": "execution",
       "loop": false,
       "sound_cues": {
-        "step": [
-          1,
-          17
-        ],
         "vanish": [
-          27
+          8
         ],
         "appear": [
-          42
+          23
         ],
         "snap": [
-          49
+          29
         ],
         "sever": [
-          52
+          32
         ]
       },
       "effects": [
@@ -2882,7 +3007,20 @@
       ],
       "id": "execution_left",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "vanish": [
+          8
+        ],
+        "appear": [
+          23
+        ],
+        "snap": [
+          29
+        ],
+        "sever": [
+          32
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -2997,7 +3135,20 @@
       ],
       "id": "execution_right",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "vanish": [
+          8
+        ],
+        "appear": [
+          23
+        ],
+        "snap": [
+          29
+        ],
+        "sever": [
+          32
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -3112,7 +3263,20 @@
       ],
       "id": "execution_front",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "vanish": [
+          8
+        ],
+        "appear": [
+          23
+        ],
+        "snap": [
+          29
+        ],
+        "sever": [
+          32
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -3227,7 +3391,20 @@
       ],
       "id": "execution_ii",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "vanish": [
+          3
+        ],
+        "appear": [
+          14
+        ],
+        "snap": [
+          18
+        ],
+        "sever": [
+          21
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -3342,7 +3519,20 @@
       ],
       "id": "execution_left_ii",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "vanish": [
+          3
+        ],
+        "appear": [
+          14
+        ],
+        "snap": [
+          18
+        ],
+        "sever": [
+          21
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -3457,7 +3647,20 @@
       ],
       "id": "execution_right_ii",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "vanish": [
+          3
+        ],
+        "appear": [
+          14
+        ],
+        "snap": [
+          18
+        ],
+        "sever": [
+          21
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -3572,7 +3775,20 @@
       ],
       "id": "execution_front_ii",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "vanish": [
+          3
+        ],
+        "appear": [
+          14
+        ],
+        "snap": [
+          18
+        ],
+        "sever": [
+          21
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -3664,6 +3880,9 @@
       "sound_cues": {
         "clash": [
           1
+        ],
+        "firebind": [
+          1
         ]
       },
       "effects": [
@@ -3695,6 +3914,9 @@
       "loop": false,
       "sound_cues": {
         "clash": [
+          1
+        ],
+        "firebind": [
           1
         ]
       },
@@ -3761,10 +3983,10 @@
       "loop": false,
       "sound_cues": {
         "snap": [
-          1
+          2
         ],
-        "cut_r": [
-          4
+        "pierce": [
+          5
         ]
       },
       "effects": [
@@ -3831,7 +4053,11 @@
       ],
       "id": "redirection_ii",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "firebind": [
+          1
+        ]
+      },
       "effects": [],
       "visibility": []
     },
@@ -3954,7 +4180,22 @@
       ],
       "id": "rejection_counter_ii",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "cut_l": [
+          5,
+          15
+        ],
+        "cut_r": [
+          10,
+          21
+        ],
+        "silk": [
+          2,
+          7,
+          12,
+          18
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -4079,14 +4320,16 @@
       "id": "deaths_embrace",
       "loop": false,
       "sound_cues": {
-        "swing": [
-          21
-        ],
         "orbit": [
-          18
+          7
         ],
         "fracture": [
-          24
+          13,
+          19
+        ],
+        "furnace": [
+          10,
+          16
         ]
       },
       "effects": [
@@ -4192,16 +4435,16 @@
       "loop": false,
       "sound_cues": {
         "armor": [
-          15
+          9
         ],
         "swing": [
-          24
+          14
         ],
         "feint": [
-          7
+          1
         ],
         "cut_l": [
-          27
+          17
         ]
       },
       "effects": [
@@ -4286,19 +4529,20 @@
       "id": "crimson_pursuit",
       "loop": false,
       "sound_cues": {
-        "dash": [
-          9,
-          15,
-          21
-        ],
         "rush": [
-          3
+          2
         ],
         "swing": [
-          25
+          14
         ],
         "cut_r": [
-          28
+          17
+        ],
+        "launch": [
+          4
+        ],
+        "embers": [
+          7
         ]
       },
       "effects": [
@@ -4590,64 +4834,71 @@
       "id": "final_verdict",
       "loop": false,
       "sound_cues": {
-        "dash": [
-          8,
-          14,
-          19
-        ],
         "retreat": [
-          142
+          76
         ],
         "vanish": [
-          99
+          49
         ],
         "appear": [
-          114
+          60
         ],
         "rush": [
           4
         ],
-        "swing": [
-          21,
-          87,
-          156
-        ],
         "snap": [
-          32,
-          43,
-          54,
-          65,
-          122
-        ],
-        "orbit": [
-          83
-        ],
-        "charge": [
-          148
+          64
         ],
         "verdict": [
           0
         ],
-        "cross": [
-          159
+        "silk": [
+          9,
+          15,
+          21,
+          27,
+          33
         ],
-        "sever": [
-          125
+        "furnace": [
+          43,
+          83
         ],
-        "cut_l": [
-          35,
-          57
+        "kindle": [
+          75
         ],
-        "cut_r": [
-          24,
-          46,
-          68
+        "crucible": [
+          87
         ],
-        "guard": [
-          137
+        "launch": [
+          2,
+          82
         ],
-        "fracture": [
-          90
+        "sentence": [
+          86
+        ],
+        "beat_1": [
+          12
+        ],
+        "beat_2": [
+          18
+        ],
+        "beat_3": [
+          24
+        ],
+        "beat_4": [
+          30
+        ],
+        "beat_5": [
+          36
+        ],
+        "beat_6": [
+          46
+        ],
+        "beat_7": [
+          67
+        ],
+        "beat_8": [
+          86
         ]
       },
       "effects": [
@@ -4840,7 +5091,17 @@
       ],
       "id": "crimson_crescent",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "swing": [
+          6
+        ],
+        "cut_r": [
+          9
+        ],
+        "lunar": [
+          9
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -4925,7 +5186,17 @@
       ],
       "id": "crimson_crescent_left",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "swing": [
+          7
+        ],
+        "cut_l": [
+          10
+        ],
+        "lunar": [
+          10
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -5010,7 +5281,17 @@
       ],
       "id": "crimson_crescent_diagonal",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "swing": [
+          8
+        ],
+        "cut_r": [
+          11
+        ],
+        "lunar": [
+          11
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -5095,7 +5376,17 @@
       ],
       "id": "crimson_crescent_rising",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "swing": [
+          6
+        ],
+        "cut_l": [
+          9
+        ],
+        "lunar": [
+          9
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -5300,7 +5591,28 @@
       ],
       "id": "crimson_crescent_ii",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "cut_l": [
+          6,
+          18
+        ],
+        "cut_r": [
+          12,
+          24
+        ],
+        "silk": [
+          3,
+          9,
+          15,
+          21
+        ],
+        "lunar": [
+          6,
+          12,
+          18,
+          24
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -5420,7 +5732,19 @@
       ],
       "id": "hellfire_dominion",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "kindle": [
+          7
+        ],
+        "spire": [
+          28,
+          33,
+          38
+        ],
+        "rift": [
+          15
+        ]
+      },
       "effects": [],
       "visibility": []
     },
@@ -5632,7 +5956,46 @@
       ],
       "id": "ashen_dance",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "snap": [
+          4,
+          32
+        ],
+        "cut_l": [
+          14,
+          28
+        ],
+        "cut_r": [
+          21,
+          42
+        ],
+        "pierce": [
+          7,
+          35
+        ],
+        "silk": [
+          11,
+          18,
+          25,
+          39
+        ],
+        "vacuum": [
+          3,
+          11,
+          18,
+          25,
+          33,
+          40
+        ],
+        "embers": [
+          4,
+          12,
+          19,
+          26,
+          34,
+          41
+        ]
+      },
       "effects": [
         {
           "sprite": "trail",
@@ -5712,7 +6075,11 @@
       ],
       "id": "burning_judgement",
       "loop": false,
-      "sound_cues": {},
+      "sound_cues": {
+        "kindle": [
+          3
+        ]
+      },
       "effects": [],
       "visibility": []
     },
@@ -5747,6 +6114,15 @@
         ],
         "phase": [
           16
+        ],
+        "fracture": [
+          21
+        ],
+        "kindle": [
+          28
+        ],
+        "ascension": [
+          42
         ]
       },
       "effects": [
@@ -5885,6 +6261,9 @@
       "sound_cues": {
         "clash": [
           5
+        ],
+        "steel": [
+          5
         ]
       },
       "effects": [
@@ -5930,6 +6309,9 @@
       "sound_cues": {
         "clash": [
           3
+        ],
+        "firebind": [
+          3
         ]
       },
       "effects": [
@@ -5974,6 +6356,9 @@
       "sound_cues": {
         "clash": [
           0
+        ],
+        "steel": [
+          0
         ]
       },
       "effects": [
@@ -6009,6 +6394,9 @@
       "loop": false,
       "sound_cues": {
         "clash": [
+          0
+        ],
+        "steel": [
           0
         ]
       },
@@ -6046,6 +6434,9 @@
       "sound_cues": {
         "clash": [
           0
+        ],
+        "firebind": [
+          0
         ]
       },
       "effects": [
@@ -6081,6 +6472,9 @@
       "loop": false,
       "sound_cues": {
         "clash": [
+          0
+        ],
+        "firebind": [
           0
         ]
       },
@@ -6121,6 +6515,9 @@
       "sound_cues": {
         "clash": [
           0
+        ],
+        "firebind": [
+          0
         ]
       },
       "effects": [
@@ -6159,6 +6556,9 @@
       "loop": false,
       "sound_cues": {
         "clash": [
+          0
+        ],
+        "firebind": [
           0
         ]
       },
@@ -6199,6 +6599,9 @@
       "sound_cues": {
         "clash": [
           0
+        ],
+        "firebind": [
+          0
         ]
       },
       "effects": [
@@ -6237,6 +6640,9 @@
       "loop": false,
       "sound_cues": {
         "clash": [
+          0
+        ],
+        "firebind": [
           0
         ]
       },

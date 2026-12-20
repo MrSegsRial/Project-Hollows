@@ -59,6 +59,6 @@ public final class SoundRegistration {
         add(event, "nilak_heavy", glacial + " brake charge charge_step fault_slam fault_slam_wind shelf_crush shelf_crush_wind slam slam_wind sprint");
         add(event, "nilak_avian", glacial + " frost_dive frost_dive_wind landing takeoff wing wing_cut wing_cut_wind");
 
-        add(event, "black_death_annaza", "step dash brake armor retreat breath phase_breath hurt fall awaken vanish appear rush swing snap orbit feint phase charge verdict cross clash sever cut_l cut_r guard fracture pierce");
+        add(event, "black_death_annaza", "step dash brake armor retreat breath phase_breath hurt fall awaken vanish appear rush swing snap orbit feint phase charge verdict cross clash sever cut_l cut_r guard fracture pierce silk furnace kindle lunar crucible launch vacuum spire rift embers steel firebind ascension sentence beat_1 beat_2 beat_3 beat_4 beat_5 beat_6 beat_7 beat_8");
     }
 }
