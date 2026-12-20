@@ -5,9 +5,12 @@ import random,json,math
 D=Path(__file__).resolve().parent
 A=D/'assets/projecthollow'
 for p in ('geo','textures/entity','animations'):(A/p).mkdir(parents=True,exist_ok=True)
-import sys,kit
+import sys,kit,boss
 role=sys.argv[1] if len(sys.argv)>1 else 'fighter'
 name='goblin_'+role
+royal=role in boss.ranks
+size=128 if royal else 64
+if royal:kit=boss
 bones={}
 tiles={}
 def bone(n,p,pivot):
@@ -62,10 +65,10 @@ for k in ('ear','tip'):patterns[k+'r']=[row[::-1] for row in patterns[k+'l']]
 base=dict(face='cccdcb',coat='bbccTB',nose='bccd',arm='bccc',pauldron='JKJK',bracer='JIK',boot='BTB',hilt='RQ',blade='KG',shield='JIK',sash='vuv',tusk='ON',point='HG',grip='TB',boss='GJK',foot='JI')
 kit.equip(role,bone,cube,palette,patterns,base)
 rng=random.Random(39)
-atlas=Image.new('RGBA',(64,64));used=set()
+atlas=Image.new('RGBA',(size,size));used=set()
 for (k,w,h,d),items in sorted(tiles.items(),key=lambda pair:-sum(pair[0][2:])):
  W,H=2*(w+d),h+d
- u,v=next((x,y) for y in range(65-H) for x in range(65-W) if all((x+i,y+j) not in used for i in range(W) for j in range(H)))
+ u,v=next((x,y) for y in range(size+1-H) for x in range(size+1-W) if all((x+i,y+j) not in used for i in range(W) for j in range(H)))
  for item in items:item['uv']=[u,v]
  for j in range(H):
   for i in range(W):
@@ -80,10 +83,12 @@ for (k,w,h,d),items in sorted(tiles.items(),key=lambda pair:-sum(pair[0][2:])):
    atlas.putpixel((u+i,v+j),tuple(bytes.fromhex(palette[token])))
 atlas.save(A/f'textures/entity/{name}.png')
 def write(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
-desc=dict(identifier='geometry.'+name,texture_width=64,texture_height=64,visible_bounds_width=4,visible_bounds_height=4,visible_bounds_offset=[0,1,0])
+desc=dict(identifier='geometry.'+name,texture_width=size,texture_height=size,visible_bounds_width=4,visible_bounds_height=4,visible_bounds_offset=[0,1,0])
+if royal:desc.update(visible_bounds_width=8,visible_bounds_height=8,visible_bounds_offset=[0,1.5,0])
 write(A/f'geo/{name}.geo.json',{'format_version':'1.12.0','minecraft:geometry':[dict(description=desc,bones=list(bones.values()))]})
 print(len(bones),sum(map(len,tiles.values())),len(used))
-meta=json.loads((D.parent/role/'combat.json').read_text())
+meta=boss.metadata(role) if royal else json.loads((D.parent/role/'combat.json').read_text())
+if role=='chieftain':meta['rank']='E+'
 clips=meta['clips']
 bank={}
 # body pitch, twist, head pitch, right shoulder, wrist, guard, shield, stride, drop
@@ -130,8 +135,9 @@ for k,c in clips.items():
  for n in tracks:
   for channel,keys in tracks[n].items():
    if all(v==keys['0'] for v in keys.values()):tracks[n][channel]=keys['0']
+ if royal:tracks['root']['scale']=[boss.scales[role]]*3
  if role=='chieftain':tracks['root']['scale']=[1.46]*3
  bank[k]=dict(loop=c['loop'],animation_length=(T-start)/20,bones=tracks)
-bank['move']=bank['walk'];bank['phase_transition']=bank['spawn']
+bank['move']=bank['walk'];bank.setdefault('phase_transition',bank['spawn'])
 write(A/f'animations/{name}.animation.json',dict(format_version='1.8.0',animations={'animation.'+name+'.'+k:v for k,v in bank.items()}))
 write(D/('timing.json' if role=='fighter' else role+'.json'),dict(id=name,rank=meta['rank'],fps=20,blend_ticks=2,clips={k:{a:v for a,v in c.items() if a!='first'} for k,c in clips.items()}))

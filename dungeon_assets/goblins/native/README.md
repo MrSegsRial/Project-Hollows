@@ -11,7 +11,7 @@
 | Archer | F+ | 384 | 15 | draw and release, reposition |
 | Assassin | E | 396 | 13 | lunge, flurry, evade |
 | Shaman | E+ | 348 | 12 | cast, ward |
-| Chieftain | D and E+ gate boss | 480 | 12 | hammer slam, cleave, command |
+| Chieftain | E+ gate boss | 480 | 12 | hammer slam, cleave, command |
 
 ### Integration for Codex 1
 

@@ -1,0 +1,149 @@
+{
+  "id": "goblin_warrior",
+  "rank": "F",
+  "fps": 20,
+  "blend_ticks": 2,
+  "clips": {
+    "idle": {
+      "ticks": 40,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "ticks": 14,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "ticks": 12,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "heavy_stagger": {
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "ticks": 20,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "attack": {
+      "ticks": 25,
+      "loop": false,
+      "physical": [
+        13
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        11
+      ],
+      "recovery": [
+        17,
+        25
+      ],
+      "contacts": [
+        {
+          "tick": 13,
+          "pose": "cut",
+          "socket": "socket_element"
+        }
+      ]
+    },
+    "combo": {
+      "ticks": 35,
+      "loop": false,
+      "physical": [
+        12,
+        23
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        10
+      ],
+      "recovery": [
+        27,
+        35
+      ],
+      "contacts": [
+        {
+          "tick": 12,
+          "pose": "cut",
+          "socket": "socket_element"
+        },
+        {
+          "tick": 23,
+          "pose": "back",
+          "socket": "socket_element"
+        }
+      ]
+    },
+    "overhead": {
+      "ticks": 36,
+      "loop": false,
+      "physical": [
+        21
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        19
+      ],
+      "recovery": [
+        25,
+        36
+      ],
+      "contacts": [
+        {
+          "tick": 21,
+          "pose": "slam",
+          "socket": "socket_element"
+        }
+      ]
+    },
+    "block": {
+      "ticks": 20,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "guard": 5,
+        "release": 13
+      },
+      "telegraph": [
+        0,
+        4
+      ],
+      "recovery": [
+        13,
+        20
+      ],
+      "contacts": []
+    }
+  }
+}
