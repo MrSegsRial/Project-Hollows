@@ -40,6 +40,7 @@ public final class ProjectHollow {
         Roster.register(this,cfg);
         Portal.register(this);
         PlayerSystem.init(cfg);
+        Artifacts.configure(event.getModConfigurationDirectory());
         proxy.models();
         channel.registerMessage(Parry.class,Parry.class,7,Side.SERVER);
         channel.registerMessage(PacketDefense.class,PacketDefense.class,8,Side.CLIENT);

@@ -91,6 +91,7 @@ public final class PlayerStats {
         Attributes a=s.stats;
         a.allocations(data.stats);
         s.armor(p);
+        Artifacts.equip(p,a);
         IAttributeInstance hp=p.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH);
         apply(hp,HP,a.get("health")-20,0);
         s.capacity=Math.max(0,a.get("health")-1024);
@@ -119,7 +120,7 @@ public final class PlayerStats {
         if(!p.isEntityAlive())return;
         PlayerStats s=state(p);
         s.stats.expire(p.world.getTotalWorldTime());
-        if(s.gearDirty||p.ticksExisted%10==0){s.armor(p);s.gearDirty=false;}
+        if(s.gearDirty||p.ticksExisted%10==0){s.armor(p);Artifacts.equip(p,s.stats);s.gearDirty=false;}
         if(p.ticksExisted%20==0&&p.world.getGameRules().getBoolean("naturalRegeneration")){
             float heal=(float)s.stats.get("health_regen");
             if(heal>0&&(p.getHealth()<p.getMaxHealth()||s.reserve<s.capacity))p.heal(heal);
