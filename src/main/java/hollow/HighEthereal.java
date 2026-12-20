@@ -70,7 +70,7 @@ public abstract class HighEthereal extends EntityMob implements Parry.Reaction {
     protected double priority(EntityLivingBase e){return -getDistanceSq(e);}
     protected boolean eligible(EntityLivingBase e){
         return e.isEntityAlive()&&(e instanceof EntityPlayer&&!((EntityPlayer)e).capabilities.disableDamage
-            &&!((EntityPlayer)e).isSpectator()||huntNormals()&&e instanceof Ethereal);
+            &&!((EntityPlayer)e).isSpectator());
     }
     protected void awaken(EntityLivingBase victim){}
     protected void acquire(){

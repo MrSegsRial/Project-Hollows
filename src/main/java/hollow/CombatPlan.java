@@ -4,6 +4,7 @@ import net.minecraft.nbt.NBTTagCompound;
 
 /** All timings are local entity ticks. Definitions are supplied by the asset adapter. */
 public final class CombatPlan {
+    static int countdown(int age,int[] hits){for(int hit:hits)if(hit>age&&hit-age<=8)return hit-age;return 0;}
     public static final class Phase {
         public final double threshold,damageTaken,attack,speed,tempo;
         public final boolean redCore;
@@ -31,7 +32,7 @@ public final class CombatPlan {
             this.damage=damage;this.reach=reach;this.arc=arc;this.fatal=fatal;
             this.resistance=resistance;this.socket=socket;
         }
-        public int warning(int age){return Ethereal.countdown(age,hits);}
+        public int warning(int age){return CombatPlan.countdown(age,hits);}
         public boolean connects(int age){return Arrays.binarySearch(hits,age)>=0;}
     }
     public final List<Phase> phases=new ArrayList<>();

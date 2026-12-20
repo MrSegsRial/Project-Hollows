@@ -26,7 +26,7 @@ import java.io.File;
 public final class SystemClient {
     enum Page { NOTICE, HOME, STATUS, SKILLS, QUESTS, TITLES, INVENTORY, SETTINGS }
     static final Page[] pages=Page.values();
-    static final KeyBinding key=new KeyBinding("key.projecthollow.system",Keyboard.KEY_K,"Project Hollow");
+    static final KeyBinding key=new KeyBinding("key.projecthollow.system",Keyboard.KEY_K,"Project: Ascension");
     static final PanelSpace plane=new PanelSpace();
     static final Minecraft mc=Minecraft.getMinecraft();
     static SystemProfile profile;

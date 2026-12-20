@@ -1,6 +1,0 @@
-{
-  "parent": "block/cross",
-  "textures": {
-    "cross": "projecthollow:blocks/ether_double_plant_0"
-  }
-}

@@ -22,9 +22,5 @@ public class JudgeTest {
     }
     assertEquals(75,hits);
     for(int i=1;i<=4;i++)assertEquals(i,bind(12+6*i));
-    for(Species s:Species.roster.values()){
-        assertEquals(7,s.clips.get("parried").duration_ticks);
-        assertNotNull(s.clips.get("parry").parry);
-    }
  }
 }

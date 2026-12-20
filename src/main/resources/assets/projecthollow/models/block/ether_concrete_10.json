@@ -1,6 +1,0 @@
-{
-  "parent": "block/cube_all",
-  "textures": {
-    "all": "projecthollow:blocks/ether_concrete_10"
-  }
-}

@@ -33,13 +33,13 @@ public class DodgeClient {
         int w=e.getResolution().getScaledWidth(),h=e.getResolution().getScaledHeight();
         net.minecraft.client.gui.Gui.drawRect(0,0,w,h,((int)(gray*53)<<24)|0x888c91);
     }
-    static final KeyBinding key=new KeyBinding("Dash",org.lwjgl.input.Keyboard.KEY_LMENU,"Project Hollow");
+    static final KeyBinding key=new KeyBinding("Dash",org.lwjgl.input.Keyboard.KEY_LMENU,"Project: Ascension");
     static KeyBinding parry;
     static boolean held;
     static void init(){
         int code=org.lwjgl.input.Keyboard.KEY_R;
         for(KeyBinding k:Minecraft.getMinecraft().gameSettings.keyBindings)if(k.getKeyCode()==code)code=0;
-        parry=new KeyBinding("Parry",code,"Project Hollow");
+        parry=new KeyBinding("Parry",code,"Project: Ascension");
         ClientRegistry.registerKeyBinding(parry);
         ClientRegistry.registerKeyBinding(key);}
     static int down(KeyBinding k){return k.isKeyDown()?1:0;}

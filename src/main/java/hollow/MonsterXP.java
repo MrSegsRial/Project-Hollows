@@ -22,10 +22,6 @@ public final class MonsterXP {
     static void configure(Configuration cfg){
         window=cfg.getInt("participationTicks","system",600,1,72000,"Max ticks since last damage");
         minimum=cfg.getFloat("minimumDamage","system",1,.01f,100000,"Minimum total HP damage");
-        int[] defaults={145,165,155,215,120,150,170,165,210,130,
-            145,165,155,213,120,145,170,155,210,125,
-            155,175,160,218,125,150,170,160,220,125};
-        for(int i=0;i<defaults.length;i++)entry(cfg,Ethereal.IDS[i],defaults[i]);
         entry(cfg,"projecthollow:annaza",4000);
         entry(cfg,"minecraft:zombie",25);
         entry(cfg,"minecraft:skeleton",30);
@@ -79,7 +75,7 @@ public final class MonsterXP {
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void hit(LivingDamageEvent event){
         EntityLivingBase mob=event.getEntityLiving();
-        if(mob.world.isRemote || !(mob instanceof IMob || mob instanceof Ethereal) || mob.getHealth()<=0)return;
+        if(mob.world.isRemote || !(mob instanceof IMob) || mob.getHealth()<=0)return;
         Entity owner=event.getSource().getTrueSource();
         if(!(owner instanceof EntityPlayerMP) || !eligible((EntityPlayerMP)owner,mob))return;
         float amount=Math.min(event.getAmount(),mob.getHealth());
@@ -94,7 +90,7 @@ public final class MonsterXP {
         Ledger ledger=fights.remove(mob);
         if(ledger==null)return;
         ResourceLocation key=EntityList.getKey(mob);
-        String id=mob instanceof Ethereal?((Ethereal)mob).id():String.valueOf(key);
+        String id=String.valueOf(key);
         int total=rewards.getOrDefault(id,rewards.get(mob instanceof HighEthereal?"other_exceptional":"other_hostile"));
         List<EntityPlayerMP> players=new ArrayList<>();
         for(UUID uuid:ledger.eligible(mob.world.getTotalWorldTime())){

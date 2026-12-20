@@ -1,7 +1,0 @@
-{
-  "parent": "block/cube_column",
-  "textures": {
-    "side": "projecthollow:blocks/ether_spruce_log",
-    "end": "projecthollow:blocks/ether_spruce_log_top"
-  }
-}

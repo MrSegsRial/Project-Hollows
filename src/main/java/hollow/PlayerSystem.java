@@ -26,6 +26,7 @@ public final class PlayerSystem extends CommandBase {
 
     @SubscribeEvent public static void sounds(RegistryEvent.Register<SoundEvent> e){
         e.getRegistry().register(OPEN);
+        for(String k:JudgeRig.levels.keySet()){net.minecraft.util.ResourceLocation id=new net.minecraft.util.ResourceLocation("projecthollow","black_death_annaza."+k);e.getRegistry().register(new SoundEvent(id).setRegistryName(id));}
     }
 
     private static boolean orbXP;

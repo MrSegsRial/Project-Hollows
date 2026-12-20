@@ -36,7 +36,7 @@ public final class Dilation implements IMessage,IMessageHandler<Dilation,IMessag
     }
     static int category(Entity e){
         if(e instanceof EntityPlayer||e.isRiding()||e.isBeingRidden()||e.isDead)return 0;
-        if(e instanceof Ethereal||e instanceof HighEthereal)return ETHEREAL;
+        if(e instanceof HighEthereal)return ETHEREAL;
         if(e instanceof EntityLiving)return MOB;
         return e instanceof IProjectile||e instanceof EntityFireball||e instanceof EntityShulkerBullet?PROJECTILE:0;
     }

@@ -29,7 +29,6 @@ public final class Sanctuary {
     static Sanctuary start(HollowManager m,BlockPos p)throws CommandException{
         if(p.getY()<2||p.getY()>224)throw new CommandException("Choose elevation 2–224");
         for(Sanctuary s:m.palaces.values())if(s.center.distanceSq(p)<256*256)throw new CommandException("Another sanctuary is nearby");
-        for(Hollow h:m.sorted)if(h.distanceSquared(p.getX(),p.getY(),p.getZ())<Math.pow(h.radius+100,2))throw new CommandException("Choose an isolated site");
         WorldServer w=m.world;
         if(!w.getWorldBorder().contains(p.add(-61,0,-61))||!w.getWorldBorder().contains(p.add(61,0,61)))throw new CommandException("Outside border");
         Sanctuary s=new Sanctuary(p,UUID.randomUUID(),UUID.randomUUID());
@@ -136,10 +135,7 @@ public final class Sanctuary {
                 if(!clear(w,a)||!w.spawnEntity(a)){blocked="clear center";return;}
                 a.play("spawn");
             }
-            Hollow h=new Hollow(hollow,EtherVariant.BLACK_DEATH,center.getX()+.5,center.getY(),center.getZ()+.5,
-                Math.max(HollowConfig.depletion+1,HollowConfig.zenlessLimit/3),HollowConfig.zenlessLimit);
-            h.resize(96);h.required=Hollow.duration(m.random);
-            m.all.put(hollow,h);spawned=true;m.changed();
+            spawned=true;m.markDirty();
         }
     }
     static boolean clear(WorldServer w,Annaza a){
@@ -147,7 +143,7 @@ public final class Sanctuary {
         return w.isAreaLoaded(a.getPosition(),4)&&w.getWorldBorder().contains(a.getPosition())&&w.getBlockState(a.getPosition().down()).isTopSolid()
             &&w.getCollisionBoxes(a,box).isEmpty()&&!w.containsAnyLiquid(box)&&w.checkNoEntityCollision(box);
     }
-    public String toString(){return center+" | Hollow "+hollow+" | Annaza "+boss+" | "+cursor+"/"+(COUNT*2)+" "+blocked+
+    public String toString(){return center+" | Sanctuary "+hollow+" | Annaza "+boss+" | "+cursor+"/"+(COUNT*2)+" "+blocked+
         " | spawned "+spawned+" defeated "+defeated+" phase II "+rage;}
     NBTTagCompound save(){
         NBTTagCompound t=new NBTTagCompound();t.setUniqueId("h",hollow);t.setUniqueId("b",boss);t.setLong("p",center.toLong());
