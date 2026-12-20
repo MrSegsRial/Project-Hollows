@@ -1,0 +1,106 @@
+{
+  "id": "goblin_scout",
+  "rank": "F",
+  "scale": 0.87,
+  "triangles": 2758,
+  "bones": 23,
+  "fps": 20,
+  "clips": {
+    "idle": {
+      "first": 1,
+      "ticks": 40,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "walk": {
+      "first": 42,
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "run": {
+      "first": 67,
+      "ticks": 14,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "combat": {
+      "first": 82,
+      "ticks": 24,
+      "loop": true,
+      "physical": [],
+      "events": {}
+    },
+    "stagger": {
+      "first": 107,
+      "ticks": 12,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "heavy_stagger": {
+      "first": 120,
+      "ticks": 22,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "death": {
+      "first": 143,
+      "ticks": 26,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "spawn": {
+      "first": 170,
+      "ticks": 20,
+      "loop": false,
+      "physical": [],
+      "events": {}
+    },
+    "attack": {
+      "first": 191,
+      "ticks": 13,
+      "loop": false,
+      "physical": [
+        6
+      ],
+      "events": {},
+      "telegraph": [
+        0,
+        4
+      ],
+      "recovery": [
+        8,
+        13
+      ]
+    },
+    "withdraw": {
+      "first": 205,
+      "ticks": 16,
+      "loop": false,
+      "physical": [],
+      "events": {
+        "step": 6
+      },
+      "telegraph": [
+        0,
+        4
+      ],
+      "recovery": [
+        9,
+        16
+      ]
+    }
+  },
+  "sockets": [
+    "socket_core",
+    "socket_weapon_r",
+    "socket_weapon_l",
+    "tip_r"
+  ]
+}
