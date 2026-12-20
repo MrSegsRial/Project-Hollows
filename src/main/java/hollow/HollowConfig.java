@@ -4,6 +4,19 @@ import net.minecraftforge.common.config.Config;
 
 @Config(modid = "projecthollow")
 public class HollowConfig {
+    public enum Detail {
+        LOW(16,4), HIGH(48,12), ULTRA(96,24);
+        public final int segments,sparks;
+        Detail(int segments,int sparks){this.segments=segments;this.sparks=sparks;}
+    }
+    @Config.Comment("Client procedural VFX only. Currently used by /phvfx.")
+    public static Detail vfxQuality=Detail.HIGH;
+    @Config.Comment("Allow custom GLSL in new VFX passes. Disable when using shader packs.")
+    public static boolean vfxShaders=true;
+    @Config.Comment("Maximum segments per diagnostic strip. The preset may use fewer.")
+    @Config.RangeInt(min=8,max=256) public static int vfxSegments=96;
+    @Config.Comment("Maximum procedural spark points per diagnostic frame. Zero disables.")
+    @Config.RangeInt(min=0,max=256) public static int vfxParticles=24;
     public static boolean defenseHud=true;
     @Config.RangeInt(min=1,max=512) public static int palaceColumns=96;
     @Config.RangeInt(min=1,max=10000000) public static int palaceRarity=100000;
