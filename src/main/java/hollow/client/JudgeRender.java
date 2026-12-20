@@ -48,7 +48,8 @@ final class JudgeRender extends Render<Annaza> {
             use(phase?"textures/phase_two_core":"textures/core_emissive");
             glColor4f(1,1,1,phase?1:EtherealMesh.pulse(e.ticksExisted+partial));
             mesh.drawCoreLight(pose);
-            for(Fx fx:clips.get(e.pose()).effects)if(e.poseAge()>=fx.start&&e.poseAge()<=fx.end)
+            java.util.Set<Fx> replaced=hollow.client.vfx.JudgeVfx.render(e,mesh,pose,t);
+            for(Fx fx:clips.get(e.pose()).effects)if(!replaced.contains(fx)&&e.poseAge()>=fx.start&&e.poseAge()<=fx.end)
                 effect(e,fx,t,yaw);
         }finally{
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit,u,v);
