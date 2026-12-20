@@ -1,5 +1,7 @@
 # 0.0.7 release verification
 
+The world-space client update passed 44 tests and nine camera and GUI-scale combinations. See [System verification](SYSTEM.md#world-space-verification). The original release results follow.
+
 The release branch starts at dev/unified-crimson-system commit 02e31bb. OpenJDK 8u514, Gradle 4.9 and Forge 14.23.5.2860 completed clean build including reobfJar. All 43 tests passed in 16 suites, with no skips. The packaged classes target Java 8. Archive checks found no probe shaders, probe classes, client gallery or scripted encounter harness.
 
 A Forge universal dedicated server and two Minecraft 1.12.2 clients loaded the identical release JAR using cached runtime libraries and a loopback offline test world. Forge logged the expected version change from 0.0.7-crimson.1. Both profiles retained their previous values.

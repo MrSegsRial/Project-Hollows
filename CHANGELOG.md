@@ -2,6 +2,7 @@
 
 ## 0.0.7 — Crimson Ascension
 
+* The System now materializes in the world and stays where you opened it. Walk around it or look away. Press K to close and reopen it elsewhere. Settings offers Left, Center and Right. Left-click can select and attack at the same time.
 * The System awakens on first death. K opens a side-mounted panel. Progress persists across sessions. Awakened contributors share monster-specific XP and receive three stat points per level. Vanilla orb conversion defaults to off.
 * Annaza uses 89 clips and 75 physical strike markers across two phases. Final Verdict spans 94 ticks with four parry binds, fatal finishers and a traveling cross. Combat and rewards remain server-owned.
 * Procedural fire follows the animated swords. Dominion, Twin Crimson, Burning Judgement and Final Verdict use the Crimson rendering layer. Clients can select LOW, HIGH or ULTRA and disable shaders.

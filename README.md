@@ -8,7 +8,7 @@ Minecraft 1.12.2 · Forge 14.23.5.2860 · Java 8 · Overworld
 
 ## Crimson Ascension
 
-Your first death awakens the System. Press **K** to open it, aim at a panel entry and left click to select. Left clicks also attack or mine while browsing. Right click goes back. Monster XP is shared among qualifying contributors. Levels award three stat points each.
+Your first death awakens the System. Press **K** to place a private hologram in the world. It stays in place when you walk or turn. To interact, aim at a panel entry and left click to select. Left clicks also attack or mine while browsing. Right click goes back. Monster XP is shared among qualifying contributors. Levels award three stat points each.
 
 Annaza changes phase at half health. Watch for gold parry windows and dodge red attacks. His 94-tick Final Verdict ends with a traveling cross. On slower clients start with LOW effects in [graphics settings](INSTALL.md#graphics).
 
