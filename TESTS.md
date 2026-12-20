@@ -1,57 +1,44 @@
-# 0.0.7 release verification
+# 0.0.8 verification report
 
-The world-space client update passed 44 tests and nine camera and GUI-scale combinations. See [System verification](SYSTEM.md#world-space-verification). The original release results follow.
+This is a multiplayer release candidate. [Server and mesh evidence](verification/age/results.txt) · [LOW, GUI scale 1](docs/age/gate-low.png) · [ULTRA, GUI scale 2](docs/age/bosses-ultra.png)
 
-The release branch starts at dev/unified-crimson-system commit 02e31bb. OpenJDK 8u514, Gradle 4.9 and Forge 14.23.5.2860 completed clean build including reobfJar. All 43 tests passed in 16 suites, with no skips. The packaged classes target Java 8. Archive checks found no probe shaders, probe classes, client gallery or scripted encounter harness.
+## What ran
 
-A Forge universal dedicated server and two Minecraft 1.12.2 clients loaded the identical release JAR using cached runtime libraries and a loopback offline test world. Forge logged the expected version change from 0.0.7-crimson.1. Both profiles retained their previous values.
+* Java 8u514, Forge 14.23.5.2860, Minecraft 1.12.2, GeckoLib PePYVhnE. Offline clean Gradle build including reobfJar, 25 tests passed, zero skipped. Archive CRC check passed. No AgeProbe or RecoveryProbe class in the shipped JAR.
+* Final JAR on a loopback dedicated server with the saved test world. All 22 dungeon IDs and Annaza summoned successfully. Server accepted the E Ashjaw Gate command, restored both completed dungeons and the active Undead pack, and reported the completed sanctuary with Annaza spawned. A console appender error during batched commands dropped some terminal lines. The server's latest.log recorded all 23 successes. Forge also logged a Maven directory warning with the test classpath.
+* Removal audit against 932d8bb. The active source no longer schedules Hollow simulation or registers the old species, crystals or conversion handlers. The projecthollow namespace, sanctuary data and System player keys remain. Annaza.java is unchanged. Two-pass sanctuary generation reached 29,282 of 29,282 and spawned Annaza. No full two-phase replay on this version.
+* Unit tests covered 1,200 encounter plans, all Gate ranks and bosses, pack budgets, route coordinates, saved run round trips, duplicate final death rejection, 12 unique boss themes, roster resources, attack markers, XP and System progression. Geometry tests are independent of GPU rendering.
 
-| Player | Level | XP | Available points |
+## Two-client dungeon test
+
+On a fresh flat Normal world, two ordinary Forge clients joined the instrumented dedicated server. The test selected a natural Gate where available. It created the F+ Undead entrance because the initial natural rolls were Ashjaw. It selected a naturally generated F Ashjaw Gate for the second run.
+
+The [test harness](verification/age/hollow/AgeProbe.java) positioned the players, invoked the portal's main-hand interaction, moved them to encounter triggers and applied server player damage. It awakened the profiles and prevented incoming damage to isolate progression. It did not simulate manual swordplay or natural exploration.
+
+| Run | Pack | Boss | Result |
+|---|---|---|---|
+| Undead #3 | Four enemies, 20 XP each player | Rotten Warden, 225 XP split 112 and 113 | One diamond item entity, both players back in dimension 0 |
+| Ashjaw #1 | One enemy, 14 XP each player | Goblin Warrior, 35 XP split 17 and 18 | One diamond item entity, both players back in dimension 0 |
+
+Both profiles reached level 2 with three points. Both runs retained stage 4 through restart. These runs preceded the last block protection, summon and targeting changes. The final JAR startup and summon checks were separate.
+
+The [recovery test](verification/recovery/hollow/RecoveryProbe.java) forced a death inside Gate #7 and processed a respawn request. The player returned to dimension 0 with 20 HP, level 2, 65 XP and three points, re-entered, disconnected and triggered dimension unload. The same account reconnected to dimension 88 with the same two saved enemy UUIDs, then retreated to dimension 0. The final uninstrumented server recovered stage 1 with two remaining after restart.
+
+## Rendering
+
+HIGH and ULTRA linked the Legion GLSL program. LOW ran with shaders disabled. Two bosses and an animated Gate rendered on software OpenGL. The two screenshots cover different GUI scales. The final night-lightmap adjustment compiled but was not recaptured. No physical N4020 test or GPU frame-time benchmark was available.
+
+The Java mesh sweep used a synthetic pose at quarter-tick intervals over all 33 actions with 155 cues. Each quality sampled 5,744 frames. CPU timings include test instrumentation and JVM warm-up. They are single-run measurements without GL submission.
+
+| Detail | Peak vertices | Total vertices | Mean CPU µs/sample |
 |---|---:|---:|---:|
-| Observer | 4 | 975 | 9 |
-| Fighter | 8 | 2167 | 21 |
+| LOW | 624 | 947,520 | 15.70 |
+| HIGH | 1,200 | 1,831,104 | 12.10 |
+| ULTRA | 1,968 | 3,009,216 | 19.45 |
 
-Both clients connected on LOW. Observer linked Flow. Fighter used shaders disabled. Both observed the death message when Annaza killed Fighter. A vanilla summon supplied a 500 HP boss for this check. After a save, dedicated restart and Observer reconnect, inspection returned the same boss UUID at 500 HP in Phase II idle and the same Observer profile. Both compressed player saves also restored independently. Attempts to grant XP and spawn a test encounter with removed commands were rejected.
+## Open checks and limits
 
-The earlier [two-client integration run](UNIFIED.md) covers forced shader failure, attack timing and XP sharing. This release smoke test used software GL, without a physical low-end GPU, online authentication or a long-duration load test. It verifies a copied development world, not every historical save or mod combination. The test environment emitted library-path, offline skin lookup and terminal logging warnings. None prevented the connections or save checks. Back up before upgrading.
-
----
-
-# 0.0.6 verification and limits
-
-[Evidence](verification/judge.txt) · [Ascension baseline](https://github.com/MrSegsRial/Project-Hollows/blob/ef97efd/TESTS.md)
-
-## Automated checks
-
-Java 8, Forge 14.23.5.2860, Minecraft 1.12.2. Gradle 4.9 clean build and reobfuscation succeeded. All 32 JUnit tests passed. The distribution contains 1,586 OGG files including 52 for Annaza. Test controllers are outside the mod.
-
-* The roster suite checked 30 stable species IDs, texture sets and 540 clips. The Judge suite checked 30 guard definitions and 30 seven-tick reactions, sampled all 60 Annaza clips including ten parry poses on both skeletons, checked finite transforms and matched 25 impact markers to trajectories. This covers asset data. It cannot assess animation quality in motion.
-* NBT tests include formation birth, missing legacy birth, stage retention, six faces, Hollow state and residue. The server config contained 40/4/32 and the migration flag. No exhaustive customized config matrix or three-hour growth run.
-* A dedicated release server opened a copy of the prior save. It reported 8/10 owned, the same Petra Heavy UUID and owner, an intact chest and its existing chunk marker. On another save the encounter record was visible before the palace chunk loaded. After moving world spawn to the palace and restarting, inspection found the same UUID, 1,200 HP, Phase II and the center floor block. This probe had forced Phase II at full health.
-
-## Injected checks on a dedicated server
-
-JudgeProbe was added only to a test build at server start. It restored the survey/build cursor at 18,240 of 29,282 and finished one sanctuary. The Hollow had no ordinary population index. Twenty travel calls at each injected gait covered 3, 6 and 12 blocks on level ground. AI gait selection on uneven ground was outside this measurement.
-
-A simulated sword user in Protection IV diamond supplied an attack event and inherited damage handling. Four separately injected Verdict frames at 35, 46, 57 and 68 produced binds 1–4 and left 20 HP. Parry state was cleared between frames. Twin Crimson at dash age 1 left 20 HP and triggered perfect dodge. Age 6 left 0 HP. These tests exercised contact geometry and event handling. They do not establish that a human can complete the uninterrupted sequence over a network.
-
-## Client playback
-
-[Phase I](docs/judge/phase1.png) and [Phase II](docs/judge/phase2.png) are direct Minecraft framebuffer captures. Gallery drove the integrated client on a software display, moved a creative camera, accelerated construction, hid the HUD and set health to 45% for the transformation. The server reported the phase change. The first run revealed a vanilla 1,024 HP cap. Both sides subsequently reported 1,200 using a dedicated attribute. The development client logged legacy ASM module scanning and missing sound warnings. Audio used a null device. Some capture launches ended with a Gradle daemon disconnect after screenshots. The separate production build passed.
-
-## Corruption profile
-
-LoadProbe ran three batches of 400 simulated scheduling iterations on Forge per version with eight Petra records including a radius-1000 Hollow. Only one Hollow effectively contributed distributed attempts. The terrain and loaded chunk counts differed. Timings cover accumulated work per batch, in milliseconds.
-
-| Version | Distributed | Local spread | Crystals | Distributed attempts per batch | Loaded chunks before and after |
-|---|---|---|---|---:|---|
-| Before | 31.7, 35.8, 15.3 | 19.0, 6.8, 5.9 | 13.4, 11.0, 6.5 | 640 | 1378 → 1378 |
-| 0.0.6 | 18.4, 8.9, 7.6 | 12.7, 17.3, 3.8 | 10.7, 10.2, 6.7 | 40 | 1350 → 1350 |
-
-Distributed work dropped by 16× in sample count. Local spread remains variable. Loaded candidate queues, staggered passes and fewer neighbor notifications reduce bursts. Vanilla lighting and client mesh rebuilds still occur. The world profile includes other maintenance. No isolated rendering, index, lighting or particle timings, sustained exploration benchmark, or Celeron FPS claim.
-
-A fresh Forge control without Project Hollow lost 0/32 chests on immediate reload and 0/32 after waiting. A prior control lost one on immediate reload. The intermittent same-callback issue remains unresolved. No global save or chunk-loading patch was applied.
-
-## Still to verify
-
-No human-played combat. Test all eight moves end to end, live sword alignment and sweep boundaries, shield and HUD timing, latency, death prevention, sealed blink cases, time dilation through a full combo, defeat/reload and multiplayer retreat. Check ordinary guards and Avian blends visually, other variants, overlapping skies, entry/exit fades and compatibility with other renderers. Palace tests used flat terrain. Back up saves and avoid Peaceful. See the [encounter guide](ENCOUNTER.md) for site restrictions.
+* Manual combat balance, individual hit arcs, phase changes, stagger, all 155 effects in live combat and larger multiplayer groups still need playtesting. Server socket sweeps use expanded player boxes. Spells use host arrow, support and radial damage logic. Some authored effects, including barrier behavior and moving ground waves, are approximations.
+* Dungeons share a fixed connected room plan with family-specific materials, details and optional treasure. There is no automatic reclamation of abandoned cells. Extreme terrain, modded teleportation, server crashes mid-save and modified world borders were not tested.
+* Use fresh worlds. The existing System world panel and combat input were tested on the 0.0.7 baseline. Only its key category changed in SystemClient. The full camera matrix and migration of populated 0.0.7 worlds were not repeated here. W-Engines retain the existing power-source interfaces. The baseline did not include a playable equipment system.
+* Verification classes are opt-in source sets for disposable worlds. For a repeat run, include only verification/age or verification/recovery in the server's main Java source set through a temporary Gradle init script. Use two test clients for AgeProbe and a client named Observer for RecoveryProbe. Restart Observer after its scripted disconnection. Clean and rebuild without the extra source set before distribution.

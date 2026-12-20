@@ -1,3 +1,7 @@
+# Dungeon boss integration in 0.0.8
+
+For a new dungeon boss, add the GeckoLib resources, server timing data, Roster subclass and client theme. Use the [theme schema](CONFIG.md) and run the asset, encounter and mesh tests. Only this mod’s bosses use BossHud. Annaza retains a separate combat host and no longer subscribes players to a duplicate vanilla bar.
+
 # Integrating a high-level encounter
 
 The unregistered HighEthereal class is a server combat host. A subclass chooses whether to request a boss bar in its constructor. No entity, item, Enchainer status or spawning policy is implied. Supply the same CombatPlan definitions in both constructors before tracking starts. Register the finished subclass and renderer separately. Use applyEntityAttributes for health, movement and follow range. Set dimensions from the finished rig. See [Annaza](ENCOUNTER.md) for the registered implementation and protection formula.

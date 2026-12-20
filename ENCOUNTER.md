@@ -7,13 +7,13 @@ Annaza is the only Ethereal native to this sanctuary. His twin blades retain his
 ## Set up the palace
 
 1. Back up the save. Use a fresh Superflat grass Overworld on Normal for the first test. Set the view distance to at least six chunks. Use operator level 2 or cheats.
-2. Stand at the center of a clear area 121 blocks across. Run `/hollow encounter spawn annaza` once. Fly several blocks up immediately to clear the new floor and stay near the center. The Torii faces south.
-3. Check `/hollow encounter status`. The survey and construction each visit 14,641 columns. At 96 per tick the two passes need at least 15.3 seconds at 20 TPS. A pause reports the position to load or clear. Move away from the center before the boss spawns.
-4. Approach in survival with a sword. Leave the 40-block engagement area to disengage. Annaza returns toward his anchor. Crossing the Hollow boundary is unrestricted.
+2. Stand at the center of a clear area 121 blocks across. Run `/ascension encounter spawn annaza` once. Fly several blocks up immediately to clear the new floor and stay near the center. The Torii faces south.
+3. Check `/ascension encounter status`. The survey and construction each visit 14,641 columns. At 96 per tick the two passes need at least 15.3 seconds at 20 TPS. A pause reports the position to load or clear. Move away from the center before the boss spawns.
+4. Approach in survival with a sword. Leave the 40-block engagement area to disengage. Annaza returns toward his anchor.
 
-The new floor covers your original feet level. The survey accepts full grass, dirt, stone, sand, gravel or hardened clay surfaces with up to four blocks of relief. Reserve clear space through 26 blocks above the new floor. The site must be isolated from Hollows, at least 256 blocks from another sanctuary and inside the border. Check land ownership yourself. A flat player-built lawn can resemble terrain. There is no claim-mod integration or automatic rollback.
+The new floor covers your original feet level. The survey accepts full grass, dirt, stone, sand, gravel or hardened clay surfaces with up to four blocks of relief. Reserve clear space through 26 blocks above the new floor. The site must be at least 256 blocks from another sanctuary and inside the border. Check land ownership yourself. A flat player-built lawn can resemble terrain. There is no claim-mod integration or automatic rollback.
 
-The second pass writes into air, pauses at obstructions and tolerates already matching blocks. Saved progress and fixed IDs allow construction to resume when chunks return. A 48-block dueling ring sits between the entrance and the ruined shrine. A successful build creates a radius-96 Black Death Hollow and one Annaza. Ordinary population and conversion exclude Black Death. Defeat is saved. No automatic replacement is scheduled. Avoid Peaceful, which can remove hostile entities.
+The second pass writes into air, pauses at obstructions and tolerates already matching blocks. Saved progress and fixed IDs allow construction to resume when chunks return. A 48-block dueling ring sits between the entrance and the ruined shrine. A successful build creates one Annaza and activates his sanctuary sky. Defeat is saved. No automatic replacement is scheduled. Avoid Peaceful, which can remove hostile entities.
 
 Generation is opt-in. A future world generator can call `Sanctuary.tryGenerate(WorldServer, BlockPos, Random)` with the desired boss feet position for the rarity roll. The command bypasses rarity. Neither path adds chunk tickets.
 
@@ -23,9 +23,9 @@ Generation is opt-in. A future world generator can call `Sanctuary.tryGenerate(W
 
 | Command | Use |
 |---|---|
-| `/hollow encounter cancel <hollow_uuid>` | Release a failed survey before construction starts |
-| `/hollow encounter inspect` | Nearest loaded living judge, health, phase, local tick, active pose and hit ticks |
-| `/hollow profile` | Read server work times, queue length and local spread counters |
+| `/ascension encounter cancel <survey_uuid>` | Release a failed survey before construction starts |
+| `/ascension encounter inspect` | Nearest loaded living judge, health, phase, local tick, active pose and hit ticks |
+| `/ascension encounter status` | Read survey and build progress |
 
 ## Duel
 

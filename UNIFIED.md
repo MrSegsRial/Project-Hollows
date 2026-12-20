@@ -1,3 +1,5 @@
+> Historical 0.0.7 notes. For the current dependency, controls and verification see [installation](INSTALL.md) and [tests](TESTS.md).
+
 # Crimson Ascension and The System 1.1
 
 Install one copy of `projecthollow-0.0.7.jar` on both ends of a backed-up Minecraft 1.12.2 test world with Forge 14.23.5.2860 and Java 8. Remove older Project Hollow jars from that instance. The network version must match. No separate asset pack, GeckoLib or Petra branch is required.

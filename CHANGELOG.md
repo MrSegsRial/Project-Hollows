@@ -1,4 +1,11 @@
-# Project Hollows changelog
+# Project: Ascension changelog
+
+## 0.0.8 — The Age of Ascension
+
+* Replaced the Hollow ecosystem with six ranks of naturally generated Gates and persistent multiplayer encounters in a separate dimension. Removed ordinary Ethereals, Ether conversion, crystals and associated runtime systems.
+* Added 11 ordinary dungeon creatures and 11 bosses with GeckoLib rigs, server combat markers, procedural Undead boss effects and data-driven boss bars. Annaza uses her existing custom rig and combat.
+* Added Ashjaw and Undead room sets, budget-based pack selection, optional treasure, retreat portals and one completion drop per run. Retained System progression, damage participation, the world-space hologram and simultaneous attack input.
+* Renamed the displayed project and archive. Preserved the projecthollow registry namespace. Both ends require [GeckoLib and the same 0.0.8 build](INSTALL.md). Read the [test report](TESTS.md) before using existing saves.
 
 ## 0.0.7 — Crimson Ascension
 

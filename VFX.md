@@ -1,3 +1,7 @@
+# Legion effects in 0.0.8
+
+LegionRender uses the action clock and baked trajectories to evaluate legion_fx.json. LegionPass batches triangles in a reusable 4,096-vertex buffer. AdditivePass uses GLSL 1.20 when available and fixed-function geometry when shaders are disabled. A foreign shader already bound can cause the additive pass to skip. [Measured geometry](TESTS.md) · [Graphics](INSTALL.md#graphics)
+
 # Crimson Ascension effects in 0.0.7
 
 [Client setup and fallback](INSTALL.md#graphics) · [Flow implementation and measurements](UNIFIED.md)

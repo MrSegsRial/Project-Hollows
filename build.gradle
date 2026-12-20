@@ -9,7 +9,7 @@ apply plugin: 'net.minecraftforge.gradle'
 repositories { maven { url "https://api.modrinth.com/maven" } }
 version = '0.0.8'
 group = 'projecthollow'
-archivesBaseName = 'projecthollow'
+archivesBaseName = 'projectascension'
 sourceCompatibility = targetCompatibility = '1.8'
 minecraft {
     mappings channel: 'stable', version: '39-1.12'
