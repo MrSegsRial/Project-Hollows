@@ -26,6 +26,9 @@ for key in ids:
     if key=='black_death_annaza':
         allowed.update({'models/phase_two.json','textures/phase_two_light.png','textures/phase_two_core.png','animations/combat.json','animations/blades.json'})
         allowed.update('effects/'+sprite+'.png' for sprite in 'ash cross ember flare spark sweep trail wind'.split())
+        allowed.add('levels.json')
+        allowed.update('effects/crimson/'+n+'.png' for n in 'burn burst current dissolve echo embers fracture inferno parry pillar ribbon scar shard smoke warning wick'.split())
+        allowed.update('effects/crimson/'+n+'.json' for n in 'annulus crescent cross library spire'.split())
     assert set(meta['runtime'].values())==allowed
     for rel in sorted(allowed) if not audio_only else ():
         copy(path.parent/rel,dest/'src/main/resources/assets/projecthollow/ethereal_assets'/path.parent.relative_to(root)/rel)

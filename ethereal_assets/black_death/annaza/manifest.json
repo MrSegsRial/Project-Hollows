@@ -27,7 +27,29 @@
     "fx_spark": "effects/spark.png",
     "fx_sweep": "effects/sweep.png",
     "fx_trail": "effects/trail.png",
-    "fx_wind": "effects/wind.png"
+    "fx_wind": "effects/wind.png",
+    "fire_annulus.json": "effects/crimson/annulus.json",
+    "fire_burn.png": "effects/crimson/burn.png",
+    "fire_burst.png": "effects/crimson/burst.png",
+    "fire_crescent.json": "effects/crimson/crescent.json",
+    "fire_cross.json": "effects/crimson/cross.json",
+    "fire_current.png": "effects/crimson/current.png",
+    "fire_dissolve.png": "effects/crimson/dissolve.png",
+    "fire_echo.png": "effects/crimson/echo.png",
+    "fire_embers.png": "effects/crimson/embers.png",
+    "fire_fracture.png": "effects/crimson/fracture.png",
+    "fire_inferno.png": "effects/crimson/inferno.png",
+    "fire_library.json": "effects/crimson/library.json",
+    "fire_parry.png": "effects/crimson/parry.png",
+    "fire_pillar.png": "effects/crimson/pillar.png",
+    "fire_ribbon.png": "effects/crimson/ribbon.png",
+    "fire_scar.png": "effects/crimson/scar.png",
+    "fire_shard.png": "effects/crimson/shard.png",
+    "fire_smoke.png": "effects/crimson/smoke.png",
+    "fire_spire.json": "effects/crimson/spire.json",
+    "fire_warning.png": "effects/crimson/warning.png",
+    "fire_wick.png": "effects/crimson/wick.png",
+    "levels": "levels.json"
   },
   "model_format": "EtherealMesh indexed triangles JSON v1",
   "bounds": {
@@ -2174,6 +2196,40 @@
   },
   "combat": "animations/combat.json",
   "phase_two": {
+    "persistent": [
+      {
+        "effect": "blade_fire",
+        "anchor": "swordL",
+        "interval_ticks": 1
+      },
+      {
+        "effect": "blade_fire",
+        "anchor": "swordR",
+        "interval_ticks": 1
+      },
+      {
+        "effect": "halo_fire",
+        "anchor": "eclipse",
+        "interval_ticks": 2
+      },
+      {
+        "effect": "armor_smoke",
+        "anchor": "mantleL",
+        "interval_ticks": 4
+      },
+      {
+        "effect": "armor_smoke",
+        "anchor": "mantleR",
+        "interval_ticks": 5
+      },
+      {
+        "effect": "cinder",
+        "anchor": "chest",
+        "interval_ticks": 2
+      }
+    ],
+    "on_burn": "scorch",
+    "on_extinguish": "dissolve",
     "model": "models/phase_two.json",
     "swap_tick": 42,
     "shared_pose": true,

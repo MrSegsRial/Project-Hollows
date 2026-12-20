@@ -26,3 +26,64 @@ def decorate(k,m):
             emit('splinter',at,socket,count=13,along=.57)
             emit('cinder',at,socket,count=18,along=.57)
             emit('razor',at,socket,min(at+3,m['duration']))
+    hits=m.get('strikes',[])
+    T=m['duration']
+    m.setdefault('root_curve',[[0,0,0],[T,0,0]])
+    m['trajectory']=k
+    m['movement']='collision-sweep local XZ deltas, rebase after disappearance' if len(m['root_curve'])>2 else 'plant or follow gait speed'
+    if hits or m.get('pillars'):
+        m['selection']=('clear landing, alternate bearings' if k.startswith('execution') else
+          'cluster or stationary target within 10 blocks' if m.get('pillars') else
+          'open flank around target at 6 blocks' if k=='ashen_dance' else
+          'unobstructed lane, 6 to 25 blocks' if k=='crimson_pursuit' else
+          'unobstructed lane, 5 to 12 blocks' if k=='final_verdict' else
+          'after successful redirect' if 'counter' in k and 'rejection' in k else
+          'clear shot inside projectile range' if m.get('projectiles') else
+          'in predicted swept reach after travel')
+        m['anticipation_interval']=[0,hits[0]['impact'] if hits else 15]
+        m['recovery_interval']=[hits[-1]['impact'] if hits else 41,T]
+        if hits:
+            m['allowed_next']=(['combat_idle','backstep','rejection','left_return','advancing_cuts'] if 1 in m['phase'] else [])+(
+                ['phase_two_idle','phase_two_reset','phase_two_rend','rejection_ii'] if 2 in m['phase'] else [])
+    if k=='false_judgement':emit('core_charge',2,'swordL')
+    for i,h in enumerate(hits):
+        t=h['impact'];style=h['style']
+        profile=dict(rise='rising',fall='descending',level='wide',cross='crossed',rotation='turn',execution='finisher',scissors='crossed',cleave='finisher').get(style,'razor')
+        if k=='final_verdict':profile=['razor','descending','rising','wide','razor','turn','finisher','crossed'][i]
+        start,end=(marks['sweep'] if style=='rotation' else (t-2,t+2))
+        for hand in ('LR' if style=='rotation' else h['blades']):
+            socket='sword'+hand
+            emit(profile,start,socket,end,beat=i)
+            emit('ascended',start,socket,end,phase=2,beat=i)
+            emit('blade_fire',max(0,start-1),socket,end,phase=1)
+            emit('afterburn',t+1,socket,min(T,t+3))
+            emit('impact',t,socket,along=.83,beat=i)
+            emit('cinder',t,socket,count=16,phase=2,along=.85)
+        if style=='cross':emit('eruption',t,'blade_intersection')
+    if 'disappear' in marks:
+        for tag,fx in [('disappear','vanish'),('reappear','return')]:
+            t=marks[tag]
+            emit(fx,t,'chest')
+            emit('cinder',t,'chest',count=22)
+            emit('splinter',t,'chest',count=8)
+        for side in 'LR':emit('blade_fire',marks['reappear'],'sword'+side,marks['reappear']+8)
+    if k in ('final_verdict','twin_crimson'):
+        for side in 'LR':emit('blade_fire',marks['ignite'],'sword'+side,marks['lunge']+5)
+    for a,b in ([(t,t+3) for t in marks.get('dash',[])]+{
+        'crimson_pursuit':[(4,17)],'final_verdict':[(2,12),(76,80),(82,86)],
+        'phase_two_sprint':[(0,T-1)],'twin_crimson':[(8,12),(14,18)]}.get(k,[])):
+        emit('impact',a)
+        emit('path',a,'root',b)
+        emit('afterimage',a,'pelvis',b,interval_ticks=2)
+        for side in 'LR':emit('speed',a,'shoulder'+side,b)
+    for j,p in enumerate(m.get('projectiles',[])):
+        emit(p['shape'],p['release'],p['origin'],projectile=j)
+        p.update(trail='cinder',trail_interval_ticks=.5,expire_after_ticks=p['range_blocks']/p['speed_blocks_per_tick'])
+    for j,p in enumerate(m.get('waves',[])):
+        emit('telegraph',p['warning'],wave=j,lifetime_ticks=8)
+        emit('blast_ring',p['release'],wave=j)
+    if m.get('pillars'):emit('fractures',16,lifetime_ticks=23)
+    for j,p in enumerate(m.get('pillars',[])):
+        emit('telegraph',p['warning'],ring=j,lifetime_ticks=p['eruption']-p['warning'])
+        for effect,offset in [('column',0),('armor_smoke',3),('cinder',7)]:emit(effect,p['eruption']+offset,ring=j)
+    events.sort(key=lambda e:e['tick'])

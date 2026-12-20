@@ -138,4 +138,4 @@ for k,entries in dict(idle=[(46,'breath')],combat_idle=[(23,'armor')],spawn=[(12
     for t,s in entries:cue(k,t,s)
 for k in ['backstep','sidestep_left','sidestep_right','turn_left','turn_right']:cue(k,4,'dash' if 'step' in k else 'step')
 (D/'sounds/events.json').write_text(json.dumps(dict(format='Vorbis mono 44100 Hz',source='black_death/annaza/source/audio.py',events=bank),indent=2)+'\n')
-(D/'sounds/levels.json').write_text(json.dumps({k:e['volume'] for k,e in bank.items()},indent=2)+'\n')
+(D/'levels.json').write_text(json.dumps({k:e['volume'] for k,e in bank.items()},indent=2)+'\n')

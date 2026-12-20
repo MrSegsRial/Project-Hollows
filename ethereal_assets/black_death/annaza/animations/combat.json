@@ -1,7 +1,43 @@
 {
   "schema": "annaza/1",
+  "revision": "crimson_ascension",
+  "library": "effects/crimson/library.json",
   "ticks_per_second": 20,
   "phase_two": {
+    "persistent": [
+      {
+        "effect": "blade_fire",
+        "anchor": "swordL",
+        "interval_ticks": 1
+      },
+      {
+        "effect": "blade_fire",
+        "anchor": "swordR",
+        "interval_ticks": 1
+      },
+      {
+        "effect": "halo_fire",
+        "anchor": "eclipse",
+        "interval_ticks": 2
+      },
+      {
+        "effect": "armor_smoke",
+        "anchor": "mantleL",
+        "interval_ticks": 4
+      },
+      {
+        "effect": "armor_smoke",
+        "anchor": "mantleR",
+        "interval_ticks": 5
+      },
+      {
+        "effect": "cinder",
+        "anchor": "chest",
+        "interval_ticks": 2
+      }
+    ],
+    "on_burn": "scorch",
+    "on_extinguish": "dissolve",
     "model": "models/phase_two.json",
     "swap_tick": 42,
     "shared_pose": true,
@@ -123,7 +159,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          96,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "idle",
+      "movement": "plant or follow gait speed"
     },
     "combat_idle": {
       "duration": 52,
@@ -142,7 +193,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          52,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "combat_idle",
+      "movement": "plant or follow gait speed"
     },
     "walk": {
       "duration": 32,
@@ -167,7 +233,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          32,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "walk",
+      "movement": "plant or follow gait speed"
     },
     "pursuit": {
       "duration": 20,
@@ -192,7 +273,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "pursuit",
+      "movement": "plant or follow gait speed"
     },
     "sprint": {
       "duration": 14,
@@ -217,7 +313,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "sprint",
+      "movement": "plant or follow gait speed"
     },
     "strafe_left": {
       "duration": 24,
@@ -242,7 +353,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "strafe_left",
+      "movement": "plant or follow gait speed"
     },
     "strafe_right": {
       "duration": 24,
@@ -267,7 +393,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "strafe_right",
+      "movement": "plant or follow gait speed"
     },
     "walk_back": {
       "duration": 28,
@@ -292,7 +433,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          28,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "walk_back",
+      "movement": "plant or follow gait speed"
     },
     "sidestep_left": {
       "duration": 15,
@@ -333,7 +489,10 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "trajectory": "sidestep_left",
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance"
     },
     "turn_left": {
       "duration": 17,
@@ -353,7 +512,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "turn_left",
+      "movement": "plant or follow gait speed"
     },
     "sidestep_right": {
       "duration": 15,
@@ -394,7 +568,10 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "trajectory": "sidestep_right",
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance"
     },
     "turn_right": {
       "duration": 17,
@@ -414,7 +591,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "turn_right",
+      "movement": "plant or follow gait speed"
     },
     "backstep": {
       "duration": 21,
@@ -455,7 +647,10 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "trajectory": "backstep",
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance"
     },
     "accelerate": {
       "duration": 15,
@@ -474,7 +669,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "accelerate",
+      "movement": "plant or follow gait speed"
     },
     "brake": {
       "duration": 21,
@@ -493,7 +703,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          21,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "brake",
+      "movement": "plant or follow gait speed"
     },
     "stagger": {
       "duration": 16,
@@ -512,7 +737,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "stagger",
+      "movement": "plant or follow gait speed"
     },
     "heavy_stagger": {
       "duration": 34,
@@ -534,7 +774,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          34,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "heavy_stagger",
+      "movement": "plant or follow gait speed"
     },
     "defensive_stance": {
       "duration": 40,
@@ -549,7 +804,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          40,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "defensive_stance",
+      "movement": "plant or follow gait speed"
     },
     "parry_reaction": {
       "duration": 17,
@@ -576,7 +846,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "parry_reaction",
+      "movement": "plant or follow gait speed"
     },
     "guard_break": {
       "duration": 27,
@@ -595,7 +880,22 @@
       "visibility": [],
       "allowed_next": [
         "recovery"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          27,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "guard_break",
+      "movement": "plant or follow gait speed"
     },
     "recovery": {
       "duration": 22,
@@ -610,7 +910,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          22,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "recovery",
+      "movement": "plant or follow gait speed"
     },
     "spawn": {
       "duration": 58,
@@ -629,7 +944,22 @@
       "visibility": [],
       "allowed_next": [
         "idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          58,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "spawn",
+      "movement": "plant or follow gait speed"
     },
     "death": {
       "duration": 78,
@@ -664,7 +994,22 @@
         }
       ],
       "visibility": [],
-      "allowed_next": []
+      "allowed_next": [],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          78,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "death",
+      "movement": "plant or follow gait speed"
     },
     "right_draw": {
       "duration": 19,
@@ -713,7 +1058,8 @@
         "combat_idle",
         "backstep",
         "rejection",
-        "left_return"
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "right_draw",
       "loop": false,
@@ -738,7 +1084,64 @@
       "visibility": [],
       "trajectory": "right_draw",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 6,
+          "end": 11,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 10,
+          "end": 12,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        9
+      ],
+      "recovery_interval": [
+        9,
+        19
+      ]
     },
     "left_return": {
       "duration": 18,
@@ -786,7 +1189,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "left_return",
       "loop": false,
@@ -811,7 +1216,64 @@
       "visibility": [],
       "trajectory": "left_return",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 5,
+          "end": 10,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "rising",
+          "tick": 6,
+          "end": 10,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 6,
+          "end": 10,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 8,
+          "end": 8,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 8,
+          "end": 8,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 9,
+          "end": 11,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        8
+      ],
+      "recovery_interval": [
+        8,
+        18
+      ]
     },
     "overhead": {
       "duration": 26,
@@ -859,7 +1321,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "overhead",
       "loop": false,
@@ -884,7 +1348,64 @@
       "visibility": [],
       "trajectory": "overhead",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 9,
+          "end": 14,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 10,
+          "end": 14,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 10,
+          "end": 14,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 12,
+          "end": 12,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 12,
+          "end": 12,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 13,
+          "end": 15,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        12
+      ],
+      "recovery_interval": [
+        12,
+        26
+      ]
     },
     "needle": {
       "duration": 18,
@@ -932,7 +1453,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "needle",
       "loop": false,
@@ -957,7 +1480,64 @@
       "visibility": [],
       "trajectory": "needle",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 5,
+          "end": 10,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 6,
+          "end": 10,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 6,
+          "end": 10,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 8,
+          "end": 8,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 8,
+          "end": 8,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 9,
+          "end": 11,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        8
+      ],
+      "recovery_interval": [
+        8,
+        18
+      ]
     },
     "low_reap": {
       "duration": 20,
@@ -1005,7 +1585,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "low_reap",
       "loop": false,
@@ -1030,7 +1612,64 @@
       "visibility": [],
       "trajectory": "low_reap",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 7,
+          "end": 12,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 11,
+          "end": 13,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        10
+      ],
+      "recovery_interval": [
+        10,
+        20
+      ]
     },
     "left_descending": {
       "duration": 19,
@@ -1078,7 +1717,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "left_descending",
       "loop": false,
@@ -1103,7 +1744,64 @@
       "visibility": [],
       "trajectory": "left_descending",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 6,
+          "end": 11,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 10,
+          "end": 12,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        9
+      ],
+      "recovery_interval": [
+        9,
+        19
+      ]
     },
     "right_rising": {
       "duration": 19,
@@ -1151,7 +1849,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "right_rising",
       "loop": false,
@@ -1176,7 +1876,64 @@
       "visibility": [],
       "trajectory": "right_rising",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 6,
+          "end": 11,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "rising",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 10,
+          "end": 12,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        9
+      ],
+      "recovery_interval": [
+        9,
+        19
+      ]
     },
     "flank_left": {
       "duration": 20,
@@ -1224,7 +1981,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "flank_left",
       "loop": false,
@@ -1249,7 +2008,64 @@
       "visibility": [],
       "trajectory": "flank_left",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 6,
+          "end": 11,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 10,
+          "end": 12,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        9
+      ],
+      "recovery_interval": [
+        9,
+        20
+      ]
     },
     "flank_right": {
       "duration": 20,
@@ -1297,7 +2113,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "flank_right",
       "loop": false,
@@ -1322,7 +2140,64 @@
       "visibility": [],
       "trajectory": "flank_right",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 6,
+          "end": 11,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 10,
+          "end": 12,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        9
+      ],
+      "recovery_interval": [
+        9,
+        20
+      ]
     },
     "alternating_pair": {
       "duration": 27,
@@ -1393,7 +2268,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "alternating_pair",
       "loop": false,
@@ -1430,7 +2307,109 @@
       "visibility": [],
       "trajectory": "alternating_pair",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 6,
+          "end": 11,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 10,
+          "end": 12,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 13,
+          "end": 18,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "rising",
+          "tick": 14,
+          "end": 18,
+          "anchor": "swordR",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 14,
+          "end": 18,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 16,
+          "end": 16,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 16,
+          "end": 16,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 17,
+          "end": 19,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        9
+      ],
+      "recovery_interval": [
+        16,
+        27
+      ]
     },
     "advancing_cuts": {
       "duration": 33,
@@ -1524,7 +2503,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "advancing_cuts",
       "loop": false,
@@ -1575,7 +2556,154 @@
       "visibility": [],
       "trajectory": "advancing_cuts",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 5,
+          "end": 10,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 6,
+          "end": 10,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 6,
+          "end": 10,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 8,
+          "end": 8,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 8,
+          "end": 8,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 9,
+          "end": 11,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 12,
+          "end": 17,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "rising",
+          "tick": 13,
+          "end": 17,
+          "anchor": "swordL",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 13,
+          "end": 17,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 15,
+          "end": 15,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 15,
+          "end": 15,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 16,
+          "end": 18,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 19,
+          "end": 24,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 20,
+          "end": 24,
+          "anchor": "swordR",
+          "beat": 2
+        },
+        {
+          "effect": "ascended",
+          "tick": 20,
+          "end": 24,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 2
+        },
+        {
+          "effect": "impact",
+          "tick": 22,
+          "end": 22,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 2
+        },
+        {
+          "effect": "cinder",
+          "tick": 22,
+          "end": 22,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 23,
+          "end": 25,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        8
+      ],
+      "recovery_interval": [
+        22,
+        33
+      ]
     },
     "retreating_cuts": {
       "duration": 29,
@@ -1646,7 +2774,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "retreating_cuts",
       "loop": false,
@@ -1683,7 +2813,109 @@
       "visibility": [],
       "trajectory": "retreating_cuts",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 7,
+          "end": 12,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 11,
+          "end": 13,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 15,
+          "end": 20,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordR",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 19,
+          "end": 21,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        10
+      ],
+      "recovery_interval": [
+        18,
+        29
+      ]
     },
     "backstep_counter": {
       "duration": 28,
@@ -1754,7 +2986,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "backstep_counter",
       "loop": false,
@@ -1793,7 +3027,109 @@
       "visibility": [],
       "trajectory": "backstep_counter",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 8,
+          "end": 13,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 9,
+          "end": 13,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 9,
+          "end": 13,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 11,
+          "end": 11,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 11,
+          "end": 11,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 12,
+          "end": 14,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 15,
+          "end": 20,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordL",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 19,
+          "end": 21,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        11
+      ],
+      "recovery_interval": [
+        18,
+        28
+      ]
     },
     "paired_finish": {
       "duration": 23,
@@ -1841,7 +3177,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "paired_finish",
       "loop": false,
@@ -1874,7 +3212,109 @@
       "visibility": [],
       "trajectory": "paired_finish",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 7,
+          "end": 12,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 7,
+          "end": 12,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "crossed",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "crossed",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "impact",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 11,
+          "end": 13,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 11,
+          "end": 13,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        10
+      ],
+      "recovery_interval": [
+        10,
+        23
+      ]
     },
     "delayed_edge": {
       "duration": 28,
@@ -1926,7 +3366,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "delayed_edge",
       "loop": false,
@@ -1951,7 +3393,64 @@
       "visibility": [],
       "trajectory": "delayed_edge",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 13,
+          "end": 18,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 14,
+          "end": 18,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 14,
+          "end": 18,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 16,
+          "end": 16,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 16,
+          "end": 16,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 17,
+          "end": 19,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        16
+      ],
+      "recovery_interval": [
+        16,
+        28
+      ]
     },
     "phase_two_rend": {
       "duration": 29,
@@ -2067,7 +3566,9 @@
       ],
       "allowed_next": [
         "phase_two_idle",
-        "phase_two_reset@5"
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "phase_two_rend",
       "loop": false,
@@ -2132,7 +3633,244 @@
       "visibility": [],
       "trajectory": "phase_two_rend",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 3,
+          "end": 8,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 4,
+          "end": 8,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 4,
+          "end": 8,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 6,
+          "end": 6,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 6,
+          "end": 6,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 7,
+          "end": 9,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 8,
+          "end": 13,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "rising",
+          "tick": 9,
+          "end": 13,
+          "anchor": "swordL",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 9,
+          "end": 13,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 11,
+          "end": 11,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 11,
+          "end": 11,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 12,
+          "end": 14,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 13,
+          "end": 18,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 14,
+          "end": 18,
+          "anchor": "swordR",
+          "beat": 2
+        },
+        {
+          "effect": "ascended",
+          "tick": 14,
+          "end": 18,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 2
+        },
+        {
+          "effect": "impact",
+          "tick": 16,
+          "end": 16,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 2
+        },
+        {
+          "effect": "cinder",
+          "tick": 16,
+          "end": 16,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 17,
+          "end": 19,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 19,
+          "end": 24,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 19,
+          "end": 24,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "crossed",
+          "tick": 20,
+          "end": 24,
+          "anchor": "swordL",
+          "beat": 3
+        },
+        {
+          "effect": "ascended",
+          "tick": 20,
+          "end": 24,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 3
+        },
+        {
+          "effect": "crossed",
+          "tick": 20,
+          "end": 24,
+          "anchor": "swordR",
+          "beat": 3
+        },
+        {
+          "effect": "ascended",
+          "tick": 20,
+          "end": 24,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 3
+        },
+        {
+          "effect": "impact",
+          "tick": 22,
+          "end": 22,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 3
+        },
+        {
+          "effect": "cinder",
+          "tick": 22,
+          "end": 22,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "impact",
+          "tick": 22,
+          "end": 22,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 3
+        },
+        {
+          "effect": "cinder",
+          "tick": 22,
+          "end": 22,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 23,
+          "end": 25,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 23,
+          "end": 25,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        6
+      ],
+      "recovery_interval": [
+        22,
+        29
+      ]
     },
     "phase_two_barrage": {
       "duration": 43,
@@ -2293,9 +4031,10 @@
         ]
       ],
       "allowed_next": [
-        "combat_idle",
-        "backstep",
-        "rejection"
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "phase_two_barrage",
       "loop": false,
@@ -2378,7 +4117,289 @@
       "visibility": [],
       "trajectory": "phase_two_barrage",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 3,
+          "end": 8,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 4,
+          "end": 8,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 4,
+          "end": 8,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 6,
+          "end": 6,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 6,
+          "end": 6,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 7,
+          "end": 9,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 8,
+          "end": 13,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 9,
+          "end": 13,
+          "anchor": "swordR",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 9,
+          "end": 13,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 11,
+          "end": 11,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 11,
+          "end": 11,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 12,
+          "end": 14,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 19,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 15,
+          "end": 19,
+          "anchor": "swordL",
+          "beat": 2
+        },
+        {
+          "effect": "ascended",
+          "tick": 15,
+          "end": 19,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 2
+        },
+        {
+          "effect": "impact",
+          "tick": 17,
+          "end": 17,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 2
+        },
+        {
+          "effect": "cinder",
+          "tick": 17,
+          "end": 17,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 18,
+          "end": 20,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 20,
+          "end": 25,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "rising",
+          "tick": 21,
+          "end": 25,
+          "anchor": "swordR",
+          "beat": 3
+        },
+        {
+          "effect": "ascended",
+          "tick": 21,
+          "end": 25,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 3
+        },
+        {
+          "effect": "impact",
+          "tick": 23,
+          "end": 23,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 3
+        },
+        {
+          "effect": "cinder",
+          "tick": 23,
+          "end": 23,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 24,
+          "end": 26,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 26,
+          "end": 31,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 27,
+          "end": 31,
+          "anchor": "swordL",
+          "beat": 4
+        },
+        {
+          "effect": "ascended",
+          "tick": 27,
+          "end": 31,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 4
+        },
+        {
+          "effect": "impact",
+          "tick": 29,
+          "end": 29,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 4
+        },
+        {
+          "effect": "cinder",
+          "tick": 29,
+          "end": 29,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 30,
+          "end": 32,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 33,
+          "end": 38,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 34,
+          "end": 38,
+          "anchor": "swordR",
+          "beat": 5
+        },
+        {
+          "effect": "ascended",
+          "tick": 34,
+          "end": 38,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 5
+        },
+        {
+          "effect": "impact",
+          "tick": 36,
+          "end": 36,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 5
+        },
+        {
+          "effect": "cinder",
+          "tick": 36,
+          "end": 36,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 37,
+          "end": 39,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        6
+      ],
+      "recovery_interval": [
+        36,
+        43
+      ]
     },
     "phase_two_finish": {
       "duration": 29,
@@ -2493,9 +4514,10 @@
         ]
       ],
       "allowed_next": [
-        "combat_idle",
-        "backstep",
-        "rejection"
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "phase_two_finish",
       "loop": false,
@@ -2560,7 +4582,244 @@
       "visibility": [],
       "trajectory": "phase_two_finish",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 4,
+          "end": 9,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "rising",
+          "tick": 5,
+          "end": 9,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 5,
+          "end": 9,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 7,
+          "end": 7,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 7,
+          "end": 7,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 8,
+          "end": 10,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 9,
+          "end": 14,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 10,
+          "end": 14,
+          "anchor": "swordR",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 10,
+          "end": 14,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 12,
+          "end": 12,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 12,
+          "end": 12,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 13,
+          "end": 15,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 19,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 15,
+          "end": 19,
+          "anchor": "swordL",
+          "beat": 2
+        },
+        {
+          "effect": "ascended",
+          "tick": 15,
+          "end": 19,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 2
+        },
+        {
+          "effect": "impact",
+          "tick": 17,
+          "end": 17,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 2
+        },
+        {
+          "effect": "cinder",
+          "tick": 17,
+          "end": 17,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 18,
+          "end": 20,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 20,
+          "end": 25,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 20,
+          "end": 25,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "crossed",
+          "tick": 21,
+          "end": 25,
+          "anchor": "swordL",
+          "beat": 3
+        },
+        {
+          "effect": "ascended",
+          "tick": 21,
+          "end": 25,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 3
+        },
+        {
+          "effect": "crossed",
+          "tick": 21,
+          "end": 25,
+          "anchor": "swordR",
+          "beat": 3
+        },
+        {
+          "effect": "ascended",
+          "tick": 21,
+          "end": 25,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 3
+        },
+        {
+          "effect": "impact",
+          "tick": 23,
+          "end": 23,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 3
+        },
+        {
+          "effect": "cinder",
+          "tick": 23,
+          "end": 23,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "impact",
+          "tick": 23,
+          "end": 23,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 3
+        },
+        {
+          "effect": "cinder",
+          "tick": 23,
+          "end": 23,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 24,
+          "end": 26,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 24,
+          "end": 26,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        7
+      ],
+      "recovery_interval": [
+        23,
+        29
+      ]
     },
     "reverse_grip": {
       "duration": 7,
@@ -2576,7 +4835,22 @@
       "loop": false,
       "sound_cues": {},
       "effects": [],
-      "visibility": []
+      "visibility": [],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "reverse_grip",
+      "movement": "plant or follow gait speed"
     },
     "reverse_turn": {
       "duration": 26,
@@ -2620,7 +4894,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "reverse_turn",
       "loop": false,
@@ -2645,7 +4921,64 @@
       "visibility": [],
       "trajectory": "reverse_turn",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 7,
+          "end": 12,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 11,
+          "end": 13,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "plant or follow gait speed",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        10
+      ],
+      "recovery_interval": [
+        10,
+        26
+      ]
     },
     "twin_crimson": {
       "duration": 31,
@@ -2678,7 +5011,10 @@
           "parryable": false,
           "indicator": "red",
           "radius": 0.47,
-          "span": 4.8
+          "span": 4.8,
+          "trail": "cinder",
+          "trail_interval_ticks": 0.5,
+          "expire_after_ticks": 12.5
         }
       ],
       "strikes": [
@@ -2736,7 +5072,13 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts",
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "twin_crimson",
       "loop": false,
@@ -2795,7 +5137,196 @@
       "visibility": [],
       "trajectory": "twin_crimson",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 6,
+          "end": 19,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 6,
+          "end": 19,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "impact",
+          "tick": 8,
+          "end": 8,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 8,
+          "end": 12,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 8,
+          "end": 12,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 8,
+          "end": 12,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 8,
+          "end": 12,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "impact",
+          "tick": 14,
+          "end": 14,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 14,
+          "end": 18,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 14,
+          "end": 18,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 14,
+          "end": 18,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 14,
+          "end": 18,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 15,
+          "end": 20,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 15,
+          "end": 20,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "crossed",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "crossed",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "impact",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "eruption",
+          "tick": 18,
+          "end": 18,
+          "anchor": "blade_intersection"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 19,
+          "end": 21,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 19,
+          "end": 21,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "cross",
+          "tick": 19,
+          "end": 19,
+          "anchor": "blade_intersection",
+          "projectile": 0
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear shot inside projectile range",
+      "anticipation_interval": [
+        0,
+        18
+      ],
+      "recovery_interval": [
+        18,
+        31
+      ]
     },
     "execution": {
       "duration": 43,
@@ -2875,7 +5406,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "execution",
       "loop": false,
@@ -2923,7 +5456,116 @@
       ],
       "trajectory": "execution",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "vanish",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "return",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 23,
+          "end": 31,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 23,
+          "end": 31,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 29,
+          "end": 34,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 30,
+          "end": 34,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 30,
+          "end": 34,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 32,
+          "end": 32,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 32,
+          "end": 32,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 33,
+          "end": 35,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear landing, alternate bearings",
+      "anticipation_interval": [
+        0,
+        32
+      ],
+      "recovery_interval": [
+        32,
+        43
+      ]
     },
     "execution_left": {
       "duration": 43,
@@ -3003,7 +5645,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "execution_left",
       "loop": false,
@@ -3051,7 +5695,116 @@
       ],
       "trajectory": "execution_left",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "vanish",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "return",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 23,
+          "end": 31,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 23,
+          "end": 31,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 29,
+          "end": 34,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 30,
+          "end": 34,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 30,
+          "end": 34,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 32,
+          "end": 32,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 32,
+          "end": 32,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 33,
+          "end": 35,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear landing, alternate bearings",
+      "anticipation_interval": [
+        0,
+        32
+      ],
+      "recovery_interval": [
+        32,
+        43
+      ]
     },
     "execution_right": {
       "duration": 43,
@@ -3131,7 +5884,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "execution_right",
       "loop": false,
@@ -3179,7 +5934,116 @@
       ],
       "trajectory": "execution_right",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "vanish",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "return",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 23,
+          "end": 31,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 23,
+          "end": 31,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 29,
+          "end": 34,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 30,
+          "end": 34,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 30,
+          "end": 34,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 32,
+          "end": 32,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 32,
+          "end": 32,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 33,
+          "end": 35,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear landing, alternate bearings",
+      "anticipation_interval": [
+        0,
+        32
+      ],
+      "recovery_interval": [
+        32,
+        43
+      ]
     },
     "execution_front": {
       "duration": 43,
@@ -3259,7 +6123,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "execution_front",
       "loop": false,
@@ -3307,7 +6173,116 @@
       ],
       "trajectory": "execution_front",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "vanish",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 13,
+          "end": 13,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "return",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 23,
+          "end": 23,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 23,
+          "end": 31,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 23,
+          "end": 31,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 29,
+          "end": 34,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 30,
+          "end": 34,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 30,
+          "end": 34,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 32,
+          "end": 32,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 32,
+          "end": 32,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 33,
+          "end": 35,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear landing, alternate bearings",
+      "anticipation_interval": [
+        0,
+        32
+      ],
+      "recovery_interval": [
+        32,
+        43
+      ]
     },
     "execution_ii": {
       "duration": 28,
@@ -3385,9 +6360,10 @@
         ]
       ],
       "allowed_next": [
-        "combat_idle",
-        "backstep",
-        "rejection"
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "execution_ii",
       "loop": false,
@@ -3435,7 +6411,116 @@
       ],
       "trajectory": "execution_ii",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "vanish",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "return",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 22,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 22,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 18,
+          "end": 23,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 22,
+          "end": 24,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear landing, alternate bearings",
+      "anticipation_interval": [
+        0,
+        21
+      ],
+      "recovery_interval": [
+        21,
+        28
+      ]
     },
     "execution_left_ii": {
       "duration": 28,
@@ -3513,9 +6598,10 @@
         ]
       ],
       "allowed_next": [
-        "combat_idle",
-        "backstep",
-        "rejection"
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "execution_left_ii",
       "loop": false,
@@ -3563,7 +6649,116 @@
       ],
       "trajectory": "execution_left_ii",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "vanish",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "return",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 22,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 22,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 18,
+          "end": 23,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 22,
+          "end": 24,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear landing, alternate bearings",
+      "anticipation_interval": [
+        0,
+        21
+      ],
+      "recovery_interval": [
+        21,
+        28
+      ]
     },
     "execution_right_ii": {
       "duration": 28,
@@ -3641,9 +6836,10 @@
         ]
       ],
       "allowed_next": [
-        "combat_idle",
-        "backstep",
-        "rejection"
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "execution_right_ii",
       "loop": false,
@@ -3691,7 +6887,116 @@
       ],
       "trajectory": "execution_right_ii",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "vanish",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "return",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 22,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 22,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 18,
+          "end": 23,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 22,
+          "end": 24,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear landing, alternate bearings",
+      "anticipation_interval": [
+        0,
+        21
+      ],
+      "recovery_interval": [
+        21,
+        28
+      ]
     },
     "execution_front_ii": {
       "duration": 28,
@@ -3769,9 +7074,10 @@
         ]
       ],
       "allowed_next": [
-        "combat_idle",
-        "backstep",
-        "rejection"
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "execution_front_ii",
       "loop": false,
@@ -3819,7 +7125,116 @@
       ],
       "trajectory": "execution_front_ii",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "vanish",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 8,
+          "end": 8,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "return",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 14,
+          "end": 14,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 22,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 22,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 18,
+          "end": 23,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 22,
+          "end": 24,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear landing, alternate bearings",
+      "anticipation_interval": [
+        0,
+        21
+      ],
+      "recovery_interval": [
+        21,
+        28
+      ]
     },
     "rejection": {
       "duration": 7,
@@ -3838,7 +7253,22 @@
         ]
       },
       "effects": [],
-      "visibility": []
+      "visibility": [],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "rejection",
+      "movement": "plant or follow gait speed"
     },
     "rejection_hold": {
       "duration": 20,
@@ -3859,7 +7289,22 @@
       "loop": true,
       "sound_cues": {},
       "effects": [],
-      "visibility": []
+      "visibility": [],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "rejection_hold",
+      "movement": "plant or follow gait speed"
     },
     "deflect_left": {
       "duration": 6,
@@ -3894,7 +7339,81 @@
           "count": 7
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordL",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordL",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordL",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 1,
+          "end": 4,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "clash",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordR",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordR",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordR",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 1,
+          "end": 4,
+          "anchor": "swordR"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "deflect_left",
+      "movement": "plant or follow gait speed"
     },
     "deflect_right": {
       "duration": 6,
@@ -3929,7 +7448,81 @@
           "count": 7
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordL",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordL",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordL",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 1,
+          "end": 4,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "clash",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordR",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordR",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordR",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 1,
+          "end": 4,
+          "anchor": "swordR"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "deflect_right",
+      "movement": "plant or follow gait speed"
     },
     "rejection_counter": {
       "duration": 15,
@@ -3977,7 +7570,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "rejection_counter",
       "loop": false,
@@ -4002,7 +7597,64 @@
       "visibility": [],
       "trajectory": "rejection_counter",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 2,
+          "end": 7,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 3,
+          "end": 7,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 3,
+          "end": 7,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 5,
+          "end": 5,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 5,
+          "end": 5,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 6,
+          "end": 8,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "after successful redirect",
+      "anticipation_interval": [
+        0,
+        5
+      ],
+      "recovery_interval": [
+        5,
+        15
+      ]
     },
     "rejection_exit": {
       "duration": 9,
@@ -4017,7 +7669,22 @@
       "visibility": [],
       "allowed_next": [
         "combat_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "rejection_exit",
+      "movement": "plant or follow gait speed"
     },
     "rejection_ii": {
       "duration": 5,
@@ -4036,7 +7703,22 @@
       "loop": false,
       "sound_cues": {},
       "effects": [],
-      "visibility": []
+      "visibility": [],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "rejection_ii",
+      "movement": "plant or follow gait speed"
     },
     "redirection_ii": {
       "duration": 4,
@@ -4059,7 +7741,81 @@
         ]
       },
       "effects": [],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordL",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordL",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordL",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 1,
+          "end": 4,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "clash",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordR",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordR",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 1,
+          "end": 1,
+          "anchor": "swordR",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 1,
+          "end": 4,
+          "anchor": "swordR"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "redirection_ii",
+      "movement": "plant or follow gait speed"
     },
     "rejection_counter_ii": {
       "duration": 27,
@@ -4174,9 +7930,10 @@
         ]
       ],
       "allowed_next": [
-        "combat_idle",
-        "backstep",
-        "rejection"
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "rejection_counter_ii",
       "loop": false,
@@ -4241,7 +7998,244 @@
       "visibility": [],
       "trajectory": "rejection_counter_ii",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 2,
+          "end": 7,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 3,
+          "end": 7,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 3,
+          "end": 7,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 5,
+          "end": 5,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 5,
+          "end": 5,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 6,
+          "end": 8,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 7,
+          "end": 12,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "rising",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordR",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 11,
+          "end": 13,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 12,
+          "end": 17,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 13,
+          "end": 17,
+          "anchor": "swordL",
+          "beat": 2
+        },
+        {
+          "effect": "ascended",
+          "tick": 13,
+          "end": 17,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 2
+        },
+        {
+          "effect": "impact",
+          "tick": 15,
+          "end": 15,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 2
+        },
+        {
+          "effect": "cinder",
+          "tick": 15,
+          "end": 15,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 16,
+          "end": 18,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 18,
+          "end": 23,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 18,
+          "end": 23,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "crossed",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordL",
+          "beat": 3
+        },
+        {
+          "effect": "ascended",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 3
+        },
+        {
+          "effect": "crossed",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordR",
+          "beat": 3
+        },
+        {
+          "effect": "ascended",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 3
+        },
+        {
+          "effect": "impact",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 3
+        },
+        {
+          "effect": "cinder",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "impact",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 3
+        },
+        {
+          "effect": "cinder",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 22,
+          "end": 24,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 22,
+          "end": 24,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "after successful redirect",
+      "anticipation_interval": [
+        0,
+        5
+      ],
+      "recovery_interval": [
+        21,
+        27
+      ]
     },
     "deaths_embrace": {
       "duration": 31,
@@ -4315,7 +8309,13 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts",
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "deaths_embrace",
       "loop": false,
@@ -4371,7 +8371,214 @@
       "visibility": [],
       "trajectory": "deaths_embrace",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 9,
+          "end": 21,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 9,
+          "end": 21,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 9,
+          "end": 21,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 9,
+          "end": 21,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "turn",
+          "tick": 10,
+          "end": 21,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 10,
+          "end": 21,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "turn",
+          "tick": 10,
+          "end": 21,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 10,
+          "end": 21,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "turn",
+          "tick": 10,
+          "end": 21,
+          "anchor": "swordL",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 10,
+          "end": 21,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "turn",
+          "tick": 10,
+          "end": 21,
+          "anchor": "swordR",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 10,
+          "end": 21,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 13,
+          "end": 13,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 13,
+          "end": 13,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "impact",
+          "tick": 13,
+          "end": 13,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 13,
+          "end": 13,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "telegraph",
+          "tick": 13,
+          "end": 13,
+          "anchor": "root",
+          "wave": 0,
+          "lifetime_ticks": 8
+        },
+        {
+          "effect": "afterburn",
+          "tick": 14,
+          "end": 16,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 14,
+          "end": 16,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "impact",
+          "tick": 19,
+          "end": 19,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 19,
+          "end": 19,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "impact",
+          "tick": 19,
+          "end": 19,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 19,
+          "end": 19,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 20,
+          "end": 22,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 20,
+          "end": 22,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blast_ring",
+          "tick": 21,
+          "end": 21,
+          "anchor": "root",
+          "wave": 0
+        }
+      ],
+      "movement": "plant or follow gait speed",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        13
+      ],
+      "recovery_interval": [
+        19,
+        31
+      ]
     },
     "false_judgement": {
       "duration": 28,
@@ -4429,7 +8636,13 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts",
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "false_judgement",
       "loop": false,
@@ -4460,7 +8673,70 @@
       "visibility": [],
       "trajectory": "false_judgement",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "core_charge",
+          "tick": 2,
+          "end": 2,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 19,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 15,
+          "end": 19,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 15,
+          "end": 19,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 17,
+          "end": 17,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 17,
+          "end": 17,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 18,
+          "end": 20,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "in predicted swept reach after travel",
+      "anticipation_interval": [
+        0,
+        17
+      ],
+      "recovery_interval": [
+        17,
+        28
+      ]
     },
     "crimson_pursuit": {
       "duration": 25,
@@ -4524,7 +8800,13 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts",
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "crimson_pursuit",
       "loop": false,
@@ -4558,7 +8840,101 @@
       "visibility": [],
       "trajectory": "crimson_pursuit",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "impact",
+          "tick": 4,
+          "end": 4,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 4,
+          "end": 17,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 4,
+          "end": 17,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 4,
+          "end": 17,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 4,
+          "end": 17,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 14,
+          "end": 19,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 15,
+          "end": 19,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 15,
+          "end": 19,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 17,
+          "end": 17,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 17,
+          "end": 17,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "eruption",
+          "tick": 18,
+          "end": 18,
+          "anchor": "pelvis"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 18,
+          "end": 20,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "unobstructed lane, 6 to 25 blocks",
+      "anticipation_interval": [
+        0,
+        17
+      ],
+      "recovery_interval": [
+        17,
+        25
+      ]
     },
     "final_verdict": {
       "duration": 94,
@@ -4607,7 +8983,10 @@
           "parryable": false,
           "indicator": "red",
           "radius": 0.47,
-          "span": 4.8
+          "span": 4.8,
+          "trail": "cinder",
+          "trail_interval_ticks": 0.5,
+          "expire_after_ticks": 10.81081081081081
         }
       ],
       "sections": {
@@ -4827,9 +9206,10 @@
         ]
       ],
       "allowed_next": [
-        "combat_idle",
-        "backstep",
-        "rejection"
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "final_verdict",
       "loop": false,
@@ -5020,7 +9400,639 @@
       ],
       "trajectory": "final_verdict",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "impact",
+          "tick": 2,
+          "end": 2,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 2,
+          "end": 12,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 2,
+          "end": 12,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 2,
+          "end": 12,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 2,
+          "end": 12,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 9,
+          "end": 14,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 10,
+          "end": 14,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 10,
+          "end": 14,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 12,
+          "end": 12,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 12,
+          "end": 12,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 13,
+          "end": 15,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 15,
+          "end": 20,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordL",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 19,
+          "end": 21,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 21,
+          "end": 26,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "rising",
+          "tick": 22,
+          "end": 26,
+          "anchor": "swordR",
+          "beat": 2
+        },
+        {
+          "effect": "ascended",
+          "tick": 22,
+          "end": 26,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 2
+        },
+        {
+          "effect": "impact",
+          "tick": 24,
+          "end": 24,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 2
+        },
+        {
+          "effect": "cinder",
+          "tick": 24,
+          "end": 24,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 25,
+          "end": 27,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 27,
+          "end": 32,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 28,
+          "end": 32,
+          "anchor": "swordL",
+          "beat": 3
+        },
+        {
+          "effect": "ascended",
+          "tick": 28,
+          "end": 32,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 3
+        },
+        {
+          "effect": "impact",
+          "tick": 30,
+          "end": 30,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 3
+        },
+        {
+          "effect": "cinder",
+          "tick": 30,
+          "end": 30,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 31,
+          "end": 33,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 33,
+          "end": 38,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 34,
+          "end": 38,
+          "anchor": "swordR",
+          "beat": 4
+        },
+        {
+          "effect": "ascended",
+          "tick": 34,
+          "end": 38,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 4
+        },
+        {
+          "effect": "impact",
+          "tick": 36,
+          "end": 36,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 4
+        },
+        {
+          "effect": "cinder",
+          "tick": 36,
+          "end": 36,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 37,
+          "end": 39,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 41,
+          "end": 50,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 41,
+          "end": 50,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "turn",
+          "tick": 42,
+          "end": 50,
+          "anchor": "swordL",
+          "beat": 5
+        },
+        {
+          "effect": "ascended",
+          "tick": 42,
+          "end": 50,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 5
+        },
+        {
+          "effect": "turn",
+          "tick": 42,
+          "end": 50,
+          "anchor": "swordR",
+          "beat": 5
+        },
+        {
+          "effect": "ascended",
+          "tick": 42,
+          "end": 50,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 5
+        },
+        {
+          "effect": "impact",
+          "tick": 46,
+          "end": 46,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 5
+        },
+        {
+          "effect": "cinder",
+          "tick": 46,
+          "end": 46,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "impact",
+          "tick": 46,
+          "end": 46,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 5
+        },
+        {
+          "effect": "cinder",
+          "tick": 46,
+          "end": 46,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 47,
+          "end": 49,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 47,
+          "end": 49,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "vanish",
+          "tick": 54,
+          "end": 54,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 54,
+          "end": 54,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 54,
+          "end": 54,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "return",
+          "tick": 60,
+          "end": 60,
+          "anchor": "chest"
+        },
+        {
+          "effect": "cinder",
+          "tick": 60,
+          "end": 60,
+          "anchor": "chest",
+          "count": 22
+        },
+        {
+          "effect": "splinter",
+          "tick": 60,
+          "end": 60,
+          "anchor": "chest",
+          "count": 8
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 60,
+          "end": 68,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 60,
+          "end": 68,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 64,
+          "end": 69,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "finisher",
+          "tick": 65,
+          "end": 69,
+          "anchor": "swordR",
+          "beat": 6
+        },
+        {
+          "effect": "ascended",
+          "tick": 65,
+          "end": 69,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 6
+        },
+        {
+          "effect": "impact",
+          "tick": 67,
+          "end": 67,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 6
+        },
+        {
+          "effect": "cinder",
+          "tick": 67,
+          "end": 67,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 68,
+          "end": 70,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 75,
+          "end": 87,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 75,
+          "end": 87,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "impact",
+          "tick": 76,
+          "end": 76,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 76,
+          "end": 80,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 76,
+          "end": 80,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 76,
+          "end": 80,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 76,
+          "end": 80,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "impact",
+          "tick": 82,
+          "end": 82,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 82,
+          "end": 86,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 82,
+          "end": 86,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 82,
+          "end": 86,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 82,
+          "end": 86,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 83,
+          "end": 88,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 83,
+          "end": 88,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "crossed",
+          "tick": 84,
+          "end": 88,
+          "anchor": "swordL",
+          "beat": 7
+        },
+        {
+          "effect": "ascended",
+          "tick": 84,
+          "end": 88,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 7
+        },
+        {
+          "effect": "crossed",
+          "tick": 84,
+          "end": 88,
+          "anchor": "swordR",
+          "beat": 7
+        },
+        {
+          "effect": "ascended",
+          "tick": 84,
+          "end": 88,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 7
+        },
+        {
+          "effect": "impact",
+          "tick": 86,
+          "end": 86,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 7
+        },
+        {
+          "effect": "cinder",
+          "tick": 86,
+          "end": 86,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "impact",
+          "tick": 86,
+          "end": 86,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 7
+        },
+        {
+          "effect": "cinder",
+          "tick": 86,
+          "end": 86,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "eruption",
+          "tick": 86,
+          "end": 86,
+          "anchor": "blade_intersection"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 87,
+          "end": 89,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 87,
+          "end": 89,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "cross",
+          "tick": 87,
+          "end": 87,
+          "anchor": "blade_intersection",
+          "projectile": 0
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "unobstructed lane, 5 to 12 blocks",
+      "anticipation_interval": [
+        0,
+        12
+      ],
+      "recovery_interval": [
+        86,
+        94
+      ]
     },
     "crimson_crescent": {
       "duration": 20,
@@ -5044,7 +10056,10 @@
           "parryable": false,
           "indicator": "blue",
           "radius": 0.32,
-          "span": 3.3
+          "span": 3.3,
+          "trail": "cinder",
+          "trail_interval_ticks": 0.5,
+          "expire_after_ticks": 16.0
         }
       ],
       "strikes": [
@@ -5087,7 +10102,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "crimson_crescent",
       "loop": false,
@@ -5115,7 +10132,71 @@
       "visibility": [],
       "trajectory": "crimson_crescent",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 6,
+          "end": 11,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "crescent",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordR",
+          "projectile": 0
+        },
+        {
+          "effect": "afterburn",
+          "tick": 10,
+          "end": 12,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear shot inside projectile range",
+      "anticipation_interval": [
+        0,
+        9
+      ],
+      "recovery_interval": [
+        9,
+        20
+      ]
     },
     "crimson_crescent_left": {
       "duration": 21,
@@ -5139,7 +10220,10 @@
           "parryable": false,
           "indicator": "blue",
           "radius": 0.32,
-          "span": 3.3
+          "span": 3.3,
+          "trail": "cinder",
+          "trail_interval_ticks": 0.5,
+          "expire_after_ticks": 16.0
         }
       ],
       "strikes": [
@@ -5182,7 +10266,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "crimson_crescent_left",
       "loop": false,
@@ -5210,7 +10296,71 @@
       "visibility": [],
       "trajectory": "crimson_crescent_left",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 7,
+          "end": 12,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 8,
+          "end": 12,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "crescent",
+          "tick": 10,
+          "end": 10,
+          "anchor": "swordL",
+          "projectile": 0
+        },
+        {
+          "effect": "afterburn",
+          "tick": 11,
+          "end": 13,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear shot inside projectile range",
+      "anticipation_interval": [
+        0,
+        10
+      ],
+      "recovery_interval": [
+        10,
+        21
+      ]
     },
     "crimson_crescent_diagonal": {
       "duration": 22,
@@ -5234,7 +10384,10 @@
           "parryable": false,
           "indicator": "blue",
           "radius": 0.32,
-          "span": 3.3
+          "span": 3.3,
+          "trail": "cinder",
+          "trail_interval_ticks": 0.5,
+          "expire_after_ticks": 16.0
         }
       ],
       "strikes": [
@@ -5277,7 +10430,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "crimson_crescent_diagonal",
       "loop": false,
@@ -5305,7 +10460,71 @@
       "visibility": [],
       "trajectory": "crimson_crescent_diagonal",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 8,
+          "end": 13,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 9,
+          "end": 13,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 9,
+          "end": 13,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 11,
+          "end": 11,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 11,
+          "end": 11,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "crescent",
+          "tick": 11,
+          "end": 11,
+          "anchor": "swordR",
+          "projectile": 0
+        },
+        {
+          "effect": "afterburn",
+          "tick": 12,
+          "end": 14,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear shot inside projectile range",
+      "anticipation_interval": [
+        0,
+        11
+      ],
+      "recovery_interval": [
+        11,
+        22
+      ]
     },
     "crimson_crescent_rising": {
       "duration": 20,
@@ -5329,7 +10548,10 @@
           "parryable": false,
           "indicator": "blue",
           "radius": 0.32,
-          "span": 3.3
+          "span": 3.3,
+          "trail": "cinder",
+          "trail_interval_ticks": 0.5,
+          "expire_after_ticks": 16.0
         }
       ],
       "strikes": [
@@ -5372,7 +10594,9 @@
       "allowed_next": [
         "combat_idle",
         "backstep",
-        "rejection"
+        "rejection",
+        "left_return",
+        "advancing_cuts"
       ],
       "id": "crimson_crescent_rising",
       "loop": false,
@@ -5400,7 +10624,71 @@
       "visibility": [],
       "trajectory": "crimson_crescent_rising",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 6,
+          "end": 11,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "rising",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 7,
+          "end": 11,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "crescent",
+          "tick": 9,
+          "end": 9,
+          "anchor": "swordL",
+          "projectile": 0
+        },
+        {
+          "effect": "afterburn",
+          "tick": 10,
+          "end": 12,
+          "anchor": "swordL"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear shot inside projectile range",
+      "anticipation_interval": [
+        0,
+        9
+      ],
+      "recovery_interval": [
+        9,
+        20
+      ]
     },
     "crimson_crescent_ii": {
       "duration": 31,
@@ -5424,7 +10712,10 @@
           "parryable": false,
           "indicator": "blue",
           "radius": 0.32,
-          "span": 3.3
+          "span": 3.3,
+          "trail": "cinder",
+          "trail_interval_ticks": 0.5,
+          "expire_after_ticks": 15.0
         },
         {
           "release": 12,
@@ -5441,7 +10732,10 @@
           "parryable": false,
           "indicator": "blue",
           "radius": 0.32,
-          "span": 3.3
+          "span": 3.3,
+          "trail": "cinder",
+          "trail_interval_ticks": 0.5,
+          "expire_after_ticks": 15.0
         },
         {
           "release": 18,
@@ -5458,7 +10752,10 @@
           "parryable": false,
           "indicator": "blue",
           "radius": 0.32,
-          "span": 3.3
+          "span": 3.3,
+          "trail": "cinder",
+          "trail_interval_ticks": 0.5,
+          "expire_after_ticks": 15.0
         },
         {
           "release": 24,
@@ -5475,7 +10772,10 @@
           "parryable": false,
           "indicator": "blue",
           "radius": 0.32,
-          "span": 3.3
+          "span": 3.3,
+          "trail": "cinder",
+          "trail_interval_ticks": 0.5,
+          "expire_after_ticks": 15.0
         }
       ],
       "strikes": [
@@ -5585,9 +10885,10 @@
         ]
       ],
       "allowed_next": [
-        "combat_idle",
-        "backstep",
-        "rejection"
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "crimson_crescent_ii",
       "loop": false,
@@ -5650,7 +10951,227 @@
       "visibility": [],
       "trajectory": "crimson_crescent_ii",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "blade_fire",
+          "tick": 3,
+          "end": 8,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "rising",
+          "tick": 4,
+          "end": 8,
+          "anchor": "swordL",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 4,
+          "end": 8,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 6,
+          "end": 6,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 6,
+          "end": 6,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "crescent",
+          "tick": 6,
+          "end": 6,
+          "anchor": "swordL",
+          "projectile": 0
+        },
+        {
+          "effect": "afterburn",
+          "tick": 7,
+          "end": 9,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 9,
+          "end": 14,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 10,
+          "end": 14,
+          "anchor": "swordR",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 10,
+          "end": 14,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 12,
+          "end": 12,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 12,
+          "end": 12,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "crescent",
+          "tick": 12,
+          "end": 12,
+          "anchor": "swordR",
+          "projectile": 1
+        },
+        {
+          "effect": "afterburn",
+          "tick": 13,
+          "end": 15,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 15,
+          "end": 20,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "descending",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordL",
+          "beat": 2
+        },
+        {
+          "effect": "ascended",
+          "tick": 16,
+          "end": 20,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 2
+        },
+        {
+          "effect": "impact",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 2
+        },
+        {
+          "effect": "cinder",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "crescent",
+          "tick": 18,
+          "end": 18,
+          "anchor": "swordL",
+          "projectile": 2
+        },
+        {
+          "effect": "afterburn",
+          "tick": 19,
+          "end": 21,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 21,
+          "end": 26,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "wide",
+          "tick": 22,
+          "end": 26,
+          "anchor": "swordR",
+          "beat": 3
+        },
+        {
+          "effect": "ascended",
+          "tick": 22,
+          "end": 26,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 3
+        },
+        {
+          "effect": "impact",
+          "tick": 24,
+          "end": 24,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 3
+        },
+        {
+          "effect": "cinder",
+          "tick": 24,
+          "end": 24,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "crescent",
+          "tick": 24,
+          "end": 24,
+          "anchor": "swordR",
+          "projectile": 3
+        },
+        {
+          "effect": "afterburn",
+          "tick": 25,
+          "end": 27,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "clear shot inside projectile range",
+      "anticipation_interval": [
+        0,
+        6
+      ],
+      "recovery_interval": [
+        24,
+        31
+      ]
     },
     "hellfire_dominion": {
       "duration": 51,
@@ -5746,7 +11267,141 @@
         ]
       },
       "effects": [],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "fractures",
+          "tick": 16,
+          "end": 16,
+          "anchor": "root",
+          "lifetime_ticks": 23
+        },
+        {
+          "effect": "telegraph",
+          "tick": 16,
+          "end": 16,
+          "anchor": "root",
+          "ring": 0,
+          "lifetime_ticks": 12
+        },
+        {
+          "effect": "telegraph",
+          "tick": 21,
+          "end": 21,
+          "anchor": "root",
+          "ring": 1,
+          "lifetime_ticks": 12
+        },
+        {
+          "effect": "telegraph",
+          "tick": 26,
+          "end": 26,
+          "anchor": "root",
+          "ring": 2,
+          "lifetime_ticks": 12
+        },
+        {
+          "effect": "column",
+          "tick": 28,
+          "end": 28,
+          "anchor": "root",
+          "ring": 0
+        },
+        {
+          "effect": "telegraph",
+          "tick": 30,
+          "end": 30,
+          "anchor": "root",
+          "wave": 0,
+          "lifetime_ticks": 8
+        },
+        {
+          "effect": "armor_smoke",
+          "tick": 31,
+          "end": 31,
+          "anchor": "root",
+          "ring": 0
+        },
+        {
+          "effect": "column",
+          "tick": 33,
+          "end": 33,
+          "anchor": "root",
+          "ring": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 35,
+          "end": 35,
+          "anchor": "root",
+          "ring": 0
+        },
+        {
+          "effect": "armor_smoke",
+          "tick": 36,
+          "end": 36,
+          "anchor": "root",
+          "ring": 1
+        },
+        {
+          "effect": "blast_ring",
+          "tick": 38,
+          "end": 38,
+          "anchor": "root",
+          "wave": 0
+        },
+        {
+          "effect": "column",
+          "tick": 38,
+          "end": 38,
+          "anchor": "root",
+          "ring": 2
+        },
+        {
+          "effect": "cinder",
+          "tick": 40,
+          "end": 40,
+          "anchor": "root",
+          "ring": 1
+        },
+        {
+          "effect": "armor_smoke",
+          "tick": 41,
+          "end": 41,
+          "anchor": "root",
+          "ring": 2
+        },
+        {
+          "effect": "cinder",
+          "tick": 45,
+          "end": 45,
+          "anchor": "root",
+          "ring": 2
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          51,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "hellfire_dominion",
+      "movement": "plant or follow gait speed",
+      "selection": "cluster or stationary target within 10 blocks",
+      "anticipation_interval": [
+        0,
+        15
+      ],
+      "recovery_interval": [
+        41,
+        51
+      ]
     },
     "ashen_dance": {
       "duration": 49,
@@ -5950,9 +11605,10 @@
         ]
       ],
       "allowed_next": [
-        "combat_idle",
-        "backstep",
-        "rejection"
+        "phase_two_idle",
+        "phase_two_reset",
+        "phase_two_rend",
+        "rejection_ii"
       ],
       "id": "ashen_dance",
       "loop": false,
@@ -6057,7 +11713,520 @@
       "visibility": [],
       "trajectory": "ashen_dance",
       "weapon_set": "LR",
-      "volume": "swept_capsules"
+      "volume": "swept_capsules",
+      "vfx": [
+        {
+          "effect": "impact",
+          "tick": 3,
+          "end": 3,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 3,
+          "end": 6,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 3,
+          "end": 6,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 3,
+          "end": 6,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 3,
+          "end": 6,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 4,
+          "end": 9,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 5,
+          "end": 9,
+          "anchor": "swordR",
+          "beat": 0
+        },
+        {
+          "effect": "ascended",
+          "tick": 5,
+          "end": 9,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 0
+        },
+        {
+          "effect": "impact",
+          "tick": 7,
+          "end": 7,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 0
+        },
+        {
+          "effect": "cinder",
+          "tick": 7,
+          "end": 7,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 8,
+          "end": 10,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 11,
+          "end": 16,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 11,
+          "end": 11,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 11,
+          "end": 14,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 11,
+          "end": 14,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 11,
+          "end": 14,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 11,
+          "end": 14,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "rising",
+          "tick": 12,
+          "end": 16,
+          "anchor": "swordL",
+          "beat": 1
+        },
+        {
+          "effect": "ascended",
+          "tick": 12,
+          "end": 16,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 14,
+          "end": 14,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 1
+        },
+        {
+          "effect": "cinder",
+          "tick": 14,
+          "end": 14,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 15,
+          "end": 17,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 18,
+          "end": 23,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 18,
+          "end": 18,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 18,
+          "end": 21,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 18,
+          "end": 21,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 18,
+          "end": 21,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 18,
+          "end": 21,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "descending",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordR",
+          "beat": 2
+        },
+        {
+          "effect": "ascended",
+          "tick": 19,
+          "end": 23,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 2
+        },
+        {
+          "effect": "impact",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 2
+        },
+        {
+          "effect": "cinder",
+          "tick": 21,
+          "end": 21,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 22,
+          "end": 24,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 25,
+          "end": 30,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "impact",
+          "tick": 25,
+          "end": 25,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 25,
+          "end": 28,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 25,
+          "end": 28,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 25,
+          "end": 28,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 25,
+          "end": 28,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "wide",
+          "tick": 26,
+          "end": 30,
+          "anchor": "swordL",
+          "beat": 3
+        },
+        {
+          "effect": "ascended",
+          "tick": 26,
+          "end": 30,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 3
+        },
+        {
+          "effect": "impact",
+          "tick": 28,
+          "end": 28,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 3
+        },
+        {
+          "effect": "cinder",
+          "tick": 28,
+          "end": 28,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 29,
+          "end": 31,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 32,
+          "end": 37,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "razor",
+          "tick": 33,
+          "end": 37,
+          "anchor": "swordR",
+          "beat": 4
+        },
+        {
+          "effect": "ascended",
+          "tick": 33,
+          "end": 37,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 4
+        },
+        {
+          "effect": "impact",
+          "tick": 33,
+          "end": 33,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 33,
+          "end": 36,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 33,
+          "end": 36,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 33,
+          "end": 36,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 33,
+          "end": 36,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "impact",
+          "tick": 35,
+          "end": 35,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 4
+        },
+        {
+          "effect": "cinder",
+          "tick": 35,
+          "end": 35,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 36,
+          "end": 38,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 39,
+          "end": 44,
+          "anchor": "swordL",
+          "phase": 1
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 39,
+          "end": 44,
+          "anchor": "swordR",
+          "phase": 1
+        },
+        {
+          "effect": "crossed",
+          "tick": 40,
+          "end": 44,
+          "anchor": "swordL",
+          "beat": 5
+        },
+        {
+          "effect": "ascended",
+          "tick": 40,
+          "end": 44,
+          "anchor": "swordL",
+          "phase": 2,
+          "beat": 5
+        },
+        {
+          "effect": "crossed",
+          "tick": 40,
+          "end": 44,
+          "anchor": "swordR",
+          "beat": 5
+        },
+        {
+          "effect": "ascended",
+          "tick": 40,
+          "end": 44,
+          "anchor": "swordR",
+          "phase": 2,
+          "beat": 5
+        },
+        {
+          "effect": "impact",
+          "tick": 40,
+          "end": 40,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 40,
+          "end": 43,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 40,
+          "end": 43,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 40,
+          "end": 43,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 40,
+          "end": 43,
+          "anchor": "shoulderR"
+        },
+        {
+          "effect": "impact",
+          "tick": 42,
+          "end": 42,
+          "anchor": "swordL",
+          "along": 0.83,
+          "beat": 5
+        },
+        {
+          "effect": "cinder",
+          "tick": 42,
+          "end": 42,
+          "anchor": "swordL",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "impact",
+          "tick": 42,
+          "end": 42,
+          "anchor": "swordR",
+          "along": 0.83,
+          "beat": 5
+        },
+        {
+          "effect": "cinder",
+          "tick": 42,
+          "end": 42,
+          "anchor": "swordR",
+          "count": 16,
+          "phase": 2,
+          "along": 0.85
+        },
+        {
+          "effect": "afterburn",
+          "tick": 43,
+          "end": 45,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "afterburn",
+          "tick": 43,
+          "end": 45,
+          "anchor": "swordR"
+        }
+      ],
+      "movement": "collision-sweep local XZ deltas, rebase after disappearance",
+      "selection": "open flank around target at 6 blocks",
+      "anticipation_interval": [
+        0,
+        7
+      ],
+      "recovery_interval": [
+        42,
+        49
+      ]
     },
     "burning_judgement": {
       "duration": 10,
@@ -6081,7 +12250,35 @@
         ]
       },
       "effects": [],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "impact",
+          "tick": 3,
+          "end": 3,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "impact",
+          "tick": 3,
+          "end": 3,
+          "anchor": "swordR"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "burning_judgement",
+      "movement": "plant or follow gait speed"
     },
     "judgement_of_the_death_judge": {
       "duration": 55,
@@ -6141,7 +12338,82 @@
           "count": 22
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "core_charge",
+          "tick": 12,
+          "end": 36,
+          "anchor": "nucleus",
+          "interval_ticks": 6
+        },
+        {
+          "effect": "splinter",
+          "tick": 21,
+          "end": 36,
+          "anchor": "shoulderL",
+          "interval_ticks": 3
+        },
+        {
+          "effect": "splinter",
+          "tick": 21,
+          "end": 36,
+          "anchor": "shoulderR",
+          "interval_ticks": 3
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 28,
+          "end": 41,
+          "anchor": "swordL"
+        },
+        {
+          "effect": "blade_fire",
+          "tick": 28,
+          "end": 41,
+          "anchor": "swordR"
+        },
+        {
+          "effect": "blast_ring",
+          "tick": 42,
+          "end": 42,
+          "anchor": "root"
+        },
+        {
+          "effect": "eruption",
+          "tick": 42,
+          "end": 42,
+          "anchor": "pelvis"
+        },
+        {
+          "effect": "cinder",
+          "tick": 46,
+          "end": 46,
+          "anchor": "mantleL",
+          "count": 15
+        },
+        {
+          "effect": "cinder",
+          "tick": 46,
+          "end": 46,
+          "anchor": "mantleR",
+          "count": 15
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          55,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "judgement_of_the_death_judge",
+      "movement": "plant or follow gait speed"
     },
     "phase_two_idle": {
       "duration": 31,
@@ -6159,7 +12431,22 @@
       "visibility": [],
       "allowed_next": [
         "phase_two_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          31,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "phase_two_idle",
+      "movement": "plant or follow gait speed"
     },
     "phase_two_advance": {
       "duration": 16,
@@ -6183,7 +12470,22 @@
       "visibility": [],
       "allowed_next": [
         "phase_two_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "phase_two_advance",
+      "movement": "plant or follow gait speed"
     },
     "phase_two_sprint": {
       "duration": 12,
@@ -6207,7 +12509,54 @@
       "visibility": [],
       "allowed_next": [
         "phase_two_idle"
-      ]
+      ],
+      "vfx": [
+        {
+          "effect": "impact",
+          "tick": 0,
+          "end": 0,
+          "anchor": "root"
+        },
+        {
+          "effect": "path",
+          "tick": 0,
+          "end": 11,
+          "anchor": "root"
+        },
+        {
+          "effect": "afterimage",
+          "tick": 0,
+          "end": 11,
+          "anchor": "pelvis",
+          "interval_ticks": 2
+        },
+        {
+          "effect": "speed",
+          "tick": 0,
+          "end": 11,
+          "anchor": "shoulderL"
+        },
+        {
+          "effect": "speed",
+          "tick": 0,
+          "end": 11,
+          "anchor": "shoulderR"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "phase_two_sprint",
+      "movement": "plant or follow gait speed"
     },
     "phase_two_entry": {
       "duration": 9,
@@ -6215,13 +12564,29 @@
         2
       ],
       "allowed_next": [
-        "right_draw@9"
+        "phase_two_rend",
+        "phase_two_finish"
       ],
       "id": "phase_two_entry",
       "loop": false,
       "sound_cues": {},
       "effects": [],
-      "visibility": []
+      "visibility": [],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "phase_two_entry",
+      "movement": "plant or follow gait speed"
     },
     "phase_two_reset": {
       "duration": 12,
@@ -6235,7 +12600,22 @@
       "visibility": [],
       "allowed_next": [
         "phase_two_idle"
-      ]
+      ],
+      "vfx": [],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "phase_two_reset",
+      "movement": "plant or follow gait speed"
     },
     "parry": {
       "duration": 17,
@@ -6283,7 +12663,52 @@
           "lifetime": 2
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 5,
+          "end": 5,
+          "anchor": "swordL",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 5,
+          "end": 5,
+          "anchor": "swordL",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 5,
+          "end": 5,
+          "anchor": "swordL",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 5,
+          "end": 8,
+          "anchor": "swordL"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "parry",
+      "movement": "plant or follow gait speed"
     },
     "phase_two_parry": {
       "duration": 12,
@@ -6331,7 +12756,52 @@
           "lifetime": 2
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 3,
+          "end": 3,
+          "anchor": "swordR",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 3,
+          "end": 3,
+          "anchor": "swordR",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 3,
+          "end": 3,
+          "anchor": "swordR",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 3,
+          "end": 6,
+          "anchor": "swordR"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "phase_two_parry",
+      "movement": "plant or follow gait speed"
     },
     "parried": {
       "duration": 6,
@@ -6370,7 +12840,52 @@
           "count": 7
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 0,
+          "end": 3,
+          "anchor": "swordR"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "parried",
+      "movement": "plant or follow gait speed"
     },
     "parried_left": {
       "duration": 6,
@@ -6409,7 +12924,52 @@
           "count": 7
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 0,
+          "end": 3,
+          "anchor": "swordL"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "parried_left",
+      "movement": "plant or follow gait speed"
     },
     "phase_two_parried": {
       "duration": 6,
@@ -6448,7 +13008,52 @@
           "count": 7
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 0,
+          "end": 3,
+          "anchor": "swordR"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "phase_two_parried",
+      "movement": "plant or follow gait speed"
     },
     "phase_two_parried_left": {
       "duration": 6,
@@ -6487,7 +13092,52 @@
           "count": 7
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 0,
+          "end": 3,
+          "anchor": "swordL"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "phase_two_parried_left",
+      "movement": "plant or follow gait speed"
     },
     "verdict_bind_1": {
       "duration": 4,
@@ -6529,7 +13179,52 @@
           "count": 7
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 0,
+          "end": 3,
+          "anchor": "swordL"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "verdict_bind_1",
+      "movement": "plant or follow gait speed"
     },
     "verdict_bind_2": {
       "duration": 4,
@@ -6571,7 +13266,52 @@
           "count": 7
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 0,
+          "end": 3,
+          "anchor": "swordR"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "verdict_bind_2",
+      "movement": "plant or follow gait speed"
     },
     "verdict_bind_3": {
       "duration": 4,
@@ -6613,7 +13353,52 @@
           "count": 7
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordL",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 0,
+          "end": 3,
+          "anchor": "swordL"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "verdict_bind_3",
+      "movement": "plant or follow gait speed"
     },
     "verdict_bind_4": {
       "duration": 4,
@@ -6655,7 +13440,52 @@
           "count": 7
         }
       ],
-      "visibility": []
+      "visibility": [],
+      "vfx": [
+        {
+          "effect": "clash",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "along": 0.57
+        },
+        {
+          "effect": "splinter",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "count": 13,
+          "along": 0.57
+        },
+        {
+          "effect": "cinder",
+          "tick": 0,
+          "end": 0,
+          "anchor": "swordR",
+          "count": 18,
+          "along": 0.57
+        },
+        {
+          "effect": "razor",
+          "tick": 0,
+          "end": 3,
+          "anchor": "swordR"
+        }
+      ],
+      "root_curve": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "trajectory": "verdict_bind_4",
+      "movement": "plant or follow gait speed"
     }
   }
 }

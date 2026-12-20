@@ -6,7 +6,7 @@ from PIL import Image
 meta=read('manifest.json');combat=read('animations/combat.json')
 data=combat['clips'];tracks=read('animations/blades.json')['samples']
 assert set(clips)==set(meta['animations'])==set(data)
-assert {k for k,c in clips.items() if c['impact']}==set(tracks)
+assert set(clips)==set(tracks)
 seen={''};faces=0
 for b in rig:
     assert b['parent'] in seen and b['name'] not in seen
@@ -54,7 +54,7 @@ for key,c in clips.items():
         assert fx['anchor'] in seen|{'blade_intersection'} and fx['sprite'] in combat['effects']
     if 'hide_ticks' in c:
         a,b=c['hide_ticks']
-        assert b+1-a==10 and m['markers']['disappear']==a and m['markers']['reappear']==b+1
+        assert b+1-a==(6 if m['phase']==[2] else 10) and m['markers']['disappear']==a and m['markers']['reappear']==b+1
         assert all(not (a<=t<=b) for t in c['impact'])
         assert next(h for h in hits if h['impact']>b)['warning']>=b+1
         for ev,times in m['sound_cues'].items():
