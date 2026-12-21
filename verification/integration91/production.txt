@@ -1,0 +1,31 @@
+[12:06:32] #7 F Ashjaw BlockPos{x=100, y=4, z=103} stage=1 remaining=2 boss=goblin_warrior
+[12:06:32] Found Goblin Scout
+[12:06:32] Entity '781e9480-5d79-48ae-9dd7-6af9ddfc8205' cannot be found
+[12:06:32] Found Goblin Fighter
+[12:06:32] Fighter {level:4,stats:[I;0,0,0,0,0,0],xp:134,awake:1b,title:"",class:"",required:200,points:9,revision:11L}
+[12:06:32] VIT 1710.0 (base 10.0, flat 1700.0, pct 0.0, x1.0)
+[12:06:32] END 350.0 (base 10.0, flat 340.0, pct 0.0, x1.0)
+[12:06:33] Observer {level:4,stats:[I;0,0,0,0,0,0],xp:134,awake:1b,title:"",class:"",required:200,points:9,revision:11L}
+[12:06:33] VIT 690.0 (base 10.0, flat 680.0, pct 0.0, x1.0)
+[12:06:33] END 690.0 (base 10.0, flat 680.0, pct 0.0, x1.0)
+[12:06:33] INT 690.0 (base 10.0, flat 680.0, pct 0.0, x1.0)
+[12:06:42] Found Fighter
+[12:06:42] Found Observer
+[12:06:49] #7 F Ashjaw BlockPos{x=100, y=4, z=103} stage=1 remaining=2 boss=goblin_warrior
+[12:06:49] Found Goblin Scout
+[12:06:50] Found Fighter
+[12:06:50] Found Observer
+[12:07:02] Replaced slot slot.hotbar.5 with 6 * [Stick]
+[12:07:03] Found Fighter
+[12:07:03] Found Observer
+[12:07:03] Set Fighter's game mode to Survival Mode
+[12:07:03] Set Observer's game mode to Survival Mode
+[12:07:03] Set Fighter's game mode to Creative Mode
+[12:07:03] Set Observer's game mode to Creative Mode
+[12:07:04] Set Fighter's game mode to Survival Mode
+[12:07:04] Set Observer's game mode to Survival Mode
+[12:07:05] Set Fighter's game mode to Creative Mode
+[12:07:05] Set Observer's game mode to Creative Mode
+[12:07:06] Found Fighter
+[12:07:06] Found Observer
+[12:07:06] #7 F Ashjaw BlockPos{x=100, y=4, z=103} stage=1 remaining=2 boss=goblin_warrior

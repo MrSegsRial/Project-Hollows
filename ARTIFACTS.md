@@ -1,12 +1,12 @@
 # Ascension artifacts
 
-[Install 0.0.9](INSTALL.md) on both sides. The 142 designs, rank assignments, 32×32 textures and modifier definitions come from feature/artifact-catalog at 33ccf4d.
+[Install 0.0.9.1](INSTALL.md) on both sides. The 142 designs, rank assignments, 32×32 textures come from the original catalog. New rolls use Essence of Power ranges.
 
 ## Equipment
 
 After awakening, press **E** in survival or select Inventory from the System. Place a ring in one of the three left or three right sockets beside the player inventory. Hover for rank, bonus and penalty. Flawless rings have no penalty. A ring in your offhand does not apply modifiers. Empty sockets are gray. Higher tiers change border color.
 
-These are ordinary slots appended to the player's inventory container. Minecraft handles the carried stack and window transactions. The mod accepts one ring per socket. Equipment has no separate client-authored roll or transfer packet. Each occupied slot contributes its own two modifier keys. The server writes the complete stacks to PlayerPersisted / AscensionRingsV2 and refreshes modifiers on equipment changes. Equipped rings persist through death. Clear inventory space before returning items from older ten-slot saves.
+The server opens a separate Survival window with sockets 46–51. Window zero retains the 46 vanilla slots in both modes. Minecraft handles the carried stack and window transactions. The mod accepts one ring per socket. Equipment has no separate client-authored roll or transfer packet. Each occupied slot contributes its own two modifier keys. The server writes the complete stacks to PlayerPersisted / AscensionRingsV2 and refreshes modifiers on equipment changes. Equipped rings persist through death. Clear inventory space before returning items from older ten-slot saves.
 
 Find rings in dungeons or use `/give @p projecthollow:artifact_bloodthirst 1`. The server initializes an unrolled item when carried. Status in the hologram still shows modifier sources and temporary effects.
 
@@ -20,7 +20,7 @@ For server loot use `Artifacts.create("artifact_bloodthirst", world.rand, false)
 
 ## Balance
 
-On first start the mod copies ascension/artifacts.json to config/ascension-artifacts.json. Stop the server before editing. Keep all 142 IDs, names and ranks fixed. The SSS list contains seven supplied names. Configure each entry independently.
+On first start the mod copies ascension/artifacts.json to config/ascension-artifacts-091.json. Stop the server before editing. Keep all 142 IDs, names and ranks fixed. The SSS list contains seven supplied names. Configure each entry independently.
 
 * pool contains two to five different STR, END, VIT, AGI, PER or INT keys. Half the time the first key wins directly. Otherwise pick uniformly from the entire pool.
 * positive and negative are inclusive integer magnitude pairs between 1 and 100000. Apply one flat bonus and deduct one roll from a random attribute outside the pool. Attribute framework limits still apply.

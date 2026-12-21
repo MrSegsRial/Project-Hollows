@@ -1,5 +1,14 @@
 # Project: Ascension changelog
 
+## 0.0.9.1 — Essence of Power
+
+* Separated Survival sockets from Creative slot numbering while preserving saved rings and modifiers.
+* Added persistent pursuit, committed marker-based attacks, aimed archery and configurable knockback resistance across the dungeon roster. Annaza resists ordinary knockback.
+* Increased encounter budgets, added integrated lighting and family details, and moved procedural rewards into shared chests.
+* Integrated engraved stones, Gold, System sales, the level 200 curve, updated artifact ranges and once-per-run completion XP.
+* Added positional combat and dungeon audio, nearby natural Gate chat and a longer configurable HUD range.
+* See [upgrade steps](INSTALL.md) and [verification](VERIFICATION-091.md).
+
 ## 0.0.9 — Into the Depths
 
 * Replaced the fixed plan for new Gates with saved, seeded room graphs, rising and descending connectors, optional elites and caches, and separate Ashjaw and Hollowborn architecture. Construction advances across ticks.

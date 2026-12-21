@@ -1,6 +1,6 @@
 # The System · Phase 1.1
 
-Install the same 0.0.9 JAR on both sides using Forge 14.23.5.2860, Minecraft 1.12.2 and Java 8. See [installation](INSTALL.md).
+Install the same 0.0.9.1 JAR on both sides using Forge 14.23.5.2860, Minecraft 1.12.2 and Java 8. See [installation](INSTALL.md).
 
 ## Play
 
@@ -14,12 +14,12 @@ Status shows your six primary attributes, derived values, remaining points and a
 
 * PlayerSystem handles the server respawn event. A return from the End is excluded. The first death respawn flips the locked profile once. Login, subsequent death and dimension changes synchronize the profile without replaying the introduction. Forge copies the PlayerPersisted subcompound during player replacement. HollowSystem retains the original key and is saved with the individual player. Class and title identifiers start empty.
 * Snapshot (9) carries NBT and a one-time welcome flag only to the owner. Allocate (10) carries six signed 32-bit deltas and the observed revision. The sender's connection supplies the player. Its server thread checks the player is current, alive and connected, then verifies awakening, index, revision and point balance. Each accepted mutation advances the revision. Concurrent clicks against one revision commit at most one batch. The client waits for the new snapshot. No client XP, level, target UUID or cost is trusted.
-* The next level requires `floor(baseXP × level^exponent)` with defaults 100 and 1.65. The first thresholds are 100, 313 and 612. The server clamps the exponent to 1–4, caps thresholds at one billion and uses a long accumulator. Level 10,000 is the ceiling. Each level grants five points by default. The server recalculates thresholds on restore, retaining level, XP and allocations. Excess XP carries into further levels. Clients display the server threshold. In projecthollow.cfg, use system.baseXP, exponent, points and convertOrbs. The old xpStep and orbXP keys are ignored. Vanilla orb conversion now defaults off, including on upgraded saves. Enable convertOrbs only if you also want orb XP before Mending.
+* The next level requires `floor(baseXP × level^exponent)` with defaults 25 and 1.5. The first thresholds are 25, 70 and 129. The server clamps the exponent to 1–4, caps thresholds at one billion and uses a long accumulator. The default cap is 200. Each level grants three points by default. The server recalculates thresholds on restore, retaining level, XP and allocations. Excess XP carries into further levels. Clients display the server threshold. In projecthollow.cfg, use essence.baseXP, essence.exponent, essence.points, essence.levelCap and system.convertOrbs. The old xpStep and orbXP keys are ignored. Vanilla orb conversion now defaults off, including on upgraded saves. Enable convertOrbs only if you also want orb XP before Mending.
 * Operators with permission level 2 can read a profile using `/phsystem <player> inspect`. The release removes development overrides for awakening, levels and XP.
 
 ## Monster rewards
 
-The monsterxp category in projecthollow.cfg assigns individual rewards to the 22 dungeon species and Annaza. Use a quoted registry name such as `I:"minecraft:husk"=32` and restart. Zero disables a reward. Other hostiles default to 25. Annaza defaults to 4,000.
+The essence.normal and essence.boss categories control kill rewards by actual creature rank. essence.annaza is separate. The monsterxp category still controls vanilla and fallback rewards. Gate completion uses essence.gate once for each qualifying contributor alive in the same instance at completion. Kill XP remains split. Completion XP is individual.
 
 
 MonsterXP tracks post-mitigation LivingDamageEvent amounts up to remaining HP by monster and player UUID. The default minimumDamage is one HP in total. A gap over participationTicks (600 ticks by default) resets that player's contribution. Server-only records expire and are not saved across restarts. The attacker must be awakened and the true source of the damage. Future projectiles and abilities should supply their player owner via DamageSource.getTrueSource(). Do not separately grant kill XP.
@@ -72,7 +72,7 @@ In the 1.1 gallery, [eye-level placement](docs/system/side.png) left the center 
 
 ## World-space verification
 
-The following checks were recorded on the 0.0.7 baseline. The hologram implementation carries over. Both sides now require 0.0.9.
+The following checks were recorded on the 0.0.7 baseline. The hologram implementation carries over. Both sides now require 0.0.9.1.
 
 In an integrated Forge world at 1152×810, the gallery opened the panel nine times. Each camera ran GUI scales 1, 2 and 3 paired with Left/Low, Center/High and Right/Ultra respectively. Every run picked Status and returned to Home with the same anchor. The harness posted a Forge left press and forwarded an uncancelled press to the vanilla attack binding. Status opened and the server's target went from 10 to 9 HP. Moving the player one block toward the panel reduced the ray distance from 2.35 to 1.35 blocks. This was automated input on software GL. No hardware frame-rate claim is implied.
 
