@@ -11,9 +11,12 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;
 
-@Mod(dependencies="required-after:geckolib3",modid="projecthollow",name="Project: Ascension",version="0.0.9.1",acceptableRemoteVersions="[0.0.9.1]",acceptedMinecraftVersions="[1.12.2]")
+@Mod(dependencies="required-after:geckolib3;after:epicfight",modid="projecthollow",name="Project: Ascension",version="0.0.9.1",acceptableRemoteVersions="[0.0.9.1]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
+    @Mod.EventHandler public void weaponAnimations(FMLPostInitializationEvent event){
+        if(Loader.isModLoaded("epicfight"))MoltenEpic.install();
+    }
     public static class Proxy {
         public void gate(GateStatus m){}
         public void models() {}

@@ -116,6 +116,7 @@ public final class MoltenFist extends Item {
                 fx.setDouble("X",target.x);fx.setDouble("Y",target.y);fx.setDouble("Z",target.z);
             }
             casts.put(p,new Cast(s,p.dimension,target,h));
+            if(net.minecraftforge.fml.common.Loader.isModLoaded("epicfight"))MoltenEpic.cast(p,meteor);
         }
         return new ActionResult<>(EnumActionResult.SUCCESS,s);
     }
@@ -141,9 +142,9 @@ public final class MoltenFist extends Item {
         int t=c.age++;
         WorldServer w=(WorldServer)p.world;
         if(c.mark==null){
-            if(t%5==0){
+            if(t>=3&&t<=28&&(t-3)%5==0){
                 Vec3d aim=p.getLookVec(),eye=p.getPositionEyes(1);
-                Vec3d side=new Vec3d(aim.z,0,-aim.x).scale(t%10==0?.34:-.34);
+                Vec3d side=new Vec3d(aim.z,0,-aim.x).scale((t-3)%10==0?.34:-.34);
                 p.swingArm(EnumHand.MAIN_HAND);
                 sound(w,eye,SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP,1.5f-t*.025f);
                 for(int i=4;i<=12;i+=2){
@@ -151,9 +152,9 @@ public final class MoltenFist extends Item {
                     if(w.rayTraceBlocks(eye,q)!=null)break;
                     sparks(w,q,1);
                 }
-                if(t%10==0&&strike(p,p.getPositionVector(),4.1,14+c.heat*.12f,false))warm(p,10);
+                if((t-3)%10==0&&strike(p,p.getPositionVector(),4.1,14+c.heat*.12f,false))warm(p,10);
             }
-            if(t>=25)end(p,c);
+            if(t>=31)end(p,c);
         }else{
             Vec3d q=c.mark;
             if(p.getDistanceSq(q.x,q.y,q.z)>400||!w.isBlockLoaded(new BlockPos(q))||

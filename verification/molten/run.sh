@@ -16,4 +16,4 @@ repositories { maven { url uri('build/molten-test') } }
 dependencies { implementation fg.deobf('local:epic:2.2.8') }
 minecraft.accessTransformer = file('build/molten-test/epic-at.cfg')
 GRADLE
-bash gradlew -b "$script" runClient -I verification/molten/test.gradle
+bash gradlew -PfistApi=local:epic:2.2.8 -b "$script" runClient -I verification/molten/test.gradle

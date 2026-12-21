@@ -15,7 +15,7 @@ import net.minecraftforge.fml.relauncher.Side;
 
 @Mod.EventBusSubscriber(modid="projecthollow",value=Side.CLIENT)
 public final class FurnaceEffects implements LegionFx.Pose {
-    private static Cue effect(String shape,int start,int end,double size,int color){
+    static Cue effect(String shape,int start,int end,double size,int color){
         Cue c=new Cue();c.kind=shape;c.start=start;c.end=end;c.radius=size;c.rgb=color;c.lock=-1;c.node="fire";return c;
     }
     private static final Cue[] METEOR={
@@ -49,16 +49,17 @@ public final class FurnaceEffects implements LegionFx.Pose {
         float f=e.getPartialTicks();
         for(EntityPlayer p:mc.world.playerEntities){
             if(p.getHeldItemMainhand().getItem()!=MoltenFist.ITEM||p.getDistanceSq(view)>4096)continue;
+            V camera=new V(view.lastTickPosX+(view.posX-view.lastTickPosX)*f,
+                view.lastTickPosY+(view.posY-view.lastTickPosY)*f,view.lastTickPosZ+(view.posZ-view.lastTickPosZ)*f);
+            if(net.minecraftforge.fml.common.Loader.isModLoaded("epicfight")&&(view!=p||mc.gameSettings.thirdPersonView!=0))
+                KnuckleTrace.draw(p,f,camera);
             NBTTagCompound fx=p.getHeldItemMainhand().getSubCompound("MoltenCast");
             if(fx==null||fx.getInteger("Owner")!=p.getEntityId())continue;
             double t=mc.world.getTotalWorldTime()-fx.getLong("Start")+f;
-            if(t<0||t>=27)continue;
+            if(t<0||t>=30)continue;
             FurnaceEffects pose=new FurnaceEffects(p,fx,f,t);
             pose.meteor=fx.getBoolean("Meteor");
-            if(!pose.meteor&&t>=26)continue;
             METEOR[0].radius=METEOR[4].radius=3+Math.min(100,Math.max(0,fx.getInteger("Power")))*.02;
-            V camera=new V(view.lastTickPosX+(view.posX-view.lastTickPosX)*f,
-                view.lastTickPosY+(view.posY-view.lastTickPosY)*f,view.lastTickPosZ+(view.posZ-view.lastTickPosZ)*f);
             LegionRender.pass.draw(LegionRender.shader,HollowConfig.vfxShaders,HollowConfig.vfxQuality.ordinal(),
                 pose.meteor?METEOR:FISTS,pose.meteor?t:t%5,pose,camera);
         }

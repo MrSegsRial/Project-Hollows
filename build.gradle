@@ -21,6 +21,7 @@ minecraft {
 dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
     implementation fg.deobf("maven.modrinth:geckolib:PePYVhnE")
+    compileOnly fg.deobf(project.findProperty("fistApi") ?: "maven.modrinth:epic-fight:gDDYyt4W")
     testImplementation 'junit:junit:4.13.2'
 }
 jar { manifest { attributes("Implementation-Title": "Project: Ascension", "Implementation-Version": project.version) } }
