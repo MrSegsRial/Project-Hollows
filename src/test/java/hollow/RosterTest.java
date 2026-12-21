@@ -7,7 +7,7 @@ import org.junit.Test;
 public class RosterTest {
  @Test public void resources(){
     int count=0;
-    assertEquals(22,Roster.all.length);
+    assertEquals(23,Roster.all.length);
     for(Roster r:Roster.all){
         assertNotNull(r.type);
         if(r.boss)count++;
@@ -18,7 +18,7 @@ public class RosterTest {
             assertNotNull(c.tracks);
         }
     }
-    assertEquals(11,count);
+    assertEquals(12,count);
  }
  @Test public void effects(){
     Map<String,LegionFx.Cue[]> map=new com.google.gson.Gson().fromJson(new InputStreamReader(getClass().getResourceAsStream("/assets/projecthollow/legion_fx.json")),new com.google.gson.reflect.TypeToken<Map<String,LegionFx.Cue[]>>(){}.getType());
@@ -28,6 +28,6 @@ public class RosterTest {
         assertNotNull(Roster.find(a[0]).clips.get(a[1]));
         total+=map.get(key).length;
     }
-    assertEquals(33,map.size());assertEquals(155,total);
+    assertEquals(38,map.size());assertEquals(180,total);
  }
 }

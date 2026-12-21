@@ -17,6 +17,6 @@ public class BossThemeTest {
         Integer.decode(theme.get("frame").getAsString());
         assertTrue(theme.get("width").getAsInt()>=32);
     }
-    assertEquals(12,colors.size());
+    assertEquals(13,colors.size());
  }
 }

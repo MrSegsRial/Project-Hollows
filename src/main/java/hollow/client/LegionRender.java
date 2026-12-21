@@ -33,6 +33,7 @@ final class LegionRender extends GeoEntityRenderer<Raider> implements LegionFx.P
     final Map<String,LegionFx.Cue[]> actions=new HashMap<>();
     LegionRender(RenderManager m,Roster r){
         super(m,new Model(r.id));
+        if(r.type==Vesper.class)addLayer(new VesperLight(this));
         for(String k:r.clips.keySet())actions.put(k,scores.get(r.id+"/"+k));
     }
     static void install(){

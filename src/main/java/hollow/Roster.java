@@ -50,6 +50,7 @@ public final class Roster {
             EntityRegistry.registerModEntity(new ResourceLocation("projecthollow",r.id),r.type,"projecthollow."+r.id,i++,mod,96,1,true);
         }
     }
+    static {find("vesper").type=Vesper.class;}
     public static final class GoblinArcher extends Raider {public GoblinArcher(World w){super(w,"goblin_archer");}}
     static {find("goblin_archer").type=GoblinArcher.class;}
     public static final class GoblinAssassin extends Raider {public GoblinAssassin(World w){super(w,"goblin_assassin");}}
