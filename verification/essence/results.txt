@@ -1,0 +1,6 @@
+[11:38:00] [Server thread/INFO] [STDOUT]: [hollow.Check:init:22]: ESSENCE PASS invalid sales, progression, boss NBT, registration and sound dispatch
+[11:38:00] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:audio:49]: ESSENCE PASS playback hook
+[11:38:01] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:33]: ESSENCE PASS all models
+[11:38:04] [Server thread/INFO] [STDOUT]: [hollow.Check:persist:29]: ESSENCE PASS sale, replay protection and disk reload
+[11:38:07] [Server thread/INFO] [STDOUT]: [hollow.client.Capture:lambda$run$0:41]: ESSENCE PASS server respawn
+[11:38:07] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:43]: ESSENCE PASS respawn balance sync
