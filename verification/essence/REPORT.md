@@ -10,3 +10,11 @@ The Java 8 Forge 1.12.2 build (14.23.5.2860, stable 39) passed all 40 JUnit test
 * No N4020 benchmarks, live internet sessions, latency simulation, forced-crash recovery, economy playtesting, dimension-travel scenario or full dungeon AI trigger tests were performed.
 
 For isolated integrated testing only, run runClient -I verification/essence/test.gradle in a throwaway workspace. The probe creates a fresh world, manipulates inventory and kills the test player. Clean build without this script before distributing. LocalServer and LocalClient in verification/localess are separate opt-in development probes for a private local server with Alice and Bob. Never add them to a normal build.
+
+## Dedicated server and two local clients
+
+A separate Java 8 Forge development server bound exclusively to 127.0.0.1 with two offline test identities. The original native transport rejected one connection twice with an unregistered-packet encoder error during handshake. The cause remains unresolved. With use-native-transport=false and staggered launches both clients joined. This setting was local to the test server. The release does not alter networking transport.
+
+Alice alone defeated a zombie and reached level 2 while Bob stayed at level 1. Both damaged the second zombie and shared all 25 XP (Alice 12, Bob 13). Alice used the Shop to sell five F stones at 10 G each. Her balance rose from 100 to 150 and her stack went from five to zero. Bob kept all five stones and 200 G. Both clients reported the expected private balances and XP. All 36 configured prices in the generated server configuration matched the requested table. See verification/localess/results.txt.
+
+After stopping and restarting the dedicated server with the saved world, the server read 150 G and 200 G for the two reconnecting players. Alice also logged her client balance. Bob joined late and his second client balance log did not arrive before the harness shut down.

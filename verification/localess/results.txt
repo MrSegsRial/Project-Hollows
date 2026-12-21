@@ -1,0 +1,7 @@
+[11:44:48] [Server thread/INFO] [STDOUT]: [hollow.LocalServer:run:33]: LOCAL solo 2 bystander 1
+[11:44:50] [Server thread/INFO] [STDOUT]: [hollow.LocalServer:run:37]: LOCAL split 12 13
+[11:44:56] [Server thread/INFO] [STDOUT]: [hollow.LocalServer:run:40]: LOCAL balance 150 200 stacks 0 5
+[11:44:55] [Client thread/INFO] [STDOUT]: [hollow.client.LocalClient:run:17]: LOCAL owner Alice 150 XP 12
+[11:44:55] [Client thread/INFO] [STDOUT]: [hollow.client.LocalClient:run:17]: LOCAL owner Bob 200 XP 13
+[11:46:31] [Server thread/INFO] [STDOUT]: [hollow.LocalServer:run:25]: LOCAL restart 150 200
+[11:45:58] [Client thread/INFO] [STDOUT]: [hollow.client.LocalClient:run:17]: LOCAL owner Alice 150 XP 12
