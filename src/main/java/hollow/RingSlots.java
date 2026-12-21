@@ -8,7 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
 
-/** Six ordinary window-zero slots. PlayerPersisted travels with the vanilla player save and respawn. */
+/** Six survival equipment window slots. PlayerPersisted travels with the vanilla player save and respawn. */
 public final class RingSlots {
     public static final int PER_HAND=3, COUNT=2*PER_HAND;
     static final String KEY="AscensionRingsV2",LEGACY="AscensionRings";

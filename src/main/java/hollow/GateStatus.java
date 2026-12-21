@@ -22,8 +22,8 @@ public class GateStatus implements IMessage,IMessageHandler<GateStatus,IMessage>
             Dungeon.Run r=null;
             if(inside)r=data.runs.get(Portal.current(player));
             else{
-                double best=32*32;
-                for(Portal gate:world.getEntitiesWithinAABB(Portal.class,player.getEntityBoundingBox().grow(32))){
+                int radius=HollowConfig.gateHudRadius;double best=radius*radius;
+                for(Portal gate:world.getEntitiesWithinAABB(Portal.class,player.getEntityBoundingBox().grow(radius))){
                     double distance=player.getDistanceSq(gate);
                     if(distance<best){best=distance;r=data.runs.get(gate.id);}
                 }

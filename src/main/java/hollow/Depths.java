@@ -130,7 +130,7 @@ final class Depths {
         // A solid backing seals the gaps above stepped vaults and uneven rock.
         for(int y=roof+1;y<=10;y++)put(w,p.up(y),r.ash?STONE:STONEBRICK);
         if(n==null){
-            if(hash%9==0)put(w,p.up(4),r.ash?GLOWSTONE:SEA_LANTERN);
+            if(Math.floorMod(t.x+t.z,6)==0)put(w,p.up(5),r.ash?GLOWSTONE:SEA_LANTERN);
             return;
         }
         if(r.ash){
@@ -152,6 +152,13 @@ final class Depths {
             if(u==3&&v%4==0)put(w,p.down(),SEA_LANTERN);
         }
         if(u==0&&v==0)put(w,p.up(roof-1),r.ash?GLOWSTONE:SEA_LANTERN);
+        if(n.role==CACHE&&u==3&&v==2)put(w,p.down(),GOLD_BLOCK);
+        if(!r.ash&&u==n.w-2&&v==1){
+            put(w,p,QUARTZ_BLOCK);put(w,p.up(),SEA_LANTERN);put(w,p.up(2),STONE_SLAB);
+        }
+        if(r.ash&&n.w>=7&&u==n.w-2&&v==2){
+            put(w,p,LOG);put(w,p.up(),OAK_FENCE);put(w,p.up(2),TORCH);
+        }
         if(u<4||v<3)return;
         if(r.ash){
             if(u==n.w-3&&v==3){
@@ -175,6 +182,8 @@ final class Depths {
         for(int a=-2;a<=2;a++)for(int y=0;y<5;y++)
             put(w,r.at(n.x-12*DX[d]+a*DZ[d],n.z-12*DZ[d]-a*DX[d]).up(n.y+y),block);
     }
+    static final String[] TRIBAL={"tribal_drums","tribal_wind","tribal_chatter","tribal_pebbles"};
+    static final String[] CRYPT={"crypt_draft","crypt_whispers","crypt_chains","crypt_drone","crypt_bones"};
     static void visit(Run r,EntityPlayerMP p,HollowManager data){
         WorldServer w=p.getServerWorld();
         int x=p.getPosition().getX()-Dungeon.center(r.id),z=p.getPosition().getZ()-Dungeon.row(r.id);
@@ -182,23 +191,26 @@ final class Depths {
             p.connection.setPlayerLocation(Dungeon.center(r.id)+.5,64,Dungeon.row(r.id)+.5,0,0);return;
         }
         if(!p.isEntityAlive()||p.isSpectator()||r.stage==4||w.getDifficulty()==EnumDifficulty.PEACEFUL)return;
-        for(int i=1;i<r.layout.nodes.size();i++){
+        for(int i=0;i<r.layout.nodes.size();i++){
             Node n=r.layout.nodes.get(i);
-            if(n.cleared||!n.contains(x,z))continue;
+            if(!n.contains(x,z))continue;
+            if(w.getTotalWorldTime()>=n.soundAt){
+                n.soundAt=w.getTotalWorldTime()+180+w.rand.nextInt(121);
+                String[] ambient=r.ash?TRIBAL:CRYPT;
+                BlockPos source=r.at(n.x,n.z).up(n.y+2);
+                EssenceAudio.playAt(p,ambient[w.rand.nextInt(ambient.length)],source.getX(),source.getY(),source.getZ());
+            }
+            if(n.cleared){
+                if(!n.rewarded){Loot.reward(r,n,w,r.at(n.x,n.z).up(n.y));data.markDirty();}
+                return;
+            }
             if(n.role==CACHE){
                 n.cleared=true;data.markDirty();
                 Loot.reward(r,n,w,r.at(n.x,n.z).up(n.y));return;
             }
             if(n.enemies.isEmpty()||n.role==BOSS&&r.stage<2)return;
-            if(r.guards.containsValue(i)){
-                if(w.getTotalWorldTime()%100==0&&w.isAreaLoaded(r.at(n.x,n.z),16)){
-                    final int idx=i;
-                    if(r.guards.entrySet().removeIf(e->e.getValue()==idx&&w.getEntityFromUuid(e.getKey())==null)){
-                        r.active.retainAll(r.guards.keySet());data.markDirty();
-                    }
-                }
-                return;
-            }
+            // An absent UUID may live in an unloaded corridor. Only confirmed death removes it.
+            if(r.guards.containsValue(i))return;
             int j=0;
             for(String name:n.enemies){
                 Raider mob=Roster.find(name).create(w);
@@ -218,6 +230,8 @@ final class Depths {
         Integer idx=r.guards.remove(uuid);
         if(idx==null||!r.active.remove(uuid))return;
         data.markDirty();
+        net.minecraft.item.ItemStack stone=Loot.stone(mob);
+        if(!stone.isEmpty())r.layout.nodes.get(idx).stones.add(stone.serializeNBT().toString());
         if(r.guards.containsValue(idx))return;
         Node n=r.layout.nodes.get(idx);
         if(n.cleared)return;
@@ -229,7 +243,7 @@ final class Depths {
             // Any unfinished optional room is retired with the cleared cell.
             r.guards.clear();r.active.clear();
             Portal.spawn(w,center.south(3),r,true);
-            mob.entityDropItem(new net.minecraft.item.ItemStack(net.minecraft.init.Items.DIAMOND,HollowConfig.lootBase+r.rank),.5f);
+            Loot.complete(r,w);
         }else if(r.stage<2){
             for(Node room:r.layout.nodes)if(room.role==FIGHT&&!room.cleared)return;
             r.stage=2;seal(w,r,AIR);

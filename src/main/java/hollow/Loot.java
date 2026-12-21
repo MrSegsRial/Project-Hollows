@@ -33,16 +33,47 @@ final class Loot {
         }
         return Math.max(0,rank-rng.nextInt(role==Layout.Role.FIGHT?3:2));
     }
-    static void reward(Dungeon.Run r,Layout.Node n,WorldServer w,BlockPos p){
-        if(n.rewarded)return;
+    static ItemStack stone(Raider mob){
+        String name=mob.spec.id.replace('_',' ');
+        StringBuilder title=new StringBuilder();
+        for(String part:name.split(" ")){
+            if(title.length()>0)title.append(' ');
+            title.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        }
+        return Stones.roll(mob.spec.rank,mob.spec.boss,title.toString(),mob.world.rand);
+    }
+    static void complete(Dungeon.Run r,WorldServer w){
+        if(r.stage!=4||r.paid)return;
+        r.paid=true;
+        for(UUID id:r.contributors){
+            net.minecraft.entity.player.EntityPlayerMP p=w.getMinecraftServer().getPlayerList().getPlayerByUUID(id);
+            if(p!=null&&p.world==w&&p.isEntityAlive()&&!p.isSpectator()&&Portal.current(p)==r.id)
+                MonsterXP.completeGate(p,Dungeon.RANK[r.rank]);
+        }
+    }
+    // The chest only materializes after unlock. Vanilla saves the remaining inventory.
+    static void reward(Dungeon.Run r,Layout.Node n,WorldServer w,BlockPos center){
+        if(n.rewarded||!n.cleared)return;
+        BlockPos p=center.add(3,0,2);
+        w.getChunk(p);
+        if(!w.isAirBlock(p))return;
+        if(!w.setBlockState(p,net.minecraft.init.Blocks.CHEST.getDefaultState(),3))return;
+        net.minecraft.tileentity.TileEntityChest chest=(net.minecraft.tileentity.TileEntityChest)w.getTileEntity(p);
+        chest.setCustomName(n.role==Layout.Role.BOSS?"Gate spoils":n.role==Layout.Role.CACHE?"Hidden treasure":"Encounter spoils");
         n.rewarded=true;
         Random rng=new Random(r.layout.seed^Long.rotateLeft(p.toLong(),17));
-        if(n.role==Layout.Role.CACHE)w.spawnEntity(new EntityItem(w,p.getX()+.5,p.getY()+.5,p.getZ()+.5,
-            new ItemStack(net.minecraft.init.Items.GOLD_INGOT,r.rank+1)));
-        if(rng.nextInt(100)>=chances[n.role.ordinal()])return;
-        List<String> ids=pools.get(tier(r.rank,n.role,rng));
-        if(ids.isEmpty())return;
-        ItemStack item=Artifacts.create(ids.get(rng.nextInt(ids.size())),rng,false);
-        w.spawnEntity(new EntityItem(w,p.getX()+.5,p.getY()+.5,p.getZ()+.5,item));
+        chest.setInventorySlotContents(0,n.role==Layout.Role.BOSS?
+            new ItemStack(net.minecraft.init.Items.DIAMOND,HollowConfig.lootBase+r.rank):
+            new ItemStack(n.role==Layout.Role.CACHE?net.minecraft.init.Items.GOLD_INGOT:net.minecraft.init.Items.IRON_NUGGET,r.rank+1));
+        int slot=2;
+        for(String text:n.stones)try{
+            chest.setInventorySlotContents(slot++,new ItemStack(net.minecraft.nbt.JsonToNBT.getTagFromJson(text)));
+        }catch(net.minecraft.nbt.NBTException bad){throw new IllegalStateException(bad);}
+        n.stones.clear();
+        if(rng.nextInt(100)<chances[n.role.ordinal()]){
+            List<String> ids=pools.get(tier(r.rank,n.role,rng));
+            if(!ids.isEmpty())chest.setInventorySlotContents(1,Artifacts.create(ids.get(rng.nextInt(ids.size())),rng,false));
+        }
+        chest.markDirty();
     }
 }

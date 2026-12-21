@@ -58,6 +58,7 @@ public final class Annaza extends HighEthereal {
     private static final IAttribute VITALITY=new RangedAttribute(null,"projecthollow.judgeHealth",1200,1,100000).setShouldWatch(true);
     @Override protected void applyEntityAttributes(){
         super.applyEntityAttributes();
+        getEntityAttribute(SharedMonsterAttributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
         getAttributeMap().registerAttribute(VITALITY);
     }
     @Override public IAttributeInstance getEntityAttribute(IAttribute key){
@@ -369,6 +370,7 @@ public final class Annaza extends HighEthereal {
     }
     public void readEntityFromNBT(NBTTagCompound n){
         super.readEntityFromNBT(n);
+        getEntityAttribute(SharedMonsterAttributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
         if(n.hasKey("Throne"))anchor=BlockPos.fromLong(n.getLong("Throne"));
         if(n.hasUniqueId("Sanctuary"))owner=n.getUniqueId("Sanctuary");
         facing=n.getFloat("Facing");dataManager.set(BIND,0);

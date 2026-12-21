@@ -39,6 +39,8 @@ public class Dungeon extends WorldProviderSurface {
                 archived=null;
             }
         }
+        Set<UUID> contributors=new HashSet<>();
+        boolean paid;
         Map<UUID,Integer> guards=new HashMap<>();
         Map<UUID,Long> returns=new HashMap<>();
         Run(){} // Gson defaults for legacy saves
@@ -57,7 +59,7 @@ public class Dungeon extends WorldProviderSurface {
                 if(!r.boss&&rank(r.rank)<=cap)choices.add(r);
             }
             boss=bosses.get(rng.nextInt(bosses.size())).id;
-            int budget=HollowConfig.baseThreat+rank*HollowConfig.rankThreat;
+            int budget=HollowConfig.baseThreat+rank*HollowConfig.rankThreat+HollowConfig.extraThreat*(1+rank/2);
             while(budget>0&&pack.size()<12){
                 final int remaining=budget;
                 choices.removeIf(r->rank(r.rank)+1>remaining);
@@ -81,12 +83,6 @@ public class Dungeon extends WorldProviderSurface {
             if(!p.isEntityAlive()||p.isSpectator())return;
             if(w.getDifficulty()==EnumDifficulty.PEACEFUL)return;
             if(stage==1||stage==3){
-                if(w.getTotalWorldTime()%100==0&&w.isAreaLoaded(at(0,18),24)){
-                    if(active.removeIf(uuid->w.getEntityFromUuid(uuid)==null)){
-                        if(active.isEmpty())stage--;
-                        m.markDirty();
-                    }
-                }
                 return;
             }
             if((stage==0&&z>=6)||(stage==2&&z>=24)){

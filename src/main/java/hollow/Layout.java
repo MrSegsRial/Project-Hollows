@@ -18,6 +18,8 @@ final class Layout {
         Role role;
         Style style;
         boolean cleared,rewarded;
+        List<String> stones=new ArrayList<>();
+        transient long soundAt;
         List<String> enemies=new ArrayList<>();
         int u(int a,int b){return (b-z)*DX[rotation]-(a-x)*DZ[rotation];}
         int v(int a,int b){return (a-x)*DX[rotation]+(b-z)*DZ[rotation];}

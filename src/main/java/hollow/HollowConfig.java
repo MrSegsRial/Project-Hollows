@@ -38,6 +38,9 @@ public class HollowConfig {
     @Config.RangeInt(min=0,max=8) public static int summonLimit=2;
     @Config.RangeInt(min=8,max=256) public static int buildColumns=64;
     @Config.RangeInt(min=30,max=86400) public static int idleSeconds=300;
+    @Config.RangeInt(min=32,max=512) public static int gateHudRadius=160;
+    @Config.RangeInt(min=0,max=4096) public static int gateAnnouncementRadius=512;
+    @Config.RangeInt(min=0,max=8) public static int extraThreat=2;
     public static int dungeonDimension=88;
     @Config.RangeInt(min=1,max=100000) public static int gateFrequency=160;
     @Config.RangeInt(min=1,max=12) public static int baseThreat=2,rankThreat=2,lootBase=1;

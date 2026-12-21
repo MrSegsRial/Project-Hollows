@@ -23,7 +23,8 @@ public final class CommandHollow extends CommandBase {
             if(rank<0||!ash&&!args[2].equalsIgnoreCase("undead"))throw new WrongUsageException(getUsage(s));
             BlockPos pos=args.length==6?parseBlockPos(s,args,3,false):s.getPosition().south(3);
             m.world.getChunk(pos);
-            s.sendMessage(new TextComponentString(Portal.create(m.world,pos,rank,ash).toString()));return;
+            Dungeon.Run created=Portal.create(m.world,pos,rank,ash);
+            s.sendMessage(new TextComponentString(created==null?"Gate spawn failed":created.toString()));return;
         }
         if(args.length<2||!args[0].equals("encounter")||s.getEntityWorld().provider.getDimension()!=0)throw new WrongUsageException(getUsage(s));
         s.sendMessage(new TextComponentString(encounter(HollowManager.get(server.getWorld(0)),s,args)));

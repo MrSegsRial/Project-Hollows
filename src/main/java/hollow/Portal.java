@@ -41,19 +41,27 @@ public class Portal extends Entity {
             if(random.nextInt(HollowConfig.gateFrequency)!=0)return;
             BlockPos pos=w.getHeight(new BlockPos(x*16+8,0,z*16+8));
             if(w.getBlockState(pos.down()).isTopSolid()&&w.isAirBlock(pos)&&w.isAirBlock(pos.up(2)))
-                create((WorldServer)w,pos,random.nextInt(6),random.nextBoolean());
+            {
+                Dungeon.Run run=create((WorldServer)w,pos,random.nextInt(6),random.nextBoolean());
+                int radius=HollowConfig.gateAnnouncementRadius;
+                if(run!=null&&radius>0)for(EntityPlayer listener:w.playerEntities)
+                    if(listener.getDistanceSqToCenter(pos)<=radius*radius)
+                        listener.sendMessage(new net.minecraft.util.text.TextComponentString("Gate opened • "+Dungeon.RANK[run.rank]+
+                            (run.ash?" Ashjaw":" Hollowborn Legion")+" • "+pos.getX()+", "+pos.getY()+", "+pos.getZ()));
+            }
         },100);
     }
     static Dungeon.Run create(WorldServer w,BlockPos p,int tier,boolean ash){
         HollowManager m=manager(w);
         Dungeon.Run r=new Dungeon.Run(m.runs.size()+1L,p,tier,ash,w.rand);
-        m.runs.put(r.id,r);m.markDirty();spawn(w,p,r,false);return r;
+        if(!spawn(w,p,r,false))return null;
+        m.runs.put(r.id,r);m.markDirty();return r;
     }
-    static void spawn(WorldServer w,BlockPos pos,Dungeon.Run r,boolean exit){
+    static boolean spawn(WorldServer w,BlockPos pos,Dungeon.Run r,boolean exit){
         Portal gate=new Portal(w);gate.id=r.id;gate.exit=exit;
         gate.setPosition(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
         gate.dataManager.set(LABEL,exit?(r.stage==4?"CLEARED • EXIT":"RETREAT"):Dungeon.RANK[r.rank]+" • "+(r.ash?"ASHJAW":"UNDEAD"));
-        w.spawnEntity(gate);
+        return w.spawnEntity(gate);
     }
     public boolean processInitialInteract(EntityPlayer player,EnumHand hand){
         if(player instanceof EntityPlayerMP&&hand==EnumHand.MAIN_HAND&&getDistanceSq(player)<=36)travel((EntityPlayerMP)player,id,exit);
@@ -110,15 +118,25 @@ public class Portal extends Entity {
     @SubscribeEvent(receiveCanceled=true) public static void drops(LivingDropsEvent event){
         if(!(event.getEntityLiving() instanceof Raider)||event.getEntityLiving().world.isRemote)return;
         Raider mob=(Raider)event.getEntityLiving();
-        if(mob.instance==0||mob.getHealth()>0)return;
+        if(mob.getHealth()>0)return;
+        if(mob.instance==0){
+            if(!mob.getEntityData().getBoolean("EssencePaid")){
+                mob.getEntityData().setBoolean("EssencePaid",true);
+                net.minecraft.item.ItemStack stack=Loot.stone(mob);
+                if(!stack.isEmpty())event.getDrops().add(new net.minecraft.entity.item.EntityItem(mob.world,mob.posX,mob.posY,mob.posZ,stack));
+            }
+            return;
+        }
         WorldServer w=(WorldServer)mob.world;
         HollowManager m=manager(w);Dungeon.Run r=m.runs.get(mob.instance);
         if(r!=null)r.resume();
         if(r!=null&&r.layout!=null){Depths.died(r,mob,w,m);return;}
         if(r==null||!r.defeated(mob.getUniqueID()))return;
         m.markDirty();
+        net.minecraft.item.ItemStack stone=Loot.stone(mob);if(!stone.isEmpty())mob.entityDropItem(stone,.5f);
         if(r.stage==2)r.door(w,net.minecraft.init.Blocks.AIR);
         if(r.stage==4){
+            Loot.complete(r,w);
             spawn(w,r.at(0,38),r,true);
             mob.entityDropItem(new net.minecraft.item.ItemStack(net.minecraft.init.Items.DIAMOND,HollowConfig.lootBase+r.rank),.5f);
         }

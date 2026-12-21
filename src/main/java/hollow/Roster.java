@@ -24,6 +24,9 @@ public final class Roster {
     public String id,rank;
     public int health,armor,xp,damage;
     public float speed,height;
+    float resistance;
+    static final float[][] KNOCK={{.15f,.2f,.25f,.3f,.4f,.5f},{.7f,.75f,.8f,.9f,.95f,1}};
+    static float ordinary(String rank,boolean boss){return KNOCK[boss?1:0][Dungeon.rank(rank)];}
     public boolean boss,ash;
     public Map<String,Clip> clips;
     public List<String> phase1,phase2;
@@ -39,6 +42,7 @@ public final class Roster {
         int i=20;
         for(Roster r:all){
             String k="monsters."+r.id;
+            r.resistance=c.getFloat("knockbackResistance",k,ordinary(r.rank,r.boss),0,1,"Ordinary knockback only");
             r.health=c.getInt("health",k,r.health,1,1024,"HP");
             r.damage=c.getInt("damage",k,r.damage,1,500,"Raw damage");
             r.armor=c.getInt("armor",k,r.armor,0,30,"Armor");

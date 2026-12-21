@@ -28,7 +28,7 @@ public class DungeonTest {
             assertEquals(r.ash,mob.ash);assertFalse(mob.boss);
             cost+=1+Dungeon.rank(mob.rank);
         }
-        assertTrue(cost<=HollowConfig.baseThreat+rank*HollowConfig.rankThreat);
+        assertTrue(cost<=HollowConfig.baseThreat+rank*HollowConfig.rankThreat+HollowConfig.extraThreat*(1+rank/2));
         r.stage=3;
         UUID id=UUID.randomUUID();r.active.add(id);
         Dungeon.Run saved=HollowManager.gson.fromJson(HollowManager.gson.toJson(r),Dungeon.Run.class);

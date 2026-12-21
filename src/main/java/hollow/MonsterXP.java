@@ -97,7 +97,7 @@ public final class MonsterXP {
     }
 
     // Forge calls this after the death veto, even with mob loot disabled.
-    @SubscribeEvent(receiveCanceled=true)
+    @SubscribeEvent(priority=EventPriority.HIGH,receiveCanceled=true)
     public static void died(LivingDropsEvent event){
         EntityLivingBase mob=event.getEntityLiving();
         if(mob.world.isRemote || mob.getHealth()>0)return;
@@ -110,6 +110,17 @@ public final class MonsterXP {
         for(UUID uuid:ledger.eligible(mob.world.getTotalWorldTime())){
             EntityPlayerMP p=mob.getServer().getPlayerList().getPlayerByUUID(uuid);
             if(eligible(p,mob))players.add(p);
+        }
+        if(mob instanceof Raider&&!players.isEmpty()){
+            Raider actor=(Raider)mob;
+            if(actor.instance!=0){
+                HollowManager m=Portal.manager((net.minecraft.world.WorldServer)mob.world);
+                Dungeon.Run r=m.runs.get(actor.instance);
+                if(r!=null&&r.active.contains(actor.getUniqueID())){
+                    for(EntityPlayerMP p:players)r.contributors.add(p.getUniqueID());
+                    m.markDirty();
+                }
+            }
         }
         for(int i=0;i<players.size();i++)PlayerSystem.grantXP(players.get(i),share(total,players.size(),i));
     }
