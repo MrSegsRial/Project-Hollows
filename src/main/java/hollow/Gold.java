@@ -12,7 +12,7 @@ public final class Gold extends CommandBase {
             p.connection.player!=p||p.hasDisconnected())throw new IllegalStateException("Live owner on server thread required");
     }
     public static long balance(EntityPlayerMP p){
-        check(p);
+        if(!p.getServerWorld().isCallingFromMinecraftThread())throw new IllegalStateException();
         return Math.max(0,PlayerStats.persistent(p).getLong(KEY));
     }
     static long change(long old,long delta){
@@ -25,6 +25,7 @@ public final class Gold extends CommandBase {
         PlayerStats.persistent(p).setLong(KEY,value);
     }
     private static boolean update(EntityPlayerMP p,long delta){
+        check(p);
         long next=change(balance(p),delta);
         if(next<0||delta==0)return false;
         store(p,next);
