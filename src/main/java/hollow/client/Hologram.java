@@ -148,6 +148,65 @@ final class Hologram {
             Hologram.button(id,x,y,w,26,label,on);
         }
     };
+    private static net.minecraft.nbt.NBTTagCompound listing;
+    private static int cursor,qty;
+    private static boolean confirm;
+    private static final int[] hues={0x84939e,0xb6c9ce,0x60c481,0xabef69,0x36c8cd,0x45deff,0x467aed,0x948bff,0xac51ed,0xf064de,0xfb5375,0xff792e,0xffb92d,0xfff479,0xff2649,0xc72a90,0x87f8ff,0xfff3da};
+    static void receiveShop(net.minecraft.nbt.NBTTagCompound n){
+        listing=n;cursor=Math.max(0,Math.min(cursor,n.getInteger("size")-1));qty=1;confirm=false;
+    }
+    static void shopAction(int id){
+        if(id==0){
+            cursor=0;listing=null;hollow.Shop.request(0,-1,0);return;
+        }
+        if(listing==null||listing.getInteger("size")==0)return;
+        net.minecraft.nbt.NBTTagCompound row=listing.getCompoundTag("s"+cursor);
+        int max=row.getInteger("count");
+        if(id==7&&confirm){
+            hollow.Shop.request(listing.getLong("token"),row.getInteger("slot"),qty);
+            listing=null;confirm=false;return;
+        }
+        confirm=id==6;
+        if(id==1||id==2){
+            int size=listing.getInteger("size");
+            cursor=(cursor+size+(id==1?-1:1))%size;qty=1;
+        }
+        if(id==3)qty=Math.max(1,qty-1);
+        if(id==4)qty=Math.min(max,qty+1);
+        if(id==5)qty=max;
+    }
+    private static void shop(){
+        text("GOLD    "+profile.view.getLong("gold")+" G",-82,-106,20,0xffda77);
+        button(0,144,-120,118,26,"REFRESH",false);
+        if(listing==null){text("Requesting quote...",0,0,18,BLUE);return;}
+        int size=listing.getInteger("size");
+        text(listing.getString("result"),0,131,16,0x9afccd);
+        if(size==0){text("No Essence Stones in your inventory",0,0,20,ICE);return;}
+        net.minecraft.nbt.NBTTagCompound row=listing.getCompoundTag("s"+cursor);
+        int idx=row.getInteger("index"),price=row.getInteger("price");
+        hollow.Stones stone=hollow.Stones.items[idx];
+        net.minecraft.client.renderer.texture.TextureMap map=mc.getTextureMapBlocks();
+        net.minecraft.client.renderer.texture.TextureAtlasSprite sprite=map.getAtlasSprite("projecthollow:items/"+stone.getRegistryName().getPath());
+        glBindTexture(GL_TEXTURE_2D,map.getGlTextureId());glEnable(GL_TEXTURE_2D);color(0xffffff,1);
+        glBegin(GL_QUADS);
+        glTexCoord2f(sprite.getMinU(),sprite.getMinV());glVertex2i(-255,-75);
+        glTexCoord2f(sprite.getMaxU(),sprite.getMinV());glVertex2i(-175,-75);
+        glTexCoord2f(sprite.getMaxU(),sprite.getMaxV());glVertex2i(-175,5);
+        glTexCoord2f(sprite.getMinU(),sprite.getMaxV());glVertex2i(-255,5);
+        glEnd();glDisable(GL_TEXTURE_2D);glBindTexture(GL_TEXTURE_2D,atlas.getGlTextureId());
+        text(stone.getItemStackDisplayName(new net.minecraft.item.ItemStack(stone)),36,-71,21,hues[idx%18]);
+        text(row.getString("mark"),36,-46,14,ICE);
+        text(row.getInteger("count")+" owned in stack   /   "+price+" G each",36,-21,17,ICE);
+        button(1,-260,13,66,26,"<",false);button(2,-95,13,66,26,">",false);
+        text((cursor+1)+" / "+size,-145,26,16,ICE);
+        button(3,4,13,40,26,"-",false);text(""+qty,75,26,18,ICE);
+        button(4,106,13,40,26,"+",false);button(5,159,13,101,26,"ALL",false);
+        text("Sale total   "+((long)qty*price)+" G",0,61,19,0xffda77);
+        if(confirm){
+            button(7,-241,82,300,26,"CONFIRM SALE   x"+qty,true);
+            button(8,75,82,166,26,"CANCEL",false);
+        }else button(6,-152,82,304,26,"REVIEW SALE",false);
+    }
     private static void content(long age){
         boolean notice=page==Page.NOTICE;
         text(notice?"N O T I F I C A T I O N":page==Page.HOME?"S Y S T E M":page.name(),0,-162,31,ICE);
@@ -157,7 +216,9 @@ final class Hologram {
             if(age>970)text("Welcome to the System.",0,36,23,BLUE);
             if(age>1200)button(0,-112,81,224,46,"ENTER",false);
         }else if(page==Page.HOME){
-            for(int i=0;i<6;i++)button(i,-265+(i%2)*282,-96+i/2*78,248,58,names[i],false);
+            for(int i=0;i<6;i++)button(i,-265+(i%2)*282,-108+i/2*61,248,48,names[i],false);
+            button(6,-265,79,530,48,"SHOP",false);
+        }else if(page==Page.SHOP){shop();
         }else if(page==Page.STATUS){
             stats.draw(profile,ink,mc.world.getTotalWorldTime());
         }else if(page==Page.SETTINGS){

@@ -24,7 +24,7 @@ import java.io.File;
 
 @Mod.EventBusSubscriber(modid="projecthollow",value=Side.CLIENT)
 public final class SystemClient {
-    enum Page { NOTICE, HOME, STATUS, SKILLS, QUESTS, TITLES, INVENTORY, SETTINGS }
+    enum Page { NOTICE, HOME, STATUS, SKILLS, QUESTS, TITLES, INVENTORY, SETTINGS, SHOP }
     static final Page[] pages=Page.values();
     static final KeyBinding key=new KeyBinding("key.projecthollow.system",Keyboard.KEY_K,"Project: Ascension");
     static final PanelSpace plane=new PanelSpace();
@@ -64,6 +64,7 @@ public final class SystemClient {
                 delay=6;
             }
             if(profile==null||profile.revision!=p.revision)Hologram.stats.cancel();
+            if(page==Page.SHOP&&p.view.hasKey("shop"))Hologram.receiveShop(p.view.getCompoundTag("shop"));
             profile=p;
         });
     }
@@ -77,6 +78,7 @@ public final class SystemClient {
         }
         Hologram.stats.cancel();
         page=next;
+        if(next==Page.SHOP)Hologram.shopAction(0);
         start=now();
         closing=0;
         hover=selected=-1;
@@ -92,7 +94,7 @@ public final class SystemClient {
     public static void mouse(MouseEvent e){
         if(page==null || mc.currentScreen!=null || (e.getButton()!=0 && e.getButton()!=1))return;
         // Let vanilla see both attack edges, including clicks that select a button.
-        if(e.getButton()==1 && e.isButtonstate())e.setCanceled(true);
+        if((page==Page.SHOP||e.getButton()==1) && e.isButtonstate())e.setCanceled(true);
         if(!e.isButtonstate() || closing!=0 || !mc.inGameHasFocus)return;
         if(e.getButton()==1){
             if(page==Page.HOME || page==Page.NOTICE)close();
@@ -108,6 +110,7 @@ public final class SystemClient {
             page=null;
             mc.displayGuiScreen(new net.minecraft.client.gui.inventory.GuiInventory(mc.player));
         }else if(page==Page.HOME)open(pages[index+2]);
+        else if(page==Page.SHOP)Hologram.shopAction(index);
         else if(page==Page.SETTINGS){
             if(index==3){
                 position=positions[(position.ordinal()+1)%positions.length];

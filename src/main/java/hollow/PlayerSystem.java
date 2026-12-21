@@ -55,6 +55,7 @@ public final class PlayerSystem extends CommandBase {
         persisted.setTag(KEY,data.save());
         root.setTag(EntityPlayer.PERSISTED_NBT_TAG,persisted);
         PlayerStats.refresh(player,data);
+        data.view.setLong("gold",Gold.balance(player));
         Snapshot packet=new Snapshot();
         packet.data=data;
         packet.welcome=welcome;

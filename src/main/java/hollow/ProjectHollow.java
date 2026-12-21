@@ -45,6 +45,7 @@ public final class ProjectHollow {
         Artifacts.configure(event.getModConfigurationDirectory());
         Loot.init(cfg);
         proxy.models();
+        channel.registerMessage(Shop.class,Shop.class,12,Side.SERVER);
         channel.registerMessage(GateStatus.class,GateStatus.class,11,Side.CLIENT);
         channel.registerMessage(Parry.class,Parry.class,7,Side.SERVER);
         channel.registerMessage(PacketDefense.class,PacketDefense.class,8,Side.CLIENT);
@@ -54,6 +55,7 @@ public final class ProjectHollow {
     @Mod.EventHandler public void start(FMLServerStartingEvent event) {
         event.registerServerCommand(new CommandHollow());
         event.registerServerCommand(new PlayerSystem());
+        event.registerServerCommand(new Gold());
     }
 
     @SubscribeEvent public static void tick(TickEvent.WorldTickEvent event) {
