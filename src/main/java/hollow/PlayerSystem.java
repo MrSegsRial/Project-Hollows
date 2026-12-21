@@ -33,10 +33,11 @@ public final class PlayerSystem extends CommandBase {
         MonsterXP.configure(cfg);
         PlayerStats.configure(cfg);
         orbXP=cfg.getBoolean("convertOrbs","system",false,"Copy collected orb XP into the System");
-        SystemProfile.base=cfg.getInt("baseXP","system",100,1,1000000,"Initial XP threshold");
-        double power=cfg.get("system","exponent",1.65).getDouble();
-        SystemProfile.exponent=Double.isFinite(power)?Math.max(1,Math.min(4,power)):1.65;
-        SystemProfile.reward=cfg.getInt("points","system",5,0,100,"Points per level");
+        SystemProfile.LIMIT=cfg.getInt("levelCap","essence",200,1,10000,"Maximum level");
+        SystemProfile.base=cfg.getInt("baseXP","essence",25,1,1000000,"Initial XP threshold");
+        double power=cfg.get("essence","exponent",1.5).getDouble();
+        SystemProfile.exponent=Double.isFinite(power)?Math.max(1,Math.min(4,power)):1.5;
+        SystemProfile.reward=cfg.getInt("points","essence",3,0,100,"Points per level");
         if(cfg.hasChanged())cfg.save();
         ProjectHollow.channel.registerMessage(Snapshot.class,Snapshot.class,9,Side.CLIENT);
         ProjectHollow.channel.registerMessage(Allocate.class,Allocate.class,10,Side.SERVER);

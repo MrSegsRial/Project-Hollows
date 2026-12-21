@@ -7,7 +7,7 @@ buildscript {
 }
 apply plugin: 'net.minecraftforge.gradle'
 repositories { maven { url "https://api.modrinth.com/maven" } }
-version = '0.0.9'
+version = '0.0.9.1'
 group = 'projecthollow'
 archivesBaseName = 'projectascension'
 sourceCompatibility = targetCompatibility = '1.8'

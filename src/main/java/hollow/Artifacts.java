@@ -62,7 +62,7 @@ public final class Artifacts {
         }catch(IOException ex){throw new IllegalStateException(ex);}
     }
     static void configure(File dir){
-        Path file=dir.toPath().resolve("ascension-artifacts.json");
+        Path file=dir.toPath().resolve("ascension-artifacts-091.json");
         try(InputStream in=Artifacts.class.getResourceAsStream("/ascension/artifacts.json")){
             if(!Files.exists(file))Files.copy(in,file);
             Map<String,Definition> defs=new HashMap<>();

@@ -14,10 +14,10 @@ public class AttributeTest {
         assertFalse(p.allocate(a,0,rules));
         p.awaken();p.grant(100);
         long r=p.revision;
-        assertFalse(p.allocate(new int[]{1,1,1,1,1,1},r,rules));
+        assertFalse(p.allocate(new int[]{2,1,1,1,1,1},r,rules));
         assertFalse(p.allocate(new int[]{1,1,-1,0,0,0},r,rules));
         assertFalse(p.allocate(new int[]{Integer.MAX_VALUE,Integer.MAX_VALUE,2,0,0,0},r,rules));
-        assertEquals(5,p.points);
+        assertEquals(6,p.points);
         assertTrue(p.allocate(a,r,rules));
         assertFalse(p.allocate(a,r,rules));
         assertArrayEquals(a,SystemProfile.restore(p.save()).stats);

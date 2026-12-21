@@ -19,11 +19,24 @@ public final class MonsterXP {
     static int window=600;
     static double minimum=1;
 
+    static final List<String> ranks=Collections.unmodifiableList(Arrays.asList("F F+ E E+ D D+ C C+ B B+ A A+ S S+ SS SS+ SSS SSS+".split(" ")));
+    private static final int[][] xp=new int[3][18];
+    public static int reward(String rank,boolean boss){return xp[boss?1:0][ranks.indexOf(rank)];}
+    public static boolean completeGate(EntityPlayerMP player,String rank){
+        return PlayerSystem.grantXP(player,xp[2][ranks.indexOf(rank)]);
+    }
     static void configure(Configuration cfg){
+        int[] normal={25,38,55,80,125,190,280,400,575,800,1100,1450,1900,2500,3200,4000,5100,6500};
+        for(int i=0;i<18;i++){
+            String rank=ranks.get(i).replace("+","p");
+            xp[0][i]=cfg.getInt(rank,"essence.normal",normal[i],0,10000000,"Combat XP");
+            xp[1][i]=cfg.getInt(rank,"essence.boss",normal[i]*8,0,10000000,"Boss XP");
+            xp[2][i]=cfg.getInt(rank,"essence.gate",normal[i]*4,0,10000000,"Completion XP");
+        }
         window=cfg.getInt("participationTicks","system",600,1,72000,"Max ticks since last damage");
         minimum=cfg.getFloat("minimumDamage","system",1,.01f,100000,"Minimum total HP damage");
-        entry(cfg,"projecthollow:annaza",4000);
-        for(Roster r:Roster.all)entry(cfg,"projecthollow:"+r.id,r.xp);
+        rewards.put("projecthollow:annaza",cfg.getInt("annaza","essence",52000,0,10000000,"Annaza XP"));
+        for(Roster r:Roster.all)rewards.put("projecthollow:"+r.id,reward(r.rank,r.boss));
         entry(cfg,"minecraft:zombie",25);
         entry(cfg,"minecraft:skeleton",30);
         entry(cfg,"minecraft:creeper",35);
@@ -33,7 +46,7 @@ public final class MonsterXP {
         entry(cfg,"minecraft:ender_dragon",1800);
         entry(cfg,"other_hostile",25);
         entry(cfg,"other_exceptional",500);
-        for(String key:new ArrayList<>(cfg.getCategory("monsterxp").keySet()))entry(cfg,key,0);
+        for(String key:new ArrayList<>(cfg.getCategory("monsterxp").keySet()))if(!rewards.containsKey(key))entry(cfg,key,0);
     }
 
     private static void entry(Configuration cfg,String key,int value){
