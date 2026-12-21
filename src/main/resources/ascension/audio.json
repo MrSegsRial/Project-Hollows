@@ -1,0 +1,612 @@
+{
+  "ashjaw_breath": {
+    "seconds": 1.2,
+    "files": [
+      "projecthollow:essence/ashjaw_breath0",
+      "projecthollow:essence/ashjaw_breath1"
+    ],
+    "volume": 0.62,
+    "cooldown": 95,
+    "distance": 16
+  },
+  "ashjaw_mutter": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/ashjaw_mutter0",
+      "projecthollow:essence/ashjaw_mutter1"
+    ],
+    "volume": 0.62,
+    "cooldown": 95,
+    "distance": 16
+  },
+  "ashjaw_detect": {
+    "seconds": 0.83,
+    "files": [
+      "projecthollow:essence/ashjaw_detect0",
+      "projecthollow:essence/ashjaw_detect1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "ashjaw_attack": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/ashjaw_attack0",
+      "projecthollow:essence/ashjaw_attack1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "ashjaw_swing": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/ashjaw_swing0",
+      "projecthollow:essence/ashjaw_swing1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "ashjaw_impact": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/ashjaw_impact0",
+      "projecthollow:essence/ashjaw_impact1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "ashjaw_hurt": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/ashjaw_hurt0",
+      "projecthollow:essence/ashjaw_hurt1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "ashjaw_death": {
+    "seconds": 1.45,
+    "files": [
+      "projecthollow:essence/ashjaw_death0",
+      "projecthollow:essence/ashjaw_death1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "ashjaw_step": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/ashjaw_step0",
+      "projecthollow:essence/ashjaw_step1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "ashjaw_cast": {
+    "seconds": 1.15,
+    "files": [
+      "projecthollow:essence/ashjaw_cast0",
+      "projecthollow:essence/ashjaw_cast1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "ashjaw_draw": {
+    "seconds": 0.79,
+    "files": [
+      "projecthollow:essence/ashjaw_draw0",
+      "projecthollow:essence/ashjaw_draw1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "ashjaw_release": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/ashjaw_release0",
+      "projecthollow:essence/ashjaw_release1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "hollowborn_groan": {
+    "seconds": 1.7,
+    "files": [
+      "projecthollow:essence/hollowborn_groan0",
+      "projecthollow:essence/hollowborn_groan1"
+    ],
+    "volume": 0.62,
+    "cooldown": 95,
+    "distance": 16
+  },
+  "hollowborn_rattle": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/hollowborn_rattle0",
+      "projecthollow:essence/hollowborn_rattle1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "hollowborn_detect": {
+    "seconds": 0.83,
+    "files": [
+      "projecthollow:essence/hollowborn_detect0",
+      "projecthollow:essence/hollowborn_detect1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "hollowborn_attack": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/hollowborn_attack0",
+      "projecthollow:essence/hollowborn_attack1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "hollowborn_spectral": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/hollowborn_spectral0",
+      "projecthollow:essence/hollowborn_spectral1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "hollowborn_impact": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/hollowborn_impact0",
+      "projecthollow:essence/hollowborn_impact1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "hollowborn_hurt": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/hollowborn_hurt0",
+      "projecthollow:essence/hollowborn_hurt1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "hollowborn_death": {
+    "seconds": 1.45,
+    "files": [
+      "projecthollow:essence/hollowborn_death0",
+      "projecthollow:essence/hollowborn_death1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "hollowborn_step": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/hollowborn_step0",
+      "projecthollow:essence/hollowborn_step1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "hollowborn_cast": {
+    "seconds": 1.15,
+    "files": [
+      "projecthollow:essence/hollowborn_cast0",
+      "projecthollow:essence/hollowborn_cast1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "hollowborn_draw": {
+    "seconds": 0.79,
+    "files": [
+      "projecthollow:essence/hollowborn_draw0",
+      "projecthollow:essence/hollowborn_draw1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "hollowborn_release": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/hollowborn_release0",
+      "projecthollow:essence/hollowborn_release1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "goblin_champion_cry": {
+    "seconds": 1.9,
+    "files": [
+      "projecthollow:essence/goblin_champion_cry0",
+      "projecthollow:essence/goblin_champion_cry1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "goblin_champion_stomp": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/goblin_champion_stomp0",
+      "projecthollow:essence/goblin_champion_stomp1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "goblin_chieftain_cry": {
+    "seconds": 1.9,
+    "files": [
+      "projecthollow:essence/goblin_chieftain_cry0",
+      "projecthollow:essence/goblin_chieftain_cry1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "goblin_chieftain_stomp": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/goblin_chieftain_stomp0",
+      "projecthollow:essence/goblin_chieftain_stomp1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "goblin_king_cry": {
+    "seconds": 1.9,
+    "files": [
+      "projecthollow:essence/goblin_king_cry0",
+      "projecthollow:essence/goblin_king_cry1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "goblin_king_stomp": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/goblin_king_stomp0",
+      "projecthollow:essence/goblin_king_stomp1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "goblin_veteran_cry": {
+    "seconds": 1.9,
+    "files": [
+      "projecthollow:essence/goblin_veteran_cry0",
+      "projecthollow:essence/goblin_veteran_cry1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "goblin_veteran_stomp": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/goblin_veteran_stomp0",
+      "projecthollow:essence/goblin_veteran_stomp1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "goblin_warrior_cry": {
+    "seconds": 1.9,
+    "files": [
+      "projecthollow:essence/goblin_warrior_cry0",
+      "projecthollow:essence/goblin_warrior_cry1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "goblin_warrior_stomp": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/goblin_warrior_stomp0",
+      "projecthollow:essence/goblin_warrior_stomp1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "dead_commander_cry": {
+    "seconds": 1.9,
+    "files": [
+      "projecthollow:essence/dead_commander_cry0",
+      "projecthollow:essence/dead_commander_cry1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "dead_commander_stomp": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/dead_commander_stomp0",
+      "projecthollow:essence/dead_commander_stomp1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "forgotten_executioner_cry": {
+    "seconds": 1.9,
+    "files": [
+      "projecthollow:essence/forgotten_executioner_cry0",
+      "projecthollow:essence/forgotten_executioner_cry1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "forgotten_executioner_stomp": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/forgotten_executioner_stomp0",
+      "projecthollow:essence/forgotten_executioner_stomp1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "gravekeeper_cry": {
+    "seconds": 1.9,
+    "files": [
+      "projecthollow:essence/gravekeeper_cry0",
+      "projecthollow:essence/gravekeeper_cry1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "gravekeeper_stomp": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/gravekeeper_stomp0",
+      "projecthollow:essence/gravekeeper_stomp1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "mage_marrow_cry": {
+    "seconds": 1.9,
+    "files": [
+      "projecthollow:essence/mage_marrow_cry0",
+      "projecthollow:essence/mage_marrow_cry1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "mage_marrow_stomp": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/mage_marrow_stomp0",
+      "projecthollow:essence/mage_marrow_stomp1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "rotten_warden_cry": {
+    "seconds": 1.9,
+    "files": [
+      "projecthollow:essence/rotten_warden_cry0",
+      "projecthollow:essence/rotten_warden_cry1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "rotten_warden_stomp": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/rotten_warden_stomp0",
+      "projecthollow:essence/rotten_warden_stomp1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "unyielding_king_cry": {
+    "seconds": 1.9,
+    "files": [
+      "projecthollow:essence/unyielding_king_cry0",
+      "projecthollow:essence/unyielding_king_cry1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "unyielding_king_stomp": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/unyielding_king_stomp0",
+      "projecthollow:essence/unyielding_king_stomp1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "unyielding_king_phase": {
+    "seconds": 3,
+    "files": [
+      "projecthollow:essence/unyielding_king_phase0",
+      "projecthollow:essence/unyielding_king_phase1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "unyielding_king_signature": {
+    "seconds": 2.3,
+    "files": [
+      "projecthollow:essence/unyielding_king_signature0",
+      "projecthollow:essence/unyielding_king_signature1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "annaza_blade": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/annaza_blade0",
+      "projecthollow:essence/annaza_blade1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "annaza_crimson": {
+    "seconds": 1.4,
+    "files": [
+      "projecthollow:essence/annaza_crimson0",
+      "projecthollow:essence/annaza_crimson1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "annaza_foot": {
+    "seconds": 0.46,
+    "files": [
+      "projecthollow:essence/annaza_foot0",
+      "projecthollow:essence/annaza_foot1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "annaza_telegraph": {
+    "seconds": 1.05,
+    "files": [
+      "projecthollow:essence/annaza_telegraph0",
+      "projecthollow:essence/annaza_telegraph1"
+    ],
+    "volume": 0.62,
+    "cooldown": 7,
+    "distance": 16
+  },
+  "tribal_drums": {
+    "seconds": 8,
+    "files": [
+      "projecthollow:essence/tribal_drums0",
+      "projecthollow:essence/tribal_drums1"
+    ],
+    "volume": 0.25,
+    "cooldown": 240,
+    "distance": 16
+  },
+  "tribal_wind": {
+    "seconds": 8,
+    "files": [
+      "projecthollow:essence/tribal_wind0",
+      "projecthollow:essence/tribal_wind1"
+    ],
+    "volume": 0.25,
+    "cooldown": 240,
+    "distance": 16
+  },
+  "tribal_chatter": {
+    "seconds": 8,
+    "files": [
+      "projecthollow:essence/tribal_chatter0",
+      "projecthollow:essence/tribal_chatter1"
+    ],
+    "volume": 0.25,
+    "cooldown": 240,
+    "distance": 16
+  },
+  "tribal_pebbles": {
+    "seconds": 8,
+    "files": [
+      "projecthollow:essence/tribal_pebbles0",
+      "projecthollow:essence/tribal_pebbles1"
+    ],
+    "volume": 0.25,
+    "cooldown": 240,
+    "distance": 16
+  },
+  "crypt_draft": {
+    "seconds": 8,
+    "files": [
+      "projecthollow:essence/crypt_draft0",
+      "projecthollow:essence/crypt_draft1"
+    ],
+    "volume": 0.25,
+    "cooldown": 240,
+    "distance": 16
+  },
+  "crypt_whispers": {
+    "seconds": 8,
+    "files": [
+      "projecthollow:essence/crypt_whispers0",
+      "projecthollow:essence/crypt_whispers1"
+    ],
+    "volume": 0.25,
+    "cooldown": 240,
+    "distance": 16
+  },
+  "crypt_chains": {
+    "seconds": 8,
+    "files": [
+      "projecthollow:essence/crypt_chains0",
+      "projecthollow:essence/crypt_chains1"
+    ],
+    "volume": 0.25,
+    "cooldown": 240,
+    "distance": 16
+  },
+  "crypt_drone": {
+    "seconds": 8,
+    "files": [
+      "projecthollow:essence/crypt_drone0",
+      "projecthollow:essence/crypt_drone1"
+    ],
+    "volume": 0.25,
+    "cooldown": 240,
+    "distance": 16
+  },
+  "crypt_bones": {
+    "seconds": 8,
+    "files": [
+      "projecthollow:essence/crypt_bones0",
+      "projecthollow:essence/crypt_bones1"
+    ],
+    "volume": 0.25,
+    "cooldown": 240,
+    "distance": 16
+  }
+}

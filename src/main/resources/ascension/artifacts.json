@@ -1,0 +1,2700 @@
+[
+ {
+  "id": "artifact_frayed_copper_band",
+  "name": "Frayed Copper Band",
+  "rank": "F",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   1,
+   3
+  ],
+  "negative": [
+   1,
+   2
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_chipped_tin_ring",
+  "name": "Chipped Tin Ring",
+  "rank": "F",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   1,
+   3
+  ],
+  "negative": [
+   1,
+   2
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_rusty_nail_loop",
+  "name": "Rusty Nail Loop",
+  "rank": "F",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   1,
+   3
+  ],
+  "negative": [
+   1,
+   2
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_cracked_bone_ring",
+  "name": "Cracked Bone Ring",
+  "rank": "F",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   1,
+   3
+  ],
+  "negative": [
+   1,
+   2
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_wire_twist_ring",
+  "name": "Wire Twist Ring",
+  "rank": "F",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   1,
+   3
+  ],
+  "negative": [
+   1,
+   2
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_dull_pewter_band",
+  "name": "Dull Pewter Band",
+  "rank": "F",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   1,
+   3
+  ],
+  "negative": [
+   1,
+   2
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_pebble_ring",
+  "name": "Pebble Ring",
+  "rank": "F",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   1,
+   3
+  ],
+  "negative": [
+   1,
+   2
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_scrap_iron_hoop",
+  "name": "Scrap Iron Hoop",
+  "rank": "F",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   1,
+   3
+  ],
+  "negative": [
+   1,
+   2
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_faded_cord_ring",
+  "name": "Faded Cord Ring",
+  "rank": "F",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   1,
+   3
+  ],
+  "negative": [
+   1,
+   2
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_hollow_reed_ring",
+  "name": "Hollow Reed Ring",
+  "rank": "F",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   1,
+   3
+  ],
+  "negative": [
+   1,
+   2
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_polished_tin_band",
+  "name": "Polished Tin Band",
+  "rank": "F+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   3,
+   5
+  ],
+  "negative": [
+   1,
+   3
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_mended_copper_ring",
+  "name": "Mended Copper Ring",
+  "rank": "F+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   3,
+   5
+  ],
+  "negative": [
+   1,
+   3
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_bronze_ring",
+  "name": "Bronze Ring",
+  "rank": "F+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   3,
+   5
+  ],
+  "negative": [
+   1,
+   3
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_knuckle_band",
+  "name": "Knuckle Band",
+  "rank": "F+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   3,
+   5
+  ],
+  "negative": [
+   1,
+   3
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_dustwalkers_ring",
+  "name": "Dustwalker's Ring",
+  "rank": "F+",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   3,
+   5
+  ],
+  "negative": [
+   1,
+   3
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_gate_scouts_ring",
+  "name": "Gate Scout's Ring",
+  "rank": "F+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   3,
+   5
+  ],
+  "negative": [
+   1,
+   3
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_worn_signet",
+  "name": "Worn Signet",
+  "rank": "F+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   3,
+   5
+  ],
+  "negative": [
+   1,
+   3
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_salvagers_loop",
+  "name": "Salvager's Loop",
+  "rank": "F+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   3,
+   5
+  ],
+  "negative": [
+   1,
+   3
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_lantern_ring",
+  "name": "Lantern Ring",
+  "rank": "F+",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   3,
+   5
+  ],
+  "negative": [
+   1,
+   3
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_iron_band",
+  "name": "Iron Band",
+  "rank": "E",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   5,
+   8
+  ],
+  "negative": [
+   2,
+   4
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_hunters_beginner_ring",
+  "name": "Hunter's Beginner Ring",
+  "rank": "E",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   5,
+   8
+  ],
+  "negative": [
+   2,
+   4
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_slate_ring",
+  "name": "Slate Ring",
+  "rank": "E",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   5,
+   8
+  ],
+  "negative": [
+   2,
+   4
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ember_chip_ring",
+  "name": "Ember Chip Ring",
+  "rank": "E",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   5,
+   8
+  ],
+  "negative": [
+   2,
+   4
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_tarnished_silver_ring",
+  "name": "Tarnished Silver Ring",
+  "rank": "E",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   5,
+   8
+  ],
+  "negative": [
+   2,
+   4
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_wolf_fang_ring",
+  "name": "Wolf Fang Ring",
+  "rank": "E",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   5,
+   8
+  ],
+  "negative": [
+   2,
+   4
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_small_courage",
+  "name": "Ring of Small Courage",
+  "rank": "E",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   5,
+   8
+  ],
+  "negative": [
+   2,
+   4
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_rookies_seal",
+  "name": "Rookie's Seal",
+  "rank": "E",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   5,
+   8
+  ],
+  "negative": [
+   2,
+   4
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_goblin_tooth_ring",
+  "name": "Goblin Tooth Ring",
+  "rank": "E",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   5,
+   8
+  ],
+  "negative": [
+   2,
+   4
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_steel_band",
+  "name": "Steel Band",
+  "rank": "E+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   8,
+   12
+  ],
+  "negative": [
+   3,
+   6
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_silver_signet",
+  "name": "Silver Signet",
+  "rank": "E+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   8,
+   12
+  ],
+  "negative": [
+   3,
+   6
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_minor_vigor",
+  "name": "Ring of Minor Vigor",
+  "rank": "E+",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   8,
+   12
+  ],
+  "negative": [
+   3,
+   6
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_swiftstep_ring",
+  "name": "Swiftstep Ring",
+  "rank": "E+",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   8,
+   12
+  ],
+  "negative": [
+   3,
+   6
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_cinder_ring",
+  "name": "Cinder Ring",
+  "rank": "E+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   8,
+   12
+  ],
+  "negative": [
+   3,
+   6
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_dungeon_delvers_ring",
+  "name": "Dungeon Delver's Ring",
+  "rank": "E+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   8,
+   12
+  ],
+  "negative": [
+   3,
+   6
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_keen_edge",
+  "name": "Ring of Keen Edge",
+  "rank": "E+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   8,
+   12
+  ],
+  "negative": [
+   3,
+   6
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_moonstone_ring",
+  "name": "Moonstone Ring",
+  "rank": "E+",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   8,
+   12
+  ],
+  "negative": [
+   3,
+   6
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_tribal_warband_ring",
+  "name": "Tribal Warband Ring",
+  "rank": "E+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   8,
+   12
+  ],
+  "negative": [
+   3,
+   6
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_vigor",
+  "name": "Ring of Vigor",
+  "rank": "D",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   12,
+   18
+  ],
+  "negative": [
+   4,
+   9
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_quick_reflexes",
+  "name": "Ring of Quick Reflexes",
+  "rank": "D",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   12,
+   18
+  ],
+  "negative": [
+   4,
+   9
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_garnet_band",
+  "name": "Garnet Band",
+  "rank": "D",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   12,
+   18
+  ],
+  "negative": [
+   4,
+   9
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_stonehide_ring",
+  "name": "Stonehide Ring",
+  "rank": "D",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   12,
+   18
+  ],
+  "negative": [
+   4,
+   9
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_pale_fang",
+  "name": "Ring of the Pale Fang",
+  "rank": "D",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   12,
+   18
+  ],
+  "negative": [
+   4,
+   9
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_undead_bane_ring",
+  "name": "Undead Bane Ring",
+  "rank": "D",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   12,
+   18
+  ],
+  "negative": [
+   4,
+   9
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_steady_breath",
+  "name": "Ring of Steady Breath",
+  "rank": "D",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   12,
+   18
+  ],
+  "negative": [
+   4,
+   9
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_gatekeepers_band",
+  "name": "Gatekeeper's Band",
+  "rank": "D",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   12,
+   18
+  ],
+  "negative": [
+   4,
+   9
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_obsidian_loop",
+  "name": "Obsidian Loop",
+  "rank": "D",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   12,
+   18
+  ],
+  "negative": [
+   4,
+   9
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_resolute_guard",
+  "name": "Ring of Resolute Guard",
+  "rank": "D+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   18,
+   25
+  ],
+  "negative": [
+   6,
+   12
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_night_patrol",
+  "name": "Ring of the Night Patrol",
+  "rank": "D+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   18,
+   25
+  ],
+  "negative": [
+   6,
+   12
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_amber_eye_ring",
+  "name": "Amber Eye Ring",
+  "rank": "D+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   18,
+   25
+  ],
+  "negative": [
+   6,
+   12
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_sentinels_seal",
+  "name": "Sentinel's Seal",
+  "rank": "D+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   18,
+   25
+  ],
+  "negative": [
+   6,
+   12
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_boneweavers_ring",
+  "name": "Boneweaver's Ring",
+  "rank": "D+",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   18,
+   25
+  ],
+  "negative": [
+   6,
+   12
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_hungry_steel",
+  "name": "Ring of Hungry Steel",
+  "rank": "D+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   18,
+   25
+  ],
+  "negative": [
+   6,
+   12
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_rising_tide",
+  "name": "Ring of Rising Tide",
+  "rank": "D+",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   18,
+   25
+  ],
+  "negative": [
+   6,
+   12
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_echo_band",
+  "name": "Echo Band",
+  "rank": "D+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   18,
+   25
+  ],
+  "negative": [
+   6,
+   12
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_awakened_band",
+  "name": "Awakened Band",
+  "rank": "C",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   25,
+   35
+  ],
+  "negative": [
+   8,
+   17
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_gate_breaker",
+  "name": "Ring of the Gate Breaker",
+  "rank": "C",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   25,
+   35
+  ],
+  "negative": [
+   8,
+   17
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_crimson_thread",
+  "name": "Ring of Crimson Thread",
+  "rank": "C",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   25,
+   35
+  ],
+  "negative": [
+   8,
+   17
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_wardens_signet",
+  "name": "Warden's Signet",
+  "rank": "C",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   25,
+   35
+  ],
+  "negative": [
+   8,
+   17
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_silent_steps",
+  "name": "Ring of Silent Steps",
+  "rank": "C",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   25,
+   35
+  ],
+  "negative": [
+   8,
+   17
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_sapphire_resolve",
+  "name": "Sapphire Resolve",
+  "rank": "C",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   25,
+   35
+  ],
+  "negative": [
+   8,
+   17
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_burning_will",
+  "name": "Ring of Burning Will",
+  "rank": "C",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   25,
+   35
+  ],
+  "negative": [
+   8,
+   17
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_iron_oath",
+  "name": "Ring of the Iron Oath",
+  "rank": "C",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   25,
+   35
+  ],
+  "negative": [
+   8,
+   17
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_ruthless_edge",
+  "name": "Ring of Ruthless Edge",
+  "rank": "C+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   35,
+   50
+  ],
+  "negative": [
+   12,
+   25
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_bloodmoon_band",
+  "name": "Bloodmoon Band",
+  "rank": "C+",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   35,
+   50
+  ],
+  "negative": [
+   12,
+   25
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_lone_wolf",
+  "name": "Ring of the Lone Wolf",
+  "rank": "C+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   35,
+   50
+  ],
+  "negative": [
+   12,
+   25
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_shadow_step",
+  "name": "Ring of the Shadow Step",
+  "rank": "C+",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   35,
+   50
+  ],
+  "negative": [
+   12,
+   25
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_ashen_grit",
+  "name": "Ring of Ashen Grit",
+  "rank": "C+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   35,
+   50
+  ],
+  "negative": [
+   12,
+   25
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_rending_claws",
+  "name": "Ring of Rending Claws",
+  "rank": "C+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   35,
+   50
+  ],
+  "negative": [
+   12,
+   25
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_hunters_mark",
+  "name": "Ring of the Hunter's Mark",
+  "rank": "C+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   35,
+   50
+  ],
+  "negative": [
+   12,
+   25
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_tempered_rage",
+  "name": "Ring of Tempered Rage",
+  "rank": "C+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   35,
+   50
+  ],
+  "negative": [
+   12,
+   25
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_veteran",
+  "name": "Ring of the Veteran",
+  "rank": "B",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   50,
+   70
+  ],
+  "negative": [
+   17,
+   35
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_shattered_chains",
+  "name": "Ring of Shattered Chains",
+  "rank": "B",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   50,
+   70
+  ],
+  "negative": [
+   17,
+   35
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_night_blade",
+  "name": "Ring of the Night Blade",
+  "rank": "B",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   50,
+   70
+  ],
+  "negative": [
+   17,
+   35
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_phantom_veil",
+  "name": "Ring of the Phantom Veil",
+  "rank": "B",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   50,
+   70
+  ],
+  "negative": [
+   17,
+   35
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_scarlet_pulse",
+  "name": "Ring of the Scarlet Pulse",
+  "rank": "B",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   50,
+   70
+  ],
+  "negative": [
+   17,
+   35
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_iron_wall",
+  "name": "Ring of the Iron Wall",
+  "rank": "B",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   50,
+   70
+  ],
+  "negative": [
+   17,
+   35
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_piercing_light",
+  "name": "Ring of Piercing Light",
+  "rank": "B",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   50,
+   70
+  ],
+  "negative": [
+   17,
+   35
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_roaring_embers",
+  "name": "Ring of Roaring Embers",
+  "rank": "B",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   50,
+   70
+  ],
+  "negative": [
+   17,
+   35
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_raid_captain",
+  "name": "Ring of the Raid Captain",
+  "rank": "B+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   70,
+   95
+  ],
+  "negative": [
+   23,
+   45
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_twin_fangs",
+  "name": "Ring of Twin Fangs",
+  "rank": "B+",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   70,
+   95
+  ],
+  "negative": [
+   23,
+   45
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_crimson_guard",
+  "name": "Ring of the Crimson Guard",
+  "rank": "B+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   70,
+   95
+  ],
+  "negative": [
+   23,
+   45
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_echoing_steel",
+  "name": "Ring of Echoing Steel",
+  "rank": "B+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   70,
+   95
+  ],
+  "negative": [
+   23,
+   45
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_gale_dancer",
+  "name": "Ring of the Gale Dancer",
+  "rank": "B+",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   70,
+   95
+  ],
+  "negative": [
+   23,
+   45
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_eclipsed_mercy",
+  "name": "Ring of Eclipsed Mercy",
+  "rank": "B+",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   70,
+   95
+  ],
+  "negative": [
+   23,
+   45
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_unbroken_resolve",
+  "name": "Ring of Unbroken Resolve",
+  "rank": "B+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   70,
+   95
+  ],
+  "negative": [
+   23,
+   45
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_storm_vanguard",
+  "name": "Ring of the Storm Vanguard",
+  "rank": "B+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   70,
+   95
+  ],
+  "negative": [
+   23,
+   45
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_elite_hunter",
+  "name": "Ring of the Elite Hunter",
+  "rank": "A",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   95,
+   125
+  ],
+  "negative": [
+   30,
+   60
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_crimson_resolve",
+  "name": "Ring of Crimson Resolve",
+  "rank": "A",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   95,
+   125
+  ],
+  "negative": [
+   30,
+   60
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_abyss_walker",
+  "name": "Ring of the Abyss Walker",
+  "rank": "A",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   95,
+   125
+  ],
+  "negative": [
+   30,
+   60
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_sundered_gates",
+  "name": "Ring of Sundered Gates",
+  "rank": "A",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   95,
+   125
+  ],
+  "negative": [
+   30,
+   60
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_phantom_blade",
+  "name": "Ring of the Phantom Blade",
+  "rank": "A",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   95,
+   125
+  ],
+  "negative": [
+   30,
+   60
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_burning_vengeance",
+  "name": "Ring of Burning Vengeance",
+  "rank": "A",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   95,
+   125
+  ],
+  "negative": [
+   30,
+   60
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_thunderous_will",
+  "name": "Ring of Thunderous Will",
+  "rank": "A",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   95,
+   125
+  ],
+  "negative": [
+   30,
+   60
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_silent_executioner",
+  "name": "Ring of the Silent Executioner",
+  "rank": "A",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   95,
+   125
+  ],
+  "negative": [
+   30,
+   60
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_vanguard_commander",
+  "name": "Ring of the Vanguard Commander",
+  "rank": "A+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   125,
+   165
+  ],
+  "negative": [
+   40,
+   80
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_blood_tithe",
+  "name": "Ring of Blood Tithe",
+  "rank": "A+",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   125,
+   165
+  ],
+  "negative": [
+   40,
+   80
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_rift_slayer",
+  "name": "Ring of the Rift Slayer",
+  "rank": "A+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   125,
+   165
+  ],
+  "negative": [
+   40,
+   80
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_last_bastion",
+  "name": "Ring of the Last Bastion",
+  "rank": "A+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   125,
+   165
+  ],
+  "negative": [
+   40,
+   80
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_falling_stars",
+  "name": "Ring of Falling Stars",
+  "rank": "A+",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   125,
+   165
+  ],
+  "negative": [
+   40,
+   80
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_warlord",
+  "name": "Ring of the Warlord",
+  "rank": "A+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   125,
+   165
+  ],
+  "negative": [
+   40,
+   80
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_severed_fate",
+  "name": "Ring of Severed Fate",
+  "rank": "A+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   125,
+   165
+  ],
+  "negative": [
+   40,
+   80
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_ember_crown",
+  "name": "Ring of the Ember Crown",
+  "rank": "A+",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   125,
+   165
+  ],
+  "negative": [
+   40,
+   80
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_sovereign_hunter",
+  "name": "Ring of the Sovereign Hunter",
+  "rank": "S",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   165,
+   210
+  ],
+  "negative": [
+   50,
+   100
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_annihilating_light",
+  "name": "Ring of Annihilating Light",
+  "rank": "S",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   165,
+   210
+  ],
+  "negative": [
+   50,
+   100
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_blood_sovereign",
+  "name": "Ring of the Blood Sovereign",
+  "rank": "S",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   165,
+   210
+  ],
+  "negative": [
+   50,
+   100
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_shattered_heavens",
+  "name": "Ring of Shattered Heavens",
+  "rank": "S",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   165,
+   210
+  ],
+  "negative": [
+   50,
+   100
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_void_walker",
+  "name": "Ring of the Void Walker",
+  "rank": "S",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   165,
+   210
+  ],
+  "negative": [
+   50,
+   100
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_iron_dominion",
+  "name": "Ring of Iron Dominion",
+  "rank": "S",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   165,
+   210
+  ],
+  "negative": [
+   50,
+   100
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_eternal_vigil",
+  "name": "Ring of the Eternal Vigil",
+  "rank": "S",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   165,
+   210
+  ],
+  "negative": [
+   50,
+   100
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_crimson_calamity",
+  "name": "Ring of Crimson Calamity",
+  "rank": "S",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   165,
+   210
+  ],
+  "negative": [
+   50,
+   100
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_fallen_king",
+  "name": "Ring of the Fallen King",
+  "rank": "S+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   210,
+   270
+  ],
+  "negative": [
+   65,
+   135
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_ruinous_flame",
+  "name": "Ring of Ruinous Flame",
+  "rank": "S+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   210,
+   270
+  ],
+  "negative": [
+   65,
+   135
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_black_sun",
+  "name": "Ring of the Black Sun",
+  "rank": "S+",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   210,
+   270
+  ],
+  "negative": [
+   65,
+   135
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_endless_hunger",
+  "name": "Ring of Endless Hunger",
+  "rank": "S+",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   210,
+   270
+  ],
+  "negative": [
+   65,
+   135
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_heavens_fracture",
+  "name": "Ring of Heaven's Fracture",
+  "rank": "S+",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   210,
+   270
+  ],
+  "negative": [
+   65,
+   135
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_final_hour",
+  "name": "Ring of the Final Hour",
+  "rank": "S+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   210,
+   270
+  ],
+  "negative": [
+   65,
+   135
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_crimson_tyrant",
+  "name": "Ring of the Crimson Tyrant",
+  "rank": "S+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   210,
+   270
+  ],
+  "negative": [
+   65,
+   135
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_samurais_last_wish",
+  "name": "Samurai's Last Wish",
+  "rank": "SS",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   270,
+   340
+  ],
+  "negative": [
+   85,
+   170
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_bloodthirst",
+  "name": "Bloodthirst",
+  "rank": "SS",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   270,
+   340
+  ],
+  "negative": [
+   85,
+   170
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_a_hundred_duels",
+  "name": "Ring of a Hundred Duels",
+  "rank": "SS",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   270,
+   340
+  ],
+  "negative": [
+   85,
+   170
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_executioners_oath",
+  "name": "Executioner's Oath",
+  "rank": "SS",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   270,
+   340
+  ],
+  "negative": [
+   85,
+   170
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_scarlet_moon_covenant",
+  "name": "Scarlet Moon Covenant",
+  "rank": "SS",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   270,
+   340
+  ],
+  "negative": [
+   85,
+   170
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_ninefold_steel",
+  "name": "Ring of Ninefold Steel",
+  "rank": "SS",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   270,
+   340
+  ],
+  "negative": [
+   85,
+   170
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_fallen_ronin",
+  "name": "Ring of the Fallen Ronin",
+  "rank": "SS",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   270,
+   340
+  ],
+  "negative": [
+   85,
+   170
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_bringer_of_justice",
+  "name": "Bringer of Justice",
+  "rank": "SS+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   340,
+   420
+  ],
+  "negative": [
+   100,
+   210
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_crimson_eye",
+  "name": "Crimson Eye",
+  "rank": "SS+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   340,
+   420
+  ],
+  "negative": [
+   100,
+   210
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_judgments_echo",
+  "name": "Judgment's Echo",
+  "rank": "SS+",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   340,
+   420
+  ],
+  "negative": [
+   100,
+   210
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_wrathful_sovereign",
+  "name": "Ring of the Wrathful Sovereign",
+  "rank": "SS+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   340,
+   420
+  ],
+  "negative": [
+   100,
+   210
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_final_verdict",
+  "name": "Ring of the Final Verdict",
+  "rank": "SS+",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   340,
+   420
+  ],
+  "negative": [
+   100,
+   210
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_bloodstained_throne",
+  "name": "Ring of the Bloodstained Throne",
+  "rank": "SS+",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   340,
+   420
+  ],
+  "negative": [
+   100,
+   210
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_heavens_reckoning",
+  "name": "Heaven's Reckoning",
+  "rank": "SS+",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   340,
+   420
+  ],
+  "negative": [
+   100,
+   210
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_sovereign_of_eternity",
+  "name": "Sovereign of Eternity",
+  "rank": "SSS",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   400,
+   600
+  ],
+  "negative": [
+   125,
+   300
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_dawn_bringer_ring",
+  "name": "Dawn Bringer Ring",
+  "rank": "SSS",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   400,
+   600
+  ],
+  "negative": [
+   125,
+   300
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_undying_flame",
+  "name": "Ring of the Undying Flame",
+  "rank": "SSS",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   400,
+   600
+  ],
+  "negative": [
+   125,
+   300
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_shattered_eternity",
+  "name": "Ring of Shattered Eternity",
+  "rank": "SSS",
+  "pool": [
+   "AGI",
+   "PER",
+   "STR"
+  ],
+  "positive": [
+   400,
+   600
+  ],
+  "negative": [
+   125,
+   300
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_absolute_dominion",
+  "name": "Ring of Absolute Dominion",
+  "rank": "SSS",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   400,
+   600
+  ],
+  "negative": [
+   125,
+   300
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_endless_night",
+  "name": "Ring of the Endless Night",
+  "rank": "SSS",
+  "pool": [
+   "PER",
+   "AGI",
+   "INT"
+  ],
+  "positive": [
+   400,
+   600
+  ],
+  "negative": [
+   125,
+   300
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_starfall_majesty",
+  "name": "Starfall Majesty",
+  "rank": "SSS",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   400,
+   600
+  ],
+  "negative": [
+   125,
+   300
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_creator_of_destruction",
+  "name": "Creator of Destruction",
+  "rank": "SSS+",
+  "pool": [
+   "STR",
+   "END",
+   "AGI"
+  ],
+  "positive": [
+   600,
+   1000
+  ],
+  "negative": [
+   180,
+   500
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_divinity",
+  "name": "Ring of Divinity",
+  "rank": "SSS+",
+  "pool": [
+   "INT",
+   "PER",
+   "VIT"
+  ],
+  "positive": [
+   600,
+   1000
+  ],
+  "negative": [
+   180,
+   500
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_final_genesis",
+  "name": "Ring of the Final Genesis",
+  "rank": "SSS+",
+  "pool": [
+   "VIT",
+   "END",
+   "INT"
+  ],
+  "positive": [
+   600,
+   1000
+  ],
+  "negative": [
+   180,
+   500
+  ],
+  "flawless": 0.05
+ },
+ {
+  "id": "artifact_ring_of_the_eternal_throne",
+  "name": "Ring of the Eternal Throne",
+  "rank": "SSS+",
+  "pool": [
+   "END",
+   "VIT",
+   "STR"
+  ],
+  "positive": [
+   600,
+   1000
+  ],
+  "negative": [
+   180,
+   500
+  ],
+  "flawless": 0.05
+ }
+]

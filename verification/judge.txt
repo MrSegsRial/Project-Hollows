@@ -1,0 +1,51 @@
+[02:26:07] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:run:35]: CHECK progress BlockPos{x=0, y=5, z=0} | Hollow f0c6be87-7e88-4687-88fb-eab8d0658866 | Annaza 1d4aad0a-c10d-41d9-b44a-f6d32cdc680b | 18240/29282  | spawned false defeated false phase II false
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:run:38]: CHECK final BlockPos{x=0, y=5, z=0} | Hollow f0c6be87-7e88-4687-88fb-eab8d0658866 | Annaza 1d4aad0a-c10d-41d9-b44a-f6d32cdc680b | 29282/29282  | spawned true defeated false phase II false
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:check:15]: CHECK resumed single sanctuary
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:check:15]: CHECK exclusive owner
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:check:15]: CHECK 1200 HP
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:run:47]: CHECK z=3.4999999999999987
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:check:15]: CHECK travel 3.0
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:run:47]: CHECK z=6.499999999999998
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:check:15]: CHECK travel 6.0
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:run:47]: CHECK z=12.499999999999996
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:check:15]: CHECK travel 12.0
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:check:15]: CHECK phase change
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:check:15]: CHECK phase NBT
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:run:72]: CHECK bind 35 verdict_bind_1 20.0
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:run:72]: CHECK bind 46 verdict_bind_2 20.0
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:run:72]: CHECK bind 57 verdict_bind_3 20.0
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:run:72]: CHECK bind 68 verdict_bind_4 20.0
+[02:26:09] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:run:80]: CHECK fatal 0 20.0 pos 1.0316666666666667 perfect true
+[02:26:10] [Server thread/INFO] [STDOUT]: [hollow.JudgeProbe:run:80]: CHECK fatal 1 0.0 pos 1.0316666666666667 perfect false
+../pacebefore6.log:[02:12:15] [Server thread/INFO] [STDOUT]: [hollow.LoadProbe:run:23]: PROFILE 0 ns distributed 31709262 local 18951173 crystals 13406530 chunks 1378->1378 attempts 640 changes 775
+../pacebefore6.log:[02:12:15] [Server thread/INFO] [STDOUT]: [hollow.LoadProbe:run:23]: PROFILE 1 ns distributed 35778144 local 6820321 crystals 10954557 chunks 1378->1378 attempts 1280 changes 1485
+../pacebefore6.log:[02:12:16] [Server thread/INFO] [STDOUT]: [hollow.LoadProbe:run:23]: PROFILE 2 ns distributed 15324436 local 5927638 crystals 6519348 chunks 1378->1378 attempts 1920 changes 2200
+../paceafter6.log:[02:13:02] [Server thread/INFO] [STDOUT]: [hollow.LoadProbe:run:23]: PROFILE 0 ns distributed 18400646 local 12682957 crystals 10690885 chunks 1350->1350 attempts 40 changes 94
+../paceafter6.log:[02:13:02] [Server thread/INFO] [STDOUT]: [hollow.LoadProbe:run:23]: PROFILE 1 ns distributed 8875503 local 17264115 crystals 10221531 chunks 1350->1350 attempts 80 changes 201
+../paceafter6.log:[02:13:02] [Server thread/INFO] [STDOUT]: [hollow.LoadProbe:run:23]: PROFILE 2 ns distributed 7557812 local 3769390 crystals 6692751 chunks 1350->1350 attempts 120 changes 298
+[02:24:40] [Server thread/INFO] [STDOUT]: [check.Reload:start:27]: RELOAD wait=0 lost=0 unloaded=32
+[02:24:41] [Server thread/INFO] [STDOUT]: [check.Reload:start:27]: RELOAD wait=1 lost=0 unloaded=32
+[02:27:48] [Client thread/INFO] [STDOUT]: [hollow.Gallery:test:42]: SITE 120 BlockPos{x=0, y=5, z=0} | Hollow f8c28097-dcc2-4127-a67f-477616572e1d | Annaza 7f36a70b-4cfe-42cb-b2d8-b131943f4409 | 22566/29282 obstruction BlockPos{x=0, y=4, z=5} | spawned false defeated false phase II false
+[02:28:02] [Client thread/INFO] [STDOUT]: [hollow.Gallery:test:42]: SITE 400 BlockPos{x=0, y=5, z=0} | Hollow f8c28097-dcc2-4127-a67f-477616572e1d | Annaza 7f36a70b-4cfe-42cb-b2d8-b131943f4409 | 29282/29282  | spawned true defeated false phase II false
+[02:28:02] [Server thread/INFO] [STDOUT]: [hollow.Gallery:lambda$test$2:50]: MAXHP 1200.0
+[02:28:08] [Client thread/INFO] [STDOUT]: [hollow.Gallery:test:42]: SITE 520 BlockPos{x=0, y=5, z=0} | Hollow f8c28097-dcc2-4127-a67f-477616572e1d | Annaza 7f36a70b-4cfe-42cb-b2d8-b131943f4409 | 29282/29282  | spawned true defeated false phase II true
+[02:28:02] [Server thread/INFO] [STDOUT]: [hollow.Gallery:lambda$test$2:50]: MAXHP 1200.0
+[02:28:08] [Client thread/INFO] [STDOUT]: [hollow.Gallery:test:42]: SITE 520 BlockPos{x=0, y=5, z=0} | Hollow f8c28097-dcc2-4127-a67f-477616572e1d | Annaza 7f36a70b-4cfe-42cb-b2d8-b131943f4409 | 29282/29282  | spawned true defeated false phase II true
+../release6.log:[02:26:41] [Server thread/INFO] [minecraft/DedicatedServer]: 8/10 owned including unloaded | initial pending 0 | age 45 s | due in 50 s
+../release6.log:[02:26:41] [Server thread/INFO] [minecraft/DedicatedServer]: petra_heavy 64ba72da-86ed-4fe1-b025-4767e012b4bf owner bc1d5279-bbf0-4761-ad7e-cb3bf91d2d5c clip idle
+../release6.log:[02:26:41] [Server thread/INFO] [minecraft/DedicatedServer]: Successfully found the block at 0, 4, 54
+../release6.log:[02:26:41] [Server thread/INFO] [minecraft/DedicatedServer]: No change | chunk sidecar 3 mEPC/s
+../release6.log:[02:26:41] [Server thread/INFO] [minecraft/DedicatedServer]: World work 10 ticks | mean 525 us | peak 2896 us | queued 0 | local attempts 1830 | local changes 626
+../reload6.log:[02:27:38] [Server thread/INFO] [minecraft/DedicatedServer]: [BlockPos{x=0, y=5, z=0} | Hollow f0c6be87-7e88-4687-88fb-eab8d0658866 | Annaza 1d4aad0a-c10d-41d9-b44a-f6d32cdc680b | 29282/29282  | spawned true defeated false phase II true]
+../reload6.log:[02:27:38] [Server thread/INFO] [minecraft/DedicatedServer]: 1d4aad0a-c10d-41d9-b44a-f6d32cdc680b HP 1200.0 phase II true phase_two_idle tick 19 pose phase_two_idle hits []
+../reload6.log:[02:27:38] [Server thread/INFO] [minecraft/DedicatedServer]: Successfully found the block at 0, 4, 0
+<testsuite name="hollow.AscensionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-19T23:26:15" hostname="13bea0e4b4ce" time="0.044">
+<testsuite name="hollow.CombatTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-19T23:26:16" hostname="13bea0e4b4ce" time="0.001">
+<testsuite name="hollow.CorruptionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-19T23:26:16" hostname="13bea0e4b4ce" time="0.002">
+<testsuite name="hollow.CrystalTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-19T23:26:16" hostname="13bea0e4b4ce" time="0.134">
+<testsuite name="hollow.DashTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-19T23:26:15" hostname="13bea0e4b4ce" time="0.025">
+<testsuite name="hollow.DistortionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-19T23:26:15" hostname="13bea0e4b4ce" time="0.363">
+<testsuite name="hollow.EtherealTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-19T23:26:15" hostname="13bea0e4b4ce" time="0.415">
+<testsuite name="hollow.FoundationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-19T23:26:16" hostname="13bea0e4b4ce" time="0.069">
+<testsuite name="hollow.JudgeTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-19T23:26:16" hostname="13bea0e4b4ce" time="0.175">
+<testsuite name="hollow.MovementTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-19T23:26:16" hostname="13bea0e4b4ce" time="0.027">

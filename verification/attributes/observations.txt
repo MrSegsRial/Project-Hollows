@@ -1,0 +1,12 @@
+[20:34:08] [Server thread/INFO] [STDOUT]: [hollow.client.Capture:lambda$run$2:35]: ATTR before heal 20.997744/54.0 armor=27.0
+[20:34:13] [Server thread/INFO] [STDOUT]: [hollow.client.Capture:lambda$run$4:54]: ATTR armor=35.0 vanilla=0 loss=5.691025
+[20:34:15] [Server thread/INFO] [STDOUT]: [hollow.client.Capture:lambda$run$6:68]: ATTR high max=2054.0 before=51.476265
+[20:34:16] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:72]: ATTR filled=1030.0 native=1024.0
+[20:34:16] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:79]: ATTR after damage=992.3520104885101 native=1024.0
+[20:34:19] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:84]: ATTR respawn [4, 10, 1017, 27, 2, 2] points=133 hp=29.204021 reserve=0.0
+[20:34:20] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:91]: ATTR reset [0, 0, 0, 0, 0, 0] points=1195 hp=20.0
+[20:34:15] [Server thread/INFO] [STDOUT]: [hollow.client.Capture:lambda$run$6:68]: ATTR high max=2054.0 before=51.476265
+[20:34:16] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:72]: ATTR filled=1030.0 native=1024.0
+[20:34:16] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:79]: ATTR after damage=992.3520104885101 native=1024.0
+[20:34:19] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:84]: ATTR respawn [4, 10, 1017, 27, 2, 2] points=133 hp=29.204021 reserve=0.0
+[20:34:20] [Client thread/INFO] [STDOUT]: [hollow.client.Capture:run:91]: ATTR reset [0, 0, 0, 0, 0, 0] points=1195 hp=20.0

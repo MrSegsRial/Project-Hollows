@@ -1,0 +1,160 @@
+F
+Frayed Copper Band|copper STR twist wire
+Chipped Tin Ring|tin END round chip
+Rusty Nail Loop|rust STR square nail
+Cracked Bone Ring|bone VIT oval crack
+Wire Twist Ring|iron AGI twist knot
+Dull Pewter Band|gray END broad plain
+Pebble Ring|rock PER round pebble
+Scrap Iron Hoop|iron END angular chip
+Faded Cord Ring|hide AGI oval knot
+Hollow Reed Ring|reed VIT square wire
+F+
+Polished Tin Band|tin END oval plain
+Mended Copper Ring|copper STR angular wire
+Bronze Ring|bronze STR broad stud
+Knuckle Band|iron END square stud
+Dustwalker's Ring|hide AGI twist feather
+Gate Scout's Ring|gray PER angular eye
+Worn Signet|bronze END round seal
+Salvager's Loop|rust PER twist nail
+Lantern Ring|bronze INT square lamp
+E
+Iron Band|iron END broad wire
+Hunter's Beginner Ring|hide PER angular arrow
+Slate Ring|rock END square crack
+Ember Chip Ring|rust STR oval flame
+Tarnished Silver Ring|tin INT twist chip
+Wolf Fang Ring|bone AGI round fang
+Ring of Small Courage|bronze VIT square heart
+Rookie's Seal|iron STR oval seal
+Goblin Tooth Ring|reed STR angular fang
+E+
+Steel Band|steel END broad stud
+Silver Signet|silver PER angular seal
+Ring of Minor Vigor|jade VIT round heart
+Swiftstep Ring|silver AGI twist feather
+Cinder Ring|coal STR square flame
+Dungeon Delver's Ring|bronze PER oval lamp
+Ring of Keen Edge|steel STR angular blade
+Moonstone Ring|silver INT round moon
+Tribal Warband Ring|hide END broad fang
+D
+Ring of Vigor|gold VIT oval heart
+Ring of Quick Reflexes|steel AGI angular bolt
+Garnet Band|bronze STR square ruby
+Stonehide Ring|rock END broad shield
+Ring of the Pale Fang|bone PER twist fang
+Undead Bane Ring|silver STR round cross
+Ring of Steady Breath|jade END oval wave
+Gatekeeper's Band|iron END angular gate
+Obsidian Loop|coal INT twist violet
+D+
+Ring of Resolute Guard|steel END square shield
+Ring of the Night Patrol|indigo PER oval moon
+Amber Eye Ring|gold PER round eye
+Sentinel's Seal|bronze END broad seal
+Boneweaver's Ring|bone INT twist knot
+Ring of Hungry Steel|iron STR angular blade
+Ring of Rising Tide|silver INT square wave
+Echo Band|indigo PER broad wave
+C
+Awakened Band|gold INT square eye
+Ring of the Gate Breaker|steel STR angular gate
+Ring of Crimson Thread|ruby AGI twist wire
+Warden's Signet|jade END oval seal
+Ring of Silent Steps|coal AGI angular feather
+Sapphire Resolve|silver END broad blue
+Ring of Burning Will|bronze VIT square flame
+Ring of the Iron Oath|iron STR round cross
+C+
+Ring of Ruthless Edge|coal STR twist blade
+Bloodmoon Band|ruby VIT angular moon
+Ring of the Lone Wolf|silver PER oval fang
+Ring of the Shadow Step|indigo AGI twist arrow
+Ring of Ashen Grit|gray END broad crack
+Ring of Rending Claws|ruby STR square fang
+Ring of the Hunter's Mark|jade PER round arrow
+Ring of Tempered Rage|rust STR angular flame
+B
+Ring of the Veteran|bronze END shield 4362a2d5cb9e5e2a25 stud
+Ring of Shattered Chains|iron STR crack 5373b2d6cd895e1b35 chain
+Ring of the Night Blade|indigo AGI blade 3273d6be695d25 spike
+Ring of the Phantom Veil|silver INT violet 4462c3d7aebd6e2826 veil
+Ring of the Scarlet Pulse|ruby VIT heart 3382b4e878ae4c17 pulse
+Ring of the Iron Wall|steel END gate 3263c3dccc3c23 wall
+Ring of Piercing Light|gold PER arrow 5281d6be5e1635 ray
+Ring of Roaring Embers|coal STR flame 422771b3e8bc7e4b28 fire
+B+
+Ring of the Raid Captain|gold STR seal 3362c2e7ad7f2b27 flag
+Ring of Twin Fangs|bone AGI fang 4282c4db8e4d1634 tusk
+Ring of the Crimson Guard|ruby END shield 3462b2d5cca95e29 wall
+Ring of Echoing Steel|steel PER wave 2473b3e6bc8d3d16 echo
+Ring of the Gale Dancer|jade AGI feather 4581c3da7e3d28 wing
+Ring of Eclipsed Mercy|indigo VIT moon 3364a2d4e9984e17 veil
+Ring of Unbroken Resolve|bronze END cross 5371a3e5dbae6e2b26 chain
+Ring of the Storm Vanguard|silver STR bolt 3283c1d76e3b18 spike
+A
+Ring of the Elite Hunter|jade PER eye 3471c3e7ba7e4b17 tusk
+Ring of Crimson Resolve|gold VIT ruby 2373a1e5cc8d4e29 pulse
+Ring of the Abyss Walker|coal AGI violet 4371c4ce9c6f3b26 veil
+Ring of Sundered Gates|steel STR gate 3173d1b6ee875e1d45 crack
+Ring of the Phantom Blade|indigo AGI blade 4372b2e4cc7e5c28 wing
+Ring of Burning Vengeance|ruby STR flame 3383b1e6cd8e4a19 fire
+Ring of Thunderous Will|gold END bolt 5372c4d8ab7e3c15 ray
+Ring of the Silent Executioner|coal PER blade 2474b2e8aa8f492a spike
+A+
+Ring of the Vanguard Commander|gold END shield 4372b3e6dc7e3d17 flag
+Ring of Blood Tithe|ruby VIT ruby 3381d5c9ae6d3c15 chain
+Ring of the Rift Slayer|indigo STR gate 2572a4e3bc8e5b28 spike
+Ring of the Last Bastion|silver END cross 3264c2e5dd9d4d26 wall
+Ring of Falling Stars|indigo INT blue 5372c3e8ac6e2d18 ray
+Ring of the Warlord|bronze STR blade 3271c4e7be8c3e16 tusk
+Ring of Severed Fate|silver PER crack 3384c2d8ab8e3b17 echo
+Ring of the Ember Crown|gold INT flame 4381c4e6cb9e5e2b26 crown
+S
+Ring of the Sovereign Hunter|gold PER eye 3472b2e7bb8e3b15 wing 125575a5e2/286b8dc8
+Ring of Annihilating Light|silver INT cross 5481b4d8ac7e4926 ray 1088ef/e2872d/818e
+Ring of the Blood Sovereign|ruby VIT ruby 2472d3db968e5b19 crown 1156648395b6e1/478db7
+Ring of Shattered Heavens|silver STR bolt 3561a3e1cb9d4e19 crack 01538352/928574ab6f
+Ring of the Void Walker|indigo AGI violet 5382d5b9de6c3d14 veil 2473c5b98a4867/1b5eaeec
+Ring of Iron Dominion|steel END gate 3462c2e4d99e5c17 wall 125454bab4e2/658bad
+Ring of the Eternal Vigil|jade PER eye 5281b3ed8e2b17 echo 075273c3f7/185a8cbaea
+Ring of Crimson Calamity|coal STR flame 2461b4d3ebb97e3d spike 016887e0/2c658ab5ec
+S+
+Ring of the Fallen King|bronze END seal 1572a4e2cb8e3928 crown 296277a3d8/336695c2
+Ring of Ruinous Flame|rust STR flame 2571b4e7cc7e4a1c fire 1167389dbaee/6237
+Ring of the Black Sun|coal INT lamp 4481c4e98e1a ray 0582f6/2c7edb/818d
+Ring of Endless Hunger|ruby VIT fang 3371d4c9ae6b3e18 tusk 02586c83a9de/486aa7
+Ring of Heaven's Fracture|indigo INT bolt 2474a2e4cda85e19 crack 718558a67e/0a67f1
+Ring of the Final Hour|gold PER blue 3472d4abdc8e3b27 echo 2369cb3cc423/5488b4
+Ring of the Crimson Tyrant|ruby STR blade 1482d5ea9d7f4d29 flag 1177e1/398da9/818e
+SS
+Samurai's Last Wish|coal AGI moon 1643b2e6bc8e4d28 blade 0d4977e1/344967/2283d2
+Bloodthirst|ruby VIT fang 2382d4cc9e694c17 tusk 125788b7e2/449b8f/6689
+Ring of a Hundred Duels|steel STR blade 3571b2e5db8e2b17 spike 1e88e1/1188ee/2664/a4d6
+Executioner's Oath|iron END cross 3372b4e8ab7f3a19 chain 828f/2595d36a/4a88ca
+Scarlet Moon Covenant|ruby INT moon 5283c2e7998e4d26 veil 1372c3a55a8dda/4686b6
+Ring of Ninefold Steel|silver END gate 2371c3e8bc8f4c18 wall 1374e3/1677e6/197ae9/618e
+Ring of the Fallen Ronin|bronze AGI blade 4482c4e6ad693e15 wing 0781f7/2775e7/1e9ae3
+SS+
+Bringer of Justice|gold END cross 2572d4da8e4d18 wing 818f/1583e5/15394615/c5b9e9c5
+Crimson Eye|coal PER eye 1671d3e886ae5b28 echo 0752a2f7b97b3707/818a
+Judgment's Echo|silver INT wave 3371b4e7ac8d2c15 ray 1176e1/1479e4/177ce7/848f
+Ring of the Wrathful Sovereign|ruby STR flame 2671a3d2ea9f4a1c crown 02466781a7c6e2/197de9
+Ring of the Final Verdict|gold PER blade 3374d2eb9c8e4c16 spike 818f/2588d5/188be8/5487b4
+Ring of the Bloodstained Throne|ruby VIT ruby 2472c3e6ce8b4f19 wall 11394dcbdeee/5189a1/397ac9
+Heaven's Reckoning|silver INT bolt 4572b3e8ca8f3d18 wing 0476e1/1779e4/619656b87f
+SSS
+Sovereign of Eternity|gold INT violet 1772d3eb8e3c26 crown 1788d4e8bd873b1717/818e/4586b5
+Dawn Bringer Ring|gold VIT lamp 3471b3e8ca8d4e19 ray 0a57b7fa/2487d2/818b/1d7ee9
+Ring of the Undying Flame|ruby VIT flame 1583d2cb9e4c17 fire 257cba91966c/526679d5/087ee7
+Ring of Shattered Eternity|indigo AGI crack 2362a5e2ca9f7c2e spike 0176d2/18649a6ee7/2288d9
+Ring of Absolute Dominion|coal END gate 1481c3ebad7f3b17 wall 11557491b5e1/188ce8/658eb5
+Ring of the Endless Night|indigo PER moon 3572b2e6dc7e3c16 veil 1382d5a98b4a356985/1a7ee8
+Starfall Majesty|silver INT blue 2371c4e8ad8e3a16 ray 1389e3/818f/0876f8/2d88dd
+SSS+
+Creator of Destruction|coal STR flame 2481c4e299bf6c1e spike 00698ae0/146cda/0a78fb/828f
+Ring of Divinity|gold INT cross 1681e6ca8f4b18 wing 0185f1/0488f4/078bf7/808f/3686d6
+Ring of the Final Genesis|jade VIT eye 2581b3e7dc8f3d14 echo 0a62d4a99b5767/177ee7/5186b1
+Ring of the Eternal Throne|gold END ruby 1582d4ebbe8c4f18 crown 11376781a7c7f1/258bd5/1b7eeb/818f

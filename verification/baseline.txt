@@ -1,0 +1,69 @@
+PACE petra_humanoid wander walk 20 7.608823 7.608823 attr=0.7000
+PACE petra_humanoid near run 40 7.650000 3.825000 attr=0.7000
+PACE petra_quadruped wander walk 20 7.608040 7.608040 attr=0.7000
+PACE petra_quadruped near run 40 13.300000 6.650000 attr=0.7000
+PACE petra_hunter wander walk 20 7.608823 7.608823 attr=0.7000
+PACE petra_hunter near run 40 15.200000 7.600000 attr=0.7000
+STATE petra_heavy wander 0 walk
+PACE petra_heavy wander walk 20 7.608819 7.608819 attr=0.7000
+STATE petra_heavy near 0 walk
+PACE petra_heavy near walk 40 4.140000 2.070000 attr=0.7000
+STATE petra_heavy far 0 walk
+STATE petra_heavy far 26 walk_to_sprint
+STATE petra_heavy far 50 sprint
+STATE petra_heavy far 68 sprint_to_charge
+STATE petra_heavy far 84 charge
+STATE petra_heavy far 112 charge_to_sprint
+STATE petra_heavy far 128 sprint_stop
+STATE petra_heavy far 152 walk_to_sprint
+STATE petra_heavy far 176 sprint
+STATE petra_heavy far 194 sprint_to_charge
+STATE petra_heavy far 210 charge
+STATE petra_heavy far 211 charge_to_sprint
+STATE petra_heavy far 227 sprint_stop
+STATE petra_heavy far 251 walk_to_sprint
+STATE petra_heavy far 275 sprint
+PACE petra_heavy far walk 26 2.691000 2.070000 attr=0.7000
+PACE petra_heavy far walk_to_sprint 72 9.522000 2.645000 attr=0.7000
+PACE petra_heavy far sprint 41 11.178000 5.452683 attr=0.7000
+PACE petra_heavy far sprint_to_charge 32 8.374000 5.233750 attr=0.7000
+PACE petra_heavy far charge 29 12.600000 8.689655 attr=0.7000
+PACE petra_heavy far charge_to_sprint 32 6.153750 3.846094 attr=0.7000
+PACE petra_heavy far sprint_stop 48 3.881250 1.617187 attr=0.7000
+PACE petra_avian wander walk 20 7.608823 7.608823 attr=0.7000
+PACE petra_avian near takeoff 18 0.000000 0.000000 attr=0.7000
+PACE petra_avian near flight 22 7.560000 6.872727 attr=0.7000
+PACE irradiant_humanoid wander walk 20 7.608823 7.608823 attr=0.7000
+PACE irradiant_humanoid near run 40 8.500000 4.250000 attr=0.7000
+PACE irradiant_quadruped wander walk 20 7.608040 7.608040 attr=0.7000
+PACE irradiant_quadruped near run 40 14.250000 7.125000 attr=0.7000
+PACE irradiant_hunter wander walk 20 7.608823 7.608823 attr=0.7000
+PACE irradiant_hunter near run 40 17.100000 8.550000 attr=0.7000
+STATE irradiant_heavy wander 0 walk
+PACE irradiant_heavy wander walk 20 7.608819 7.608819 attr=0.7000
+STATE irradiant_heavy near 0 walk
+PACE irradiant_heavy near walk 40 3.680000 1.840000 attr=0.7000
+STATE irradiant_heavy far 0 walk
+STATE irradiant_heavy far 26 walk_to_sprint
+STATE irradiant_heavy far 50 sprint
+STATE irradiant_heavy far 68 sprint_to_charge
+STATE irradiant_heavy far 84 charge
+STATE irradiant_heavy far 112 charge_to_sprint
+STATE irradiant_heavy far 128 sprint_stop
+STATE irradiant_heavy far 152 walk_to_sprint
+STATE irradiant_heavy far 176 sprint
+STATE irradiant_heavy far 194 sprint_to_charge
+STATE irradiant_heavy far 210 charge
+STATE irradiant_heavy far 217 charge_to_sprint
+STATE irradiant_heavy far 233 sprint_stop
+STATE irradiant_heavy far 257 walk_to_sprint
+PACE irradiant_heavy far walk 26 2.392000 1.840000 attr=0.7000
+PACE irradiant_heavy far walk_to_sprint 71 8.464000 2.384225 attr=0.7000
+PACE irradiant_heavy far sprint 36 9.936000 5.520000 attr=0.7000
+PACE irradiant_heavy far sprint_to_charge 32 10.692000 6.682500 attr=0.7000
+PACE irradiant_heavy far charge 35 13.996000 7.997714 attr=0.7000
+PACE irradiant_heavy far charge_to_sprint 32 5.470000 3.418750 attr=0.7000
+PACE irradiant_heavy far sprint_stop 48 3.450000 1.437500 attr=0.7000
+PACE irradiant_avian wander walk 20 7.608823 7.608823 attr=0.7000
+PACE irradiant_avian near takeoff 18 0.000000 0.000000 attr=0.7000
+PACE irradiant_avian near flight 22 8.400000 7.636364 attr=0.7000

@@ -1,0 +1,708 @@
+{
+  "system.open": {
+    "sounds": [
+      "projecthollow:system_open"
+    ]
+  },
+  "black_death_annaza.step": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/step_1",
+      "projecthollow:ethereals/black_death_annaza/step_2",
+      "projecthollow:ethereals/black_death_annaza/step_3",
+      "projecthollow:ethereals/black_death_annaza/step_4"
+    ]
+  },
+  "black_death_annaza.dash": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/dash_1",
+      "projecthollow:ethereals/black_death_annaza/dash_2",
+      "projecthollow:ethereals/black_death_annaza/dash_3"
+    ]
+  },
+  "black_death_annaza.brake": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/brake_1",
+      "projecthollow:ethereals/black_death_annaza/brake_2"
+    ]
+  },
+  "black_death_annaza.armor": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/armor_1",
+      "projecthollow:ethereals/black_death_annaza/armor_2",
+      "projecthollow:ethereals/black_death_annaza/armor_3",
+      "projecthollow:ethereals/black_death_annaza/armor_4"
+    ]
+  },
+  "black_death_annaza.retreat": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/retreat_1"
+    ]
+  },
+  "black_death_annaza.breath": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/breath_1",
+      "projecthollow:ethereals/black_death_annaza/breath_2"
+    ]
+  },
+  "black_death_annaza.phase_breath": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/phase_breath_1",
+      "projecthollow:ethereals/black_death_annaza/phase_breath_2"
+    ]
+  },
+  "black_death_annaza.hurt": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/hurt_1",
+      "projecthollow:ethereals/black_death_annaza/hurt_2"
+    ]
+  },
+  "black_death_annaza.fall": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/fall_1"
+    ]
+  },
+  "black_death_annaza.awaken": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/awaken_1"
+    ]
+  },
+  "black_death_annaza.vanish": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/vanish_1"
+    ]
+  },
+  "black_death_annaza.appear": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/appear_1"
+    ]
+  },
+  "black_death_annaza.rush": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/rush_1"
+    ]
+  },
+  "black_death_annaza.swing": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/swing_1",
+      "projecthollow:ethereals/black_death_annaza/swing_2",
+      "projecthollow:ethereals/black_death_annaza/swing_3",
+      "projecthollow:ethereals/black_death_annaza/swing_4"
+    ]
+  },
+  "black_death_annaza.snap": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/snap_1",
+      "projecthollow:ethereals/black_death_annaza/snap_2"
+    ]
+  },
+  "black_death_annaza.orbit": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/orbit_1"
+    ]
+  },
+  "black_death_annaza.feint": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/feint_1"
+    ]
+  },
+  "black_death_annaza.phase": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/phase_1"
+    ]
+  },
+  "black_death_annaza.charge": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/charge_1"
+    ]
+  },
+  "black_death_annaza.verdict": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/verdict_1"
+    ]
+  },
+  "black_death_annaza.cross": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/cross_1"
+    ]
+  },
+  "black_death_annaza.clash": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/clash_1",
+      "projecthollow:ethereals/black_death_annaza/clash_2",
+      "projecthollow:ethereals/black_death_annaza/clash_3"
+    ]
+  },
+  "black_death_annaza.sever": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/sever_1"
+    ]
+  },
+  "black_death_annaza.cut_l": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/cut_l_1",
+      "projecthollow:ethereals/black_death_annaza/cut_l_2",
+      "projecthollow:ethereals/black_death_annaza/cut_l_3"
+    ]
+  },
+  "black_death_annaza.cut_r": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/cut_r_1",
+      "projecthollow:ethereals/black_death_annaza/cut_r_2",
+      "projecthollow:ethereals/black_death_annaza/cut_r_3"
+    ]
+  },
+  "black_death_annaza.guard": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/guard_1"
+    ]
+  },
+  "black_death_annaza.fracture": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/fracture_1",
+      "projecthollow:ethereals/black_death_annaza/fracture_2"
+    ]
+  },
+  "black_death_annaza.pierce": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/pierce_1",
+      "projecthollow:ethereals/black_death_annaza/pierce_2"
+    ]
+  },
+  "black_death_annaza.silk": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/silk_1",
+      "projecthollow:ethereals/black_death_annaza/silk_2"
+    ]
+  },
+  "black_death_annaza.furnace": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/furnace_1",
+      "projecthollow:ethereals/black_death_annaza/furnace_2"
+    ]
+  },
+  "black_death_annaza.kindle": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/kindle_1",
+      "projecthollow:ethereals/black_death_annaza/kindle_2"
+    ]
+  },
+  "black_death_annaza.lunar": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/lunar_1",
+      "projecthollow:ethereals/black_death_annaza/lunar_2"
+    ]
+  },
+  "black_death_annaza.crucible": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/crucible_1"
+    ]
+  },
+  "black_death_annaza.launch": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/launch_1",
+      "projecthollow:ethereals/black_death_annaza/launch_2"
+    ]
+  },
+  "black_death_annaza.vacuum": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/vacuum_1",
+      "projecthollow:ethereals/black_death_annaza/vacuum_2"
+    ]
+  },
+  "black_death_annaza.spire": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/spire_1",
+      "projecthollow:ethereals/black_death_annaza/spire_2"
+    ]
+  },
+  "black_death_annaza.rift": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/rift_1",
+      "projecthollow:ethereals/black_death_annaza/rift_2"
+    ]
+  },
+  "black_death_annaza.embers": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/embers_1",
+      "projecthollow:ethereals/black_death_annaza/embers_2"
+    ]
+  },
+  "black_death_annaza.steel": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/steel_1",
+      "projecthollow:ethereals/black_death_annaza/steel_2"
+    ]
+  },
+  "black_death_annaza.firebind": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/firebind_1",
+      "projecthollow:ethereals/black_death_annaza/firebind_2"
+    ]
+  },
+  "black_death_annaza.ascension": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/ascension_1"
+    ]
+  },
+  "black_death_annaza.sentence": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/sentence_1"
+    ]
+  },
+  "black_death_annaza.beat_1": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/beat_1_1"
+    ]
+  },
+  "black_death_annaza.beat_2": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/beat_2_1"
+    ]
+  },
+  "black_death_annaza.beat_3": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/beat_3_1"
+    ]
+  },
+  "black_death_annaza.beat_4": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/beat_4_1"
+    ]
+  },
+  "black_death_annaza.beat_5": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/beat_5_1"
+    ]
+  },
+  "black_death_annaza.beat_6": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/beat_6_1"
+    ]
+  },
+  "black_death_annaza.beat_7": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/beat_7_1"
+    ]
+  },
+  "black_death_annaza.beat_8": {
+    "category": "hostile",
+    "sounds": [
+      "projecthollow:ethereals/black_death_annaza/beat_8_1"
+    ]
+  },
+  "essence.ashjaw_breath": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_breath0",
+      "projecthollow:essence/ashjaw_breath1"
+    ]
+  },
+  "essence.ashjaw_mutter": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_mutter0",
+      "projecthollow:essence/ashjaw_mutter1"
+    ]
+  },
+  "essence.ashjaw_detect": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_detect0",
+      "projecthollow:essence/ashjaw_detect1"
+    ]
+  },
+  "essence.ashjaw_attack": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_attack0",
+      "projecthollow:essence/ashjaw_attack1"
+    ]
+  },
+  "essence.ashjaw_swing": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_swing0",
+      "projecthollow:essence/ashjaw_swing1"
+    ]
+  },
+  "essence.ashjaw_impact": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_impact0",
+      "projecthollow:essence/ashjaw_impact1"
+    ]
+  },
+  "essence.ashjaw_hurt": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_hurt0",
+      "projecthollow:essence/ashjaw_hurt1"
+    ]
+  },
+  "essence.ashjaw_death": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_death0",
+      "projecthollow:essence/ashjaw_death1"
+    ]
+  },
+  "essence.ashjaw_step": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_step0",
+      "projecthollow:essence/ashjaw_step1"
+    ]
+  },
+  "essence.ashjaw_cast": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_cast0",
+      "projecthollow:essence/ashjaw_cast1"
+    ]
+  },
+  "essence.ashjaw_draw": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_draw0",
+      "projecthollow:essence/ashjaw_draw1"
+    ]
+  },
+  "essence.ashjaw_release": {
+    "sounds": [
+      "projecthollow:essence/ashjaw_release0",
+      "projecthollow:essence/ashjaw_release1"
+    ]
+  },
+  "essence.hollowborn_groan": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_groan0",
+      "projecthollow:essence/hollowborn_groan1"
+    ]
+  },
+  "essence.hollowborn_rattle": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_rattle0",
+      "projecthollow:essence/hollowborn_rattle1"
+    ]
+  },
+  "essence.hollowborn_detect": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_detect0",
+      "projecthollow:essence/hollowborn_detect1"
+    ]
+  },
+  "essence.hollowborn_attack": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_attack0",
+      "projecthollow:essence/hollowborn_attack1"
+    ]
+  },
+  "essence.hollowborn_spectral": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_spectral0",
+      "projecthollow:essence/hollowborn_spectral1"
+    ]
+  },
+  "essence.hollowborn_impact": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_impact0",
+      "projecthollow:essence/hollowborn_impact1"
+    ]
+  },
+  "essence.hollowborn_hurt": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_hurt0",
+      "projecthollow:essence/hollowborn_hurt1"
+    ]
+  },
+  "essence.hollowborn_death": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_death0",
+      "projecthollow:essence/hollowborn_death1"
+    ]
+  },
+  "essence.hollowborn_step": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_step0",
+      "projecthollow:essence/hollowborn_step1"
+    ]
+  },
+  "essence.hollowborn_cast": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_cast0",
+      "projecthollow:essence/hollowborn_cast1"
+    ]
+  },
+  "essence.hollowborn_draw": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_draw0",
+      "projecthollow:essence/hollowborn_draw1"
+    ]
+  },
+  "essence.hollowborn_release": {
+    "sounds": [
+      "projecthollow:essence/hollowborn_release0",
+      "projecthollow:essence/hollowborn_release1"
+    ]
+  },
+  "essence.goblin_champion_cry": {
+    "sounds": [
+      "projecthollow:essence/goblin_champion_cry0",
+      "projecthollow:essence/goblin_champion_cry1"
+    ]
+  },
+  "essence.goblin_champion_stomp": {
+    "sounds": [
+      "projecthollow:essence/goblin_champion_stomp0",
+      "projecthollow:essence/goblin_champion_stomp1"
+    ]
+  },
+  "essence.goblin_chieftain_cry": {
+    "sounds": [
+      "projecthollow:essence/goblin_chieftain_cry0",
+      "projecthollow:essence/goblin_chieftain_cry1"
+    ]
+  },
+  "essence.goblin_chieftain_stomp": {
+    "sounds": [
+      "projecthollow:essence/goblin_chieftain_stomp0",
+      "projecthollow:essence/goblin_chieftain_stomp1"
+    ]
+  },
+  "essence.goblin_king_cry": {
+    "sounds": [
+      "projecthollow:essence/goblin_king_cry0",
+      "projecthollow:essence/goblin_king_cry1"
+    ]
+  },
+  "essence.goblin_king_stomp": {
+    "sounds": [
+      "projecthollow:essence/goblin_king_stomp0",
+      "projecthollow:essence/goblin_king_stomp1"
+    ]
+  },
+  "essence.goblin_veteran_cry": {
+    "sounds": [
+      "projecthollow:essence/goblin_veteran_cry0",
+      "projecthollow:essence/goblin_veteran_cry1"
+    ]
+  },
+  "essence.goblin_veteran_stomp": {
+    "sounds": [
+      "projecthollow:essence/goblin_veteran_stomp0",
+      "projecthollow:essence/goblin_veteran_stomp1"
+    ]
+  },
+  "essence.goblin_warrior_cry": {
+    "sounds": [
+      "projecthollow:essence/goblin_warrior_cry0",
+      "projecthollow:essence/goblin_warrior_cry1"
+    ]
+  },
+  "essence.goblin_warrior_stomp": {
+    "sounds": [
+      "projecthollow:essence/goblin_warrior_stomp0",
+      "projecthollow:essence/goblin_warrior_stomp1"
+    ]
+  },
+  "essence.dead_commander_cry": {
+    "sounds": [
+      "projecthollow:essence/dead_commander_cry0",
+      "projecthollow:essence/dead_commander_cry1"
+    ]
+  },
+  "essence.dead_commander_stomp": {
+    "sounds": [
+      "projecthollow:essence/dead_commander_stomp0",
+      "projecthollow:essence/dead_commander_stomp1"
+    ]
+  },
+  "essence.forgotten_executioner_cry": {
+    "sounds": [
+      "projecthollow:essence/forgotten_executioner_cry0",
+      "projecthollow:essence/forgotten_executioner_cry1"
+    ]
+  },
+  "essence.forgotten_executioner_stomp": {
+    "sounds": [
+      "projecthollow:essence/forgotten_executioner_stomp0",
+      "projecthollow:essence/forgotten_executioner_stomp1"
+    ]
+  },
+  "essence.gravekeeper_cry": {
+    "sounds": [
+      "projecthollow:essence/gravekeeper_cry0",
+      "projecthollow:essence/gravekeeper_cry1"
+    ]
+  },
+  "essence.gravekeeper_stomp": {
+    "sounds": [
+      "projecthollow:essence/gravekeeper_stomp0",
+      "projecthollow:essence/gravekeeper_stomp1"
+    ]
+  },
+  "essence.mage_marrow_cry": {
+    "sounds": [
+      "projecthollow:essence/mage_marrow_cry0",
+      "projecthollow:essence/mage_marrow_cry1"
+    ]
+  },
+  "essence.mage_marrow_stomp": {
+    "sounds": [
+      "projecthollow:essence/mage_marrow_stomp0",
+      "projecthollow:essence/mage_marrow_stomp1"
+    ]
+  },
+  "essence.rotten_warden_cry": {
+    "sounds": [
+      "projecthollow:essence/rotten_warden_cry0",
+      "projecthollow:essence/rotten_warden_cry1"
+    ]
+  },
+  "essence.rotten_warden_stomp": {
+    "sounds": [
+      "projecthollow:essence/rotten_warden_stomp0",
+      "projecthollow:essence/rotten_warden_stomp1"
+    ]
+  },
+  "essence.unyielding_king_cry": {
+    "sounds": [
+      "projecthollow:essence/unyielding_king_cry0",
+      "projecthollow:essence/unyielding_king_cry1"
+    ]
+  },
+  "essence.unyielding_king_stomp": {
+    "sounds": [
+      "projecthollow:essence/unyielding_king_stomp0",
+      "projecthollow:essence/unyielding_king_stomp1"
+    ]
+  },
+  "essence.unyielding_king_phase": {
+    "sounds": [
+      "projecthollow:essence/unyielding_king_phase0",
+      "projecthollow:essence/unyielding_king_phase1"
+    ]
+  },
+  "essence.unyielding_king_signature": {
+    "sounds": [
+      "projecthollow:essence/unyielding_king_signature0",
+      "projecthollow:essence/unyielding_king_signature1"
+    ]
+  },
+  "essence.annaza_blade": {
+    "sounds": [
+      "projecthollow:essence/annaza_blade0",
+      "projecthollow:essence/annaza_blade1"
+    ]
+  },
+  "essence.annaza_crimson": {
+    "sounds": [
+      "projecthollow:essence/annaza_crimson0",
+      "projecthollow:essence/annaza_crimson1"
+    ]
+  },
+  "essence.annaza_foot": {
+    "sounds": [
+      "projecthollow:essence/annaza_foot0",
+      "projecthollow:essence/annaza_foot1"
+    ]
+  },
+  "essence.annaza_telegraph": {
+    "sounds": [
+      "projecthollow:essence/annaza_telegraph0",
+      "projecthollow:essence/annaza_telegraph1"
+    ]
+  },
+  "essence.tribal_drums": {
+    "sounds": [
+      "projecthollow:essence/tribal_drums0",
+      "projecthollow:essence/tribal_drums1"
+    ]
+  },
+  "essence.tribal_wind": {
+    "sounds": [
+      "projecthollow:essence/tribal_wind0",
+      "projecthollow:essence/tribal_wind1"
+    ]
+  },
+  "essence.tribal_chatter": {
+    "sounds": [
+      "projecthollow:essence/tribal_chatter0",
+      "projecthollow:essence/tribal_chatter1"
+    ]
+  },
+  "essence.tribal_pebbles": {
+    "sounds": [
+      "projecthollow:essence/tribal_pebbles0",
+      "projecthollow:essence/tribal_pebbles1"
+    ]
+  },
+  "essence.crypt_draft": {
+    "sounds": [
+      "projecthollow:essence/crypt_draft0",
+      "projecthollow:essence/crypt_draft1"
+    ]
+  },
+  "essence.crypt_whispers": {
+    "sounds": [
+      "projecthollow:essence/crypt_whispers0",
+      "projecthollow:essence/crypt_whispers1"
+    ]
+  },
+  "essence.crypt_chains": {
+    "sounds": [
+      "projecthollow:essence/crypt_chains0",
+      "projecthollow:essence/crypt_chains1"
+    ]
+  },
+  "essence.crypt_drone": {
+    "sounds": [
+      "projecthollow:essence/crypt_drone0",
+      "projecthollow:essence/crypt_drone1"
+    ]
+  },
+  "essence.crypt_bones": {
+    "sounds": [
+      "projecthollow:essence/crypt_bones0",
+      "projecthollow:essence/crypt_bones1"
+    ]
+  }
+}

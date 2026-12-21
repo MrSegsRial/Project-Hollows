@@ -1,45 +1,54 @@
-# Project Hollow 0.0.1
+# Project: Ascension 0.0.9
 
-Independent Overworld anomaly mod for Minecraft 1.12.2, Forge 14.23.5.2860 and Java 8. Mod ID `projecthollow`.
+**Into the Depths** · Minecraft 1.12.2 · Forge 14.23.5.2860 · Java 8
 
-## First Hollow
+[Install](INSTALL.md) · [Settings](CONFIG.md) · [System](SYSTEM.md) · [Annaza](ENCOUNTER.md) · [Verification and limitations](TESTS.md) · [Changes](CHANGELOG.md)
 
-Install Forge and put `projecthollow-0.0.1.jar` in the mods folder on the client and dedicated server. Start an Overworld with cheats or operator access. Stand in an open area, look horizontally and run `/hollow spawn irradiant 20`. The center is 32 blocks ahead at foot height. Allow half a second for synchronization. Walk toward the black sphere and cross its iridescent edge. The interior uses a faint translucent shell to keep the landscape visible. Save, reopen and compare the UUID using `/hollow list`.
+![Hollowborn Legion](docs/depths/legion.png)
 
-## Build
+## Play a Gate
 
-Set JAVA_HOME and PATH to a Java 8 JDK. Run `./gradlew clean build` on Linux or macOS, or `gradlew.bat clean build` on Windows. Use `chmod +x gradlew` if needed. The wrapper downloads Gradle 4.9. The first build requires network access to Gradle, Forge, Maven and Mojang repositories. ForgeGradle 3.0.197 uses stable 39 mappings. The reobfuscated mod is in `build/libs/`. Run `./gradlew test` to run just the automated checks. The build heap setting is independent of game memory.
+Explore newly generated Overworld chunks on Easy or harder. A blue Gate leads to the Undead, an amber Gate to the Ashjaw. Read the rank above the portal. Each entrance leads to a single persistent dungeon shared by everyone on the server. Have the party enter before killing the boss.
 
-## Operator commands
+1. Right-click the Gate and stay within six blocks while the rooms form. Leaving pauses the build. Returning and interacting again resumes it. Party members can queue at the same entrance.
+2. The Gate bar shows rank, family, Overworld coordinates and elapsed play time. Its progress tracks mandatory combat rooms and the boss. Time pauses while empty. Boss meters stack underneath. The portal behind you at the entrance lets you retreat.
+3. Follow the connected chambers. Clear all mandatory packs to open the iron bars. Branches may contain optional elites or treasure. A shared room drop is rolled once. The dungeon is protected against ordinary block breaking and placement.
+4. Clear the boss and its summoned reinforcements. Pick up the loot and right-click the exit. Each player returns to their own saved entry position where safe. A cleared Gate closes to new entrants.
+5. After your first death and respawn, open the inventory with **E** to equip up to six artifacts, three per hand. Press **K** for the world-space System. Select Status to inspect attributes, effects and allocations. You can still attack while browsing. Close the panel before using a portal.
 
-Permission level 2. Use the full UUID from list. The dedicated console omits the leading slash and spawns relative to its command origin, facing +Z.
+![Six inventory sockets](docs/depths/inventory.png)
 
-| Command | Effect |
+[Artifact catalog and rolls](ARTIFACTS.md) · [Attribute formulas and commands](ATTRIBUTES.md) · [Generation and tuning](CONFIG.md)
+
+## Operator reference
+
+Use permission level 2. Choose an unobstructed site in the Overworld.
+
+| Command | Result |
 |---|---|
-| `/hollow spawn <variant> <radius>` | Set the nearest edge 12 blocks ahead. Radius accepts 1 through 10,000 blocks. |
-| `/hollow list` | Show IDs and variants. |
-| `/hollow info <id>` | Inspect position, EPC, limit, growth, timers and overlapping neighbors. |
-| `/hollow epc <id> <amount>` | Set absolute EPC from 0 through 9223372036854775807. Zero starts collapse. |
-| `/hollow radius <id> <radius>` | Recalibrate the individual growth coefficient at current EPC. |
-| `/hollow collapse <id>` | Start irreversible shrinkage. |
-| `/hollow remove <id>` | Delete immediately, including during collapse. |
+| `/ascension gate F ashjaw` | Place a Gate three blocks south and print its ID |
+| `/ascension gate E+ undead ~ ~ ~3` | Set a position explicitly. Ranks are F, F+, E, E+, D and D+ |
+| `/ascension inspect 1` | Show family, rank, position, boss, stage and remaining active enemies |
+| `/summon projecthollow:gravekeeper ~ ~ ~4` | Summon a standalone creature without creating an instance |
+| `/ascension encounter spawn annaza` | Begin the sanctuary survey. Read the site requirements first |
+| `/ascension encounter status` | Show saved sanctuary progress |
+| `/phsystem PlayerName inspect` | Inspect an individual System profile |
 
-Variants are case insensitive. Use irradiant, inverto, petra, cacophony, miasma, nilak or black_death.
+Stages are 0 waiting, 1 main route in progress, 2 main packs cleared, 3 boss active and 4 completed. A retreat preserves progress. Nearby players activate encounters. There are no permanent dungeon chunk tickets.
 
-## Mechanics and configuration
+## Roster
 
-Edit `config/projecthollow.cfg` while stopped. Defaults are provisional.
+Use the IDs below after `projecthollow:` in the summon command. Rank describes an individual creature. A Gate's threat budget determines the party of monsters separately from its boss.
 
-* The Overworld manager saves NBT in `data/projecthollow.dat`. It updates every 20 ticks (intervalTicks), generating 10 EPC per game second (passivePerSecond) with fractional carry and saturation at the signed long maximum. Offline time does not count.
-* Radius equals the individual coefficient times the cube root of EPC divided by the limit, capped at 10,000. Each new Hollow stores its zenlessLimit (default 1,000,000). Command spawns start at 10% of the limit or one above depletion, whichever is higher. Explicit radii determine their coefficients. Companions draw independent coefficients between minLimitRadius and maxLimitRadius (200 to 1,000).
-* A continuous 6,000 to 12,000 ticks strictly above the limit triggers reproduction at the next lifecycle check. Returning to or below the limit clears progress. The child inherits the variant and receives floor(EPC / 5). The parent keeps the remainder, including rounding residue. This follows the brief's 20% rule. The conflicting numerical example would transfer 30%. The new center lies on the resized parent's horizontal perimeter.
-* At or below depletion (0), radius shrinks linearly over collapseSeconds (30). No player moves. A sweep along X filters candidates before exact sphere tests. Positive-volume overlaps form pairwise Anomaly records rebuilt on load. Tangency alone does not count.
-* Every ten ticks the server compares nearby geometry with each player's last snapshot. Only changed snapshots are sent. The visibility setting measures distance to the surface in blocks (192). The smaller client or server range applies. Client segments (48) controls detail, halved at long distances. No terrain scans, chunk tickets, placed blocks, external shaders or block entities are needed.
+| Monster rank | Ashjaw | Ashjaw boss | Undead | Undead boss |
+|---|---|---|---|---|
+| F | `goblin_scout` | `goblin_warrior` | `rotwalker` | `gravekeeper` |
+| F+ | `goblin_archer`, `goblin_fighter` | `goblin_champion` | `skeleton_archer` | `forgotten_executioner` |
+| E | `goblin_assassin` | `goblin_veteran` | `restless_soldier` | `dead_commander` |
+| E+ | `goblin_shaman` | `goblin_chieftain` | `grave_stalker` | `mage_marrow` |
+| D | — | `goblin_king` | `undead_knight` | `rotten_warden` |
+| D+ | — | — | `bone_mage` | `unyielding_king` |
 
-## Verification and limits
+Annaza retains `projecthollow:annaza`, a custom rig, two combat phases and procedural Crimson effects. Use the sanctuary command for the full encounter.
 
-Five JUnit tests cover command logic, growth and resizing, compressed NBT, reproduction reset and conservation, overlap, collapse, removal, visibility and packet encoding. A Java 8 dedicated Forge server also spawned a Nilak Hollow, saved and reloaded its UUID and EPC, resized it to 1,000 blocks, detected a Petra overlap started collapse, resumed shrinkage after restart and removed Petra.
-
-Client visuals, live multiplayer packet delivery and low-end frame rates still need in-game verification. Check first and third person, crossing both ways, terrain occlusion, reconnects and changing dimensions. Vanilla far clipping can truncate very large shells. Snapshots contain geometry only. Dense clusters can cause quadratic overlap work, and reproduction has no population cap. Use a test world.
-
-This milestone has no natural spawning, exit restrictions, fissures, entities, combat, physical corruption, resources, machinery or player effects. futureCorruptionBudget is reserved and currently unused. The included Forge MDK license files accompany the build tooling.
+![Ashjaw arena and Gate timer](docs/depths/ashjaw.png)

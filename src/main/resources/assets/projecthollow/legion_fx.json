@@ -1,0 +1,1468 @@
+{
+ "gravekeeper/sweep": [
+  {
+   "kind": "trail",
+   "start": 15,
+   "end": 27,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 12053848,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 9,
+   "end": 21,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 12053848,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 21,
+   "end": 30,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 12053848,
+   "lock": 21
+  }
+ ],
+ "gravekeeper/overhead": [
+  {
+   "kind": "trail",
+   "start": 20,
+   "end": 32,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 12053848,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 14,
+   "end": 26,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 12053848,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 26,
+   "end": 35,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 12053848,
+   "lock": 26
+  }
+ ],
+ "gravekeeper/thrust": [
+  {
+   "kind": "trail",
+   "start": 11,
+   "end": 23,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 12053848,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 5,
+   "end": 17,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 12053848,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 17,
+   "end": 26,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 12053848,
+   "lock": 17
+  }
+ ],
+ "gravekeeper/burial": [
+  {
+   "kind": "trail",
+   "start": 25,
+   "end": 37,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 12053848,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 19,
+   "end": 31,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 12053848,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 31,
+   "end": 40,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 12053848,
+   "lock": 31
+  },
+  {
+   "kind": "ring",
+   "start": 34,
+   "end": 48,
+   "node": "socket_edge",
+   "radius": 2.8,
+   "rgb": 12053848,
+   "lock": 31
+  }
+ ],
+ "forgotten_executioner/cleave": [
+  {
+   "kind": "trail",
+   "start": 20,
+   "end": 32,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 14,
+   "end": 26,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 26,
+   "end": 35,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": 26
+  }
+ ],
+ "forgotten_executioner/advance": [
+  {
+   "kind": "trail",
+   "start": 14,
+   "end": 26,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 8,
+   "end": 20,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 20,
+   "end": 29,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": 20
+  },
+  {
+   "kind": "trail",
+   "start": 28,
+   "end": 40,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 22,
+   "end": 34,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 34,
+   "end": 43,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": 34
+  }
+ ],
+ "forgotten_executioner/sentence": [
+  {
+   "kind": "trail",
+   "start": 35,
+   "end": 47,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 29,
+   "end": 41,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 41,
+   "end": 50,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": 41
+  },
+  {
+   "kind": "ring",
+   "start": 15,
+   "end": 25,
+   "node": "socket_ground",
+   "radius": 1.1,
+   "rgb": 16733221,
+   "lock": 15
+  }
+ ],
+ "forgotten_executioner/reap": [
+  {
+   "kind": "trail",
+   "start": 16,
+   "end": 28,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 10,
+   "end": 22,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 22,
+   "end": 31,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": 22
+  },
+  {
+   "kind": "trail",
+   "start": 33,
+   "end": 45,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 27,
+   "end": 39,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 16733221,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 39,
+   "end": 48,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 16733221,
+   "lock": 39
+  }
+ ],
+ "dead_commander/guard": [
+  {
+   "kind": "guard",
+   "start": 6,
+   "end": 26,
+   "node": "socket_bash",
+   "radius": 0.7,
+   "rgb": 16768122,
+   "lock": -1
+  }
+ ],
+ "dead_commander/parry": [
+  {
+   "kind": "guard",
+   "start": 5,
+   "end": 9,
+   "node": "socket_weapon",
+   "radius": 0.7,
+   "rgb": 16768122,
+   "lock": -1
+  }
+ ],
+ "dead_commander/bash": [
+  {
+   "kind": "shards",
+   "start": 13,
+   "end": 22,
+   "node": "socket_bash",
+   "radius": 0.55,
+   "rgb": 2355151,
+   "lock": 13
+  }
+ ],
+ "dead_commander/riposte": [
+  {
+   "kind": "trail",
+   "start": 11,
+   "end": 23,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 2355151,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 5,
+   "end": 17,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 2355151,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 17,
+   "end": 26,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 2355151,
+   "lock": 17
+  },
+  {
+   "kind": "guard",
+   "start": 5,
+   "end": 9,
+   "node": "socket_weapon",
+   "radius": 0.7,
+   "rgb": 16768122,
+   "lock": -1
+  }
+ ],
+ "dead_commander/march": [
+  {
+   "kind": "shards",
+   "start": 12,
+   "end": 21,
+   "node": "socket_bash",
+   "radius": 0.55,
+   "rgb": 2355151,
+   "lock": 12
+  },
+  {
+   "kind": "trail",
+   "start": 17,
+   "end": 29,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 2355151,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 11,
+   "end": 23,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 2355151,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 23,
+   "end": 32,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 2355151,
+   "lock": 23
+  },
+  {
+   "kind": "trail",
+   "start": 30,
+   "end": 42,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 2355151,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 24,
+   "end": 36,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 2355151,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 36,
+   "end": 45,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 2355151,
+   "lock": 36
+  }
+ ],
+ "dead_commander/salute": [
+  {
+   "kind": "trail",
+   "start": 10,
+   "end": 22,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 2355151,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 4,
+   "end": 16,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 2355151,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 16,
+   "end": 25,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 2355151,
+   "lock": 16
+  }
+ ],
+ "mage_marrow/lance": [
+  {
+   "kind": "charge",
+   "start": 6,
+   "end": 18,
+   "node": "socket_projectile",
+   "radius": 0.43,
+   "rgb": 12277247,
+   "lock": -1
+  },
+  {
+   "kind": "helix",
+   "start": 8,
+   "end": 18,
+   "node": "socket_projectile",
+   "radius": 0.6,
+   "rgb": 5701581,
+   "lock": -1
+  },
+  {
+   "kind": "lance",
+   "start": 18,
+   "end": 33,
+   "node": "socket_projectile",
+   "radius": 0.28,
+   "rgb": 12277247,
+   "lock": 18
+  }
+ ],
+ "mage_marrow/barrier": [
+  {
+   "kind": "charge",
+   "start": 7,
+   "end": 23,
+   "node": "socket_projectile",
+   "radius": 0.43,
+   "rgb": 12277247,
+   "lock": -1
+  },
+  {
+   "kind": "helix",
+   "start": 9,
+   "end": 23,
+   "node": "socket_projectile",
+   "radius": 0.6,
+   "rgb": 5701581,
+   "lock": -1
+  },
+  {
+   "kind": "barrier",
+   "start": 23,
+   "end": 38,
+   "node": "socket_offhand",
+   "radius": 2.8,
+   "rgb": 12277247,
+   "lock": 23
+  }
+ ],
+ "mage_marrow/blight": [
+  {
+   "kind": "charge",
+   "start": 11,
+   "end": 34,
+   "node": "socket_projectile",
+   "radius": 0.43,
+   "rgb": 12277247,
+   "lock": -1
+  },
+  {
+   "kind": "helix",
+   "start": 13,
+   "end": 34,
+   "node": "socket_projectile",
+   "radius": 0.6,
+   "rgb": 5701581,
+   "lock": -1
+  },
+  {
+   "kind": "blight",
+   "start": 34,
+   "end": 49,
+   "node": "socket_ground",
+   "radius": 4,
+   "rgb": 12277247,
+   "lock": 34
+  },
+  {
+   "kind": "seal",
+   "start": 11,
+   "end": 49,
+   "node": "socket_ground",
+   "radius": 4,
+   "rgb": 5832657,
+   "lock": 11
+  }
+ ],
+ "mage_marrow/summon": [
+  {
+   "kind": "charge",
+   "start": 13,
+   "end": 41,
+   "node": "socket_projectile",
+   "radius": 0.43,
+   "rgb": 12277247,
+   "lock": -1
+  },
+  {
+   "kind": "helix",
+   "start": 15,
+   "end": 41,
+   "node": "socket_projectile",
+   "radius": 0.6,
+   "rgb": 5701581,
+   "lock": -1
+  },
+  {
+   "kind": "summon",
+   "start": 41,
+   "end": 56,
+   "node": "socket_ground",
+   "radius": 1,
+   "rgb": 12277247,
+   "lock": 41
+  },
+  {
+   "kind": "seal",
+   "start": 13,
+   "end": 56,
+   "node": "socket_ground",
+   "radius": 1,
+   "rgb": 5832657,
+   "lock": 13
+  }
+ ],
+ "mage_marrow/repel": [
+  {
+   "kind": "charge",
+   "start": 3,
+   "end": 10,
+   "node": "socket_projectile",
+   "radius": 0.43,
+   "rgb": 12277247,
+   "lock": -1
+  },
+  {
+   "kind": "helix",
+   "start": 5,
+   "end": 10,
+   "node": "socket_projectile",
+   "radius": 0.6,
+   "rgb": 5701581,
+   "lock": -1
+  },
+  {
+   "kind": "repel",
+   "start": 10,
+   "end": 25,
+   "node": "socket_core",
+   "radius": 2.5,
+   "rgb": 12277247,
+   "lock": 10
+  }
+ ],
+ "rotten_warden/smash": [
+  {
+   "kind": "trail",
+   "start": 22,
+   "end": 34,
+   "node": "socket_edge",
+   "radius": 0.86,
+   "rgb": 16742692,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 16,
+   "end": 28,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 16742692,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 28,
+   "end": 37,
+   "node": "socket_edge",
+   "radius": 0.86,
+   "rgb": 16742692,
+   "lock": 28
+  }
+ ],
+ "rotten_warden/sweep": [
+  {
+   "kind": "trail",
+   "start": 17,
+   "end": 29,
+   "node": "socket_edge",
+   "radius": 0.86,
+   "rgb": 16742692,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 11,
+   "end": 23,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 16742692,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 23,
+   "end": 32,
+   "node": "socket_edge",
+   "radius": 0.86,
+   "rgb": 16742692,
+   "lock": 23
+  }
+ ],
+ "rotten_warden/seize": [
+  {
+   "kind": "shards",
+   "start": 17,
+   "end": 26,
+   "node": "socket_offhand",
+   "radius": 0.86,
+   "rgb": 16742692,
+   "lock": 17
+  }
+ ],
+ "rotten_warden/charge": [
+  {
+   "kind": "trail",
+   "start": 19,
+   "end": 31,
+   "node": "socket_edge",
+   "radius": 0.86,
+   "rgb": 16742692,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 13,
+   "end": 25,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 16742692,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 25,
+   "end": 34,
+   "node": "socket_edge",
+   "radius": 0.86,
+   "rgb": 16742692,
+   "lock": 25
+  },
+  {
+   "kind": "helix",
+   "start": 11,
+   "end": 27,
+   "node": "socket_core",
+   "radius": 1.25,
+   "rgb": 16742692,
+   "lock": -1
+  }
+ ],
+ "rotten_warden/rupture": [
+  {
+   "kind": "trail",
+   "start": 18,
+   "end": 30,
+   "node": "socket_edge",
+   "radius": 0.86,
+   "rgb": 16742692,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 12,
+   "end": 24,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 16742692,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 24,
+   "end": 33,
+   "node": "socket_edge",
+   "radius": 0.86,
+   "rgb": 16742692,
+   "lock": 24
+  },
+  {
+   "kind": "trail",
+   "start": 38,
+   "end": 50,
+   "node": "socket_edge",
+   "radius": 0.86,
+   "rgb": 16742692,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 32,
+   "end": 44,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 16742692,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 44,
+   "end": 53,
+   "node": "socket_edge",
+   "radius": 0.86,
+   "rgb": 16742692,
+   "lock": 44
+  },
+  {
+   "kind": "ring",
+   "start": 47,
+   "end": 61,
+   "node": "socket_edge",
+   "radius": 3,
+   "rgb": 16742692,
+   "lock": 44
+  },
+  {
+   "kind": "ring",
+   "start": 53,
+   "end": 67,
+   "node": "socket_edge",
+   "radius": 5,
+   "rgb": 16742692,
+   "lock": 44
+  }
+ ],
+ "unyielding_king/parry": [
+  {
+   "kind": "guard",
+   "start": 5,
+   "end": 10,
+   "node": "socket_weapon",
+   "radius": 0.7,
+   "rgb": 16768122,
+   "lock": -1
+  },
+  {
+   "kind": "spectral",
+   "start": 0,
+   "end": 18,
+   "node": "socket_rune",
+   "radius": 0.14,
+   "rgb": 3661055,
+   "lock": -1
+  }
+ ],
+ "unyielding_king/counter": [
+  {
+   "kind": "trail",
+   "start": 11,
+   "end": 23,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 5,
+   "end": 17,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 17,
+   "end": 26,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 17
+  },
+  {
+   "kind": "guard",
+   "start": 5,
+   "end": 9,
+   "node": "socket_weapon",
+   "radius": 0.7,
+   "rgb": 16768122,
+   "lock": -1
+  },
+  {
+   "kind": "spectral",
+   "start": 0,
+   "end": 29,
+   "node": "socket_rune",
+   "radius": 0.14,
+   "rgb": 3661055,
+   "lock": -1
+  }
+ ],
+ "unyielding_king/lunge": [
+  {
+   "kind": "trail",
+   "start": 10,
+   "end": 22,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 4,
+   "end": 16,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 16,
+   "end": 25,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 16
+  }
+ ],
+ "unyielding_king/sweep": [
+  {
+   "kind": "trail",
+   "start": 13,
+   "end": 25,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 7,
+   "end": 19,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 19,
+   "end": 28,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 19
+  }
+ ],
+ "unyielding_king/decree": [
+  {
+   "kind": "trail",
+   "start": 9,
+   "end": 21,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 3,
+   "end": 15,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 15,
+   "end": 24,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 15
+  },
+  {
+   "kind": "trail",
+   "start": 23,
+   "end": 35,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 17,
+   "end": 29,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 29,
+   "end": 38,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 29
+  },
+  {
+   "kind": "trail",
+   "start": 39,
+   "end": 51,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 33,
+   "end": 45,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 45,
+   "end": 54,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 45
+  }
+ ],
+ "unyielding_king/phase_transition": [
+  {
+   "kind": "helix",
+   "start": 12,
+   "end": 46,
+   "node": "socket_core",
+   "radius": 1.35,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 26,
+   "end": 54,
+   "node": "socket_rune",
+   "radius": 0.6,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 33,
+   "end": 46,
+   "node": "socket_crown",
+   "radius": 1.4,
+   "rgb": 3661055,
+   "lock": 33
+  },
+  {
+   "kind": "ring",
+   "start": 33,
+   "end": 51,
+   "node": "socket_ground",
+   "radius": 4,
+   "rgb": 3661055,
+   "lock": 33
+  }
+ ],
+ "unyielding_king/pursuit": [
+  {
+   "kind": "trail",
+   "start": 3,
+   "end": 15,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 1,
+   "end": 9,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 9,
+   "end": 18,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 9
+  },
+  {
+   "kind": "trail",
+   "start": 11,
+   "end": 23,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 5,
+   "end": 17,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 17,
+   "end": 26,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 17
+  },
+  {
+   "kind": "trail",
+   "start": 18,
+   "end": 30,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 12,
+   "end": 24,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 24,
+   "end": 33,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 24
+  },
+  {
+   "kind": "spectral",
+   "start": 0,
+   "end": 33,
+   "node": "socket_rune",
+   "radius": 0.14,
+   "rgb": 3661055,
+   "lock": -1
+  }
+ ],
+ "unyielding_king/tempest": [
+  {
+   "kind": "trail",
+   "start": 3,
+   "end": 15,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 1,
+   "end": 9,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 9,
+   "end": 18,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 9
+  },
+  {
+   "kind": "trail",
+   "start": 11,
+   "end": 23,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 5,
+   "end": 17,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 17,
+   "end": 26,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 17
+  },
+  {
+   "kind": "trail",
+   "start": 19,
+   "end": 31,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 13,
+   "end": 25,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 25,
+   "end": 34,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 25
+  },
+  {
+   "kind": "trail",
+   "start": 31,
+   "end": 43,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 25,
+   "end": 37,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 37,
+   "end": 46,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 37
+  },
+  {
+   "kind": "shards",
+   "start": 39,
+   "end": 49,
+   "node": "socket_edge",
+   "radius": 1.1,
+   "rgb": 16777215,
+   "lock": 39
+  },
+  {
+   "kind": "spectral",
+   "start": 0,
+   "end": 49,
+   "node": "socket_rune",
+   "radius": 0.14,
+   "rgb": 3661055,
+   "lock": -1
+  }
+ ],
+ "unyielding_king/last_oath": [
+  {
+   "kind": "trail",
+   "start": 6,
+   "end": 18,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 1,
+   "end": 12,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 12,
+   "end": 21,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 12
+  },
+  {
+   "kind": "trail",
+   "start": 15,
+   "end": 27,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 9,
+   "end": 21,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 21,
+   "end": 30,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 21
+  },
+  {
+   "kind": "trail",
+   "start": 24,
+   "end": 36,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 18,
+   "end": 30,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 30,
+   "end": 39,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 30
+  },
+  {
+   "kind": "trail",
+   "start": 33,
+   "end": 45,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 27,
+   "end": 39,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 39,
+   "end": 48,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 39
+  },
+  {
+   "kind": "trail",
+   "start": 42,
+   "end": 54,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 36,
+   "end": 48,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 48,
+   "end": 57,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 48
+  },
+  {
+   "kind": "trail",
+   "start": 58,
+   "end": 70,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "charge",
+   "start": 52,
+   "end": 64,
+   "node": "socket_edge",
+   "radius": 0.2,
+   "rgb": 3661055,
+   "lock": -1
+  },
+  {
+   "kind": "shards",
+   "start": 64,
+   "end": 73,
+   "node": "socket_edge",
+   "radius": 0.55,
+   "rgb": 3661055,
+   "lock": 64
+  },
+  {
+   "kind": "ring",
+   "start": 67,
+   "end": 78,
+   "node": "socket_edge",
+   "radius": 5,
+   "rgb": 3661055,
+   "lock": 64
+  },
+  {
+   "kind": "spectral",
+   "start": 0,
+   "end": 78,
+   "node": "socket_rune",
+   "radius": 0.14,
+   "rgb": 3661055,
+   "lock": -1
+  }
+ ]
+,
+"vesper/cleave":[{"kind":"charge","start":14,"end":26,"node":"socket_edge","radius":0.25,"rgb":3795711,"lock":-1},{"kind":"trail","start":19,"end":33,"node":"socket_edge","radius":1,"rgb":3795711,"lock":-1},{"kind":"shards","start":26,"end":35,"node":"socket_edge","radius":0.85,"rgb":16757560,"lock":-1}],
+"vesper/knell":[{"kind":"charge","start":24,"end":36,"node":"socket_edge","radius":0.25,"rgb":3795711,"lock":-1},{"kind":"trail","start":29,"end":43,"node":"socket_edge","radius":1,"rgb":3795711,"lock":-1},{"kind":"shards","start":36,"end":45,"node":"socket_edge","radius":0.85,"rgb":16757560,"lock":-1},{"kind":"ring","start":36,"end":48,"node":"socket_edge","radius":2,"rgb":3795711,"lock":-1}],
+"vesper/vespers":[{"kind":"charge","start":4,"end":16,"node":"socket_edge","radius":0.25,"rgb":3795711,"lock":-1},{"kind":"trail","start":9,"end":23,"node":"socket_edge","radius":1,"rgb":3795711,"lock":-1},{"kind":"shards","start":16,"end":25,"node":"socket_edge","radius":0.85,"rgb":16757560,"lock":-1},{"kind":"charge","start":14,"end":26,"node":"socket_edge","radius":0.25,"rgb":3795711,"lock":-1},{"kind":"trail","start":19,"end":33,"node":"socket_edge","radius":1,"rgb":3795711,"lock":-1},{"kind":"shards","start":26,"end":35,"node":"socket_edge","radius":0.85,"rgb":16757560,"lock":-1},{"kind":"charge","start":39,"end":51,"node":"socket_edge","radius":0.25,"rgb":3795711,"lock":-1},{"kind":"trail","start":44,"end":58,"node":"socket_edge","radius":1,"rgb":3795711,"lock":-1},{"kind":"shards","start":51,"end":60,"node":"socket_edge","radius":0.85,"rgb":16757560,"lock":-1},{"kind":"ring","start":51,"end":63,"node":"socket_edge","radius":2,"rgb":3795711,"lock":-1}],
+"vesper/phase_transition":[{"kind":"charge","start":4,"end":40,"node":"socket_edge","radius":0.55,"rgb":3795711,"lock":-1},{"kind":"ring","start":40,"end":57,"node":"center","radius":5,"rgb":16756275,"lock":-1},{"kind":"shards","start":40,"end":60,"node":"center","radius":1.6,"rgb":3795711,"lock":-1}],
+"vesper/midnight":[{"kind":"trail","start":19,"end":36,"node":"socket_edge","radius":0.98,"rgb":3795711,"lock":-1},{"kind":"charge","start":33,"end":45,"node":"socket_edge","radius":0.25,"rgb":3795711,"lock":-1},{"kind":"trail","start":38,"end":52,"node":"socket_edge","radius":1,"rgb":3795711,"lock":-1},{"kind":"shards","start":45,"end":54,"node":"socket_edge","radius":0.85,"rgb":16757560,"lock":-1},{"kind":"ring","start":45,"end":57,"node":"socket_edge","radius":2,"rgb":3795711,"lock":-1}]}

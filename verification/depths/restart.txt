@@ -1,0 +1,104 @@
+Unloading dimension 88
+DEPTH RESTORE Fighter 6 STR=16.0 slots=52
+DEPTH RESTORE Observer 6 STR=16.0 slots=52
+DEPTH 210 Fighter rings=6 STR=16.0 rev=17
+DEPTH 210 Observer rings=6 STR=16.0 rev=17
+DEPTH 220 Fighter rings=6 STR=16.0 rev=17
+DEPTH 220 Observer rings=6 STR=16.0 rev=17
+DEPTH created #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=0 remaining=0 boss=goblin_king
+DEPTH build 520 #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=0 remaining=0 boss=goblin_king
+DEPTH build 2221 #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=0 remaining=0 boss=goblin_king
+DEPTH visit 0 LODGE 88 rings=6
+DEPTH visit 0 LODGE 88 rings=6
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=0 remaining=0 boss=goblin_king
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=0 remaining=0 boss=goblin_king
+DEPTH visit 1 PIT 88 rings=6
+DEPTH visit 1 PIT 88 rings=6
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=1 remaining=0 boss=goblin_king
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=1 remaining=0 boss=goblin_king
+DEPTH visit 2 LODGE 88 rings=6
+DEPTH visit 2 LODGE 88 rings=6
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=1 remaining=0 boss=goblin_king
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=1 remaining=0 boss=goblin_king
+DEPTH visit 3 PIT 88 rings=6
+DEPTH visit 3 PIT 88 rings=6
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH visit 4 LODGE 88 rings=6
+DEPTH visit 4 LODGE 88 rings=6
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH visit 5 WAR_CAMP 88 rings=6
+DEPTH visit 5 WAR_CAMP 88 rings=6
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH visit 6 WAR_CAMP 88 rings=6
+DEPTH visit 6 WAR_CAMP 88 rings=6
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH visit 7 WAR_CAMP 88 rings=6
+DEPTH visit 7 WAR_CAMP 88 rings=6
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=2 remaining=0 boss=goblin_king
+DEPTH visit 8 GREAT_HALL 88 rings=6
+DEPTH visit 8 GREAT_HALL 88 rings=6
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=4 remaining=0 boss=goblin_king
+DEPTH drop 1xitem.projecthollow.artifact_wolf_fang_ring@0
+DEPTH pickup true
+DEPTH drop 3xitem.diamond@0
+DEPTH pickup true
+DEPTH fight #7 E Ashjaw BlockPos{x=280, y=4, z=110} stage=4 remaining=0 boss=goblin_king
+DEPTH exit from 88 rings=6
+DEPTH return 0 BlockPos{x=280, y=4, z=107} rings=6
+DEPTH exit from 88 rings=6
+DEPTH return 0 BlockPos{x=281, y=4, z=107} rings=6
+DEPTH created #8 E Undead BlockPos{x=340, y=4, z=110} stage=0 remaining=0 boss=dead_commander
+Unloading dimension 88
+DEPTH build 310 #8 E Undead BlockPos{x=340, y=4, z=110} stage=0 remaining=0 boss=dead_commander
+DEPTH build 2331 #8 E Undead BlockPos{x=340, y=4, z=110} stage=0 remaining=0 boss=dead_commander
+DEPTH visit 0 VESTIBULE 88 rings=6
+DEPTH visit 0 VESTIBULE 88 rings=6
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=0 remaining=0 boss=dead_commander
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=0 remaining=0 boss=dead_commander
+DEPTH visit 1 NAVE 88 rings=6
+DEPTH visit 1 NAVE 88 rings=6
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=1 remaining=0 boss=dead_commander
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=1 remaining=0 boss=dead_commander
+DEPTH visit 2 VESTIBULE 88 rings=6
+DEPTH visit 2 VESTIBULE 88 rings=6
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=1 remaining=0 boss=dead_commander
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=1 remaining=0 boss=dead_commander
+DEPTH visit 3 NAVE 88 rings=6
+DEPTH visit 3 NAVE 88 rings=6
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=2 remaining=0 boss=dead_commander
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=2 remaining=0 boss=dead_commander
+DEPTH visit 4 VESTIBULE 88 rings=6
+DEPTH visit 4 VESTIBULE 88 rings=6
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=2 remaining=0 boss=dead_commander
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=2 remaining=0 boss=dead_commander
+DEPTH visit 5 OSSUARY 88 rings=6
+DEPTH visit 5 OSSUARY 88 rings=6
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=2 remaining=0 boss=dead_commander
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=2 remaining=0 boss=dead_commander
+DEPTH visit 6 OSSUARY 88 rings=6
+DEPTH visit 6 OSSUARY 88 rings=6
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=2 remaining=0 boss=dead_commander
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=2 remaining=0 boss=dead_commander
+DEPTH visit 7 OSSUARY 88 rings=6
+DEPTH visit 7 OSSUARY 88 rings=6
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=2 remaining=0 boss=dead_commander
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=2 remaining=0 boss=dead_commander
+DEPTH visit 8 MAUSOLEUM 88 rings=6
+DEPTH visit 8 MAUSOLEUM 88 rings=6
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=4 remaining=0 boss=dead_commander
+DEPTH drop 3xitem.diamond@0
+DEPTH pickup true
+DEPTH drop 1xitem.projecthollow.artifact_wolf_fang_ring@0
+DEPTH pickup true
+DEPTH fight #8 E Undead BlockPos{x=340, y=4, z=110} stage=4 remaining=0 boss=dead_commander
+DEPTH exit from 88 rings=6
+DEPTH return 0 BlockPos{x=340, y=4, z=107} rings=6
+DEPTH exit from 88 rings=6
+DEPTH return 0 BlockPos{x=341, y=4, z=107} rings=6
+DEPTH DONE
+Unloading dimension 88
