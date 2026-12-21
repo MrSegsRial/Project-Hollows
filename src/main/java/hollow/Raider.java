@@ -214,9 +214,7 @@ public class Raider extends EntityMob implements IAnimatable,Parry.Reaction {
             if(x<da){a=i;da=x;}if(y<db){b=i;db=y;}
         }
         if(a==b)return prey.getPosition();
-        int child=b;
-        while(rooms.get(child).parent>=0&&rooms.get(child).parent!=a)child=rooms.get(child).parent;
-        Layout.Node next=rooms.get(rooms.get(child).parent==a?child:rooms.get(a).parent);
+        Layout.Node next=rooms.get(r.layout.nextRoom(a,b));
         return r.at(next.x,next.z).up(next.y);
     }
     static double[] contact(Roster.Clip c){
@@ -253,7 +251,7 @@ public class Raider extends EntityMob implements IAnimatable,Parry.Reaction {
         if(c.tracks==null)return;
         if(t==c.event("draw"))cue("draw");
         if(t==c.event("roar"))EssenceAudio.play(this,spec.id+"_cry");
-        if(t==c.event("cast")||t==c.event("support")||t==c.event("rally")||t==c.event("charge")||t==c.event("seal"))cue("cast");
+        if(t==c.event("projectile")||t==c.event("cast")||t==c.event("support")||t==c.event("rally")||t==c.event("charge")||t==c.event("seal"))cue("cast");
         if(spec.id.equals("unyielding_king")){
             if(t==c.event("ignite"))EssenceAudio.play(this,"unyielding_king_phase");
             if(k.equals("last_oath")&&t==c.event("ring"))EssenceAudio.play(this,"unyielding_king_signature");

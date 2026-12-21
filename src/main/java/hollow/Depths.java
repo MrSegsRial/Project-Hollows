@@ -190,10 +190,11 @@ final class Depths {
         if(Math.abs(x)>223||Math.abs(z)>223||p.posY<52||p.posY>86){
             p.connection.setPlayerLocation(Dungeon.center(r.id)+.5,64,Dungeon.row(r.id)+.5,0,0);return;
         }
-        if(!p.isEntityAlive()||p.isSpectator()||r.stage==4||w.getDifficulty()==EnumDifficulty.PEACEFUL)return;
+        if(!p.isEntityAlive()||p.isSpectator()||w.getDifficulty()==EnumDifficulty.PEACEFUL)return;
         for(int i=0;i<r.layout.nodes.size();i++){
             Node n=r.layout.nodes.get(i);
             if(!n.contains(x,z))continue;
+            if(r.stage==4&&(!n.cleared||n.rewarded))return;
             if(w.getTotalWorldTime()>=n.soundAt){
                 n.soundAt=w.getTotalWorldTime()+180+w.rand.nextInt(121);
                 String[] ambient=r.ash?TRIBAL:CRYPT;

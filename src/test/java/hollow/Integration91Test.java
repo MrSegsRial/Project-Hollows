@@ -23,6 +23,21 @@ public class Integration91Test {
         }
         assertTrue(defs.isEmpty());
     }
+    @Test public void everyPursuitRoute(){
+        for(int rank=0;rank<6;rank++)for(int seed=0;seed<64;seed++){
+            Layout l=Layout.generate(seed,rank,seed%2==0);
+            int count=l.nodes.size();
+            for(int from=0;from<count;from++)for(int to=0;to<count;to++){
+                int a=from;
+                for(int i=0;a!=to&&i<count;i++){
+                    int b=l.nextRoom(a,to);
+                    assertTrue(l.nodes.get(b).parent==a||l.nodes.get(a).parent==b);
+                    a=b;
+                }
+                assertEquals(to,a);
+            }
+        }
+    }
     @Test public void resistanceAndMarkers(){
         for(boolean boss:new boolean[]{false,true}){
             float[] defaults=boss?new float[]{70,75,80,90,95,100}:new float[]{15,20,25,30,40,50};

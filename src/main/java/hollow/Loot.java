@@ -2,7 +2,6 @@ package hollow;
 import java.util.*;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.WorldServer;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.config.Configuration;
 
@@ -54,10 +53,18 @@ final class Loot {
     // The chest only materializes after unlock. Vanilla saves the remaining inventory.
     static void reward(Dungeon.Run r,Layout.Node n,WorldServer w,BlockPos center){
         if(n.rewarded||!n.cleared)return;
-        BlockPos p=center.add(3,0,2);
-        w.getChunk(p);
-        if(!w.isAirBlock(p))return;
-        if(!w.setBlockState(p,net.minecraft.init.Blocks.CHEST.getDefaultState(),3))return;
+        BlockPos p=null;
+        // Older cells or operator changes can obstruct the normal pedestal.
+        for(int side=0;side<4;side++){
+            BlockPos candidate=center.add((side&1)==0?3:-3,0,(side&2)==0?2:-2);
+            w.getChunk(candidate);
+            if(w.isAirBlock(candidate)&&w.isAirBlock(candidate.up())&&
+                w.setBlockState(candidate,net.minecraft.init.Blocks.CHEST.getDefaultState(),3)){
+                p=candidate;
+                break;
+            }
+        }
+        if(p==null)return;
         net.minecraft.tileentity.TileEntityChest chest=(net.minecraft.tileentity.TileEntityChest)w.getTileEntity(p);
         chest.setCustomName(n.role==Layout.Role.BOSS?"Gate spoils":n.role==Layout.Role.CACHE?"Hidden treasure":"Encounter spoils");
         n.rewarded=true;

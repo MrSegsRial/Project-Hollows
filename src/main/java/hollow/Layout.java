@@ -36,6 +36,13 @@ final class Layout {
         }
         int span(int dir){return (rotation&1)==(dir&1)?h:w;}
     }
+    // Descend toward a child only when the destination belongs to that subtree.
+    int nextRoom(int from,int to){
+        if(from==to)return to;
+        int child=to;
+        while(nodes.get(child).parent>=0&&nodes.get(child).parent!=from)child=nodes.get(child).parent;
+        return nodes.get(child).parent==from?child:nodes.get(from).parent;
+    }
     boolean vacant(int x,int z){
         if(Math.abs(x)>208||Math.abs(z)>208)return false;
         for(Node n:nodes)if(n.x==x&&n.z==z)return false;

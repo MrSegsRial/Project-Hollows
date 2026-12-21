@@ -1,0 +1,833 @@
+First run, before arrow compensation
+30 Fighter 0 rings 0 intact 46 vanilla ContainerPlayer
+30 Observer 0 rings 0 intact 46 vanilla EquipmentWindow
+60 Fighter 0 rings 0 intact 46 vanilla EquipmentWindow
+60 Observer 6 rings 0 intact 46 vanilla EquipmentWindow
+90 Fighter 5 rings 0 intact 46 vanilla EquipmentWindow
+90 Observer 6 rings 0 intact 46 vanilla ContainerPlayer
+120 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+120 Observer 6 rings 36 intact 46 vanilla ContainerPlayer
+150 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+150 Observer 6 rings 36 intact 46 vanilla ContainerPlayer
+180 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+180 Observer 6 rings 36 intact 46 vanilla ContainerPlayer
+210 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+210 Observer 6 rings 36 intact 46 vanilla ContainerPlayer
+240 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+240 Observer 6 rings 36 intact 46 vanilla ContainerPlayer
+270 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+270 Observer 6 rings 36 intact 46 vanilla ContainerPlayer
+300 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+300 Observer 6 rings 36 intact 46 vanilla ContainerPlayer
+resistance 0.949999988079071
+330 WINDUP spawn 5 dist=32.0 bow=spawn 5
+340 RECOVERY spawn 15 dist=32.0 bow=spawn 15
+350 PURSUIT run 0 dist=31.468466 bow=idle 0
+360 PURSUIT run 0 dist=29.657795 bow=shoot 6
+370 PURSUIT run 0 dist=27.82768 bow=shoot 16
+arrow shoot 21
+380 PURSUIT run 0 dist=25.997547 bow=shoot 26
+390 PURSUIT run 0 dist=24.16745 bow=idle 0
+400 PURSUIT run 0 dist=22.337399 bow=shoot 5
+410 PURSUIT run 0 dist=20.5074 bow=shoot 15
+arrow shoot 21
+420 PURSUIT run 0 dist=18.677477 bow=shoot 25
+430 PURSUIT run 0 dist=16.847647 bow=idle 0
+440 PURSUIT run 0 dist=15.017943 bow=shoot 4
+450 PURSUIT run 0 dist=13.188428 bow=shoot 14
+arrow shoot 21
+460 PURSUIT run 0 dist=11.359185 bow=shoot 24
+470 PURSUIT run 0 dist=9.530378 bow=idle 0
+480 PURSUIT run 0 dist=7.702331 bow=shoot 3
+490 PURSUIT run 0 dist=5.8757873 bow=shoot 13
+arrow shoot 21
+500 PURSUIT run 0 dist=4.052909 bow=shoot 23
+510 WINDUP attack 3 dist=2.600826 bow=shoot 33
+520 WINDUP attack 13 dist=2.5711555 bow=shoot 2
+hit goblin_king attack 18 d=2.5711555 hp=0.0
+530 RECOVERY attack 23 dist=3.856067 bow=shoot 12
+arrow shoot 21
+540 RECOVERY attack 33 dist=0.9761468 bow=shoot 22
+550 POSITION idle 0 dist=1.377006 bow=shoot 32
+560 WINDUP bulwark 2 dist=1.4805379 bow=shoot 1
+570 WINDUP bulwark 12 dist=1.4944086 bow=shoot 11
+arrow shoot 21
+580 RECOVERY bulwark 22 dist=1.4944086 bow=shoot 21
+590 RECOVERY idle 0 dist=1.4944086 bow=shoot 31
+600 POSITION idle 0 dist=1.5540181 bow=shoot 0
+610 WINDUP quake 7 dist=1.583572 bow=shoot 10
+620 WINDUP quake 17 dist=1.583572 bow=shoot 20
+arrow shoot 21
+hit goblin_king quake 26 d=1.583572 hp=0.0
+630 EXECUTION quake 27 dist=1.583572 bow=shoot 30
+chest BlockPos{x=1539, y=64, z=28} 1xitem.ironNugget@0 1xtile.air@0 2xitem.projecthollow.essence_f@0
+empty true
+chest BlockPos{x=1487, y=64, z=28} 1xitem.diamond@0 1xitem.projecthollow.artifact_dull_pewter_band@0 1xitem.projecthollow.essence_boss_ep@0 Mage Marrow
+empty true
+paid true Fighter {level:5,stats:[I;0,0,0,0,0,0],xp:39,awake:1b,title:"",class:"",required:279,points:12,revision:12L}
+paid true Observer {level:5,stats:[I;0,0,0,0,0,0],xp:41,awake:1b,title:"",class:"",required:279,points:12,revision:12L}
+DONE #3 F Undead BlockPos{x=100, y=4, z=103} stage=4 remaining=0 boss=mage_marrow
+o
+[11:57:20] MODE91 true 46
+[11:57:21] MODE91 false 46
+[11:57:23] MODE91 true 46
+[11:57:24] MODE91 false 46
+[11:57:32] POSE91 skeleton_archer shoot 1
+[11:57:32] POSE91 skeleton_archer shoot 6
+[11:57:33] POSE91 skeleton_archer shoot 10
+[11:57:33] POSE91 skeleton_archer shoot 15
+[11:57:33] POSE91 skeleton_archer shoot 21
+[11:57:33] POSE91 skeleton_archer shoot 26
+[11:57:33] POSE91 skeleton_archer shoot 31
+[11:57:34] POSE91 skeleton_archer shoot 0
+[11:57:34] POSE91 skeleton_archer shoot 4
+[11:57:35] POSE91 skeleton_archer shoot 10
+[11:57:35] POSE91 skeleton_archer shoot 14
+[11:57:35] POSE91 skeleton_archer shoot 19
+[11:57:35] POSE91 skeleton_archer shoot 25
+[11:57:36] POSE91 skeleton_archer shoot 30
+[11:57:36] SOUND91 projecthollow:essence.goblin_king_stomp
+[11:57:36] POSE91 skeleton_archer shoot 4
+[11:57:37] POSE91 skeleton_archer shoot 9
+[11:57:37] SOUND91 projecthollow:essence.goblin_king_stomp
+[11:57:37] POSE91 skeleton_archer shoot 14
+[11:57:37] POSE91 skeleton_archer shoot 19
+[11:57:37] SOUND91 projecthollow:essence.goblin_king_stomp
+[11:57:37] POSE91 skeleton_archer shoot 24
+[11:57:38] POSE91 skeleton_archer shoot 29
+[11:57:38] SOUND91 projecthollow:essence.goblin_king_stomp
+[11:57:38] SOUND91 projecthollow:essence.goblin_king_stomp
+[11:57:38] POSE91 skeleton_archer shoot 3
+[11:57:38] SOUND91 projecthollow:essence.goblin_king_stomp
+[11:57:39] POSE91 skeleton_archer shoot 8
+[11:57:39] POSE91 skeleton_archer shoot 13
+[11:57:39] SOUND91 projecthollow:essence.goblin_king_stomp
+[11:57:39] POSE91 skeleton_archer shoot 18
+[11:57:39] POSE91 skeleton_archer shoot 23
+[11:57:39] SOUND91 projecthollow:essence.goblin_king_stomp
+[11:57:40] POSE91 skeleton_archer shoot 28
+[11:57:40] SOUND91 projecthollow:essence.ashjaw_attack
+[11:57:40] POSE91 skeleton_archer shoot 33
+[11:57:40] POSE91 goblin_king attack 3
+[11:57:40] POSE91 goblin_king attack 8
+[11:57:40] POSE91 skeleton_archer shoot 2
+[11:57:40] POSE91 goblin_king attack 13
+[11:57:41] SOUND91 projecthollow:essence.ashjaw_swing
+[11:57:41] SOUND91 projecthollow:essence.ashjaw_impact
+[11:57:41] POSE91 skeleton_archer shoot 7
+[11:57:41] POSE91 goblin_king attack 18
+[11:57:41] POSE91 skeleton_archer shoot 12
+[11:57:41] POSE91 goblin_king attack 23
+[11:57:41] POSE91 skeleton_archer shoot 17
+[11:57:41] POSE91 goblin_king attack 28
+[11:57:41] SOUND91 projecthollow:essence.goblin_king_stomp
+[11:57:41] POSE91 skeleton_archer shoot 21
+[11:57:41] POSE91 goblin_king attack 32
+[11:57:42] POSE91 skeleton_archer shoot 27
+[11:57:42] POSE91 skeleton_archer shoot 31
+[11:57:42] SOUND91 projecthollow:essence.ashjaw_attack
+[11:57:42] POSE91 skeleton_archer shoot 1
+[11:57:42] POSE91 skeleton_archer shoot 6
+[11:57:43] POSE91 skeleton_archer shoot 11
+[11:57:43] POSE91 skeleton_archer shoot 15
+[11:57:43] POSE91 skeleton_archer shoot 21
+[11:57:44] POSE91 skeleton_archer shoot 26
+[11:57:44] POSE91 skeleton_archer shoot 31
+[11:57:44] SOUND91 projecthollow:essence.goblin_king_stomp
+[11:57:44] POSE91 skeleton_archer shoot 0
+[11:57:44] SOUND91 projecthollow:essence.ashjaw_attack
+[11:57:45] POSE91 skeleton_archer shoot 5
+[11:57:45] POSE91 skeleton_archer shoot 10
+[11:57:45] POSE91 skeleton_archer shoot 15
+[11:57:45] POSE91 skeleton_archer shoot 19
+[11:57:45] POSE91 skeleton_archer shoot 25
+[11:57:46] SOUND91 projecthollow:essence.ashjaw_swing
+[11:57:46] SOUND91 projecthollow:essence.ashjaw_impact
+[11:57:46] POSE91 skeleton_archer shoot 30
+[11:57:50] SOUND91 projecthollow:essence.crypt_drone
+[11:57:54] SOUND91 projecthollow:essence.hollowborn_detect
+[11:57:54] SOUND91 projecthollow:essence.hollowborn_detect
+[11:57:54] SOUND91 projecthollow:essence.hollowborn_detect
+[11:57:54] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:55] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:55] SOUND91 projecthollow:essence.hollowborn_step
+[11:57:55] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:56] SOUND91 projecthollow:essence.hollowborn_hurt
+[11:57:56] SOUND91 projecthollow:essence.hollowborn_death
+[11:57:56] SOUND91 projecthollow:essence.hollowborn_hurt
+[11:57:56] SOUND91 projecthollow:essence.hollowborn_death
+[11:57:56] SOUND91 projecthollow:essence.hollowborn_hurt
+[11:57:56] SOUND91 projecthollow:essence.hollowborn_step
+[11:57:56] SOUND91 projecthollow:essence.hollowborn_step
+[11:57:56] SOUND91 projecthollow:essence.hollowborn_step
+[11:58:01] SOUND91 projecthollow:essence.crypt_chains
+[11:58:02] SOUND91 projecthollow:essence.mage_marrow_cry
+[11:58:02] SOUND91 projecthollow:essence.hollowborn_attack
+[11:58:03] SOUND91 projecthollow:essence.hollowborn_hurt
+[11:58:03] SOUND91 projecthollow:essence.hollowborn_death
+f
+[11:57:20] MODE91 true 46
+[11:57:21] MODE91 false 46
+[11:57:23] MODE91 true 46
+[11:57:24] MODE91 false 46
+[11:57:32] SOUND91 projecthollow:essence.hollowborn_detect
+[11:57:32] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:32] POSE91 skeleton_archer shoot 4
+[11:57:32] POSE91 skeleton_archer shoot 9
+[11:57:33] POSE91 skeleton_archer shoot 14
+[11:57:33] SOUND91 projecthollow:essence.hollowborn_draw
+[11:57:33] POSE91 skeleton_archer shoot 18
+[11:57:33] SOUND91 projecthollow:essence.hollowborn_release
+[11:57:33] POSE91 skeleton_archer shoot 24
+[11:57:33] POSE91 skeleton_archer shoot 29
+[11:57:34] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:34] POSE91 skeleton_archer shoot 3
+[11:57:34] POSE91 skeleton_archer shoot 8
+[11:57:35] POSE91 skeleton_archer shoot 13
+[11:57:35] SOUND91 projecthollow:essence.hollowborn_draw
+[11:57:35] POSE91 skeleton_archer shoot 18
+[11:57:35] SOUND91 projecthollow:essence.hollowborn_release
+[11:57:35] POSE91 skeleton_archer shoot 23
+[11:57:35] POSE91 skeleton_archer shoot 28
+[11:57:36] POSE91 skeleton_archer shoot 33
+[11:57:36] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:36] POSE91 skeleton_archer shoot 2
+[11:57:36] POSE91 skeleton_archer shoot 7
+[11:57:37] POSE91 skeleton_archer shoot 12
+[11:57:37] SOUND91 projecthollow:essence.hollowborn_draw
+[11:57:37] POSE91 skeleton_archer shoot 17
+[11:57:37] SOUND91 projecthollow:essence.hollowborn_release
+[11:57:37] POSE91 skeleton_archer shoot 22
+[11:57:37] POSE91 skeleton_archer shoot 27
+[11:57:38] POSE91 skeleton_archer shoot 32
+[11:57:38] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:38] POSE91 skeleton_archer shoot 1
+[11:57:38] POSE91 skeleton_archer shoot 6
+[11:57:39] POSE91 skeleton_archer shoot 11
+[11:57:39] SOUND91 projecthollow:essence.hollowborn_draw
+[11:57:39] POSE91 skeleton_archer shoot 16
+[11:57:39] SOUND91 projecthollow:essence.hollowborn_release
+[11:57:39] POSE91 skeleton_archer shoot 21
+[11:57:39] POSE91 skeleton_archer shoot 26
+[11:57:40] POSE91 skeleton_archer shoot 31
+[11:57:40] POSE91 goblin_king attack 1
+[11:57:40] POSE91 goblin_king attack 6
+[11:57:40] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:40] POSE91 skeleton_archer shoot 0
+[11:57:40] POSE91 goblin_king attack 11
+[11:57:40] POSE91 skeleton_archer shoot 5
+[11:57:40] POSE91 goblin_king attack 16
+[11:57:41] POSE91 skeleton_archer shoot 10
+[11:57:41] POSE91 goblin_king attack 21
+[11:57:41] POSE91 skeleton_archer shoot 15
+[11:57:41] POSE91 goblin_king attack 26
+[11:57:41] SOUND91 projecthollow:essence.hollowborn_draw
+[11:57:41] POSE91 skeleton_archer shoot 20
+[11:57:41] POSE91 goblin_king attack 31
+[11:57:41] SOUND91 projecthollow:essence.hollowborn_release
+[11:57:41] POSE91 skeleton_archer shoot 25
+[11:57:42] POSE91 skeleton_archer shoot 30
+[11:57:42] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:42] POSE91 skeleton_archer shoot 4
+[11:57:43] POSE91 skeleton_archer shoot 9
+[11:57:43] POSE91 skeleton_archer shoot 14
+[11:57:43] SOUND91 projecthollow:essence.hollowborn_draw
+[11:57:43] POSE91 skeleton_archer shoot 19
+[11:57:43] SOUND91 projecthollow:essence.hollowborn_release
+[11:57:43] POSE91 skeleton_archer shoot 24
+[11:57:44] POSE91 skeleton_archer shoot 29
+[11:57:44] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:44] POSE91 skeleton_archer shoot 3
+[11:57:45] POSE91 skeleton_archer shoot 9
+[11:57:45] POSE91 skeleton_archer shoot 13
+[11:57:45] SOUND91 projecthollow:essence.hollowborn_draw
+[11:57:45] POSE91 skeleton_archer shoot 18
+[11:57:45] SOUND91 projecthollow:essence.hollowborn_release
+[11:57:45] POSE91 skeleton_archer shoot 23
+[11:57:46] POSE91 skeleton_archer shoot 27
+[11:57:46] POSE91 skeleton_archer shoot 33
+[11:57:50] SOUND91 projecthollow:essence.crypt_drone
+[11:57:54] SOUND91 projecthollow:essence.hollowborn_detect
+[11:57:54] SOUND91 projecthollow:essence.hollowborn_detect
+[11:57:54] SOUND91 projecthollow:essence.hollowborn_detect
+[11:57:54] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:55] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:55] SOUND91 projecthollow:essence.hollowborn_step
+[11:57:55] SOUND91 projecthollow:essence.hollowborn_attack
+[11:57:55] POSE91 skeleton_archer shoot 1
+[11:57:55] SOUND91 projecthollow:essence.hollowborn_hurt
+[11:57:55] SOUND91 projecthollow:essence.hollowborn_death
+[11:57:55] SOUND91 projecthollow:essence.hollowborn_hurt
+[11:57:55] SOUND91 projecthollow:essence.hollowborn_death
+[11:57:55] SOUND91 projecthollow:essence.hollowborn_hurt
+[11:57:56] SOUND91 projecthollow:essence.hollowborn_step
+[11:57:56] SOUND91 projecthollow:essence.hollowborn_step
+[11:57:56] SOUND91 projecthollow:essence.hollowborn_step
+[11:58:01] SOUND91 projecthollow:essence.crypt_chains
+[11:58:02] SOUND91 projecthollow:essence.mage_marrow_cry
+[11:58:02] SOUND91 projecthollow:essence.hollowborn_attack
+[11:58:03] SOUND91 projecthollow:essence.hollowborn_hurt
+[11:58:03] SOUND91 projecthollow:essence.hollowborn_death
+Corrected run
+30 Fighter 0 rings 0 intact 46 vanilla EquipmentWindow
+30 Observer 0 rings 0 intact 46 vanilla ContainerPlayer
+60 Fighter 6 rings 0 intact 46 vanilla EquipmentWindow
+60 Observer 0 rings 0 intact 46 vanilla EquipmentWindow
+90 Fighter 6 rings 0 intact 46 vanilla ContainerPlayer
+90 Observer 3 rings 0 intact 46 vanilla EquipmentWindow
+120 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+120 Observer 6 rings 35 intact 46 vanilla ContainerPlayer
+150 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+150 Observer 6 rings 35 intact 46 vanilla ContainerPlayer
+180 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+180 Observer 6 rings 35 intact 46 vanilla ContainerPlayer
+210 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+210 Observer 6 rings 35 intact 46 vanilla ContainerPlayer
+240 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+240 Observer 6 rings 35 intact 46 vanilla ContainerPlayer
+270 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+270 Observer 6 rings 35 intact 46 vanilla ContainerPlayer
+300 Fighter 6 rings 36 intact 46 vanilla ContainerPlayer
+300 Observer 6 rings 35 intact 46 vanilla ContainerPlayer
+resistance 0.949999988079071
+330 WINDUP spawn 5 dist=32.0 bow=spawn 5
+340 RECOVERY spawn 15 dist=32.0 bow=spawn 15
+350 PURSUIT run 0 dist=31.468466 bow=idle 0
+360 PURSUIT run 0 dist=29.657795 bow=shoot 6
+370 PURSUIT run 0 dist=27.82768 bow=shoot 16
+arrow shoot 21
+380 PURSUIT run 0 dist=25.997547 bow=shoot 26
+hit skeleton_archer shoot 30 d=14.0 hp=0.25
+390 PURSUIT run 0 dist=24.16745 bow=idle 0
+400 PURSUIT run 0 dist=22.337399 bow=shoot 5
+410 PURSUIT run 0 dist=20.5074 bow=shoot 15
+arrow shoot 21
+420 PURSUIT run 0 dist=18.677477 bow=shoot 25
+hit skeleton_archer shoot 31 d=15.988628 hp=0.25
+430 PURSUIT run 0 dist=16.847647 bow=idle 0
+440 PURSUIT run 0 dist=15.017943 bow=shoot 4
+450 PURSUIT run 0 dist=13.188428 bow=shoot 14
+arrow shoot 21
+460 PURSUIT run 0 dist=11.359185 bow=shoot 24
+hit skeleton_archer shoot 33 d=17.977257 hp=0.25
+470 PURSUIT run 0 dist=9.530378 bow=idle 0
+480 PURSUIT run 0 dist=7.702331 bow=run 0
+490 PURSUIT run 0 dist=5.8757873 bow=shoot 6
+resisted 94/100
+500 PURSUIT run 0 dist=4.399892 bow=shoot 16
+arrow shoot 21
+510 WINDUP attack 1 dist=2.6683242 bow=shoot 26
+hit skeleton_archer shoot 33 d=18.567144 hp=0.25
+520 WINDUP attack 11 dist=2.5552106 bow=run 0
+hit goblin_king attack 18 d=2.5552106 hp=0.8
+530 RECOVERY attack 21 dist=3.2365232 bow=run 0
+540 RECOVERY attack 31 dist=1.089039 bow=shoot 8
+550 POSITION idle 0 dist=1.409644 bow=shoot 18
+arrow shoot 21
+560 WINDUP edict 0 dist=1.5266136 bow=shoot 28
+hit skeleton_archer shoot 33 d=18.533188 hp=0.25
+570 WINDUP edict 10 dist=1.5851617 bow=run 0
+hit goblin_king edict 15 d=1.5851617 hp=0.8
+580 EXECUTION edict 20 dist=2.911742 bow=shoot 1
+590 EXECUTION edict 30 dist=3.5602658 bow=shoot 11
+arrow shoot 21
+600 EXECUTION edict 40 dist=3.5602658 bow=shoot 21
+610 RECOVERY edict 50 dist=3.5725248 bow=shoot 31
+hit skeleton_archer shoot 33 d=18.655195 hp=0.25
+620 PURSUIT run 0 dist=3.2140648 bow=run 0
+630 WINDUP attack 7 dist=2.6849964 bow=shoot 3
+chest BlockPos{x=3075, y=64, z=28} 1xitem.ironNugget@0 1xtile.air@0 1xitem.projecthollow.essence_fp@0
+empty true
+chest BlockPos{x=3075, y=66, z=80} 1xitem.diamond@0 1xitem.projecthollow.artifact_worn_signet@0 1xitem.projecthollow.essence_boss_e@0 Dead Commander
+empty true
+paid true Fighter {level:4,stats:[I;0,0,0,0,0,0],xp:134,awake:1b,title:"",class:"",required:200,points:9,revision:11L}
+paid true Observer {level:4,stats:[I;0,0,0,0,0,0],xp:134,awake:1b,title:"",class:"",required:200,points:9,revision:11L}
+DONE #6 F Undead BlockPos{x=100, y=4, z=103} stage=4 remaining=0 boss=dead_commander
+o
+[12:01:53] MODE91 true 46
+[12:01:54] MODE91 false 46
+[12:01:56] MODE91 true 46
+[12:01:57] MODE91 false 46
+[12:02:05] [CHAT] Gate opened • E+ Hollowborn Legion • 136, 4, 168
+[12:02:05] POSE91 skeleton_archer shoot 0
+[12:02:05] POSE91 skeleton_archer shoot 0
+[12:02:06] POSE91 skeleton_archer shoot 11
+[12:02:06] POSE91 skeleton_archer shoot 16
+[12:02:06] POSE91 skeleton_archer shoot 21
+[12:02:06] POSE91 skeleton_archer shoot 26
+[12:02:07] POSE91 skeleton_archer shoot 30
+[12:02:07] POSE91 skeleton_archer shoot 0
+[12:02:07] POSE91 skeleton_archer shoot 4
+[12:02:08] POSE91 skeleton_archer shoot 10
+[12:02:08] POSE91 skeleton_archer shoot 15
+[12:02:08] POSE91 skeleton_archer shoot 20
+[12:02:08] POSE91 skeleton_archer shoot 25
+[12:02:09] POSE91 skeleton_archer shoot 31
+[12:02:09] POSE91 skeleton_archer shoot 0
+[12:02:09] SOUND91 projecthollow:essence.goblin_king_stomp
+[12:02:09] POSE91 skeleton_archer shoot 4
+[12:02:10] POSE91 skeleton_archer shoot 10
+[12:02:10] SOUND91 projecthollow:essence.goblin_king_stomp
+[12:02:10] POSE91 skeleton_archer shoot 15
+[12:02:10] POSE91 skeleton_archer shoot 20
+[12:02:10] SOUND91 projecthollow:essence.goblin_king_stomp
+[12:02:10] POSE91 skeleton_archer shoot 24
+[12:02:11] POSE91 skeleton_archer shoot 29
+[12:02:11] SOUND91 projecthollow:essence.goblin_king_stomp
+[12:02:11] SOUND91 projecthollow:essence.goblin_king_stomp
+[12:02:11] SOUND91 projecthollow:essence.goblin_king_stomp
+[12:02:12] POSE91 skeleton_archer shoot 2
+[12:02:12] POSE91 skeleton_archer shoot 6
+[12:02:12] SOUND91 projecthollow:essence.goblin_king_stomp
+[12:02:12] POSE91 skeleton_archer shoot 11
+[12:02:12] POSE91 skeleton_archer shoot 16
+[12:02:13] SOUND91 projecthollow:essence.goblin_king_stomp
+[12:02:13] POSE91 skeleton_archer shoot 21
+[12:02:13] SOUND91 projecthollow:essence.ashjaw_attack
+[12:02:13] POSE91 skeleton_archer shoot 27
+[12:02:13] POSE91 goblin_king attack 2
+[12:02:13] POSE91 skeleton_archer shoot 31
+[12:02:13] POSE91 goblin_king attack 6
+[12:02:13] POSE91 goblin_king attack 11
+[12:02:14] POSE91 goblin_king attack 17
+[12:02:14] SOUND91 projecthollow:essence.ashjaw_swing
+[12:02:14] SOUND91 projecthollow:essence.ashjaw_impact
+[12:02:14] POSE91 goblin_king attack 21
+[12:02:14] POSE91 skeleton_archer shoot 3
+[12:02:14] POSE91 goblin_king attack 26
+[12:02:14] SOUND91 projecthollow:essence.goblin_king_stomp
+[12:02:14] POSE91 skeleton_archer shoot 8
+[12:02:14] POSE91 goblin_king attack 31
+[12:02:15] POSE91 skeleton_archer shoot 13
+[12:02:15] POSE91 skeleton_archer shoot 19
+[12:02:15] POSE91 skeleton_archer shoot 24
+[12:02:15] SOUND91 projecthollow:essence.ashjaw_attack
+[12:02:15] POSE91 skeleton_archer shoot 29
+[12:02:16] POSE91 skeleton_archer shoot 33
+[12:02:16] SOUND91 projecthollow:essence.ashjaw_swing
+[12:02:16] SOUND91 projecthollow:essence.ashjaw_impact
+[12:02:16] POSE91 skeleton_archer shoot 1
+[12:02:17] POSE91 skeleton_archer shoot 6
+[12:02:17] SOUND91 projecthollow:essence.ashjaw_swing
+[12:02:17] POSE91 skeleton_archer shoot 11
+[12:02:17] POSE91 skeleton_archer shoot 17
+[12:02:17] POSE91 skeleton_archer shoot 21
+[12:02:17] SOUND91 projecthollow:essence.ashjaw_swing
+[12:02:18] POSE91 skeleton_archer shoot 27
+[12:02:18] POSE91 skeleton_archer shoot 31
+[12:02:18] SOUND91 projecthollow:essence.goblin_king_stomp
+[12:02:18] SOUND91 projecthollow:essence.ashjaw_attack
+[12:02:19] POSE91 goblin_king attack 3
+[12:02:19] POSE91 skeleton_archer shoot 3
+[12:02:19] POSE91 goblin_king attack 7
+[12:02:19] POSE91 skeleton_archer shoot 9
+[12:02:19] POSE91 goblin_king attack 13
+[12:02:19] POSE91 skeleton_archer shoot 13
+[12:02:19] POSE91 goblin_king attack 17
+[12:02:23] SOUND91 projecthollow:essence.crypt_draft
+[12:02:27] SOUND91 projecthollow:essence.hollowborn_detect
+[12:02:27] SOUND91 projecthollow:essence.hollowborn_detect
+[12:02:27] SOUND91 projecthollow:essence.hollowborn_attack
+[12:02:27] SOUND91 projecthollow:essence.hollowborn_attack
+[12:02:28] POSE91 skeleton_archer shoot 4
+[12:02:28] POSE91 skeleton_archer shoot 4
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_hurt
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_death
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_hurt
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_death
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_step
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_step
+[12:02:34] SOUND91 projecthollow:essence.dead_commander_cry
+[12:02:35] SOUND91 projecthollow:essence.hollowborn_attack
+[12:02:35] SOUND91 projecthollow:essence.hollowborn_hurt
+[12:02:35] SOUND91 projecthollow:essence.hollowborn_death
+[12:02:36] SOUND91 projecthollow:essence.dead_commander_stomp
+f
+[12:01:53] MODE91 true 46
+[12:01:54] MODE91 false 46
+[12:01:56] MODE91 true 46
+[12:01:57] MODE91 false 46
+[12:02:05] [CHAT] Gate opened • E+ Hollowborn Legion • 136, 4, 168
+[12:02:05] SOUND91 projecthollow:essence.hollowborn_detect
+[12:02:05] SOUND91 projecthollow:essence.hollowborn_attack
+[12:02:05] POSE91 skeleton_archer shoot 0
+[12:02:05] POSE91 skeleton_archer shoot 0
+[12:02:06] POSE91 skeleton_archer shoot 11
+[12:02:06] SOUND91 projecthollow:essence.hollowborn_draw
+[12:02:06] POSE91 skeleton_archer shoot 17
+[12:02:06] SOUND91 projecthollow:essence.hollowborn_release
+[12:02:06] POSE91 skeleton_archer shoot 21
+[12:02:06] POSE91 skeleton_archer shoot 27
+[12:02:07] POSE91 skeleton_archer shoot 32
+[12:02:07] SOUND91 projecthollow:essence.hollowborn_attack
+[12:02:07] POSE91 skeleton_archer shoot 1
+[12:02:07] POSE91 skeleton_archer shoot 6
+[12:02:08] POSE91 skeleton_archer shoot 11
+[12:02:08] SOUND91 projecthollow:essence.hollowborn_draw
+[12:02:08] POSE91 skeleton_archer shoot 16
+[12:02:08] SOUND91 projecthollow:essence.hollowborn_release
+[12:02:08] POSE91 skeleton_archer shoot 21
+[12:02:08] POSE91 skeleton_archer shoot 26
+[12:02:09] POSE91 skeleton_archer shoot 31
+[12:02:09] POSE91 skeleton_archer shoot 0
+[12:02:09] POSE91 skeleton_archer shoot 5
+[12:02:10] POSE91 skeleton_archer shoot 10
+[12:02:10] POSE91 skeleton_archer shoot 15
+[12:02:10] POSE91 skeleton_archer shoot 20
+[12:02:10] POSE91 skeleton_archer shoot 25
+[12:02:11] POSE91 skeleton_archer shoot 30
+[12:02:12] POSE91 skeleton_archer shoot 2
+[12:02:12] POSE91 skeleton_archer shoot 7
+[12:02:12] POSE91 skeleton_archer shoot 12
+[12:02:12] POSE91 skeleton_archer shoot 17
+[12:02:13] POSE91 skeleton_archer shoot 22
+[12:02:13] POSE91 skeleton_archer shoot 27
+[12:02:13] POSE91 goblin_king attack 2
+[12:02:13] POSE91 skeleton_archer shoot 32
+[12:02:13] POSE91 goblin_king attack 7
+[12:02:13] POSE91 goblin_king attack 12
+[12:02:14] POSE91 goblin_king attack 17
+[12:02:14] POSE91 skeleton_archer shoot 0
+[12:02:14] POSE91 goblin_king attack 23
+[12:02:14] POSE91 skeleton_archer shoot 3
+[12:02:14] POSE91 goblin_king attack 26
+[12:02:14] POSE91 skeleton_archer shoot 9
+[12:02:14] POSE91 goblin_king attack 32
+[12:02:15] POSE91 skeleton_archer shoot 14
+[12:02:15] POSE91 skeleton_archer shoot 19
+[12:02:15] POSE91 skeleton_archer shoot 24
+[12:02:15] POSE91 skeleton_archer shoot 29
+[12:02:16] POSE91 skeleton_archer shoot 33
+[12:02:16] POSE91 skeleton_archer shoot 1
+[12:02:17] POSE91 skeleton_archer shoot 7
+[12:02:17] POSE91 skeleton_archer shoot 12
+[12:02:17] POSE91 skeleton_archer shoot 17
+[12:02:17] POSE91 skeleton_archer shoot 22
+[12:02:18] POSE91 skeleton_archer shoot 27
+[12:02:18] POSE91 skeleton_archer shoot 32
+[12:02:19] POSE91 goblin_king attack 3
+[12:02:19] POSE91 skeleton_archer shoot 4
+[12:02:19] POSE91 goblin_king attack 8
+[12:02:19] POSE91 skeleton_archer shoot 9
+[12:02:19] POSE91 goblin_king attack 13
+[12:02:19] POSE91 skeleton_archer shoot 13
+[12:02:19] POSE91 goblin_king attack 17
+[12:02:23] SOUND91 projecthollow:essence.crypt_draft
+[12:02:27] SOUND91 projecthollow:essence.hollowborn_detect
+[12:02:27] SOUND91 projecthollow:essence.hollowborn_detect
+[12:02:27] SOUND91 projecthollow:essence.hollowborn_attack
+[12:02:27] SOUND91 projecthollow:essence.hollowborn_attack
+[12:02:28] POSE91 skeleton_archer shoot 2
+[12:02:28] POSE91 skeleton_archer shoot 2
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_hurt
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_death
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_hurt
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_death
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_step
+[12:02:28] SOUND91 projecthollow:essence.hollowborn_step
+[12:02:34] SOUND91 projecthollow:essence.dead_commander_cry
+[12:02:35] SOUND91 projecthollow:essence.hollowborn_attack
+[12:02:35] SOUND91 projecthollow:essence.hollowborn_hurt
+[12:02:35] SOUND91 projecthollow:essence.hollowborn_death
+[12:02:36] SOUND91 projecthollow:essence.dead_commander_stomp
+Restart and corridor
+restart Fighter rings=6 intact=36 {level:4,stats:[I;0,0,0,0,0,0],xp:134,awake:1b,title:"",class:"",required:200,points:9,revision:11L}
+restart Observer rings=6 intact=35 {level:4,stats:[I;0,0,0,0,0,0],xp:134,awake:1b,title:"",class:"",required:200,points:9,revision:11L}
+reloaded 6 paid=true
+reloaded BlockPos{x=3075, y=64, z=28} empty=true 1xtile.air@0 1xitem.projecthollow.essence_fp@0
+reloaded BlockPos{x=3075, y=66, z=80} empty=true 1xitem.projecthollow.artifact_worn_signet@0 1xitem.projecthollow.essence_boss_e@0
+pursuit 50 goblin_scout z=22.878856709247252 WINDUP 12.0 83b47556-7301-47d9-8b26-98f13e09ffe5
+pursuit 50 goblin_scout z=25.15 RECOVERY 12.0 781e9480-5d79-48ae-9dd7-6af9ddfc8205
+pursuit 50 goblin_fighter z=23.734342104414203 RECOVERY 19.0 2a3bf6e5-1ba9-49bc-9d8f-a652fec125e8
+pursuit 100 goblin_scout z=17.28402382529619 PURSUIT 12.0 83b47556-7301-47d9-8b26-98f13e09ffe5
+pursuit 100 goblin_scout z=18.163154795087102 PURSUIT 12.0 781e9480-5d79-48ae-9dd7-6af9ddfc8205
+pursuit 100 goblin_fighter z=16.914770604277763 PURSUIT 19.0 2a3bf6e5-1ba9-49bc-9d8f-a652fec125e8
+pursuit 150 goblin_scout z=9.485867218346693 PURSUIT 12.0 83b47556-7301-47d9-8b26-98f13e09ffe5
+pursuit 150 goblin_scout z=10.364876338952818 PURSUIT 12.0 781e9480-5d79-48ae-9dd7-6af9ddfc8205
+pursuit 150 goblin_fighter z=9.137295487513489 PURSUIT 19.0 2a3bf6e5-1ba9-49bc-9d8f-a652fec125e8
+pursuit 200 goblin_scout z=1.9085771197297101 PURSUIT 12.0 83b47556-7301-47d9-8b26-98f13e09ffe5
+pursuit 200 goblin_scout z=2.798895586013298 PURSUIT 12.0 781e9480-5d79-48ae-9dd7-6af9ddfc8205
+pursuit 200 goblin_fighter z=2.334646172307829 EXECUTION 19.0 2a3bf6e5-1ba9-49bc-9d8f-a652fec125e8
+hit goblin_scout attack 6 d=0.75267774 hp=0.15
+hit goblin_scout attack 6 d=0.75267774 hp=0.15
+hit goblin_scout attack 6 d=0.67552704 hp=0.15
+hit goblin_scout attack 6 d=1.5465481 hp=0.15
+pursuit 250 goblin_scout z=0.8086028026443953 WINDUP 12.0 83b47556-7301-47d9-8b26-98f13e09ffe5
+pursuit 250 goblin_scout z=-0.6323898799480874 RECOVERY 12.0 781e9480-5d79-48ae-9dd7-6af9ddfc8205
+pursuit 250 goblin_fighter z=0.21572453299745886 WINDUP 19.0 2a3bf6e5-1ba9-49bc-9d8f-a652fec125e8
+pursuit 300 goblin_scout z=-0.12148593731693291 RECOVERY 12.0 83b47556-7301-47d9-8b26-98f13e09ffe5
+pursuit 300 goblin_scout z=-0.46272168545507186 PURSUIT 12.0 781e9480-5d79-48ae-9dd7-6af9ddfc8205
+pursuit 300 goblin_fighter z=0.27440574269983353 RECOVERY 19.0 2a3bf6e5-1ba9-49bc-9d8f-a652fec125e8
+hit goblin_fighter combo 8 d=0.8401498 hp=0.25
+pursuit 350 goblin_scout z=-1.5750437587401147 PURSUIT 12.0 83b47556-7301-47d9-8b26-98f13e09ffe5
+pursuit 350 goblin_scout z=-0.8395005899534054 PURSUIT 12.0 781e9480-5d79-48ae-9dd7-6af9ddfc8205
+pursuit 350 goblin_fighter z=-1.1654998796796627 RECOVERY 19.0 2a3bf6e5-1ba9-49bc-9d8f-a652fec125e8
+hit goblin_scout attack 6 d=1.2437037 hp=0.15
+hit goblin_scout attack 6 d=0.7889398 hp=0.15
+hit goblin_scout attack 6 d=0.5572048 hp=0.15
+hit goblin_fighter attack 10 d=1.476873 hp=0.1
+pursuit 400 goblin_scout z=-5.103483238950043 WINDUP 12.0 83b47556-7301-47d9-8b26-98f13e09ffe5
+pursuit 400 goblin_scout z=-5.079741733783508 RECOVERY 12.0 781e9480-5d79-48ae-9dd7-6af9ddfc8205
+pursuit 400 goblin_fighter z=-4.360865550423763 RECOVERY 19.0 2a3bf6e5-1ba9-49bc-9d8f-a652fec125e8
+hit goblin_scout attack 6 d=0.73602545 hp=0.15
+hit goblin_scout attack 6 d=0.98964715 hp=0.15
+pursuit 450 goblin_scout z=-4.7025198540250095 WINDUP 12.0 83b47556-7301-47d9-8b26-98f13e09ffe5
+pursuit 450 goblin_scout z=-5.079741733783508 PURSUIT 12.0 781e9480-5d79-48ae-9dd7-6af9ddfc8205
+pursuit 450 goblin_fighter z=-4.334085343656751 RECOVERY 19.0 2a3bf6e5-1ba9-49bc-9d8f-a652fec125e8
+CROSS DONE
+hit goblin_scout attack 6 d=0.743743 hp=0.15
+hit goblin_fighter attack 10 d=0.9730018 hp=0.25
+o
+[12:04:29] SOUND91 projecthollow:essence.tribal_drums
+[12:04:30] SOUND91 projecthollow:essence.ashjaw_detect
+[12:04:30] SOUND91 projecthollow:essence.ashjaw_detect
+[12:04:30] SOUND91 projecthollow:essence.ashjaw_detect
+[12:04:30] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:30] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:30] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:31] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:33] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:35] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:35] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:35] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:35] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:35] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:36] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:36] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:36] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:36] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:36] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:37] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:37] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:37] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:37] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:37] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:37] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:41] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:41] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:41] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:41] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:42] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:42] SOUND91 projecthollow:essence.tribal_wind
+[12:04:42] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:42] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:42] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:42] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:43] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:43] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:43] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:43] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:43] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:44] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:49] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:49] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:49] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:49] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:49] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:50] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:50] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:50] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:50] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:51] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:51] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:51] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:51] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:51] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_death
+[12:04:52] MODE91 true 46
+[12:04:53] SOUND91 projecthollow:essence.ashjaw_breath
+[12:04:53] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:53] SOUND91 projecthollow:essence.ashjaw_mutter
+[12:04:53] SOUND91 projecthollow:essence.tribal_pebbles
+f
+[12:04:30] SOUND91 projecthollow:essence.tribal_drums
+[12:04:31] SOUND91 projecthollow:essence.ashjaw_detect
+[12:04:31] SOUND91 projecthollow:essence.ashjaw_detect
+[12:04:31] SOUND91 projecthollow:essence.ashjaw_detect
+[12:04:31] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:31] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:31] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:31] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:33] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:34] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:35] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:35] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:35] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:35] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:35] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:36] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:36] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:36] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:36] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:36] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:36] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:37] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:37] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:37] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:37] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:37] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:38] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:39] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:40] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:41] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:41] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:41] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:41] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:42] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:42] SOUND91 projecthollow:essence.tribal_wind
+[12:04:42] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:42] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:42] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:42] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:43] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:43] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:43] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:43] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:43] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:44] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:45] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:46] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:47] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:48] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:49] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:49] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:49] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:49] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:49] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:50] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:50] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:50] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:50] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:51] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:51] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:51] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:51] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:51] SOUND91 projecthollow:essence.ashjaw_attack
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_swing
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_impact
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:52] SOUND91 projecthollow:essence.ashjaw_death
+[12:04:52] MODE91 true 46
+[12:04:53] SOUND91 projecthollow:essence.ashjaw_breath
+[12:04:53] SOUND91 projecthollow:essence.ashjaw_step
+[12:04:53] SOUND91 projecthollow:essence.ashjaw_mutter
+[12:04:53] SOUND91 projecthollow:essence.tribal_pebbles
