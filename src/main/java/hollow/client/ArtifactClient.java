@@ -1,5 +1,6 @@
 package hollow.client;
 import hollow.Artifacts;
+import hollow.Stones;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.client.event.ModelRegistryEvent;
@@ -12,10 +13,16 @@ import net.minecraftforge.fml.relauncher.Side;
 @Mod.EventBusSubscriber(modid="projecthollow",value=Side.CLIENT)
 public class ArtifactClient {
     @SubscribeEvent public static void models(ModelRegistryEvent event){
+        for(Stones s:Stones.items)ModelLoader.setCustomModelResourceLocation(s,0,new ModelResourceLocation(s.getRegistryName(),"inventory"));
         for(Artifacts.Ring r:Artifacts.all())
             ModelLoader.setCustomModelResourceLocation(r,0,new ModelResourceLocation(r.getRegistryName(),"inventory"));
     }
     @SubscribeEvent public static void tooltip(ItemTooltipEvent e){
+        if(e.getItemStack().getItem() instanceof Stones){
+            Stones s=(Stones)e.getItemStack().getItem();
+            e.getToolTip().add("§"+"782a3b915dc6eec4bf".charAt(s.index%18)+"Rank "+s.rank);
+            if(!Stones.engraving(e.getItemStack()).isEmpty())e.getToolTip().add("§6Engraved  "+Stones.engraving(e.getItemStack()));
+        }
         if(!(e.getItemStack().getItem() instanceof Artifacts.Ring))return;
         Artifacts.Ring ring=(Artifacts.Ring)e.getItemStack().getItem();
         e.getToolTip().add("§b"+ring.def.rank+"  •  System ring");

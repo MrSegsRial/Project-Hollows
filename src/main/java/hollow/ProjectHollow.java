@@ -40,6 +40,7 @@ public final class ProjectHollow {
         software.bernie.geckolib3.GeckoLib.initialize();
         Roster.register(this,cfg);
         Portal.register(this);
+        Stones.init(cfg);
         PlayerSystem.init(cfg);
         Artifacts.configure(event.getModConfigurationDirectory());
         Loot.init(cfg);
