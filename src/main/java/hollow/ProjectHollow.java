@@ -41,6 +41,7 @@ public final class ProjectHollow {
         Roster.register(this,cfg);
         Portal.register(this);
         Stones.init(cfg);
+        EssenceAudio.init(cfg);
         PlayerSystem.init(cfg);
         Artifacts.configure(event.getModConfigurationDirectory());
         Loot.init(cfg);
