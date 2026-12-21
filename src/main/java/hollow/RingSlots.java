@@ -67,8 +67,7 @@ public final class RingSlots {
             return tag==null||((Artifacts.Ring)s.getItem()).def.validRoll(tag);
         }
     }
-    public static void attach(EntityPlayer player){
-        Container c=player.inventoryContainer;
+    static void attach(EntityPlayer player,EquipmentWindow c){
         for(Slot slot:c.inventorySlots)if(slot instanceof Socket)return;
         InventoryBasic bag=new InventoryBasic("Artifacts",true,COUNT);
         if(player instanceof EntityPlayerMP){

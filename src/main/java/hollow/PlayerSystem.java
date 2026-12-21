@@ -65,7 +65,6 @@ public final class PlayerSystem extends CommandBase {
     private static void sync(EntityPlayer player,boolean death){
         if(!(player instanceof EntityPlayerMP) || player instanceof FakePlayer)return;
         EntityPlayerMP owner=(EntityPlayerMP)player;
-        RingSlots.attach(owner);
         SystemProfile data=load(owner);
         if(death)PlayerStats.persistent(owner).removeTag("AscensionReserve");
         publish(owner,data,death && data.awaken());

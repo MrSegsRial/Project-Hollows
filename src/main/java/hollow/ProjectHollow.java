@@ -14,8 +14,10 @@ import net.minecraftforge.fml.relauncher.Side;
 @Mod(dependencies="required-after:geckolib3",modid="projecthollow",name="Project: Ascension",version="0.0.9.1",acceptableRemoteVersions="[0.0.9.1]",acceptedMinecraftVersions="[1.12.2]")
 @Mod.EventBusSubscriber(modid="projecthollow")
 public final class ProjectHollow {
+    @Mod.Instance("projecthollow") public static ProjectHollow instance;
     public static class Proxy {
         public void gate(GateStatus m){}
+        public Object equipment(net.minecraft.entity.player.EntityPlayer p){return null;}
         public void models() {}
         public void system(SystemProfile profile,boolean welcome) {}
         public void slowed(int[] ids,int tint){}
@@ -45,6 +47,8 @@ public final class ProjectHollow {
         PlayerSystem.init(cfg);
         Artifacts.configure(event.getModConfigurationDirectory());
         Loot.init(cfg);
+        NetworkRegistry.INSTANCE.registerGuiHandler(this,new EquipmentWindow.Handler());
+        channel.registerMessage(EquipmentWindow.Open.class,EquipmentWindow.Open.class,13,Side.SERVER);
         proxy.models();
         channel.registerMessage(Shop.class,Shop.class,12,Side.SERVER);
         channel.registerMessage(GateStatus.class,GateStatus.class,11,Side.CLIENT);

@@ -13,14 +13,11 @@ import net.minecraftforge.fml.relauncher.Side;
 
 @Mod.EventBusSubscriber(modid="projecthollow",value=Side.CLIENT)
 public final class EquipmentScreen extends GuiInventory {
-    EquipmentScreen(EntityPlayerSP player){super(player);}
-    @SubscribeEvent public static void join(EntityJoinWorldEvent event){
-        if(event.getEntity() instanceof EntityPlayerSP)RingSlots.attach((EntityPlayerSP)event.getEntity());
-    }
+    EquipmentScreen(EntityPlayerSP player){super(player);inventorySlots=new EquipmentWindow(player);}
     @SubscribeEvent public static void inventory(GuiOpenEvent event){
         EntityPlayerSP p=Minecraft.getMinecraft().player;
         if(p!=null&&event.getGui()!=null&&event.getGui().getClass()==GuiInventory.class&&!p.capabilities.isCreativeMode){
-            RingSlots.attach(p);event.setGui(new EquipmentScreen(p));
+            event.setCanceled(true);EquipmentWindow.Open.request();
         }
     }
     protected boolean hasClickedOutside(int x,int y,int left,int top){

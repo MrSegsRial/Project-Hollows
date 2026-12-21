@@ -17,6 +17,7 @@ public final class HollowRenderer extends ProjectHollow.Proxy {
     public void gate(GateStatus m){
         Minecraft.getMinecraft().addScheduledTask(()->BossHud.receive(m));
     }
+    public Object equipment(net.minecraft.entity.player.EntityPlayer p){return new EquipmentScreen((net.minecraft.client.entity.EntityPlayerSP)p);}
     public void models() { SystemClient.init(); BossHud.init(); net.minecraftforge.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(Portal.class,GateRender::new); LegionRender.install(); JudgeRender.install(); DodgeClient.init(); MinecraftForge.EVENT_BUS.register(this); }
     public void defense(int k,int t,int w){Minecraft.getMinecraft().addScheduledTask(()->DodgeClient.signal(k,t,w));}
     public void slowed(int[] ids,int tint){DodgeClient.receive(ids,tint);}
